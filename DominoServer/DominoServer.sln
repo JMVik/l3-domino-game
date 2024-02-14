@@ -3,7 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34525.116
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DominoServer", "DominoServer\DominoServer.csproj", "{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Web", "src\Web\Web.csproj", "{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTests", "tests\UnitTests\UnitTests.csproj", "{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{87513C5A-BF26-4D00-8B16-C07792CED024}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E1A43050-7EE3-4CC9-B9C6-1550F2A69A8E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,9 +21,17 @@ Global
 		{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{EF2FC5F2-8FE8-47E4-9D12-99CDB004B38A} = {E1A43050-7EE3-4CC9-B9C6-1550F2A69A8E}
+		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD} = {87513C5A-BF26-4D00-8B16-C07792CED024}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2A19260F-964C-48C0-9005-E8C0FE7E5D64}
