@@ -1,0 +1,36 @@
+stages:
+  - build
+  - tests
+
+.dotnet_default:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+
+build_server:
+  stage: build
+  extends: .dotnet_default
+  script:
+    - cd DominoServer
+    - dotnet build --no-self-contained # Compiler le projet
+  artifacts:
+    name: "DominoServerBuild"
+    paths:
+      - DominoServer/src/Web/bin
+      - DominoServer/src/Web/obj
+      - DominoServer/tests/UnitTests/bin
+      - DominoServer/tests/UnitTests/obj
+
+server_unit_tests:
+  stage: tests
+  extends: .dotnet_default
+  needs: ["build_server"]
+  dependencies:
+    - build_server
+  script:
+    - dotnet test DominoServer/tests/UnitTests/ --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+  artifacts:
+    when: always
+    paths:
+      - ./**/*test-result.xml
+    reports:
+      junit:
+        - ./**/*test-result.xml
