@@ -11,6 +11,6 @@ public class UnitTest1
     [Fact]
     public void Test2()
     {
-        Check.That(false).IsFalse();
+        Check.That(false).IsTrue();
     }
 }
