@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="14.3.0">
+  <zoom_level>14</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>854</x>
+      <y>266</y>
+      <w>280</w>
+      <h>224</h>
+    </coordinates>
+    <panel_attributes>Users
+--
+_Id: int64_
+Login: varchar
+Password: varchar
+Email: varchar
+CreationDate: timestamp
+LastLoginDate: timestamp
+Score: int
+Birthdate: timestamp?
+
+
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1554</x>
+      <y>336</y>
+      <w>154</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>Roles
+--
+_Id: int64_
+Name: varchar
+
+
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1120</x>
+      <y>350</y>
+      <w>182</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1274</x>
+      <y>350</y>
+      <w>126</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>has</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1386</x>
+      <y>350</y>
+      <w>196</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1246</x>
+      <y>56</y>
+      <w>182</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>Ranks
+--
+_Id: int32_
+Name: varchar
+MinScore: int32
+MaxScore: int32</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>952</x>
+      <y>98</y>
+      <w>126</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>has</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>994</x>
+      <y>140</y>
+      <w>70</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1064</x>
+      <y>98</y>
+      <w>210</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;130.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>840</x>
+      <y>812</y>
+      <w>280</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>Games
+--
+_Id: int64_
+StartTime: timestamp
+EndTime: timestamp
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>826</x>
+      <y>602</y>
+      <w>182</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>play
+--
+ScoreUpdate: int16</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>476</y>
+      <w>70</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>686</y>
+      <w>70</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,N
+</panel_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1498</x>
+      <y>826</y>
+      <w>224</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>GameModes
+--
+_Id: int32_
+Name: varchar
+Bet: int16
+TurnDuration: int16
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1246</x>
+      <y>868</y>
+      <w>126</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>is</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1106</x>
+      <y>868</y>
+      <w>168</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1358</x>
+      <y>868</y>
+      <w>168</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>294</x>
+      <y>210</y>
+      <w>182</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>Reports
+--
+__Id: int32__
+Reason: varchar</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>602</x>
+      <y>266</y>
+      <w>126</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>has</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>714</x>
+      <y>266</y>
+      <w>168</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>100.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>462</x>
+      <y>266</y>
+      <w>168</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>100.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>294</x>
+      <y>406</y>
+      <w>210</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>Bans
+--
+__Id: int32__
+StartTime: timestamp
+EndTime: timestamp</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>616</x>
+      <y>434</y>
+      <w>126</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>has</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>728</x>
+      <y>434</y>
+      <w>154</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>90.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>490</x>
+      <y>434</y>
+      <w>154</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>90.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>210</x>
+      <y>756</y>
+      <w>168</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>Pieces
+--
+__Id: int32__
+Left: int8
+Right: int8</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>504</x>
+      <y>980</y>
+      <w>168</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>Moves
+--
+__Id: int32__
+Type: varchar</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>490</x>
+      <y>770</y>
+      <w>196</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>Replays
+--
+Order: int16
+Position: int16
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>672</x>
+      <y>826</y>
+      <w>196</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>120.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>574</x>
+      <y>882</y>
+      <w>70</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,N
+</panel_attributes>
+    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>364</x>
+      <y>812</y>
+      <w>154</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;90.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1036</x>
+      <y>616</y>
+      <w>112</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>win</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1078</x>
+      <y>476</y>
+      <w>70</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1078</x>
+      <y>658</y>
+      <w>70</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,1
+</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>490</x>
+      <y>574</y>
+      <w>196</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>Rotations
+--
+__Id: int16__
+Type: int
+Description: varchar</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>574</x>
+      <y>686</y>
+      <w>70</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1652</x>
+      <y>546</y>
+      <w>252</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>Tournaments
+--
+__Id: int32__
+Name: varchar
+StartTime: timestamp
+EndTime: timestamp</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1302</x>
+      <y>546</y>
+      <w>112</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>participate</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1120</x>
+      <y>434</y>
+      <w>210</w>
+      <h>168</h>
+    </coordinates>
+    <panel_attributes>lt=-
+0,N
+</panel_attributes>
+    <additional_attributes>130.0;100.0;70.0;100.0;70.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1400</x>
+      <y>546</y>
+      <w>280</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;180.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1302</x>
+      <y>644</y>
+      <w>112</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>played</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1400</x>
+      <y>644</y>
+      <w>280</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,N
+</panel_attributes>
+    <additional_attributes>10.0;20.0;180.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1106</x>
+      <y>658</y>
+      <w>224</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1,N
+</panel_attributes>
+    <additional_attributes>10.0;130.0;90.0;130.0;90.0;10.0;140.0;10.0;90.0;10.0</additional_attributes>
+  </element>
+</diagram>
