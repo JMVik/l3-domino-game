@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.domino.common": {
+      "version": "file:../../DominoCommon",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "9.1.0",
       "depth": 1,

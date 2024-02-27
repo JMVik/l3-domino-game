@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="bin.meta" />
+    <None Remove="DominoCommon.csproj.meta" />
+    <None Remove="obj.meta" />
+    <None Remove="package.json.meta" />
+    <None Remove="TestCommon.cs.meta" />
+  </ItemGroup>
+
+</Project>

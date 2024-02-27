@@ -13,4 +13,10 @@ public class UnitTest1
     {
         Check.That(false).IsFalse();
     }
+
+    [Fact]
+    public void Test3()
+    {
+        //Check.That(new TestCommon(5).A).IsEqualTo(5);
+    }
 }
