@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-internal class Player
+public class Player
 {
     enum Role
     {
@@ -25,12 +25,14 @@ internal class Player
     private DateTime lastLogin;
 
     //Called when a new player sign up
+    //Default Role is player
     public Player(int id, string login, string avatar, int age)
     {
         this.id = id;
         this.login = login;
         this.avatar = avatar;
         this.age = age;
+
         RegisterInscriptionDate();
     }
 
@@ -50,5 +52,13 @@ internal class Player
     public void RegisterInscriptionDate()
     {
         inscriptionDate = DateTime.Now;
+    }
+
+    public void SetAge(int age)
+    {
+        if (age < 0)
+        {
+            age = 0;
+        }
     }
 }
