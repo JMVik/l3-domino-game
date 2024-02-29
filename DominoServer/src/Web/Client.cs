@@ -16,6 +16,7 @@ public class Client
     public async Task ConnectAsync(string host, int port)
     {
         IPEndPoint endpoint = new(IPAddress.Parse(host), port);
+        Console.WriteLine($"Client trying to connect to {host}:{port}");
         await tcpClient.ConnectAsync(endpoint);
         await using NetworkStream stream = tcpClient.GetStream();
         var buffer = new byte[1024];

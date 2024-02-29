@@ -7,9 +7,11 @@ namespace Web;
 public class Server
 {
     private readonly TcpListener listener;
+    private int port;
 
     public Server(int port, string? host = null)
     {
+        this.port = port;
         IPEndPoint endpoint = new(host is null ? IPAddress.Any : IPAddress.Parse(host), port);
         listener = new TcpListener(endpoint);
     }
@@ -17,10 +19,12 @@ public class Server
     public async Task StartAsync()
     {
         listener.Start();
+        Console.WriteLine($"Server listening on {port}");
 
         var buffer = new byte[1024];
 
         using TcpClient client = await listener.AcceptTcpClientAsync();
+        Console.WriteLine("New client connected !");
         NetworkStream tcpStream = client.GetStream();
         while (true)
         {
