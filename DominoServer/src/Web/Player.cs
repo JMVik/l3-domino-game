@@ -41,6 +41,8 @@ public class Player
         this.id = id;
         //TODO login unicity checking
         this.login = login;
+        //We'll have some image of avatar. Once we've clicked on one it will automatically
+        //assign a value to the parameter avatar
         this.avatar = avatar;
         SetAge(age);
         RegisterInscriptionDate();
