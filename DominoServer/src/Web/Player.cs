@@ -7,18 +7,27 @@ using System.Threading.Tasks;
 
 public class Player
 {
-    enum Role
+    //check visibility level
+    public enum Role
     {
-        Joueur,
-        Spectateur,
-        Moderateur
+        Player,
+        Spectator,
+        Moderator
+    }
+    
+    //check visibility level
+    public enum Avatar
+    {
+        Avatar1,
+        Avatar2,
+        Avatar3
     }
 
     private int id;
     private string login;
-    private string avatar;
+    private Avatar avatar;
     private int age;
-    private Role role;
+    private Role role=Role.Player; //Default value is Player
     private int tourney_id;
     private DateTime deletionDate;
     private DateTime inscriptionDate;
@@ -26,13 +35,14 @@ public class Player
 
     //Called when a new player sign up
     //Default Role is player
-    public Player(int id, string login, string avatar, int age)
+    public Player(int id, string login, Avatar avatar, int age)
     {
+        //TODO auto increment id
         this.id = id;
+        //TODO login unicity checking
         this.login = login;
         this.avatar = avatar;
-        this.age = age;
-
+        SetAge(age);
         RegisterInscriptionDate();
     }
 
@@ -56,9 +66,14 @@ public class Player
 
     public void SetAge(int age)
     {
+        //temporary minimal age
         if (age < 0)
         {
-            age = 0;
+            throw new InvalidAgeException("The age must be greater than 0");
+        }
+        else
+        {
+            this.age = age;
         }
     }
 }
