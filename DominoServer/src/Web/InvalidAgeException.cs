@@ -6,12 +6,6 @@ using System.Threading.Tasks;
 
 public class InvalidAgeException : Exception
 {
-    public InvalidAgeException()
-    {
-    }
-
-    //call the Exception class constructor with the given message
-    public InvalidAgeException(string message) : base(message) { }
-
+    public InvalidAgeException() : base("The age must be greater than 0") { }
 }
 

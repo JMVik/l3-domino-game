@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-
+namespace Web;
 public class Player
 {
     //check visibility level
@@ -67,9 +67,9 @@ public class Player
     public void SetAge(int age)
     {
         //temporary minimal age
-        if (age < 0)
+        if (age <= 0)
         {
-            throw new InvalidAgeException("The age must be greater than 0");
+            throw new InvalidAgeException();
         }
         else
         {
