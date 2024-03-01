@@ -32,7 +32,6 @@ namespace Models
         private List<Player> listOfPlayer;
         private int tableId;
 
-        //TODO completer constructeur
         public Game(GameMode mode)
         {
             gameId = id++;
@@ -42,7 +41,6 @@ namespace Models
         }
 
         //call when the game finish
-        //TODO finish this method
         public void EndGame()
         {
             GameDuration();
