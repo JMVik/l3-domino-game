@@ -8,26 +8,35 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 namespace UnitTests;
 public class PlayerTest
 {
+    Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+    Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+
     [Fact]
     public void Age_LessThan0Test()
     {
-        Assert.Throws<InvalidAgeException>(()=> new Player(0, "elias", Player.Avatar.Avatar1, -2));
+        Assert.Throws<InvalidAgeException>(()=> new Player("elias", Player.Avatar.Avatar1, -2));
     }
 
     [Fact]
     public void Age_EqualTo0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player(0, "elias", Player.Avatar.Avatar1, 0));
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", Player.Avatar.Avatar1, 0));
     }
 
     [Fact]
     public void Age_GreaterThan0Test()
     {
         // Catch any exception possible
-        var exception = Record.Exception(() => new Player(0, "elias", Player.Avatar.Avatar1, 1));
+        var exception = Record.Exception(() => new Player("elias", Player.Avatar.Avatar1, 1));
 
         // Check if no exception was raised
         Assert.Null(exception);
     }
 
+    [Fact]
+    public void IdPlayer_Test()
+    {
+        Assert.Equal(0, player1.GetId());
+        Assert.Equal(1, player2.GetId());
+    }
 }

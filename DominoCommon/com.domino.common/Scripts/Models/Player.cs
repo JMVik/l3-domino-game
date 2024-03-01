@@ -25,8 +25,9 @@ namespace Models
             Avatar3
         }
 
-        //TODO May be make it static as in Game
-        private int id;
+        
+        private static int id;
+        private int idPlayer;
         private string login;
         private Avatar avatar;
         private int age;
@@ -39,10 +40,10 @@ namespace Models
 
         //Called when a new player sign up
         //Default Role is player
-        public Player(int id, string login, Avatar avatar, int age)
+        public Player(string login, Avatar avatar, int age)
         {
             //TODO auto increment id
-            this.id = id;
+            idPlayer = id++;
             //TODO login unicity checking
             this.login = login;
             //We'll have some image of avatar. Once we've clicked on one it will automatically
@@ -90,6 +91,11 @@ namespace Models
         public void SetLevel(int level)
         {
             this.level = level;
+        }
+
+        public int GetId()
+        {
+            return idPlayer;
         }
     }
 }

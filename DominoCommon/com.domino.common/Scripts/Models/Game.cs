@@ -162,5 +162,10 @@ namespace Models
         {
             repartirMise();
         }
+
+        public int GetId()
+        {
+            return gameId;
+        }
     }
 }

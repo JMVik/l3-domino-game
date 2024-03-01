@@ -9,5 +9,14 @@ namespace UnitTests;
 
 public class GameTest
 {
+    Game game1=new Game();
+    Game game2 = new Game();
+
+    [Fact]
+    public void IdGame_Test()
+    {
+        Assert.Equal(0, game1.GetId());
+        Assert.Equal(1, game2.GetId());
+    }
 }
 
