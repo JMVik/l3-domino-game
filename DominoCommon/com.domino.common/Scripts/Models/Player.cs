@@ -1,0 +1,82 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+namespace Models
+{
+    public class Player
+    {
+        //check visibility level
+        public enum Role
+        {
+            Player,
+            Spectator,
+            Moderator
+        }
+
+        //check visibility level
+        public enum Avatar
+        {
+            Avatar1,
+            Avatar2,
+            Avatar3
+        }
+
+        private int id;
+        private string login;
+        private Avatar avatar;
+        private int age;
+        private Role role = Role.Player; //Default value is Player
+        private int tourney_id;
+        private DateTime deletionDate;
+        private DateTime inscriptionDate;
+        private DateTime lastLogin;
+
+        //Called when a new player sign up
+        //Default Role is player
+        public Player(int id, string login, Avatar avatar, int age)
+        {
+            //TODO auto increment id
+            this.id = id;
+            //TODO login unicity checking
+            this.login = login;
+            //We'll have some image of avatar. Once we've clicked on one it will automatically
+            //assign a value to the parameter avatar
+            this.avatar = avatar;
+            SetAge(age);
+            RegisterInscriptionDate();
+        }
+
+        //Called when the player log in
+        public void RegisterLastLogin()
+        {
+            lastLogin = DateTime.Now;
+        }
+
+        //Called when the player delete his account
+        public void RegisterDeletionDate()
+        {
+            deletionDate = DateTime.Now;
+        }
+
+        //Called when the player sign up
+        public void RegisterInscriptionDate()
+        {
+            inscriptionDate = DateTime.Now;
+        }
+
+        public void SetAge(int age)
+        {
+            //temporary minimal age
+            if (age <= 0)
+            {
+                throw new InvalidAgeException();
+            }
+            else
+            {
+                this.age = age;
+            }
+        }
+    }
+}
