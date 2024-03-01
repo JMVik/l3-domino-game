@@ -26,14 +26,14 @@ namespace Models
             Avatar3
         }
 
-
-        private static int id;
+        private static int playerGeneralId;
         private int idPlayer;
         private string login;
         private Avatar avatar;
         private int age;
         private Role role = Role.Player; //Default value is Player
-        private int tourney_id;
+        private static int tourneyGeneralId;
+        private int tourneyId;
         private DateTime deletionDate;
         private DateTime inscriptionDate;
         private DateTime lastLogin;
@@ -45,7 +45,7 @@ namespace Models
         //Default Role is player
         public Player(string login, Avatar avatar, int age)
         {
-            idPlayer = id++;
+            idPlayer = playerGeneralId++;
             //TODO login unicity checking
             this.login = login;
             //We'll have some image of avatar. Once we've clicked on one it will automatically
@@ -110,8 +110,6 @@ namespace Models
         {
             playerRank = rank;
         }
-
-
     }
 
 }

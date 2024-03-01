@@ -20,7 +20,7 @@ namespace Models
         }
 
         //test several time for id Value
-        private static int id = 0;
+        private static int gameGeneralId = 0;
         private int gameId;
         private DateTime startTime;
         //will be setted once the game finished
@@ -32,9 +32,10 @@ namespace Models
         private List<Player> listOfPlayer;
         private int tableId;
 
+        //use this constructor to start/initiate a game
         public Game(GameMode mode)
         {
-            gameId = id++;
+            gameId = gameGeneralId++;
             startTime = DateTime.Now;
             this.mode = mode;
             listOfPlayer = new List<Player>();
