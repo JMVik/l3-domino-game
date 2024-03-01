@@ -44,6 +44,8 @@ namespace Models
         public void EndGame()
         {
             GameDuration();
+            UpdateScore();
+            EmptyListOfPlayer();   
         }
 
         //set gameDuration field with the duration of the game
@@ -52,6 +54,7 @@ namespace Models
             gameDuration = DateTime.Now - startTime;
         }
 
+        //compute the total bet
         private int startingBet(double percentageOfLevelBetted)
         {
             int bet = 0;
@@ -64,6 +67,7 @@ namespace Models
             return bet;
         }
 
+        //return the total bet based on the type of game
         private int GetBet()
         {
             switch (mode)
@@ -79,6 +83,8 @@ namespace Models
 
         }
 
+        ////split the bet between the player
+        /////the share depends of the number of players
         private int ScoreDistribution2Players(int bet, Player player)
         {
             switch (player.GetRank())
@@ -91,6 +97,8 @@ namespace Models
             }
         }
 
+        ////split the bet between the player
+        /////the share depends of the number of players
         private int scoreDistribution3Players(int bet, Player player)
         {
             switch (player.GetRank())
@@ -104,6 +112,9 @@ namespace Models
                 default: throw new InvalidRankException();
             }
         }
+
+        ////split the bet between the player
+        /////the share depends of the number of players
         private int scoreDistribution4Players(int bet, Player player)
         {
             switch (player.GetRank())
@@ -121,6 +132,9 @@ namespace Models
 
         }
 
+        
+        //compute the earned point using the scoreDistribution function
+        //and update the level of each player
         private void BetDistribution()
         {
             int bet = GetBet();
@@ -148,7 +162,8 @@ namespace Models
             }
         }
 
-        //permet de mettre le score a jour
+        //only this function can be accessed outside of the class 
+        //and manage the score
         public void UpdateScore()
         {
             BetDistribution();
@@ -159,6 +174,7 @@ namespace Models
             return gameId;
         }
 
+        //add player in listOfPlayer
         public void AddPlayerToGame(Player player)
         {
             if (listOfPlayer.Count() <= 3)
@@ -171,7 +187,11 @@ namespace Models
             }
         }
 
-        //TODO delete function to call at the end of each game
+        //make listOfPlayer empty 
+        private void EmptyListOfPlayer()
+        {
+            listOfPlayer = new List<Player>();
+        }
 
         public List<Player> GetListOfPlayer()
         {

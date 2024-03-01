@@ -45,7 +45,6 @@ namespace Models
         //Default Role is player
         public Player(string login, Avatar avatar, int age)
         {
-            //TODO auto increment id
             idPlayer = id++;
             //TODO login unicity checking
             this.login = login;
@@ -106,6 +105,7 @@ namespace Models
             return playerRank;
         }
 
+        //useful to test the score function
         public void SetRank(int rank)
         {
             playerRank = rank;
