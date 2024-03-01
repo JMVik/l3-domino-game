@@ -14,7 +14,7 @@ public class PlayerTest
     [Fact]
     public void Age_LessThan0Test()
     {
-        Assert.Throws<InvalidAgeException>(()=> new Player("elias", Player.Avatar.Avatar1, -2));
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", Player.Avatar.Avatar1, -2));
     }
 
     [Fact]
@@ -23,6 +23,7 @@ public class PlayerTest
         Assert.Throws<InvalidAgeException>(() => new Player("elias", Player.Avatar.Avatar1, 0));
     }
 
+    //TODO check if needed
     [Fact]
     public void Age_GreaterThan0Test()
     {

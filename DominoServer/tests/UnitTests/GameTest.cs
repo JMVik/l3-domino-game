@@ -10,7 +10,7 @@ namespace UnitTests;
 public class GameTest
 {
     //TODO change that
-    Game game1=new Game(Game.GameMode.Ranked);
+    Game game1 = new Game(Game.GameMode.Ranked);
     Game game2 = new Game(Game.GameMode.Ranked);
     Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
     Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
