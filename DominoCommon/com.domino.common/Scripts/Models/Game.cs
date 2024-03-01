@@ -143,8 +143,6 @@ namespace Models
                         pointEarned = scoreDistribution4Players(bet, listOfPlayer[i]);
                         listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
                         continue;
-                    default:
-                        throw new InvalidNumberOfPlayerException();
                 }
 
             }

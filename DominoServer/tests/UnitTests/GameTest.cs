@@ -56,5 +56,18 @@ public class GameTest
         game1.AddPlayerToGame(player2);
         Assert.Throws<InvalidRankException>(() => game1.UpdateScore());
     }
+
+    [Fact]
+    public void AddPlayerToGame_Test()
+    {
+        //pas top pour les test unitaires 
+        //peut etre tout mettre en publique
+        player1.SetRank(-10);
+        game1.AddPlayerToGame(player1);
+        game1.AddPlayerToGame(player2);
+        game1.AddPlayerToGame(player2);
+        game1.AddPlayerToGame(player2);
+        Assert.Throws<InvalidNumberOfPlayerException>(() => game1.AddPlayerToGame(player2));
+    }
 }
 
