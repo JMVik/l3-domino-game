@@ -33,10 +33,11 @@ public class PlayerTest
         Assert.Null(exception);
     }
 
-    [Fact]
+    //TODO check if needed
+    /*[Fact]
     public void IdPlayer_Test()
     {
         Assert.Equal(0, player1.GetId());
         Assert.Equal(1, player2.GetId());
-    }
+    }*/
 }

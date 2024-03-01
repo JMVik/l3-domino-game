@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using static Models.Game;
 
 namespace Models
 {
@@ -25,7 +26,7 @@ namespace Models
             Avatar3
         }
 
-        
+
         private static int id;
         private int idPlayer;
         private string login;
@@ -36,7 +37,9 @@ namespace Models
         private DateTime deletionDate;
         private DateTime inscriptionDate;
         private DateTime lastLogin;
-        private int level=10000;//might be remove and we'll only use the database.
+        private int level = 10000;//might be remove and we'll only use the database.
+        //Updated rank after each game
+        private int playerRank;
 
         //Called when a new player sign up
         //Default Role is player
@@ -97,5 +100,18 @@ namespace Models
         {
             return idPlayer;
         }
+
+        public int GetRank()
+        {
+            return playerRank;
+        }
+
+        public void SetRank(int rank)
+        {
+            playerRank = rank;
+        }
+
+
     }
+
 }

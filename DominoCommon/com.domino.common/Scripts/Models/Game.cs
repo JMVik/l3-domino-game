@@ -19,15 +19,6 @@ namespace Models
             Tourney //tournoi
         }
 
-        //TODO delete this and replace with int
-        public enum Rank
-        {
-            FirstPlace,
-            SecondPlace,
-            ThirdPlace,
-            FourthPlace
-        }
-
         //test several time for id Value
         private static int id = 0;
         private int gameId;
@@ -40,13 +31,14 @@ namespace Models
         private TimeSpan gameDuration;
         private List<Player> listOfPlayer;
         private int tableId;
-        private int levelId;
-        private Rank rank;
 
-        public Game()
+        //TODO completer constructeur
+        public Game(GameMode mode)
         {
             gameId = id++;
             startTime = DateTime.Now;
+            this.mode=mode;
+            listOfPlayer=new List<Player>();
         }
 
         //call when the game finish
@@ -89,48 +81,49 @@ namespace Models
 
         }
 
-        private int scoreDistribution2Players(int bet)
+        private int ScoreDistribution2Players(int bet,Player player)
         {
-            switch (rank)
+            switch (player.GetRank())
             {
-                case Rank.FirstPlace:
+                case 1:
                     return bet;
-                case Rank.SecondPlace:
+                case 2:
                     return 0;
                 default: throw new InvalidRankException();
             }
         }
-        private int scoreDistribution3Players(int bet)
+
+        private int scoreDistribution3Players(int bet,Player player)
         {
-            switch (rank)
+            switch (player.GetRank())
             {
-                case Rank.FirstPlace:
+                case 1:
                     return (int)(bet * 0.65);
-                case Rank.SecondPlace:
+                case 2:
                     return (int)(bet * 0.35);
-                case Rank.ThirdPlace:
+                case 3:
                     return 0;
                 default: throw new InvalidRankException();
             }
         }
-        private int scoreDistribution4Players(int bet)
+        private int scoreDistribution4Players(int bet,Player player)
         {
-            switch (rank)
+            switch (player.GetRank())
             {
-                case Rank.FirstPlace:
+                case 1:
                     return (int)(bet * 0.5);
-                case Rank.SecondPlace:
+                case 2:
                     return (int)(bet * 0.3);
-                case Rank.ThirdPlace:
+                case 3:
                     return (int)(bet * 0.2);
-                case Rank.FourthPlace:
+                case 4:
                     return 0;
                 default: throw new InvalidRankException();
             }
 
         }
 
-        private void repartirMise()
+        private void BetDistribution()
         {
             int bet = GetBet();
             int pointEarned = 0;
@@ -139,15 +132,15 @@ namespace Models
                 switch (listOfPlayer.Count)
                 {
                     case 2:
-                        pointEarned = scoreDistribution2Players(bet);
+                        pointEarned = ScoreDistribution2Players(bet, listOfPlayer[i]);
                         listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
                         continue;
                     case 3:
-                        pointEarned = scoreDistribution3Players(bet);
+                        pointEarned = scoreDistribution3Players(bet, listOfPlayer[i]);
                         listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
                         continue;
                     case 4:
-                        pointEarned = scoreDistribution4Players(bet);
+                        pointEarned = scoreDistribution4Players(bet, listOfPlayer[i]);
                         listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
                         continue;
                     default:
@@ -158,14 +151,32 @@ namespace Models
         }
 
         //permet de mettre le score a jour
-        public void MajScore()
+        public void UpdateScore()
         {
-            repartirMise();
+            BetDistribution();
         }
 
         public int GetId()
         {
             return gameId;
+        }
+
+        public void AddPlayerToGame(Player player)
+        {
+            if (listOfPlayer.Count() <=3) {
+                listOfPlayer.Add(player);
+            }
+            else
+            {
+                throw new InvalidNumberOfPlayerException();
+            }
+        }
+
+        //TODO delete function to call at the end of each game
+
+        public List<Player> GetListOfPlayer()
+        {
+            return listOfPlayer;
         }
     }
 }
