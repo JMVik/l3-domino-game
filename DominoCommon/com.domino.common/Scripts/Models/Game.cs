@@ -37,8 +37,8 @@ namespace Models
         {
             gameId = id++;
             startTime = DateTime.Now;
-            this.mode=mode;
-            listOfPlayer=new List<Player>();
+            this.mode = mode;
+            listOfPlayer = new List<Player>();
         }
 
         //call when the game finish
@@ -81,7 +81,7 @@ namespace Models
 
         }
 
-        private int ScoreDistribution2Players(int bet,Player player)
+        private int ScoreDistribution2Players(int bet, Player player)
         {
             switch (player.GetRank())
             {
@@ -93,7 +93,7 @@ namespace Models
             }
         }
 
-        private int scoreDistribution3Players(int bet,Player player)
+        private int scoreDistribution3Players(int bet, Player player)
         {
             switch (player.GetRank())
             {
@@ -106,7 +106,7 @@ namespace Models
                 default: throw new InvalidRankException();
             }
         }
-        private int scoreDistribution4Players(int bet,Player player)
+        private int scoreDistribution4Players(int bet, Player player)
         {
             switch (player.GetRank())
             {
@@ -129,6 +129,8 @@ namespace Models
             int pointEarned = 0;
             for (int i = 0; i < listOfPlayer.Count; i++)
             {
+                //The Number of player cannot be more than 4 due to 
+                // AddPlayerToGame method
                 switch (listOfPlayer.Count)
                 {
                     case 2:
@@ -161,7 +163,8 @@ namespace Models
 
         public void AddPlayerToGame(Player player)
         {
-            if (listOfPlayer.Count() <=3) {
+            if (listOfPlayer.Count() <= 3)
+            {
                 listOfPlayer.Add(player);
             }
             else
