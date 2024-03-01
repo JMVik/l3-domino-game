@@ -23,6 +23,7 @@ namespace Models
             Avatar3
         }
 
+        //May be make it static as in Game
         private int id;
         private string login;
         private Avatar avatar;
