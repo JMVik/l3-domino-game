@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DominoCommon.com.domino.common.Scripts.Exceptions;
+
 namespace Models
 {
     public class Player
@@ -23,7 +25,7 @@ namespace Models
             Avatar3
         }
 
-        //May be make it static as in Game
+        //TODO May be make it static as in Game
         private int id;
         private string login;
         private Avatar avatar;
@@ -33,6 +35,7 @@ namespace Models
         private DateTime deletionDate;
         private DateTime inscriptionDate;
         private DateTime lastLogin;
+        private int level=10000;//might be remove and we'll only use the database.
 
         //Called when a new player sign up
         //Default Role is player
@@ -78,6 +81,15 @@ namespace Models
             {
                 this.age = age;
             }
+        }
+
+        public int GetLevel()
+        {
+            return level;
+        }
+        public void SetLevel(int level)
+        {
+            this.level = level;
         }
     }
 }
