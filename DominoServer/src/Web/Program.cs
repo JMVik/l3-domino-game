@@ -1,4 +1,10 @@
-﻿namespace Web;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+using Web.Implementations;
+using Web.interfaces;
+
+namespace Web;
 
 public class Program
 {
@@ -17,8 +23,9 @@ public class Program
         {
             case "server":
             {
-                Server server = new(port);
-                await server.StartAsync();
+                ServiceCollection services = new();
+                ConfigureServices(services);
+                await StartServerAsync(services.BuildServiceProvider(), port);
                 break;
             }
             case "client":
@@ -28,5 +35,17 @@ public class Program
                 break;
             }
         }
+    }
+
+    public static async Task StartServerAsync(IServiceProvider provider, int port)
+    {
+        Server server = new(provider, port);
+        await server.StartAsync();
+    }
+
+    public static void ConfigureServices(IServiceCollection services)
+    {
+        services.AddLogging(builder => builder.AddConsole());
+        services.AddSingleton<ITcpServer, TcpServer>();
     }
 }

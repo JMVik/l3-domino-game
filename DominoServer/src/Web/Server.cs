@@ -1,30 +1,35 @@
-﻿using System.Net;
-using System.Net.Sockets;
+﻿using System.Net.Sockets;
 using System.Text;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Web.interfaces;
 
 namespace Web;
 
 public class Server
 {
-    private readonly TcpListener listener;
-    private int port;
+    private readonly int port;
+    private readonly IServiceProvider provider;
+    private readonly ITcpServer tcpServer;
+    private readonly ILogger<Server> logger;
 
-    public Server(int port, string? host = null)
+    public Server(IServiceProvider provider, int port)
     {
+        this.provider = provider;
         this.port = port;
-        IPEndPoint endpoint = new(host is null ? IPAddress.Any : IPAddress.Parse(host), port);
-        listener = new TcpListener(endpoint);
+        tcpServer = provider.GetRequiredService<ITcpServer>();
+        logger = provider.GetRequiredService<ILogger<Server>>();
     }
 
     public async Task StartAsync()
     {
-        listener.Start();
-        Console.WriteLine($"Server listening on {port}");
+        tcpServer.StartListening(port);
+        logger.LogInformation("Server listening on {port}", port);
 
         var buffer = new byte[1024];
 
-        using TcpClient client = await listener.AcceptTcpClientAsync();
-        Console.WriteLine("New client connected !");
+        using TcpClient client = await tcpServer.AcceptTcpClientAsync();
+        logger.LogInformation("New client connected");
         NetworkStream tcpStream = client.GetStream();
         while (true)
         {
