@@ -212,7 +212,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5ecb9b0d88839e34b9b0d113bc61606e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: abbae9d5fae7f66428b8a219ef3a3741, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -411,8 +411,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Inscription
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 900e8a058734fb948950651b31376057, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: 900e8a058734fb948950651b31376057, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -638,8 +638,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Domino
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 900e8a058734fb948950651b31376057, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: 900e8a058734fb948950651b31376057, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -770,7 +770,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f0fe5502df5205144b811c6f0fcdd797, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7d2e17576907d89419689468d3dcd6c2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -949,8 +949,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONNEXION
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 900e8a058734fb948950651b31376057, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: 900e8a058734fb948950651b31376057, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1081,7 +1081,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6f799b82acdb34447afa1e97e02b44a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ad3529984cafa8a409e60a33b864b281, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
