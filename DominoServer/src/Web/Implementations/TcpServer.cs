@@ -15,8 +15,23 @@ public class TcpServer : ITcpServer
         tcpListener.Start();
     }
 
-    public async Task<TcpClient> AcceptTcpClientAsync()
+    public Task<TcpClient> AcceptTcpClientAsync()
     {
-        return await tcpListener!.AcceptTcpClientAsync();
+        return tcpListener!.AcceptTcpClientAsync();
+    }
+
+    public Task RejectConnectionAsync()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool Running()
+    {
+        return true;
+    }
+
+    public bool ClientWantsToConnect()
+    {
+        throw new NotImplementedException();
     }
 }

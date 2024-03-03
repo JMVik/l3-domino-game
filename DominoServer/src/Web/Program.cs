@@ -47,5 +47,6 @@ public class Program
     {
         services.AddLogging(builder => builder.AddConsole());
         services.AddSingleton<ITcpServer, TcpServer>();
+        services.AddSingleton<IClientManager, ClientManager>();
     }
 }
