@@ -19,7 +19,12 @@ public class MenuPrincipale : MonoBehaviour
 
     public void Connexion()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        SceneManager.LoadScene(1);
+    }
+
+    public void Deconnexion()
+    {
+        SceneManager.LoadScene(0);
     }
     public void Quitter()
     {
