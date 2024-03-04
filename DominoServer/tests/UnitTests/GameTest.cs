@@ -9,12 +9,6 @@ namespace UnitTests;
 
 public class GameTest
 {
-    //TODO change that
-    Game game1 = new Game(Game.GameMode.Ranked);
-    Game game2 = new Game(Game.GameMode.Ranked);
-    Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
-    Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
-
     //TODO check if needed
     /*[Fact]
     public void IdGame_Test()
@@ -27,6 +21,9 @@ public class GameTest
     [Fact]
     public void scoreDistribution2Players_Test()
     {
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
         player1.SetRank(-10);
@@ -38,6 +35,9 @@ public class GameTest
     [Fact]
     public void scoreDistribution3Players_Test()
     {
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
         player1.SetRank(-10);
@@ -49,6 +49,9 @@ public class GameTest
     [Fact]
     public void scoreDistribution4Players_Test()
     {
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
         player1.SetRank(-10);
@@ -60,6 +63,9 @@ public class GameTest
     [Fact]
     public void AddPlayerToGame_Test()
     {
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
         player1.SetRank(-10);
@@ -68,6 +74,195 @@ public class GameTest
         game1.AddPlayerToGame(player2);
         game1.AddPlayerToGame(player2);
         Assert.Throws<InvalidNumberOfPlayerException>(() => game1.AddPlayerToGame(player2));
+    }
+
+    [Fact]
+    public void TwoPlayerRankedGame_Test()
+    {
+        //Ranked game with two player 
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player3); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player4); //4th player has 10 000 points
+        //set rank manually
+        player3.SetRank(1); //player 3 is first he won 
+        player4.SetRank(2); //player 4 is last he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10110,player3.GetLevel());
+        Assert.Equal(9890, player4.GetLevel());
+    }
+
+    [Fact]
+    public void TwoPlayerUnrankedGame_Test()
+    {
+        //Ranked game with two player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player3); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player4); //4th player has 10 000 points
+        //set rank manually
+        player3.SetRank(1); //player 3 is first he won 
+        player4.SetRank(2); //player 4 is last he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10000, player3.GetLevel());
+        Assert.Equal(10000, player4.GetLevel());
+    }
+
+    [Fact]
+    public void TwoPlayerTourneyGame_Test()
+    {
+        //Ranked game with two player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player3); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player4); //4th player has 10 000 points
+        //set rank manually
+        player3.SetRank(1); //player 3 is first he won 
+        player4.SetRank(2); //player 4 is last he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(11010, player3.GetLevel());
+        Assert.Equal(8990, player4.GetLevel());
+    }
+
+    [Fact]
+    public void ThreePlayerRankedGame_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10104, player1.GetLevel());
+        Assert.Equal(10005, player2.GetLevel());
+        Assert.Equal(9890, player3.GetLevel());
+    }
+
+    [Fact]
+    public void ThreePlayerUnrankedGame_Test()
+    {
+        //Unnranked game with three player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10000, player1.GetLevel());
+        Assert.Equal(10000, player2.GetLevel());
+        Assert.Equal(10000, player3.GetLevel());
+    }
+
+    [Fact]
+    public void ThreePlayerTourneyGame_Test()
+    {
+        //Tourney game with three player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10959, player1.GetLevel());
+        Assert.Equal(10050, player2.GetLevel());
+        Assert.Equal(8990, player3.GetLevel());
+    }
+
+    [Fact]
+    public void FourPlayerRankedGame_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Ranked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        game1.AddPlayerToGame(player4); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        player4.SetRank(4); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10110, player1.GetLevel());
+        Assert.Equal(10022, player2.GetLevel());
+        Assert.Equal(9978, player3.GetLevel());
+        Assert.Equal(9890, player4.GetLevel());
+    }
+
+    [Fact]
+    public void FourPlayerUnrankedGame_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        game1.AddPlayerToGame(player4); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        player4.SetRank(4); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(10000, player1.GetLevel());
+        Assert.Equal(10000, player2.GetLevel());
+        Assert.Equal(10000, player3.GetLevel());
+        Assert.Equal(10000, player4.GetLevel());
+    }
+
+    [Fact]
+    public void FourPlayerTourneyGame_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player4 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        game1.AddPlayerToGame(player4); //5th player has 10 000 points
+        //set rank manually
+        player1.SetRank(1); //player 3 is first he won 
+        player2.SetRank(2); //player 4 is second he won 0 points
+        player3.SetRank(3); //player 5 is second he won 0 points
+        player4.SetRank(4); //player 5 is second he won 0 points
+        game1.UpdateScore();
+        Assert.Equal(11010, player1.GetLevel());
+        Assert.Equal(10202, player2.GetLevel());
+        Assert.Equal(9798, player3.GetLevel());
+        Assert.Equal(8990, player4.GetLevel());
     }
 }
 

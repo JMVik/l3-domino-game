@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
-using static Models.Game;
 
 namespace Models
 {

@@ -8,9 +8,6 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 namespace UnitTests;
 public class PlayerTest
 {
-    Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
-    Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
-
     [Fact]
     public void Age_LessThan0Test()
     {

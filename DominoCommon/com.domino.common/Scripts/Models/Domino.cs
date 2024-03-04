@@ -16,7 +16,13 @@ namespace Models
             this.side2 = side2;
         }
 
-        public int GetFace1() { return this.side1; }
-        public int GetFace2() { return this.side1; }
+        public int GetFace1() { return side1; }
+        public int GetFace2() { return side1; }
+
+        //ToString Domino
+        public override string ToString()
+        {
+            return $"[{side1}|{side2}]";
+        }
     }
 }
