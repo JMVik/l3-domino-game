@@ -114,6 +114,7 @@ x64/
 !*.png.meta
 !*.asset.meta
 !*.ttf.meta
+!*.cs.meta
 *.obj
 *.pch
 *.pdb
