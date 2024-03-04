@@ -10,7 +10,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             GameBoard board = new GameBoard();
             //the stack of domino is already initiate in the constructor of GameBoard
-            foreach (Domino element in board.dominoStack)
+            foreach (Domino element in board.GetDominoStack())
             {
                 Console.WriteLine(element);
             }
