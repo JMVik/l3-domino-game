@@ -4,7 +4,7 @@ namespace Models
 {
     public class GameBoard
     {
-        public List<Domino> dominoStack = new List<Domino>();
+        private List<Domino> dominoStack = new List<Domino>();
 
         //called each time a Game is created
         //TODO discuss this with the algo team and if ok add the 
@@ -17,6 +17,7 @@ namespace Models
         //shuffle the domino stack
         //fisher yates algorithm
         //read documentation about this
+        //might switch this method to the class Game
         private void DominoShuffle()
         {
             Random random = new Random();
@@ -33,6 +34,7 @@ namespace Models
             }
         }
 
+        //might switch this method to the class Game
         //called each time a new GameBoard is created
         private void InitiateDominoStack()
         {
@@ -46,6 +48,16 @@ namespace Models
                 }
             }
             DominoShuffle(); //each time we initiate a stack we shuffle it
+        }
+
+        public List<Domino> GetDominoStack()
+        {
+            return dominoStack;
+        }
+
+        public void RemoveDominoInStackByIndex(int index)
+        {
+            dominoStack.RemoveAt(index);    
         }
     }
 }

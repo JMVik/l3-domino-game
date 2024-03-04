@@ -71,6 +71,8 @@ namespace Models
             inscriptionDate = DateTime.Now;
         }
 
+
+        /* #################### Getters & Setters ####################################*/
         public void SetAge(int age)
         {
             //temporary minimal age
@@ -107,6 +109,10 @@ namespace Models
         public void SetRanking(int ranking)
         {
             playerRanking = ranking;
+        }
+
+        public Hand GetHand() { 
+            return hand;
         }
     }
 

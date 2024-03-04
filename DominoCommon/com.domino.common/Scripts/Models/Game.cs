@@ -2,10 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
-using Models;
 namespace Models
 {
     public class Game
@@ -31,6 +27,7 @@ namespace Models
         private TimeSpan gameDuration;
         private List<Player> listOfPlayer;
         private int tableId;
+        private GameBoard gameboard;
 
         //use this constructor to start/initiate a game
         public Game(GameMode mode)
@@ -39,6 +36,9 @@ namespace Models
             startTime = DateTime.Now;
             this.mode = mode;
             listOfPlayer = new List<Player>();
+            gameboard = new GameBoard();
+            //distribution of the domino between the player
+            DominoDistribution();
         }
 
         //call when the game finish
@@ -46,14 +46,10 @@ namespace Models
         {
             GameDuration();
             UpdateScore();
-            EmptyListOfPlayer();   
+            EmptyListOfPlayer();
         }
 
-        //set gameDuration field with the duration of the game
-        private void GameDuration()
-        {
-            gameDuration = DateTime.Now - startTime;
-        }
+        /* #################### everything level related code section ####################################*/
 
         //compute the total bet
         private int startingBet(double percentageOfLevelBetted)
@@ -133,7 +129,7 @@ namespace Models
 
         }
 
-        
+
         //compute the earned point using the scoreDistribution function
         //and update the level of each player
         private void BetDistribution()
@@ -170,10 +166,27 @@ namespace Models
             BetDistribution();
         }
 
+
+        /* #################### Getters & Setters ####################################*/
+
+        //set gameDuration field with the duration of the game
+        private void GameDuration()
+        {
+            gameDuration = DateTime.Now - startTime;
+        }
+
         public int GetId()
         {
             return gameId;
         }
+
+        public List<Player> GetListOfPlayer()
+        {
+            return listOfPlayer;
+        }
+
+
+        /* #################### To name section ####################################*/
 
         //add player in listOfPlayer
         public void AddPlayerToGame(Player player)
@@ -194,9 +207,18 @@ namespace Models
             listOfPlayer = new List<Player>();
         }
 
-        public List<Player> GetListOfPlayer()
+        // distribute the domino between the different player
+        private void DominoDistribution()
         {
-            return listOfPlayer;
+            for (int i = 0; i < 8; i++)
+            {
+                for(int j = 0; j < listOfPlayer.Count; j++)
+                {
+                    listOfPlayer[j].GetHand().AddDominoToHand(gameboard.GetDominoStack()[0]);
+                    gameboard.RemoveDominoInStackByIndex(0);
+                }
+            }
+
         }
     }
 }

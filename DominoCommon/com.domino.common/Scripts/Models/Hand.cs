@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,11 +10,10 @@ namespace Models
     {
         private List<Domino> hand=new List<Domino>();
 
-        public Hand(List<Domino> hand)
+        public void AddDominoToHand(Domino domino)
         {
-            //"hand" is a reference to a pointer its not a copie so this.hand is a pointer reference
-            //this.hand = new List<Domino>(hand);
-            this.hand = hand;
+            hand.Add(domino);
         }
+
     }
 }

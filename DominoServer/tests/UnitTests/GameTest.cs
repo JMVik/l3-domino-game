@@ -26,10 +26,10 @@ public class GameTest
         Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
-        player1.SetRank(-10);
+        player1.SetRanking(-10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
-        Assert.Throws<InvalidRankException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
     }
 
     [Fact]
@@ -40,10 +40,10 @@ public class GameTest
         Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
-        player1.SetRank(-10);
+        player1.SetRanking(-10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
-        Assert.Throws<InvalidRankException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
     }
 
     [Fact]
@@ -54,10 +54,10 @@ public class GameTest
         Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
-        player1.SetRank(-10);
+        player1.SetRanking(-10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
-        Assert.Throws<InvalidRankException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public class GameTest
         Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
         //pas top pour les test unitaires 
         //peut etre tout mettre en publique
-        player1.SetRank(-10);
+        player1.SetRanking(-10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
         game1.AddPlayerToGame(player2);
@@ -86,8 +86,8 @@ public class GameTest
         game1.AddPlayerToGame(player3); //3rd player has 10 000 points
         game1.AddPlayerToGame(player4); //4th player has 10 000 points
         //set rank manually
-        player3.SetRank(1); //player 3 is first he won 
-        player4.SetRank(2); //player 4 is last he won 0 points
+        player3.SetRanking(1); //player 3 is first he won 
+        player4.SetRanking(2); //player 4 is last he won 0 points
         game1.UpdateScore();
         Assert.Equal(10110,player3.GetLevel());
         Assert.Equal(9890, player4.GetLevel());
@@ -103,8 +103,8 @@ public class GameTest
         game1.AddPlayerToGame(player3); //3rd player has 10 000 points
         game1.AddPlayerToGame(player4); //4th player has 10 000 points
         //set rank manually
-        player3.SetRank(1); //player 3 is first he won 
-        player4.SetRank(2); //player 4 is last he won 0 points
+        player3.SetRanking(1); //player 3 is first he won 
+        player4.SetRanking(2); //player 4 is last he won 0 points
         game1.UpdateScore();
         Assert.Equal(10000, player3.GetLevel());
         Assert.Equal(10000, player4.GetLevel());
@@ -120,8 +120,8 @@ public class GameTest
         game1.AddPlayerToGame(player3); //3rd player has 10 000 points
         game1.AddPlayerToGame(player4); //4th player has 10 000 points
         //set rank manually
-        player3.SetRank(1); //player 3 is first he won 
-        player4.SetRank(2); //player 4 is last he won 0 points
+        player3.SetRanking(1); //player 3 is first he won 
+        player4.SetRanking(2); //player 4 is last he won 0 points
         game1.UpdateScore();
         Assert.Equal(11010, player3.GetLevel());
         Assert.Equal(8990, player4.GetLevel());
@@ -139,9 +139,9 @@ public class GameTest
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(10104, player1.GetLevel());
         Assert.Equal(10005, player2.GetLevel());
@@ -160,9 +160,9 @@ public class GameTest
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(10000, player1.GetLevel());
         Assert.Equal(10000, player2.GetLevel());
@@ -181,9 +181,9 @@ public class GameTest
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(10959, player1.GetLevel());
         Assert.Equal(10050, player2.GetLevel());
@@ -204,10 +204,10 @@ public class GameTest
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         game1.AddPlayerToGame(player4); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
-        player4.SetRank(4); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
+        player4.SetRanking(4); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(10110, player1.GetLevel());
         Assert.Equal(10022, player2.GetLevel());
@@ -229,10 +229,10 @@ public class GameTest
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         game1.AddPlayerToGame(player4); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
-        player4.SetRank(4); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
+        player4.SetRanking(4); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(10000, player1.GetLevel());
         Assert.Equal(10000, player2.GetLevel());
@@ -254,10 +254,10 @@ public class GameTest
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         game1.AddPlayerToGame(player4); //5th player has 10 000 points
         //set rank manually
-        player1.SetRank(1); //player 3 is first he won 
-        player2.SetRank(2); //player 4 is second he won 0 points
-        player3.SetRank(3); //player 5 is second he won 0 points
-        player4.SetRank(4); //player 5 is second he won 0 points
+        player1.SetRanking(1); //player 3 is first he won 
+        player2.SetRanking(2); //player 4 is second he won 0 points
+        player3.SetRanking(3); //player 5 is second he won 0 points
+        player4.SetRanking(4); //player 5 is second he won 0 points
         game1.UpdateScore();
         Assert.Equal(11010, player1.GetLevel());
         Assert.Equal(10202, player2.GetLevel());
