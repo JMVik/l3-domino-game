@@ -34,7 +34,10 @@ namespace Models
         private DateTime lastLogin;
         private int level = 10000;//might be remove and we'll only use the database.
         //Updated rank after each game
-        private int playerRank;
+        //rank is the ranking of the player
+        private int playerRanking;
+        //hand of the player
+        private Hand hand;
 
         //Called when a new player sign up
         //Default Role is player
@@ -95,15 +98,15 @@ namespace Models
             return idPlayer;
         }
 
-        public int GetRank()
+        public int GetRanking()
         {
-            return playerRank;
+            return playerRanking;
         }
 
         //useful to test the score function
-        public void SetRank(int rank)
+        public void SetRanking(int ranking)
         {
-            playerRank = rank;
+            playerRanking = ranking;
         }
     }
 

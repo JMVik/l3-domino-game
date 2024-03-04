@@ -45,7 +45,6 @@ namespace Models
                     dominoStack.Add(newDomino);
                 }
             }
-            Console.WriteLine("Nombre de domino : " + (dominoStack.Count).ToString());   
             DominoShuffle(); //each time we initiate a stack we shuffle it
         }
     }

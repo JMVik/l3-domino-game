@@ -4,8 +4,8 @@ using System.Text;
 
 namespace DominoCommon.com.domino.common.Scripts.Exceptions
 {
-    public class InvalidRankException:Exception
+    public class InvalidRankingException:Exception
     {
-        public InvalidRankException():base("The given rank is invalid") { }
+        public InvalidRankingException():base("The given rank is invalid") { }
     }
 }

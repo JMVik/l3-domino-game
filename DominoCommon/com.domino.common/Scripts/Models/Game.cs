@@ -88,13 +88,13 @@ namespace Models
         /////the share depends of the number of players
         private int ScoreDistribution2Players(int bet, Player player)
         {
-            switch (player.GetRank())
+            switch (player.GetRanking())
             {
                 case 1:
                     return bet;
                 case 2:
                     return 0;
-                default: throw new InvalidRankException();
+                default: throw new InvalidRankingException();
             }
         }
 
@@ -102,7 +102,7 @@ namespace Models
         /////the share depends of the number of players
         private int scoreDistribution3Players(int bet, Player player)
         {
-            switch (player.GetRank())
+            switch (player.GetRanking())
             {
                 case 1:
                     return (int)(bet * 0.65);
@@ -110,7 +110,7 @@ namespace Models
                     return (int)(bet * 0.35);
                 case 3:
                     return 0;
-                default: throw new InvalidRankException();
+                default: throw new InvalidRankingException();
             }
         }
 
@@ -118,7 +118,7 @@ namespace Models
         /////the share depends of the number of players
         private int scoreDistribution4Players(int bet, Player player)
         {
-            switch (player.GetRank())
+            switch (player.GetRanking())
             {
                 case 1:
                     return (int)(bet * 0.5);
@@ -128,7 +128,7 @@ namespace Models
                     return (int)(bet * 0.2);
                 case 4:
                     return 0;
-                default: throw new InvalidRankException();
+                default: throw new InvalidRankingException();
             }
 
         }
