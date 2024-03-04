@@ -26,15 +26,14 @@ namespace Models
         private string login;
         private Avatar avatar;
         private int age;
-        private Role role = Role.Player; //Default value is Player
+        private Role role = Role.Player; //Default role is Player
         private static int tourneyGeneralId;
         private int tourneyId;
         private DateTime deletionDate;
         private DateTime inscriptionDate;
         private DateTime lastLogin;
-        private int level = 10000;//might be remove and we'll only use the database.
-        //Updated rank after each game
-        //rank is the ranking of the player
+        private int level = 10000; //might be remove and we'll only use the database.
+        //Update ranking after each game
         private int playerRanking;
         //hand of the player
         private Hand hand;
@@ -47,13 +46,13 @@ namespace Models
             //TODO login unicity checking
             this.login = login;
             //We'll have some image of avatar. Once we've clicked on one it will automatically
-            //assign a value to the parameter avatar
+            //assign a value to the parameter avatar using the enum
             this.avatar = avatar;
             SetAge(age);
             RegisterInscriptionDate();
         }
 
-        //Called when the player log in
+        //Called when the player log in 
         public void RegisterLastLogin()
         {
             lastLogin = DateTime.Now;
@@ -105,13 +104,14 @@ namespace Models
             return playerRanking;
         }
 
-        //useful to test the score function
+        //use to test the score function
         public void SetRanking(int ranking)
         {
             playerRanking = ranking;
         }
 
-        public Hand GetHand() { 
+        public Hand GetHand()
+        {
             return hand;
         }
     }

@@ -213,7 +213,7 @@ namespace Models
         {
             for (int i = 0; i < 8; i++)
             {
-                for(int j = 0; j < listOfPlayer.Count; j++)
+                for (int j = 0; j < listOfPlayer.Count; j++)
                 {
                     listOfPlayer[j].GetHand().AddDominoToHand(gameboard.GetDominoStack()[0]);
                     gameboard.RemoveDominoInStackByIndex(0);

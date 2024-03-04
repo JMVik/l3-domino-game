@@ -60,7 +60,7 @@ namespace Models
 
         public void RemoveDominoInStackByIndex(int index)
         {
-            dominoStack.RemoveAt(index);    
+            dominoStack.RemoveAt(index);
         }
     }
 }
