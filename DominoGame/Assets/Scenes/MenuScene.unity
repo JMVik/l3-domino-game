@@ -430,7 +430,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!224 &93843742
 RectTransform:
@@ -471,7 +471,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: abbae9d5fae7f66428b8a219ef3a3741, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c80bccee7844d0a47888293600a4ee60, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2278,7 +2278,7 @@ GameObject:
   m_Component:
   - component: {fileID: 748837758}
   - component: {fileID: 748837760}
-  - component: {fileID: 748837759}
+  - component: {fileID: 748837761}
   m_Layer: 5
   m_Name: BackgroundImage2
   m_TagString: Untagged
@@ -2305,7 +2305,15 @@ RectTransform:
   m_AnchoredPosition: {x: 164, y: -529.03}
   m_SizeDelta: {x: 2390.3628, y: 1058.058}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &748837759
+--- !u!222 &748837760
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748837757}
+  m_CullTransparentMesh: 1
+--- !u!114 &748837761
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2335,14 +2343,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!222 &748837760
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 748837757}
-  m_CullTransparentMesh: 1
 --- !u!1 &836751069
 GameObject:
   m_ObjectHideFlags: 0
