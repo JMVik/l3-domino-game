@@ -52,6 +52,8 @@ namespace Models
             RegisterInscriptionDate();
         }
 
+        /* #################### player registration section ####################################*/
+
         //Called when the player log in 
         public void RegisterLastLogin()
         {
@@ -69,7 +71,6 @@ namespace Models
         {
             inscriptionDate = DateTime.Now;
         }
-
 
         /* #################### Getters & Setters ####################################*/
         public void SetAge(int age)

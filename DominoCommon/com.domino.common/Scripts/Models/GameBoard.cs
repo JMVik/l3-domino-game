@@ -5,6 +5,7 @@ namespace Models
     public class GameBoard
     {
         private List<Domino> dominoStack = new List<Domino>();
+        private List<Domino> listOfPlayedDomino = new List<Domino>(); //list of all the played domino  
 
         //called each time a Game is created
         //in order to initiate the game board
@@ -53,6 +54,19 @@ namespace Models
             DominoShuffle();
         }
 
+        //on peux surement supprimer cette fonction 
+        //et juste remelanger a chaque partie
+        public void EmptyDominoStack()
+        {
+            dominoStack = new List<Domino>();
+        }
+
+        //remove avery played domino from the gameboard
+        public void EmptyListOfPlayedDomino()
+        {
+            listOfPlayedDomino = new List<Domino>();
+        }
+
         public List<Domino> GetDominoStack()
         {
             return dominoStack;
@@ -61,6 +75,12 @@ namespace Models
         public void RemoveDominoInStackByIndex(int index)
         {
             dominoStack.RemoveAt(index);
+        }
+
+        //use when a player plays a domino to add the domino on the gameboard
+        public void AddDominoToGameBoard(Domino playedDomino)
+        {
+            listOfPlayedDomino.Add(playedDomino);
         }
     }
 }

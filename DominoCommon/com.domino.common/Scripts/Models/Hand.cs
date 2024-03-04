@@ -10,9 +10,17 @@ namespace Models
     {
         private List<Domino> hand = new List<Domino>();
 
+        //TODO test this
+        //add the given domino to the hand
         public void AddDominoToHand(Domino domino)
         {
             hand.Add(domino);
+        }
+
+        //remove the given Domino from the hand of the player
+        public void RemoveDominoFromHand(Domino domino)
+        {
+            hand.Remove(domino);
         }
     }
 }

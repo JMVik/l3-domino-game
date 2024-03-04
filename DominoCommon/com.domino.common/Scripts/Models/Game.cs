@@ -26,6 +26,8 @@ namespace Models
         private List<Player> listOfPlayer;
         private int tableId;
         private GameBoard gameboard;
+        private int numberOfPlayers;
+        private int currentPlayers;
 
         //this constructor is used to start/initiate a game
         public Game(GameMode mode)
@@ -53,6 +55,10 @@ namespace Models
             GameDuration();
             UpdateScore();
             EmptyListOfPlayer();
+
+            //empty every domino list in the class GameBoard
+            gameboard.EmptyDominoStack();
+            gameboard.EmptyListOfPlayedDomino();
         }
 
         /* #################### everything level related code section ####################################*/
@@ -195,6 +201,7 @@ namespace Models
             if (listOfPlayer.Count() <= 3)
             {
                 listOfPlayer.Add(player);
+                numberOfPlayers++;
             }
             else
             {
@@ -219,7 +226,20 @@ namespace Models
                     gameboard.RemoveDominoInStackByIndex(0);
                 }
             }
+        }
 
+        /* #################### Round managment (timer, player turn ...) section ####################################*/
+        //turn method using modulo operator and numberOfPlayerField to set currentPlayer field
+
+        /* #################### player move section ####################################*/
+        //DominoPlayed is used to add the played Domino on the gameboard
+        //and remove it from the player hand
+        //TODO check if the move is valid before
+        //TODO test this
+        public void DominoPlayed(Domino dominoPlayed)
+        {
+            listOfPlayer[currentPlayers].GetHand().RemoveDominoFromHand(dominoPlayed);
+            gameboard.AddDominoToGameBoard(dominoPlayed);
         }
     }
 }
