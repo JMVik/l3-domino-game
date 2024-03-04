@@ -111,6 +111,7 @@ x64/
 *_p.c
 *.ilk
 *.meta
+!*.png.meta
 *.obj
 *.pch
 *.pdb
