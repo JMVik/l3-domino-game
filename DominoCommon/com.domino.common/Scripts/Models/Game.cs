@@ -10,26 +10,24 @@ namespace Models
         //message de Olivier du 24/02/2024 à 16:07 dans base-de-donnee sur discord
         public enum GameMode
         {
-            Ranked,//partie normale
+            Ranked,    //partie normale
             UnRanked, //partie test
-            Tourney //tournoi
+            Tourney  //tournoi
         }
 
-        //test several time for id Value
         private static int gameGeneralId = 0;
         private int gameId;
         private DateTime startTime;
-        //will be setted once the game finished
+        //DateTime represents a date
         private DateTime endTime;
         private GameMode mode;
-        //gameDuration will be set at the end of the game
         //TimeSpam represent a duration 
         private TimeSpan gameDuration;
         private List<Player> listOfPlayer;
         private int tableId;
         private GameBoard gameboard;
 
-        //use this constructor to start/initiate a game
+        //this constructor is used to start/initiate a game
         public Game(GameMode mode)
         {
             gameId = gameGeneralId++;
@@ -41,7 +39,15 @@ namespace Models
             DominoDistribution();
         }
 
-        //call when the game finish
+        /* #################### everything time related code section ####################################*/
+        //set gameDuration field with the duration of the game
+        private void GameDuration()
+        {
+            endTime = DateTime.Now;
+            gameDuration = endTime - startTime;
+        }
+
+        //call once the game finish
         public void EndGame()
         {
             GameDuration();
@@ -51,12 +57,13 @@ namespace Models
 
         /* #################### everything level related code section ####################################*/
 
-        //compute the total bet
-        private int startingBet(double percentageOfLevelBetted)
+        //compute the total bet for the current game
+        private int StartingBet(double percentageOfLevelBetted)
         {
             int bet = 0;
             for (int i = 0; i < listOfPlayer.Count; i++)
             {
+                //each player give some of his level point for the bet
                 bet += (int)(listOfPlayer[i].GetLevel() * percentageOfLevelBetted) + 10;
                 int newLevel = listOfPlayer[i].GetLevel() - ((int)(listOfPlayer[i].GetLevel() * percentageOfLevelBetted) + 10);
                 listOfPlayer[i].SetLevel(newLevel);
@@ -64,24 +71,24 @@ namespace Models
             return bet;
         }
 
-        //return the total bet based on the type of game
+        //GetBet call StartingBet with a parameter associated with the type of game 
+        //and return the computed bet
         private int GetBet()
         {
             switch (mode)
             {
                 case GameMode.Ranked:
-                    return startingBet(0.01);
+                    return StartingBet(0.01);
                 case GameMode.UnRanked:
                     return 0;
                 case GameMode.Tourney:
-                    return startingBet(0.1);//we might change the value
+                    return StartingBet(0.1);//we might change the value
                 default: throw new InvalidTypeGameException();
             }
-
         }
 
-        ////split the bet between the player
-        /////the share depends of the number of players
+        //split the bet between two player
+        //the share depends on the ranking of each player
         private int ScoreDistribution2Players(int bet, Player player)
         {
             switch (player.GetRanking())
@@ -94,8 +101,8 @@ namespace Models
             }
         }
 
-        ////split the bet between the player
-        /////the share depends of the number of players
+        //split the bet between three player
+        //the share depends on the ranking of each player
         private int scoreDistribution3Players(int bet, Player player)
         {
             switch (player.GetRanking())
@@ -110,8 +117,8 @@ namespace Models
             }
         }
 
-        ////split the bet between the player
-        /////the share depends of the number of players
+        //split the bet between four player
+        //the share depends on the ranking of each player
         private int scoreDistribution4Players(int bet, Player player)
         {
             switch (player.GetRanking())
@@ -129,9 +136,10 @@ namespace Models
 
         }
 
-
-        //compute the earned point using the scoreDistribution function
-        //and update the level of each player
+        //total bet of the game is stored in the variable bet
+        //the loop iterate over every player of the game and 
+        //update his score with the point he earned based on his ranking
+        //the number of player and the type of game
         private void BetDistribution()
         {
             int bet = GetBet();
@@ -159,8 +167,8 @@ namespace Models
             }
         }
 
-        //only this function can be accessed outside of the class 
-        //and manage the score
+        //Only UpdateScore is accessible from outside this class
+        //this method manage the score for each player and game
         public void UpdateScore()
         {
             BetDistribution();
@@ -168,13 +176,6 @@ namespace Models
 
 
         /* #################### Getters & Setters ####################################*/
-
-        //set gameDuration field with the duration of the game
-        private void GameDuration()
-        {
-            gameDuration = DateTime.Now - startTime;
-        }
-
         public int GetId()
         {
             return gameId;
@@ -201,7 +202,7 @@ namespace Models
             }
         }
 
-        //make listOfPlayer empty 
+        //make listOfPlayer empty (end of the game)
         private void EmptyListOfPlayer()
         {
             listOfPlayer = new List<Player>();

@@ -8,12 +8,11 @@ namespace Models
 {
     public class Hand
     {
-        private List<Domino> hand=new List<Domino>();
+        private List<Domino> hand = new List<Domino>();
 
         public void AddDominoToHand(Domino domino)
         {
             hand.Add(domino);
         }
-
     }
 }
