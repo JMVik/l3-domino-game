@@ -112,6 +112,8 @@ x64/
 *.ilk
 *.meta
 !*.png.meta
+!*.asset.meta
+!*.ttf.meta
 *.obj
 *.pch
 *.pdb
