@@ -7,6 +7,7 @@ namespace Models
         private List<Domino> dominoStack = new List<Domino>();
 
         //called each time a Game is created
+        //in order to initiate the game board
         //TODO discuss this with the algo team and if ok add the 
         //constructor call in the Game constructor
         public GameBoard()
@@ -16,7 +17,7 @@ namespace Models
 
         //shuffle the domino stack
         //fisher yates algorithm
-        //read documentation about this
+        //read documentation about this !!!!!!
         //might switch this method to the class Game
         private void DominoShuffle()
         {
@@ -36,6 +37,8 @@ namespace Models
 
         //might switch this method to the class Game
         //called each time a new GameBoard is created
+        //this method initiate a new stack of domino
+        //and shuffle it using DominoShuffle()
         private void InitiateDominoStack()
         {
             //side 0 is the blank side of a domino
@@ -47,7 +50,7 @@ namespace Models
                     dominoStack.Add(newDomino);
                 }
             }
-            DominoShuffle(); //each time we initiate a stack we shuffle it
+            DominoShuffle();
         }
 
         public List<Domino> GetDominoStack()
