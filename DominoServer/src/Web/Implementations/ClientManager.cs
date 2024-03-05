@@ -5,15 +5,22 @@ namespace Web.Implementations;
 
 public class ClientManager : IClientManager
 {
-    private const int MaxClients = 10;
+    public int MaxClients { get; private set; }
+    private List<TcpClient>? clients;
+
+    public void ConfigureMaxClients(int maxClients)
+    {
+        MaxClients = maxClients;
+        clients = new List<TcpClient>(maxClients);
+    }
 
     public bool HasEnoughSpaceForAnotherClient()
     {
-        return true;
+        return clients!.Count < MaxClients;
     }
 
     public void AddClient(TcpClient client)
     {
-        throw new NotImplementedException();
+        clients!.Add(client);
     }
 }

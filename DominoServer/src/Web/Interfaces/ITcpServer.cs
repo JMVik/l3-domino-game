@@ -5,7 +5,7 @@ namespace Web.interfaces;
 public interface ITcpServer
 {
     void StartListening(int port);
-    bool Running();
+    bool Running(CancellationToken token);
     bool ClientWantsToConnect();
     Task<TcpClient> AcceptTcpClientAsync();
     Task RejectConnectionAsync();

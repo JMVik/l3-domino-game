@@ -21,7 +21,7 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     [Given(@"Le serveur est en écoute sur le port (.*)")]
     public void GivenLeServeurEstEnEcouteSurLePort(int port)
     {
-        server = new Server(TestEnvironment.ServiceProvider, port);
+        server = new Server(TestEnvironment.ServiceProvider, port, 2);
     }
 
     [Given(@"Le serveur a encore de la place")]
@@ -39,7 +39,7 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     [When(@"Un utilisateur se connecte")]
     public async Task WhenUnUtilisateurSeConnecte()
     {
-        await server!.StartAsync();
+        await server!.StartAsync(CancellationToken.None);
     }
 
     [Then(@"Le serveur accepte sa connexion")]

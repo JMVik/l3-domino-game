@@ -13,6 +13,6 @@ public abstract class BaseStepsDefinition
     protected T GetService<T>()
     {
         var service = (T?)TestEnvironment.ServiceProvider.GetService(typeof(T));
-        return service == null ? throw new Exception($"No service of type {typeof(T).Name} was found.") : service;
+        return service is null ? throw new Exception($"No service of type {typeof(T).Name} was found.") : service;
     }
 }

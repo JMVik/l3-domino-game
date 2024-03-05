@@ -5,8 +5,8 @@ namespace CommonTests.Fixtures;
 
 public class TcpServerMock : ITcpServer
 {
-    private static readonly bool[] returnsRunning = { true, false };
-    private int returnsCount = 0;
+    private static readonly bool[] ReturnsRunning = { true, false };
+    private int returnsCount;
 
     public bool StartListeningCalled { get; private set; }
     public bool RejectConnectionAsyncCalled { get; private set; }
@@ -17,15 +17,15 @@ public class TcpServerMock : ITcpServer
         StartListeningCalled = true;
     }
 
+    public bool Running(CancellationToken token)
+    {
+        return ReturnsRunning[returnsCount++];
+    }
+
     public Task<TcpClient> AcceptTcpClientAsync()
     {
         AcceptTcpClientAsyncCalled = true;
         return Task.FromResult(new TcpClient());
-    }
-
-    public bool Running()
-    {
-        return returnsRunning[returnsCount++];
     }
 
     public bool ClientWantsToConnect()

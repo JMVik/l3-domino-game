@@ -14,7 +14,7 @@ public class Program
         {
             Console.WriteLine("Usage :\n" +
                               "./Program client port addr\n" +
-                              "./Program server port");
+                              "./Program server port maxClients");
             return;
         }
 
@@ -23,9 +23,10 @@ public class Program
         {
             case "server":
             {
+                int maxClients = int.Parse(args[2]);
                 ServiceCollection services = new();
                 ConfigureServices(services);
-                await StartServerAsync(services.BuildServiceProvider(), port);
+                await StartServerAsync(services.BuildServiceProvider(), port, CancellationToken.None, maxClients);
                 break;
             }
             case "client":
@@ -37,10 +38,10 @@ public class Program
         }
     }
 
-    public static async Task StartServerAsync(IServiceProvider provider, int port)
+    public static async Task StartServerAsync(IServiceProvider provider, int port, CancellationToken token, int maxClients)
     {
-        Server server = new(provider, port);
-        await server.StartAsync();
+        Server server = new(provider, port, maxClients);
+        await server.StartAsync(token);
     }
 
     public static void ConfigureServices(IServiceCollection services)

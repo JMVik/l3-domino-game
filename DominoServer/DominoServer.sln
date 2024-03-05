@@ -15,7 +15,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DominoCommon", "..\DominoCo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AcceptanceTests", "tests\AcceptanceTests\AcceptanceTests.csproj", "{81805D56-F94D-4EDC-8CE0-D8D2BBBD9D4B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonTests", "tests\CommonTests\CommonTests.csproj", "{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CommonTests", "tests\CommonTests\CommonTests.csproj", "{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationTests", "tests\IntegrationTests\IntegrationTests.csproj", "{70F6488E-71E1-4DDD-A660-869ECAD32EBA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -43,6 +45,10 @@ Global
 		{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{70F6488E-71E1-4DDD-A660-869ECAD32EBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70F6488E-71E1-4DDD-A660-869ECAD32EBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70F6488E-71E1-4DDD-A660-869ECAD32EBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70F6488E-71E1-4DDD-A660-869ECAD32EBA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,6 +58,7 @@ Global
 		{3A26E734-9D9E-4373-A99D-7F2B7DBDCECD} = {87513C5A-BF26-4D00-8B16-C07792CED024}
 		{81805D56-F94D-4EDC-8CE0-D8D2BBBD9D4B} = {87513C5A-BF26-4D00-8B16-C07792CED024}
 		{9DF94C2E-5EE2-483C-8FBF-B5B56419AE6E} = {87513C5A-BF26-4D00-8B16-C07792CED024}
+		{70F6488E-71E1-4DDD-A660-869ECAD32EBA} = {87513C5A-BF26-4D00-8B16-C07792CED024}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2A19260F-964C-48C0-9005-E8C0FE7E5D64}

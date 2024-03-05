@@ -15,23 +15,24 @@ public class TcpServer : ITcpServer
         tcpListener.Start();
     }
 
+    public bool Running(CancellationToken token)
+    {
+        return !token.IsCancellationRequested;
+    }
+
     public Task<TcpClient> AcceptTcpClientAsync()
     {
         return tcpListener!.AcceptTcpClientAsync();
     }
 
-    public Task RejectConnectionAsync()
+    public async Task RejectConnectionAsync()
     {
-        throw new NotImplementedException();
-    }
-
-    public bool Running()
-    {
-        return true;
+        TcpClient client = await tcpListener!.AcceptTcpClientAsync();
+        client.Close();
     }
 
     public bool ClientWantsToConnect()
     {
-        throw new NotImplementedException();
+        return tcpListener!.Pending();
     }
 }
