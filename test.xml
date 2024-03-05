@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DominoCommon</name>
+    </assembly>
+    <members>
+        <member name="T:Models.Hand">
+            <summary>
+            Represents a hand of dominos.
+            </summary>
+        </member>
+        <member name="M:Models.Hand.AddDominoToHand(Models.Domino)">
+            <summary>
+            Adds the given domino to the hand.
+            </summary>
+            <param name="domino">The domino to add.</param>
+        </member>
+        <member name="M:Models.Hand.RemoveDominoFromHand(Models.Domino)">
+            <summary>
+            Removes the given domino from the hand.
+            </summary>
+            <param name="domino">The domino to remove.</param>
+        </member>
+    </members>
+</doc>

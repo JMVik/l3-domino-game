@@ -77,7 +77,7 @@ namespace Models
             dominoStack.RemoveAt(index);
         }
 
-        //use when a player plays a domino to add the domino on the gameboard
+        //use when a player plays a domino in order to add the domino on the gameboard
         public void AddDominoToGameBoard(Domino playedDomino)
         {
             listOfPlayedDomino.Add(playedDomino);

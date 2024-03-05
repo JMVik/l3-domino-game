@@ -34,10 +34,10 @@ namespace Models
         {
             gameId = gameGeneralId++;
             startTime = DateTime.Now;
-            this.mode = mode;
+            SetMode(mode); // check if the type of game is valid might be useless
             listOfPlayer = new List<Player>();
             gameboard = new GameBoard();
-            //distribution of the domino between the player
+            //TODO problem here because we dont have the player yet so we cant distribute the dominoes
             DominoDistribution();
         }
 
@@ -192,10 +192,25 @@ namespace Models
             return listOfPlayer;
         }
 
+        private void SetMode(GameMode mode)
+        {
+            if (mode != GameMode.Ranked || mode != GameMode.UnRanked || mode != GameMode.Tourney)
+            {
+                throw new InvalidTypeGameException();
+            }
+            else
+            {
+                this.mode = mode;
+            }
+        }
+
 
         /* #################### To name section ####################################*/
 
         //add player in listOfPlayer
+        //i might fix this using 4 parameter with the last two setted to null and add a player only if hes different to null
+        // i'll call this function before Distribution in the constructor
+        //or using a list but i think it will be a bit hard to implement with unity
         public void AddPlayerToGame(Player player)
         {
             if (listOfPlayer.Count() <= 3)
