@@ -194,7 +194,7 @@ namespace Models
 
         private void SetMode(GameMode mode)
         {
-            if (mode != GameMode.Ranked || mode != GameMode.UnRanked || mode != GameMode.Tourney)
+            if (!(Enum.IsDefined(typeof(GameMode), mode)))
             {
                 throw new InvalidTypeGameException();
             }
