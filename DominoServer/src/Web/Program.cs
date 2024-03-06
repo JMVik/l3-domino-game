@@ -26,7 +26,7 @@ public class Program
                 int maxClients = int.Parse(args[2]);
                 ServiceCollection services = new();
                 ConfigureServices(services);
-                await StartServerAsync(services.BuildServiceProvider(), port, CancellationToken.None, maxClients);
+                await StartServerAsync(services.BuildServiceProvider(), port, maxClients, CancellationToken.None);
                 break;
             }
             case "client":
@@ -38,7 +38,7 @@ public class Program
         }
     }
 
-    public static async Task StartServerAsync(IServiceProvider provider, int port, CancellationToken token, int maxClients)
+    public static async Task StartServerAsync(IServiceProvider provider, int port, int maxClients, CancellationToken token)
     {
         Server server = new(provider, port, maxClients);
         await server.StartAsync(token);

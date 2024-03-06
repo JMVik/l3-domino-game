@@ -20,10 +20,7 @@ public class ClientMock : IDisposable
 
     public void Dispose()
     {
-        if (TcpClient.Connected)
-        {
-            TcpClient.Close();
-        }
+        if (TcpClient.Connected) TcpClient.Close();
         GC.SuppressFinalize(this);
     }
 }

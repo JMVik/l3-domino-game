@@ -6,21 +6,21 @@ namespace Web.Implementations;
 public class ClientManager : IClientManager
 {
     public int MaxClients { get; private set; }
-    private List<TcpClient>? clients;
+    private readonly List<TcpClient> clients = new();
 
     public void ConfigureMaxClients(int maxClients)
     {
+        clients.Capacity = maxClients;
         MaxClients = maxClients;
-        clients = new List<TcpClient>(maxClients);
     }
 
     public bool HasEnoughSpaceForAnotherClient()
     {
-        return clients!.Count < MaxClients;
+        return clients.Count < MaxClients;
     }
 
     public void AddClient(TcpClient client)
     {
-        clients!.Add(client);
+        clients.Add(client);
     }
 }

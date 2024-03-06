@@ -26,7 +26,7 @@ public class ServerTests : IDisposable
     {
         const int port = 50000;
         tokenSource.CancelAfter(new TimeSpan(0, 0, 2));
-        Task task = Web.Program.StartServerAsync(provider, port, tokenSource.Token, 1);
+        Task task = Web.Program.StartServerAsync(provider, port, 1, tokenSource.Token);
         Check.ThatCode(async () => await clientMock.ConnectToServerAsync(Localhost, port)).DoesNotThrow();
         Check.That(clientMock.TcpClient.Connected).IsTrue();
         Check.ThatCode(async () => await task).DoesNotThrow();
@@ -37,7 +37,7 @@ public class ServerTests : IDisposable
     {
         const int port = 50001;
         tokenSource.CancelAfter(new TimeSpan(0, 0, 2));
-        Task task = Web.Program.StartServerAsync(provider, port, tokenSource.Token, 0);
+        Task task = Web.Program.StartServerAsync(provider, port, 0, tokenSource.Token);
         Check.ThatCode(async () => await clientMock.ConnectToServerAsync(Localhost, port)).DoesNotThrow();
         await Task.Delay(500);
         Check.That(clientMock.IsConnected()).IsFalse();
@@ -46,8 +46,7 @@ public class ServerTests : IDisposable
 
     public void Dispose()
     {
-        if (tokenSource.IsCancellationRequested) return;
-        tokenSource.Cancel();
+        if (!tokenSource.IsCancellationRequested) tokenSource.Cancel();
         GC.SuppressFinalize(this);
     }
 }
