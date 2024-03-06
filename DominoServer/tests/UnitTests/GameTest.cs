@@ -266,7 +266,7 @@ public class GameTest
     }
 
     [Fact]
-    public void Distribution_Test()
+    public void Distribution4Players_Test()
     {
         //Ranked game with three player 
         Game game1 = new Game(Game.GameMode.Tourney);
@@ -281,10 +281,45 @@ public class GameTest
         //set rank manually
         game1.StartGame();
         Assert.Equal(7, player1.GetHand().GetHand().Count);
-        //Assert.Equal(7, player2.GetHand().GetHand().Count);
-        //Assert.Equal(7, player3.GetHand().GetHand().Count);
-        //Assert.Equal(7, player4.GetHand().GetHand().Count);
-        //Assert.Empty(game1.GetGameBoard().GetDominoStack());
+        Assert.Equal(7, player2.GetHand().GetHand().Count);
+        Assert.Equal(7, player3.GetHand().GetHand().Count);
+        Assert.Equal(7, player4.GetHand().GetHand().Count);
+        Assert.Empty(game1.GetGameBoard().GetDominoStack());
+    }
+
+    [Fact]
+    public void Distribution3Players_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game1.AddPlayerToGame(player3); //5th player has 10 000 points
+        //set rank manually
+        game1.StartGame();
+        Assert.Equal(7, player1.GetHand().GetHand().Count);
+        Assert.Equal(7, player2.GetHand().GetHand().Count);
+        Assert.Equal(7, player3.GetHand().GetHand().Count);
+        Assert.Equal(7,game1.GetGameBoard().GetDominoStack().Count);
+    }
+
+    [Fact]
+    public void Distribution2Players_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        //set rank manually
+        game1.StartGame();
+        Assert.Equal(7, player1.GetHand().GetHand().Count);
+        Assert.Equal(7, player2.GetHand().GetHand().Count);
+        Assert.Equal(14, game1.GetGameBoard().GetDominoStack().Count);
     }
 }
 
