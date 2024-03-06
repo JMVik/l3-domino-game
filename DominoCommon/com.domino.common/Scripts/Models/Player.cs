@@ -48,6 +48,7 @@ namespace Models
             //We'll have some image of avatar. Once we've clicked on one it will automatically
             //assign a value to the parameter avatar using the enum
             this.avatar = avatar;
+            hand= new Hand();
             SetAge(age);
             RegisterInscriptionDate();
         }

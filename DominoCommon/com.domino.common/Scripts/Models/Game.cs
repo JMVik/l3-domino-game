@@ -29,7 +29,6 @@ namespace Models
         private int numberOfPlayers;
         private int currentPlayers;
 
-        //this constructor is used to start/initiate a game
         public Game(GameMode mode)
         {
             gameId = gameGeneralId++;
@@ -38,7 +37,8 @@ namespace Models
             listOfPlayer = new List<Player>();
             gameboard = new GameBoard();
             //TODO problem here because we dont have the player yet so we cant distribute the dominoes
-            DominoDistribution();
+            //TODO startgame function
+            //DominoDistribution();
         }
 
         /* #################### everything time related code section ####################################*/
@@ -47,6 +47,12 @@ namespace Models
         {
             endTime = DateTime.Now;
             gameDuration = endTime - startTime;
+        }
+
+        //call to start a domino game
+        public void StartGame() {
+            //first step of a domino game is to distribute the domino
+            DominoDistribution();
         }
 
         //call once the game finish
@@ -192,6 +198,8 @@ namespace Models
             return listOfPlayer;
         }
 
+        public GameBoard GetGameBoard() { return gameboard; }
+
         private void SetMode(GameMode mode)
         {
             if (!(Enum.IsDefined(typeof(GameMode), mode)))
@@ -233,7 +241,7 @@ namespace Models
         // distribute the domino between the different player
         private void DominoDistribution()
         {
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 7; i++)
             {
                 for (int j = 0; j < listOfPlayer.Count; j++)
                 {

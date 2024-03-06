@@ -22,5 +22,7 @@ namespace Models
         {
             hand.Remove(domino);
         }
+
+        public List<Domino> GetHand() {  return hand; }
     }
 }
