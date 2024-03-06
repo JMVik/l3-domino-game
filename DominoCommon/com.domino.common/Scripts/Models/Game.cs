@@ -36,9 +36,6 @@ namespace Models
             SetMode(mode); // check if the type of game is valid might be useless
             listOfPlayer = new List<Player>();
             gameboard = new GameBoard();
-            //TODO problem here because we dont have the player yet so we cant distribute the dominoes
-            //TODO startgame function
-            //DominoDistribution();
         }
 
         /* #################### everything time related code section ####################################*/
@@ -73,7 +70,7 @@ namespace Models
         private int StartingBet(double percentageOfLevelBetted)
         {
             int bet = 0;
-            for (int i = 0; i < listOfPlayer.Count; i++)
+            for (int i = 0; i < numberOfPlayers; i++)
             {
                 //each player give some of his level point for the bet
                 bet += (int)(listOfPlayer[i].GetLevel() * percentageOfLevelBetted) + 10;
@@ -156,11 +153,11 @@ namespace Models
         {
             int bet = GetBet();
             int pointEarned = 0;
-            for (int i = 0; i < listOfPlayer.Count; i++)
+            for (int i = 0; i < numberOfPlayers; i++)
             {
                 //The Number of player cannot be more than 4 due to 
                 // AddPlayerToGame method
-                switch (listOfPlayer.Count)
+                switch (numberOfPlayers)
                 {
                     case 2:
                         pointEarned = ScoreDistribution2Players(bet, listOfPlayer[i]);
@@ -221,7 +218,7 @@ namespace Models
         //or using a list but i think it will be a bit hard to implement with unity
         public void AddPlayerToGame(Player player)
         {
-            if (listOfPlayer.Count() <= 3)
+            if (numberOfPlayers <= 3)
             {
                 listOfPlayer.Add(player);
                 numberOfPlayers++;
@@ -243,7 +240,7 @@ namespace Models
         {
             for (int i = 0; i < 7; i++)
             {
-                for (int j = 0; j < listOfPlayer.Count; j++)
+                for (int j = 0; j < numberOfPlayers; j++)
                 {
                     listOfPlayer[j].GetHand().AddDominoToHand(gameboard.GetDominoStack()[0]);
                     gameboard.RemoveDominoInStackByIndex(0);
