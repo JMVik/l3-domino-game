@@ -335,16 +335,16 @@ public class GameTest
         //set rank manually
         game1.StartGame();
         int currentPlayer=0;
-        Assert.Equal(player1.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        Assert.Equal(player1, game1.GetListOfPlayer()[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player2.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        Assert.Equal(player2, game1.GetListOfPlayer()[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player1.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        Assert.Equal(player1, game1.GetListOfPlayer()[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player2.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        Assert.Equal(player2, game1.GetListOfPlayer()[currentPlayer]);
     }
 }
 
