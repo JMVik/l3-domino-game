@@ -321,5 +321,30 @@ public class GameTest
         Assert.Equal(7, player2.GetHand().GetHand().Count);
         Assert.Equal(14, game1.GetGameBoard().GetDominoStack().Count);
     }
+
+    [Fact]
+    public void SetCurrentPlayer_Test()
+    
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.Tourney);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("elias", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        //set rank manually
+        game1.StartGame();
+        int currentPlayer=0;
+        Assert.Equal(player1.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        game1.SetCurrentPlayer();
+        currentPlayer = game1.GetCurrentPlayer();
+        Assert.Equal(player2.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        game1.SetCurrentPlayer();
+        currentPlayer = game1.GetCurrentPlayer();
+        Assert.Equal(player1.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+        game1.SetCurrentPlayer();
+        currentPlayer = game1.GetCurrentPlayer();
+        Assert.Equal(player2.GetId(), game1.GetListOfPlayer()[currentPlayer].GetId());
+    }
 }
 

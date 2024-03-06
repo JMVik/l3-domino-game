@@ -27,7 +27,7 @@ namespace Models
         private int tableId;
         private GameBoard gameboard;
         private int numberOfPlayers;
-        private int currentPlayers;
+        private int currentPlayer;
 
         public Game(GameMode mode)
         {
@@ -47,7 +47,8 @@ namespace Models
         }
 
         //call to start a domino game
-        public void StartGame() {
+        public void StartGame()
+        {
             //first step of a domino game is to distribute the domino
             DominoDistribution();
         }
@@ -248,6 +249,18 @@ namespace Models
             }
         }
 
+        //current player call each turn
+        //check if private or public
+        public void SetCurrentPlayer()
+        {
+            currentPlayer = (currentPlayer + 1) % numberOfPlayers;
+        }
+
+        public int GetCurrentPlayer()
+        {
+            return currentPlayer;
+        }
+
         /* #################### Round managment (timer, player turn ...) section ####################################*/
         //turn method using modulo operator and numberOfPlayerField to set currentPlayer field
 
@@ -258,7 +271,7 @@ namespace Models
         //TODO test this
         public void DominoPlayed(Domino dominoPlayed)
         {
-            listOfPlayer[currentPlayers].GetHand().RemoveDominoFromHand(dominoPlayed);
+            listOfPlayer[currentPlayer].GetHand().RemoveDominoFromHand(dominoPlayed);
             gameboard.AddDominoToGameBoard(dominoPlayed);
         }
     }
