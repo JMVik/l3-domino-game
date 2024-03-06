@@ -2,6 +2,11 @@
 
 public interface IMessageFrame
 {
-    string Encode();
-    IMessageFrame Decode(string base64data);
+    int IdCmd { get; set; }
+    int IdClient { get; set; }
+    string? TokenClient { get; set; }
+    int MessageSize { get; set; }
+    string? Message { get; set; }
+
+    static IMessageFrame() { }
 }
