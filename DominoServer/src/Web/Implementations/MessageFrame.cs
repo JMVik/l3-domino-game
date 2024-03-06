@@ -1,4 +1,6 @@
-﻿namespace Web.Implementations;
+﻿using System.Text;
+
+namespace Web.Implementations;
 
 public class MessageFrame
 {
@@ -23,21 +25,21 @@ public class MessageFrame
         this.Message = null;
     }
 
-    public MessageFrame(int IdCmd, int IdClient, string? TokenClient, int MessageSize, string? Message)
+    public MessageFrame(int IdCmd, int IdClient, string? TokenClient, string? Message)
     {
         switch (IdCmd)
         {
             case 2:
                 this.IdCmd = IdCmd;
                 this.IdClient = IdClient;
-                this.MessageSize = MessageSize;
+                MessageSize = Encoding.UTF8.GetByteCount($"{IdCmd},{IdClient}");
                 break;
 
             default:
                 this.IdCmd = IdCmd;
                 this.IdClient = IdClient;
                 this.TokenClient = TokenClient;
-                this.MessageSize = MessageSize;
+                MessageSize = Encoding.UTF8.GetByteCount($"{IdCmd},{IdClient},{TokenClient},{Message}"); ;
                 this.Message = Message;
                 break;
         }

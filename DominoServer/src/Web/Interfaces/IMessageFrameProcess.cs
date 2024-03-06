@@ -1,7 +1,9 @@
-﻿namespace Web.interfaces;
+﻿using Web.Implementations;
+
+namespace Web.interfaces;
 
 public interface IMessageFrameProcess
 {
     string Encode();
-    object Decode(string base64data);
+    MessageFrame Decode(string base64data);
 }

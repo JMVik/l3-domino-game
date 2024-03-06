@@ -7,11 +7,11 @@ public class MessageFrameTests
     [Fact]
     public void ValidateEncodeDecode()
     {
-        MessageFrame originalFrame = new(1, 9, "abc123", 10, "Hello");
+        MessageFrame originalFrame = new(1, 9, "abc123", "Hello");
         MessageFrameProcess originalFrameProcess = new(originalFrame);
 
         string base64data = originalFrameProcess.Encode();
-        MessageFrame decodedFrame = (MessageFrame)new MessageFrameProcess().Decode(base64data);
+        MessageFrame decodedFrame = new MessageFrameProcess().Decode(base64data);
 
         Check.That(originalFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
         Check.That(originalFrame.IdClient).IsEqualTo(decodedFrame.IdClient);

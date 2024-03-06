@@ -40,7 +40,7 @@ public class MessageFrameProcess : IMessageFrameProcess
         return Convert.ToBase64String(data);
     }
 
-    public object Decode(string base64data)
+    public MessageFrame Decode(string base64data)
     {
         byte[] data = Convert.FromBase64String(base64data);
         string frame = Encoding.UTF8.GetString(data);
@@ -55,7 +55,7 @@ public class MessageFrameProcess : IMessageFrameProcess
                 {
                     throw new FrameFormatException();
                 }
-                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), null, int.Parse(parts[2]), null);
+                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), null, null);
 
             default:
                 if (parts.Length != 5)
@@ -63,7 +63,7 @@ public class MessageFrameProcess : IMessageFrameProcess
                     throw new FrameFormatException();
                 }
 
-                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), parts[2], int.Parse(parts[3]), parts[4]);
+                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), parts[2], parts[4]);
         }
     }
 }
