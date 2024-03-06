@@ -1,18 +1,22 @@
-﻿using Web.interfaces;
+﻿namespace Web.Implementations;
 
-namespace Web.Implementations;
-
-public class MessageFrame : IMessageFrame
+public class MessageFrame
 {
-    public int IdCmd {  get; set; }
-    public int IdClient { get; set; }
-    public string? TokenClient { get; set; }
-    public int MessageSize { get; set; }
-    public string? Message { get; set; }
+    public enum CommandId
+    {
+        Default = 1,
+        Connexion = 2, /* Used when a client wants to connect to the server  */
+    }
+
+    public int IdCmd { get; private set; }
+    public int IdClient { get; private set; }
+    public string? TokenClient { get; private set; }
+    public int MessageSize { get; private set; }
+    public string? Message { get; private set; }
 
     public MessageFrame()
     {
-        this.IdCmd = 0;
+        this.IdCmd = (int)CommandId.Default;
         this.IdClient = 0;
         this.TokenClient = null;
         this.MessageSize = 0;
@@ -21,10 +25,21 @@ public class MessageFrame : IMessageFrame
 
     public MessageFrame(int IdCmd, int IdClient, string? TokenClient, int MessageSize, string? Message)
     {
-        this.IdCmd = IdCmd;
-        this.IdClient = IdClient;
-        this.TokenClient = TokenClient;
-        this.MessageSize = MessageSize;
-        this.Message = Message;
+        switch (IdCmd)
+        {
+            case 2:
+                this.IdCmd = IdCmd;
+                this.IdClient = IdClient;
+                this.MessageSize = MessageSize;
+                break;
+
+            default:
+                this.IdCmd = IdCmd;
+                this.IdClient = IdClient;
+                this.TokenClient = TokenClient;
+                this.MessageSize = MessageSize;
+                this.Message = Message;
+                break;
+        }
     }
 }

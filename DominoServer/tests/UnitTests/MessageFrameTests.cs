@@ -1,5 +1,4 @@
 ﻿using Web.Implementations;
-using Web.interfaces;
 
 namespace UnitTests;
 
@@ -8,17 +7,17 @@ public class MessageFrameTests
     [Fact]
     public void ValidateEncodeDecode()
     {
-        MessageFrame ogFrame = new(1, 9, "abc123", 10, "Hello");
-        MessageFrameProcess ogFrameProcess = new(ogFrame);
+        MessageFrame originalFrame = new(1, 9, "abc123", 10, "Hello");
+        MessageFrameProcess originalFrameProcess = new(originalFrame);
 
-        string base64data = ogFrameProcess.Encode();
-        IMessageFrame decodedFrame = new MessageFrameProcess().Decode(base64data);
+        string base64data = originalFrameProcess.Encode();
+        MessageFrame decodedFrame = (MessageFrame)new MessageFrameProcess().Decode(base64data);
 
-        Check.That(ogFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
-        Check.That(ogFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
-        Check.That(ogFrame.TokenClient).IsEqualTo(decodedFrame.TokenClient);
-        Check.That(ogFrame.MessageSize).IsEqualTo(decodedFrame.MessageSize);
-        Check.That(ogFrame.Message).IsEqualTo(decodedFrame.Message);
+        Check.That(originalFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
+        Check.That(originalFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
+        Check.That(originalFrame.TokenClient).IsEqualTo(decodedFrame.TokenClient);
+        Check.That(originalFrame.MessageSize).IsEqualTo(decodedFrame.MessageSize);
+        Check.That(originalFrame.Message).IsEqualTo(decodedFrame.Message);
     }
 
     [Fact]

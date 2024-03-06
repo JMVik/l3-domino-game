@@ -3,5 +3,5 @@
 public interface IMessageFrameProcess
 {
     string Encode();
-    IMessageFrame Decode(string base64data);
+    object Decode(string base64data);
 }

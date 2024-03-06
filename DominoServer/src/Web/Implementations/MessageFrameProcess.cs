@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Web.Exceptions;
 using Web.interfaces;
 
 namespace Web.Implementations;
@@ -19,29 +20,50 @@ public class MessageFrameProcess : IMessageFrameProcess
 
     public string Encode()
     {
-        string givenFrame = $"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.MessageSize},{frame.Message}";
+        string givenFrame;
+        int frameSize;
+
+        switch (frame.IdCmd)
+        {
+            case 2:
+                frameSize = Encoding.UTF8.GetByteCount($"{frame.IdCmd},{frame.IdClient}");
+                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frameSize}";
+                break;
+
+            default:
+                frameSize = Encoding.UTF8.GetByteCount($"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.Message}");
+                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frameSize},{frame.Message}";
+                break;
+        }
+
         byte[] data = Encoding.UTF8.GetBytes(givenFrame);
         return Convert.ToBase64String(data);
     }
 
-    public IMessageFrame Decode(string base64data)
+    public object Decode(string base64data)
     {
         byte[] data = Convert.FromBase64String(base64data);
         string frame = Encoding.UTF8.GetString(data);
         string[] parts = frame.Split(',');
 
-        if (parts.Length != 5)
-        {
-            throw new Exception("Invalid message frame format");
-        }
+        MessageFrame receivedFrame = new();
 
-        return new MessageFrame
+        switch (int.Parse(parts[0]))
         {
-            IdCmd = int.Parse(parts[0]),
-            IdClient = int.Parse(parts[1]),
-            TokenClient = parts[2],
-            MessageSize = int.Parse(parts[3]),
-            Message = parts[4]
-        };
+            case 2:
+                if (parts.Length != 3)
+                {
+                    throw new FrameFormatException();
+                }
+                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), null, int.Parse(parts[2]), null);
+
+            default:
+                if (parts.Length != 5)
+                {
+                    throw new FrameFormatException();
+                }
+
+                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), parts[2], int.Parse(parts[3]), parts[4]);
+        }
     }
 }
