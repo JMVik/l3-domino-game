@@ -44,12 +44,19 @@ CREATE TABLE `Pieces`(
 CREATE TABLE `Users`(
     `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `login` VARCHAR(255) NOT NULL UNIQUE,
-    `password` VARCHAR(255) NOT NULL UNIQUE,
+    `password` VARCHAR(255) NOT NULL,
     `email` VARCHAR(255) NOT NULL UNIQUE,
-    `date_inscription` TIMESTAMP NOT NULL,
+    `date_inscription` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     `user_avatar` VARCHAR(255),
     `date_nais` DATE NOT NULL,
-    `date_deletion` TIMESTAMP NULL
+    `date_deletion` TIMESTAMP NULL,
+     CONSTRAINT Password_check CHECK (LENGTH(password) >= 8 AND
+                                      password REGEXP '[A-Za-z]' AND
+                                      password REGEXP '[0-9]' AND
+                                      password REGEXP '[^A-Za-z0-9]'),
+     CONSTRAINT Login_check CHECK (login REGEXP '^[A-Za-z]+[A-Za-z0-9]*$'),
+     CONSTRAINT Email_check CHECK (email REGEXP '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
+     CONSTRAINT Date_nais_check CHECK (date_nais <= date_inscription AND date_nais >= '1940-01-01')
 );
 
 CREATE TABLE `Score`(
