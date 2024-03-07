@@ -1,10 +1,9 @@
 ﻿using System.Text;
 using Web.Exceptions;
-using Web.Interfaces;
 
 namespace Web.Implementations;
 
-public class MessageFrameProcess : IMessageFrameProcess
+public class MessageFrameProcess
 {
     private readonly MessageFrame frame;
 
@@ -21,18 +20,15 @@ public class MessageFrameProcess : IMessageFrameProcess
     public string Encode()
     {
         string givenFrame;
-        int frameSize;
 
         switch (frame.IdCmd)
         {
-            case 2:
-                frameSize = Encoding.UTF8.GetByteCount($"{frame.IdCmd},{frame.IdClient}");
-                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frameSize}";
+            case MessageFrame.FrameIdCmd.Connexion:
+                givenFrame = $"{(int)frame.IdCmd},{frame.IdClient},{frame.MessageSize}";
                 break;
 
             default:
-                frameSize = Encoding.UTF8.GetByteCount($"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.Message}");
-                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frameSize},{frame.Message}";
+                givenFrame = $"{(int)frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.MessageSize},{frame.Message}";
                 break;
         }
 
@@ -46,24 +42,21 @@ public class MessageFrameProcess : IMessageFrameProcess
         string frame = Encoding.UTF8.GetString(data);
         string[] parts = frame.Split(',');
 
-        MessageFrame receivedFrame = new();
-
         switch (int.Parse(parts[0]))
         {
-            case 2:
+            case (int)MessageFrame.FrameIdCmd.Connexion:
                 if (parts.Length != 3)
                 {
                     throw new FrameFormatException();
                 }
-                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), null, null);
+                return new MessageFrame(MessageFrame.FrameIdCmd.Connexion, int.Parse(parts[1]), null, null);
 
             default:
                 if (parts.Length != 5)
                 {
                     throw new FrameFormatException();
                 }
-
-                return new MessageFrame(int.Parse(parts[0]), int.Parse(parts[1]), parts[2], parts[4]);
+                return new MessageFrame((MessageFrame.FrameIdCmd)int.Parse(parts[0]), int.Parse(parts[1]), parts[2], parts[4]);
         }
     }
 }
