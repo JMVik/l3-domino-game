@@ -1,6 +1,7 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-
+using Web.Database;
 using Web.Implementations;
 using Web.Interfaces;
 
@@ -47,6 +48,7 @@ public class Program
     public static void ConfigureServices(IServiceCollection services)
     {
         services.AddLogging(builder => builder.AddConsole());
+        services.AddDbContext<ApplicationDbContext>(options => options.UseInMemoryDatabase("DominoDb"));
         services.AddSingleton<ITcpServer, TcpServer>();
         services.AddSingleton<IClientManager, ClientManager>();
     }

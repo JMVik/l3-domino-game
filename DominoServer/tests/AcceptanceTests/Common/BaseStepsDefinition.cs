@@ -10,9 +10,9 @@ public class BaseStepsDefinition
     public ScenarioContext Context { get; }
     public TestEnvironment TestEnvironment => Context.Get<TestEnvironment>();
     protected Server? Server { get; set; }
+    protected List<ClientMock> Clients { get; set; } = new();
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
-    protected List<ClientMock> Clients { get; set; } = new();
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
@@ -34,9 +34,9 @@ public class BaseStepsDefinition
         GetService<IClientManager>().HandleNewClient(client);
     }
 
-    protected async Task WaitOneCycle()
+    protected static async Task WaitOneCycle()
     {
-        await Task.Delay(TcpServerMock.ThreadSleepTime);
+        await Task.Delay(TcpServerMock.ThreadSleepTime + 1);
     }
 
     protected T GetService<T>()

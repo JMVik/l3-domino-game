@@ -23,7 +23,7 @@ public static class ServiceCollectionBuilder
     private static IServiceCollection ReplaceService<T, U>(this IServiceCollection services)
     {
         ServiceDescriptor? servideDescriptor = services.FirstOrDefault(o => o.ServiceType == typeof(T));
-        if (servideDescriptor == null)
+        if (servideDescriptor is null)
         {
             throw new Exception($"No service of type {typeof(T).Name} was found.");
         }
