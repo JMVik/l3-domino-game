@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging;
 
 using Web.Implementations;
-using Web.interfaces;
+using Web.Interfaces;
 
 namespace Web;
 
@@ -31,8 +31,8 @@ public class Program
             }
             case "client":
             {
-                Client client = new();
-                await client.ConnectAsync(args[2], port);
+                ClientTest clientTest = new();
+                await clientTest.ConnectAsync(args[2], port);
                 break;
             }
         }

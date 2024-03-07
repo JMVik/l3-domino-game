@@ -1,6 +1,6 @@
 ﻿using CommonTests.Fixtures;
-using Web;
-using Web.interfaces;
+
+using Web.Interfaces;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -8,38 +8,45 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "Connexion")]
 public class ConnexionStepsDefinition : BaseStepsDefinition
 {
-    private Server? server;
-    private readonly ClientManagerMock clientManagerMock;
     private readonly TcpServerMock tcpServerMock;
 
     public ConnexionStepsDefinition(ScenarioContext context) : base(context)
     {
-        clientManagerMock = (GetService<IClientManager>() as ClientManagerMock)!;
         tcpServerMock = (GetService<ITcpServer>() as TcpServerMock)!;
     }
 
-    [Given(@"Le serveur est en écoute sur le port (.*)")]
-    public void GivenLeServeurEstEnEcouteSurLePort(int port)
+    [Given(@"Le serveur a encore de la place pour (.*) personne")]
+    public void GivenLeServeurAEncoreDeLaPlacePourPersonne(int maxClients)
     {
-        server = new Server(TestEnvironment.ServiceProvider, port, 2);
-    }
-
-    [Given(@"Le serveur a encore de la place")]
-    public void GivenLeServeurAEncoreDeLaPlace()
-    {
-        clientManagerMock.HasEnoughSpaceForAnotherClientReturns = true;
+        GetService<IClientManager>().ConfigureMaxClients(maxClients);
+        Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
     }
 
     [Given(@"Le serveur n'a plus de place")]
     public void GivenLeServeurNaPlusDePlace()
     {
-        clientManagerMock.HasEnoughSpaceForAnotherClientReturns = false;
+        GetService<IClientManager>().ConfigureMaxClients(0);
+        Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsFalse();
     }
 
-    [When(@"Un utilisateur se connecte")]
-    public async Task WhenUnUtilisateurSeConnecte()
+    [When(@"Un client se connecte")]
+    public async Task WhenUnClientSeConnecte()
     {
-        await server!.StartAsync(CancellationToken.None);
+        tcpServerMock.SetClientWantsToConnectReturns(new[] { true, false });
+        await WaitOneCycle();
+    }
+
+    [When(@"Le client se déconnecte")]
+    public async Task WhenLeClientSeDeconnecte()
+    {
+        Clients[0].IsConnectedReturns = false;
+        await WaitOneCycle();
+    }
+
+    [Then(@"Le client n'est plus connecté au serveur")]
+    public void ThenLeClientNestPlusConnecteAuServeur()
+    {
+        Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
     }
 
     [Then(@"Le serveur accepte sa connexion")]

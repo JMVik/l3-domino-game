@@ -1,12 +1,10 @@
-﻿using System.Net.Sockets;
-
-namespace Web.interfaces;
+﻿namespace Web.Interfaces;
 
 public interface ITcpServer
 {
     void StartListening(int port);
     bool Running(CancellationToken token);
     bool ClientWantsToConnect();
-    Task<TcpClient> AcceptTcpClientAsync();
+    Task<IClient> AcceptClientAsync();
     Task RejectConnectionAsync();
 }

@@ -1,6 +1,6 @@
 ﻿using System.Text;
 using Web.Exceptions;
-using Web.interfaces;
+using Web.Interfaces;
 
 namespace Web.Implementations;
 

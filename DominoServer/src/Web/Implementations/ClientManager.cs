@@ -1,16 +1,24 @@
-﻿using System.Net.Sockets;
-using Web.interfaces;
+﻿using System.Text;
+
+using Microsoft.Extensions.Logging;
+
+using Web.Interfaces;
 
 namespace Web.Implementations;
 
 public class ClientManager : IClientManager
 {
     public int MaxClients { get; private set; }
-    private readonly List<TcpClient> clients = new();
+    private readonly List<IClient> clients = new();
+    private readonly ILogger<ClientManager> logger;
+
+    public ClientManager(ILogger<ClientManager> logger)
+    {
+        this.logger = logger;
+    }
 
     public void ConfigureMaxClients(int maxClients)
     {
-        clients.Capacity = maxClients;
         MaxClients = maxClients;
     }
 
@@ -19,8 +27,26 @@ public class ClientManager : IClientManager
         return clients.Count < MaxClients;
     }
 
-    public void AddClient(TcpClient client)
+    public void HandleNewClient(IClient newClient)
     {
-        clients.Add(client);
+        clients.Add(newClient);
+        Thread thread = new(ThreadHandleClient);
+        thread.Start(newClient);
+    }
+
+    private void ThreadHandleClient(object? obj)
+    {
+        if (obj is not IClient client) return;
+        logger.LogInformation("Thread created for new client");
+        var buffer = new byte[1024];
+
+        while (client.IsConnected())
+        {
+            int readTotal = client.Read(buffer, 0, 1024);
+            string message = Encoding.UTF8.GetString(buffer, 0, readTotal);
+            logger.LogInformation("Message from client {client} : {message}", client, message);
+        }
+
+        clients.Remove(client);
     }
 }

@@ -1,26 +1,43 @@
-﻿using System.Net;
-using System.Net.Sockets;
+﻿using System.Timers;
+using Web.Interfaces;
+
+using Timer = System.Timers.Timer;
 
 namespace CommonTests.Fixtures;
 
-public class ClientMock : IDisposable
+public class ClientMock : IClient, IDisposable
 {
-    public readonly TcpClient TcpClient = new();
-
-    public async Task ConnectToServerAsync(string host, int port)
+    public const int ThreadSleepTime = 250;
+    public bool IsConnectedReturns { get; set; } = true;
+    private readonly Timer timer = new(new TimeSpan(0, 0, 2));
+    
+    public ClientMock()
     {
-        IPEndPoint endpoint = new(IPAddress.Parse(host), port);
-        await TcpClient.ConnectAsync(endpoint);
+        timer.Elapsed += OnTimeElapsed;
+        timer.Start();
+    }
+
+    public int Read(byte[] buffer, int offset, int count)
+    {
+        return 1;
     }
 
     public bool IsConnected()
     {
-        return !(TcpClient.Client.Poll(1000, SelectMode.SelectRead) && TcpClient.Client.Available == 0);
+        Thread.Sleep(ThreadSleepTime);
+        return IsConnectedReturns;
+    }
+
+    private void OnTimeElapsed(object? sender, ElapsedEventArgs e)
+    {
+        IsConnectedReturns = false;
     }
 
     public void Dispose()
     {
-        if (TcpClient.Connected) TcpClient.Close();
+        timer.Elapsed -= OnTimeElapsed;
+        timer.Stop();
+        timer.Dispose();
         GC.SuppressFinalize(this);
     }
 }

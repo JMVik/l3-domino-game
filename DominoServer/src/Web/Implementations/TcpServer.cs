@@ -1,6 +1,6 @@
 ﻿using System.Net;
 using System.Net.Sockets;
-using Web.interfaces;
+using Web.Interfaces;
 
 namespace Web.Implementations;
 
@@ -20,9 +20,10 @@ public class TcpServer : ITcpServer
         return !token.IsCancellationRequested;
     }
 
-    public Task<TcpClient> AcceptTcpClientAsync()
+    public async Task<IClient> AcceptClientAsync()
     {
-        return tcpListener!.AcceptTcpClientAsync();
+        TcpClient tcpClient = await tcpListener!.AcceptTcpClientAsync();
+        return new Client(tcpClient);
     }
 
     public async Task RejectConnectionAsync()

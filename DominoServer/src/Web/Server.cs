@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Web.interfaces;
+using Web.Interfaces;
 
 namespace Web;
 
@@ -42,7 +42,7 @@ public class Server
         if (clientManager.HasEnoughSpaceForAnotherClient())
         {
             logger.LogInformation("New client connected");
-            clientManager.AddClient(await tcpServer.AcceptTcpClientAsync());
+            clientManager.HandleNewClient(await tcpServer.AcceptClientAsync());
         }
         else
         {

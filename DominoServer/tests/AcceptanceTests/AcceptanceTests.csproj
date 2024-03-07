@@ -23,8 +23,4 @@
     <ProjectReference Include="..\CommonTests\CommonTests.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="StepDefinitions\" />
-  </ItemGroup>
-
 </Project>

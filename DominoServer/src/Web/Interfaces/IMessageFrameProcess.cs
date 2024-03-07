@@ -1,6 +1,6 @@
 ﻿using Web.Implementations;
 
-namespace Web.interfaces;
+namespace Web.Interfaces;
 
 public interface IMessageFrameProcess
 {

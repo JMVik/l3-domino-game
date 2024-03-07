@@ -1,10 +1,8 @@
-﻿using System.Net.Sockets;
-
-namespace Web.interfaces;
+﻿namespace Web.Interfaces;
 
 public interface IClientManager
 {
     void ConfigureMaxClients(int number);
     bool HasEnoughSpaceForAnotherClient();
-    void AddClient(TcpClient client);
+    void HandleNewClient(IClient newClient);
 }

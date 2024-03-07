@@ -1,7 +1,7 @@
 ﻿using CommonTests.Fixtures;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Web.interfaces;
+using Web.Interfaces;
 
 namespace AcceptanceTests.Common;
 
@@ -17,8 +17,7 @@ public static class ServiceCollectionBuilder
     private static IServiceCollection SubstituteServices(this IServiceCollection services)
     {
         return services
-            .ReplaceService<ITcpServer, TcpServerMock>()
-            .ReplaceService<IClientManager, ClientManagerMock>();
+            .ReplaceService<ITcpServer, TcpServerMock>();
     }
 
     private static IServiceCollection ReplaceService<T, U>(this IServiceCollection services)

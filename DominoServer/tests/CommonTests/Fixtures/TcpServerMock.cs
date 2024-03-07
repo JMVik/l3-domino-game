@@ -1,16 +1,22 @@
-﻿using System.Net.Sockets;
-using Web.interfaces;
+﻿using Web.Interfaces;
 
 namespace CommonTests.Fixtures;
 
 public class TcpServerMock : ITcpServer
 {
-    private static readonly bool[] ReturnsRunning = { true, false };
-    private int returnsCount;
+    public const int ThreadSleepTime = 250;
+
+    private bool[] returnsClientWantsToConnect = { false };
+    private int returnsClientWantsToConnectCount;
 
     public bool StartListeningCalled { get; private set; }
     public bool RejectConnectionAsyncCalled { get; private set; }
     public bool AcceptTcpClientAsyncCalled { get; private set; }
+
+    public void SetClientWantsToConnectReturns(bool[] bools)
+    {
+        returnsClientWantsToConnect = bools;
+    }
 
     public void StartListening(int port)
     {
@@ -19,18 +25,22 @@ public class TcpServerMock : ITcpServer
 
     public bool Running(CancellationToken token)
     {
-        return ReturnsRunning[returnsCount++];
+        Thread.Sleep(ThreadSleepTime);
+        return !token.IsCancellationRequested;
     }
 
-    public Task<TcpClient> AcceptTcpClientAsync()
+    public async Task<IClient> AcceptClientAsync()
     {
         AcceptTcpClientAsyncCalled = true;
-        return Task.FromResult(new TcpClient());
+        await Task.CompletedTask;
+        return new ClientMock();
     }
 
     public bool ClientWantsToConnect()
     {
-        return true;
+        bool res = returnsClientWantsToConnect[returnsClientWantsToConnectCount];
+        returnsClientWantsToConnectCount = Math.Min(returnsClientWantsToConnectCount + 1, returnsClientWantsToConnect.Length - 1);
+        return res;
     }
 
     public Task RejectConnectionAsync()

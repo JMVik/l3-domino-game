@@ -8,13 +8,13 @@ public class ServerTests : IDisposable
 {
     private readonly IServiceProvider provider;
     private readonly CancellationTokenSource tokenSource;
-    private readonly ClientMock clientMock;
+    private readonly ClientFake clientMock;
 
     private const string Localhost = "127.0.0.1";
 
     public ServerTests()
     {
-        clientMock = new ClientMock();
+        clientMock = new ClientFake();
         IServiceCollection services = new ServiceCollection();
         Web.Program.ConfigureServices(services);
         provider = services.BuildServiceProvider();
