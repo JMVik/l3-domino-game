@@ -23,12 +23,12 @@ public class MessageFrameProcess
 
         switch (frame.IdCmd)
         {
-            case MessageFrame.FrameIdCmd.Connexion:
-                givenFrame = $"{(int)frame.IdCmd},{frame.IdClient},{frame.MessageSize}";
+            case FrameId.Cmd.Connexion:
+                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frame.MessageSize}";
                 break;
 
             default:
-                givenFrame = $"{(int)frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.MessageSize},{frame.Message}";
+                givenFrame = $"{frame.IdCmd},{frame.IdClient},{frame.TokenClient},{frame.MessageSize},{frame.Message}";
                 break;
         }
 
@@ -44,19 +44,19 @@ public class MessageFrameProcess
 
         switch (int.Parse(parts[0]))
         {
-            case (int)MessageFrame.FrameIdCmd.Connexion:
+            case (int)FrameId.Cmd.Connexion:
                 if (parts.Length != 3)
                 {
                     throw new FrameFormatException();
                 }
-                return new MessageFrame(MessageFrame.FrameIdCmd.Connexion, int.Parse(parts[1]), null, null);
+                return new MessageFrame("Connexion", int.Parse(parts[1]), null, null);
 
             default:
                 if (parts.Length != 5)
                 {
                     throw new FrameFormatException();
                 }
-                return new MessageFrame((MessageFrame.FrameIdCmd)int.Parse(parts[0]), int.Parse(parts[1]), parts[2], parts[4]);
+                return new MessageFrame("Default", int.Parse(parts[1]), parts[2], parts[4]);
         }
     }
 }

@@ -1,16 +1,11 @@
 ﻿using System.Text;
+using Web.Exceptions;
 
 namespace Web.Implementations;
 
 public class MessageFrame
 {
-    public enum FrameIdCmd
-    {
-        Default = 1,
-        Connexion = 2, /* Used when a client wants to connect to the server  */
-    }
-
-    public FrameIdCmd IdCmd { get; private set; }
+    public FrameId.Cmd IdCmd { get; private set; }
     public int IdClient { get; private set; }
     public string? TokenClient { get; private set; }
     public int MessageSize { get; private set; }
@@ -18,21 +13,22 @@ public class MessageFrame
 
     public MessageFrame()
     {
-        this.IdCmd = FrameIdCmd.Default;
-        this.IdClient = 0;
-        this.TokenClient = null;
-        this.MessageSize = 0;
-        this.Message = null;
+        IdCmd = FrameId.Cmd.Default;
     }
 
-    public MessageFrame(FrameIdCmd IdCmd, int IdClient, string? TokenClient, string? Message)
+    public MessageFrame(string IdCmdString, int IdClient, string? TokenClient, string? Message)
     {
-        this.IdCmd = IdCmd;
+        bool successConvert = Enum.TryParse(IdCmdString, out FrameId.Cmd idCmd);
+        if (!successConvert)
+        {
+            throw new ConverterStringEnumException();
+        }
+        IdCmd = idCmd;
         this.IdClient = IdClient;
 
         switch (IdCmd)
         {
-            case FrameIdCmd.Connexion:
+            case FrameId.Cmd.Connexion:
                 MessageSize = Encoding.UTF8.GetByteCount($"{IdCmd},{IdClient}");
                 break;
 
