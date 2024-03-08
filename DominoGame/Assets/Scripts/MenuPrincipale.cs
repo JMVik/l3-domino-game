@@ -26,6 +26,16 @@ public class MenuPrincipale : MonoBehaviour
     {
         SceneManager.LoadScene(0);
     }
+
+    public void Jouer()
+    {
+        SceneManager.LoadScene(2);
+    }
+
+    public void QuitterJeu()
+    {
+        SceneManager.LoadScene(1);
+    }
     public void Quitter()
     {
         Application.Quit();
