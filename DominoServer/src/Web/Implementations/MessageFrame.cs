@@ -5,62 +5,69 @@ namespace Web.Implementations;
 
 public class MessageFrame
 {
-    public FrameId.Cmd IdCmd { get; private set; }
-    public int IdClient { get; private set; }
-    public int MessageSize { get; private set; }
-    public int TokenClientSize { get; private set; }
-    public string? TokenClient { get; private set; }
-    public string? Message { get; private set; }
+    private const int NumberOfByteForFrameSize = 4;
 
-    public MessageFrame()
+    public FrameCommandType IdCmd { get; private set; }
+    public int IdClient { get; private set; }
+    public int FrameSize { get; private set; }
+    public Guid TokenClient { get; private set; }
+    public string Message { get; private set; }
+
+    public MessageFrame(FrameCommandType idCmd, string message)
     {
-        IdCmd = FrameId.Cmd.Default;
+        IdCmd = idCmd;
+        TokenClient = new Guid(new byte[16]); // TODO méthode extension : Guid avec que des 0
+        Message = message;
+        FrameSize = CalculateFrameSize();
     }
 
-    public MessageFrame(string idCmdString, int idClient, string? tokenClient, string? message)
+    public MessageFrame(FrameCommandType idCmd, int idClient, Guid tokenClient, string message)
     {
-        bool successConvert = Enum.TryParse(idCmdString, out FrameId.Cmd idCmd);
-        if (!successConvert)
-        {
-            throw new ConverterStringEnumException();
-        }
         IdCmd = idCmd;
         IdClient = idClient;
-
-        switch (IdCmd)
-        {
-            case FrameId.Cmd.Connexion:
-                MessageSize = CalculateMessageSize(IdCmd, IdClient, null, null);
-                break;
-
-            default:
-                MessageSize = CalculateMessageSize(IdCmd, IdClient, tokenClient, message);
-                TokenClient = tokenClient ?? "Unknown TokenClient";
-                TokenClientSize = TokenClient.Length;
-                Message = message ?? "Unknown Message";
-                break;
-        }
+        TokenClient = tokenClient;
+        Message = message;
+        FrameSize = CalculateFrameSize();
     }
 
-    public static int CalculateMessageSize(FrameId.Cmd idCmd, int idClient, string? tokenClient, string? message)
+    public int CalculateFrameSize()
     {
-        byte[] idCmdBytes = BitConverter.GetBytes((int)idCmd);
-        byte[] idClientBytes = BitConverter.GetBytes(idClient);
+        byte[] idCmdBytes = BitConverter.GetBytes((int)IdCmd);
+        byte[] idClientBytes = BitConverter.GetBytes(IdClient);
+        byte[] tokenClientBytes = TokenClient.ToByteArray();
+        byte[] messageBytes = Encoding.UTF8.GetBytes(Message);
 
-        int frameSize;
+        int frameSize = idCmdBytes.Length + idClientBytes.Length + tokenClientBytes.Length + messageBytes.Length + NumberOfByteForFrameSize;
 
-        switch (idCmd)
+        return frameSize;
+    }
+}
+
+public static class MessageFrameExtensionMethods
+{
+    public static byte[] GetFrameByte(this byte[] frameData, FrameFields field)
+    {
+        byte[] resultArray;
+        switch (field)
         {
-            case FrameId.Cmd.Connexion:
-                frameSize = idCmdBytes.Length + idClientBytes.Length + 4;
+            case FrameFields.IdCmd:
+                resultArray = frameData.Skip(0).Take(4).ToArray();
+                break;
+            case FrameFields.IdClient:
+                resultArray = frameData.Skip(4).Take(4).ToArray();
+                break;
+            case FrameFields.FrameSize:
+                resultArray = frameData.Skip(8).Take(4).ToArray();
+                break;
+            case FrameFields.TokenClient:
+                resultArray = frameData.Skip(12).Take(16).ToArray();
+                break;
+            case FrameFields.Message:
+                resultArray = frameData.Skip(28).ToArray();
                 break;
             default:
-                byte[] messageBytes = Encoding.UTF8.GetBytes(message ?? "Unknown Message");
-                byte[] tokenClientBytes = Encoding.UTF8.GetBytes(tokenClient ?? "Unknown TokenClient");
-
-                frameSize = idCmdBytes.Length + idClientBytes.Length + tokenClientBytes.Length + messageBytes.Length + 8;
-                break;
+                throw new ArgumentException("Unknown frame field");
         }
-        return frameSize;
+        return resultArray;
     }
 }

@@ -4,52 +4,44 @@ namespace UnitTests;
 
 public class MessageFrameTests
 {
+    private const int MinimalFrameSize = 29;
+
     [Fact]
     public void ValidateConnexionEncodeDecode()
     {
-        MessageFrame connexionFrame = new("Connexion", 5, null, null);
-        MessageFrameProcess connexionFrameProcess = new(connexionFrame);
+        MessageFrame connexionFrame = new(FrameCommandType.Connexion, "identifiant et mot de passe");
 
-        string frameData = connexionFrameProcess.Encode();
-        MessageFrame decodedFrame = new MessageFrameProcess().Decode(frameData);
+        byte[] frameData = MessageFrameProcess.Encode(connexionFrame);
+        MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
 
         Check.That(connexionFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
-        Check.That(connexionFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
-        Check.That(connexionFrame.MessageSize).IsEqualTo(decodedFrame.MessageSize);
-        Check.That(decodedFrame.MessageSize).IsEqualTo(12);
+        Check.That(connexionFrame.Message).IsEqualTo(decodedFrame.Message);
+        Check.That(connexionFrame.FrameSize).IsEqualTo(decodedFrame.FrameSize);
+        Check.That(decodedFrame.FrameSize).IsGreaterOrEqualThan(MinimalFrameSize);
     }
 
     [Fact]
     public void ValidateDefaultEncodeDecode()
     {
-        MessageFrame originalFrame = new("Default", 9, "abc123", "Hello Guillaume!");
-        MessageFrameProcess originalFrameProcess = new(originalFrame);
+        MessageFrame originalFrame = new(FrameCommandType.Default, 9, new Guid(), "Hello Guillaume!");
 
-        string frameData = originalFrameProcess.Encode();
-        MessageFrame decodedFrame = new MessageFrameProcess().Decode(frameData);
+        byte[] frameData = MessageFrameProcess.Encode(originalFrame);
+        MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
 
         Check.That(originalFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
         Check.That(originalFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
-        Check.That(originalFrame.MessageSize).IsEqualTo(decodedFrame.MessageSize);
-        Check.That(originalFrame.TokenClientSize).IsEqualTo(decodedFrame.TokenClientSize);
+        Check.That(originalFrame.FrameSize).IsEqualTo(decodedFrame.FrameSize);
         Check.That(originalFrame.TokenClient).IsEqualTo(decodedFrame.TokenClient);
         Check.That(originalFrame.Message).IsEqualTo(decodedFrame.Message);
-        Check.That(decodedFrame.MessageSize).IsGreaterOrEqualThan(16);
-    }
-
-    [Fact]
-    public void InvalidConvertStringEnum()
-    {
-        Check.ThatCode(() => new MessageFrame("Test", 5, null, null))
-            .Throws<Exception>();
+        Check.That(decodedFrame.FrameSize).IsGreaterOrEqualThan(MinimalFrameSize);
     }
 
     [Fact]
     public void InvalidEncodeDecode()
     {
-        string invalidFrameData = "invalidFrameData";
+        byte[] invalidFrameData = new byte[10];
 
-        Check.ThatCode(() => new MessageFrameProcess().Decode(invalidFrameData))
+        Check.ThatCode(() => MessageFrameProcess.Decode(invalidFrameData))
             .Throws<Exception>();
     }
 }
