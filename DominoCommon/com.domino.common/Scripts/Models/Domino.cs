@@ -17,7 +17,12 @@ namespace Models
         }
 
         public int GetFace1() { return side1; }
-        public int GetFace2() { return side1; }
+        public int GetFace2() { return side2; }
+
+        public int SumOfGivenDomino()
+        {
+            return side1 + side2;
+        }
 
         //ToString Domino
         public override string ToString()

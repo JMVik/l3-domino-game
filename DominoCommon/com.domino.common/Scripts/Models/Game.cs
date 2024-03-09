@@ -28,6 +28,9 @@ namespace Models
         private GameBoard gameboard;
         private int numberOfPlayers;
         private int currentPlayer;
+        //us for the round
+        private int inGameId;
+        private static int commonInGameId = 0;
 
         public Game(GameMode mode)
         {
@@ -49,8 +52,12 @@ namespace Models
         //call to start a domino game
         public void StartGame()
         {
+            inGameId = 0;
             //first step of a domino game is to distribute the domino
             DominoDistribution();
+            //first player to play
+            //TODO give a game id between 0 and numberOfPlayer to each player when we add him
+            int currentPlayer=FirstPlayerToPlay();
         }
 
         //call once the game finish
@@ -61,6 +68,7 @@ namespace Models
             EmptyListOfPlayer();
 
             //empty every domino list in the class GameBoard
+            //might remove those method
             gameboard.EmptyDominoStack();
             gameboard.EmptyListOfPlayedDomino();
         }
@@ -219,6 +227,9 @@ namespace Models
         //or using a list but i think it will be a bit hard to implement with unity
         public void AddPlayerToGame(Player player)
         {
+            //each player has a in game id
+            player.SetInGameId(commonInGameId);
+            commonInGameId++;
             if (numberOfPlayers <= 3)
             {
                 listOfPlayer.Add(player);
@@ -237,7 +248,8 @@ namespace Models
         }
 
         // distribute the domino between the different player
-        private void DominoDistribution()
+        //might switch this back to private
+        public void DominoDistribution()
         {
             for (int i = 0; i < 7; i++)
             {
@@ -251,11 +263,13 @@ namespace Models
 
         //current player call each turn
         //check if private or public
+        //TODO test with inGameId call first
         public void SetCurrentPlayer()
         {
             currentPlayer = (currentPlayer + 1) % numberOfPlayers;
         }
 
+        //TODO test with inGameId call first
         public int GetCurrentPlayer()
         {
             return currentPlayer;
@@ -274,5 +288,60 @@ namespace Models
             listOfPlayer[currentPlayer].GetHand().RemoveDominoFromHand(dominoPlayed);
             gameboard.AddDominoToGameBoard(dominoPlayed);
         }
+
+        //use to detect the biggest Double in a domino hand if there is not then it return null
+        //TODO test
+        private int PlayerWithBiggestDouble()
+        {
+            int biggestDouble = 0;
+            int InGameIdPlayerWithBiggestDouble = -1;
+            //iteration over every player's hand
+            for (int i = 0;i < numberOfPlayers;i++)
+            {
+                List<Domino> playerHand = listOfPlayer[i].GetHand().GetHand();//method name is bad
+                //search of the biggest double in a player hand
+                for (int j = 0;j < 7;j++) {
+                    if (playerHand[j].GetFace1() == playerHand[j].GetFace2()) //we've found a double
+                    {
+                        biggestDouble = playerHand[j].SumOfGivenDomino();
+                        InGameIdPlayerWithBiggestDouble=  listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                    }
+                }
+            }
+            return InGameIdPlayerWithBiggestDouble;
+        }
+
+        //TODO test
+        private int PlayerWithBiggestDifferentSide()
+        {
+            int biggestDomino = 0;
+            int inGameIdPlayerWithBiggestDomino = -1;
+            //iteration over every player's hand
+            for (int i = 0; i < numberOfPlayers; i++)
+            {
+                List<Domino> playerHand = listOfPlayer[i].GetHand().GetHand();//method name is bad
+                for (int j = 0; j < 7; j++)
+                {
+                    //search of the biggest domino in a player hand
+                    biggestDomino = playerHand[j].SumOfGivenDomino();
+                    inGameIdPlayerWithBiggestDomino = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                }
+            }
+            return inGameIdPlayerWithBiggestDomino;
+        }
+
+        //first player to play is the one with the biggest double then if there is no double
+        //it's the biggest sum of point on domino that start
+        //TODO test
+        public int FirstPlayerToPlay()
+        {
+            int firstPlayerId=PlayerWithBiggestDouble();
+            if(firstPlayerId != -1) { //check this
+                return firstPlayerId;
+            }
+            //if we arrive here it means that no player have a double in his hand
+            return PlayerWithBiggestDifferentSide(); 
+        }
+
     }
 }

@@ -24,5 +24,7 @@ namespace Models
         }
 
         public List<Domino> GetHand() {  return hand; }
+
+        public void SetHand(List<Domino> hand) { this.hand=hand; }
     }
 }

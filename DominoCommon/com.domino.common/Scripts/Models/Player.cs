@@ -37,6 +37,8 @@ namespace Models
         private int playerRanking;
         //hand of the player
         private Hand hand;
+        //in game id use for the round
+        private int inGameId;
 
         //Called when a new player sign up
         //Default Role is player
@@ -120,6 +122,16 @@ namespace Models
         public Hand GetHand()
         {
             return hand;
+        }
+
+        public int GetInGameId()
+        {
+            return inGameId;
+        }
+
+        public void SetInGameId(int inGameId)
+        {
+            this.inGameId = inGameId;
         }
     }
 
