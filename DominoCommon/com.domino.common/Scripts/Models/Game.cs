@@ -30,7 +30,7 @@ namespace Models
         private int currentPlayer;
         //us for the round
         private int inGameId;
-        private static int commonInGameId = 0;
+        private int commonInGameId;
 
         public Game(GameMode mode)
         {
@@ -39,6 +39,7 @@ namespace Models
             SetMode(mode); // check if the type of game is valid might be useless
             listOfPlayer = new List<Player>();
             gameboard = new GameBoard();
+            commonInGameId = 0;
         }
 
         /* #################### everything time related code section ####################################*/
@@ -52,7 +53,6 @@ namespace Models
         //call to start a domino game
         public void StartGame()
         {
-            inGameId = 0;
             //first step of a domino game is to distribute the domino
             DominoDistribution();
             //first player to play
