@@ -1,4 +1,4 @@
-﻿using Web.Interfaces;
+﻿using Application.Interfaces;
 
 namespace CommonTests.Fixtures;
 

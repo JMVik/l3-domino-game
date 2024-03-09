@@ -1,5 +1,6 @@
 ﻿using System.Timers;
-using Web.Interfaces;
+
+using Application.Interfaces;
 
 using Timer = System.Timers.Timer;
 
@@ -10,7 +11,7 @@ public class ClientMock : IClient, IDisposable
     public const int ThreadSleepTime = 250;
     public bool IsConnectedReturns { get; set; } = true;
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
-    
+
     public ClientMock()
     {
         timer.Elapsed += OnTimeElapsed;

@@ -1,16 +1,23 @@
-﻿using CommonTests.Fixtures;
+﻿using Application.Common;
+using Application.Interfaces;
+
+using CommonTests.Fixtures;
+
+using Infrastructure.Database;
+
 using Web;
-using Web.Interfaces;
 
 namespace AcceptanceTests.Common;
 
-[Binding] 
+[Binding]
 public class BaseStepsDefinition
 {
     public ScenarioContext Context { get; }
     public TestEnvironment TestEnvironment => Context.Get<TestEnvironment>();
     protected Server? Server { get; set; }
     protected List<ClientMock> Clients { get; set; } = new();
+    protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
+    protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
 
@@ -19,14 +26,14 @@ public class BaseStepsDefinition
         Context = context;
     }
 
-    [Given(@"Le serveur est en écoute sur le port (.*)")]
+    [Given("Le serveur est en écoute sur le port (.*)")]
     public void GivenLeServeurEstEnEcouteSurLePort(int port)
     {
         Server = new Server(TestEnvironment.ServiceProvider, port, 2);
         ServerTask = Server.StartAsync(CancellationTokenSource.Token);
     }
 
-    [Given(@"Un client est connecté au serveur")]
+    [Given("Un client est connecté au serveur")]
     public void GivenUnClientEstConnecteAuServeur()
     {
         ClientMock client = new();

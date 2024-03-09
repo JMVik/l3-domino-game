@@ -1,3 +1,5 @@
-﻿global using TechTalk.SpecFlow;
+﻿global using AcceptanceTests.Common;
+
 global using NFluent;
-global using AcceptanceTests.Common;
+
+global using TechTalk.SpecFlow;

@@ -1,25 +1,18 @@
 ﻿using CommonTests.Fixtures;
+
 using Microsoft.Extensions.DependencyInjection;
+
 using NFluent;
 
 namespace IntegrationTests;
 
 public class ServerTests : IDisposable
 {
-    private readonly IServiceProvider provider;
-    private readonly CancellationTokenSource tokenSource;
-    private readonly ClientFake clientMock;
+    private readonly IServiceProvider provider = Web.Program.ConfigureServices().BuildServiceProvider();
+    private readonly CancellationTokenSource tokenSource = new();
+    private readonly ClientFake clientMock = new();
 
     private const string Localhost = "127.0.0.1";
-
-    public ServerTests()
-    {
-        clientMock = new ClientFake();
-        IServiceCollection services = new ServiceCollection();
-        Web.Program.ConfigureServices(services);
-        provider = services.BuildServiceProvider();
-        tokenSource = new CancellationTokenSource();
-    }
 
     [Fact]
     public void ClientConnectToServer()

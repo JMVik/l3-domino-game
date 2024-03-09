@@ -1,6 +1,6 @@
 ﻿using System.Net;
 using System.Net.Sockets;
-using Web.ExtensionMethods;
+using Infrastructure.ExtensionMethods;
 
 namespace CommonTests.Fixtures;
 

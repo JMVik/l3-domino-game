@@ -1,10 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Infrastructure.Database;
+using Infrastructure.Database.Entities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
-
-using Web.Database;
-using Web.Database.Entities;
 
 namespace IntegrationTests;
 
@@ -16,8 +15,7 @@ public class DatabaseTests : IDisposable
 
     public DatabaseTests()
     {
-        IServiceCollection services = new ServiceCollection();
-        Web.Program.ConfigureServices(services);
+        IServiceCollection services = Web.Program.ConfigureServices();
         IServiceProvider provider = services.BuildServiceProvider();
         dbContext = provider.GetRequiredService<ApplicationDbContext>();
     }
@@ -26,7 +24,7 @@ public class DatabaseTests : IDisposable
     public async Task CanQueryDatabase()
     {
         userId = long.MaxValue;
-        
+
         await dbContext.Users.AddAsync(User(userId));
         await dbContext.SaveChangesAsync();
 
@@ -38,6 +36,7 @@ public class DatabaseTests : IDisposable
     {
         Login = "Login",
         Password = "Password",
+        Email = "email@gmail.com",
         Id = id
     };
 

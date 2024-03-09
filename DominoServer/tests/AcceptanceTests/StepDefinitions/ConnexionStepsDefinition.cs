@@ -1,6 +1,6 @@
-﻿using CommonTests.Fixtures;
+﻿using Application.Interfaces;
 
-using Web.Interfaces;
+using CommonTests.Fixtures;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -15,48 +15,48 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
         tcpServerMock = (GetService<ITcpServer>() as TcpServerMock)!;
     }
 
-    [Given(@"Le serveur a encore de la place pour (.*) personne")]
+    [Given("Le serveur a encore de la place pour (.*) personne")]
     public void GivenLeServeurAEncoreDeLaPlacePourPersonne(int maxClients)
     {
         GetService<IClientManager>().ConfigureMaxClients(maxClients);
         Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
     }
 
-    [Given(@"Le serveur n'a plus de place")]
+    [Given("Le serveur n'a plus de place")]
     public void GivenLeServeurNaPlusDePlace()
     {
         GetService<IClientManager>().ConfigureMaxClients(0);
         Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsFalse();
     }
 
-    [When(@"Un client se connecte")]
+    [When("Un client se connecte")]
     public async Task WhenUnClientSeConnecte()
     {
         tcpServerMock.SetClientWantsToConnectReturns(new[] { true, false });
         await WaitOneCycle();
     }
 
-    [When(@"Le client se déconnecte")]
+    [When("Le client se déconnecte")]
     public async Task WhenLeClientSeDeconnecte()
     {
         Clients[0].IsConnectedReturns = false;
         await WaitOneCycle();
     }
 
-    [Then(@"Le client n'est plus connecté au serveur")]
+    [Then("Le client n'est plus connecté au serveur")]
     public void ThenLeClientNestPlusConnecteAuServeur()
     {
         Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
     }
 
-    [Then(@"Le serveur accepte sa connexion")]
+    [Then("Le serveur accepte sa connexion")]
     public void ThenLeServeurAccepteSaConnexion()
     {
         Check.That(tcpServerMock.RejectConnectionAsyncCalled).IsFalse();
         Check.That(tcpServerMock.AcceptTcpClientAsyncCalled).IsTrue();
     }
 
-    [Then(@"Le serveur refuse sa connexion")]
+    [Then("Le serveur refuse sa connexion")]
     public void ThenLeServeurRefuseSaConnexion()
     {
         Check.That(tcpServerMock.RejectConnectionAsyncCalled).IsTrue();
