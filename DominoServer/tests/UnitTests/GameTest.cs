@@ -358,7 +358,6 @@ public class GameTest
         //set rank manually
         //Domino list
         Domino domino1=new Domino(1,2);
-        Domino domino2 = new Domino(3, 2);
         Domino domino3 = new Domino(6, 6);
         //we dont have a method to check if multiple domino have the same value
         //because when we generate the stack we wont have that
@@ -380,6 +379,91 @@ public class GameTest
 
         int firstPlayer = game1.FirstPlayerToPlay();
         Assert.Equal(player1.GetInGameId(), game1.GetListOfPlayer()[firstPlayer].GetInGameId());
+    }
+
+    [Fact]
+    public void InGameNoDoubleFirstPlayer_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("test", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        //set rank manually
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino3 = new Domino(3, 6);
+        //we dont have a method to check if multiple domino have the same value
+        //because when we generate the stack we wont have that
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino3);//player1 is suppose to start
+
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);//player1 is suppose to start
+
+        int firstPlayer = game1.FirstPlayerToPlay();
+        Assert.Equal(player1.GetInGameId(), game1.GetListOfPlayer()[firstPlayer].GetInGameId());
+    }
+
+    [Fact]
+    public void TwoGameInGameNoDoubleFirstPlayer_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Game game2 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player3 = new Player("test", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("test", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        game2.AddPlayerToGame(player2); //3rd player has 10 000 points
+        game2.AddPlayerToGame(player3); //4th player has 10 000 points
+        //set rank manually
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(3, 6);
+        //we dont have a method to check if multiple domino have the same value
+        //because when we generate the stack we wont have that
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino1);
+        player1.GetHand().AddDominoToHand(domino2);//player1 is suppose to start in game 1
+
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+
+        player3.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino1);
+        player2.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino3);//player3 is suppose to start in game 2
+
+        int firstPlayerGame1 = game1.FirstPlayerToPlay();
+        int firstPlayerGame2 = game2.FirstPlayerToPlay();
+        Assert.Equal(player1.GetInGameId(), game1.GetListOfPlayer()[firstPlayerGame1].GetInGameId());
+        Assert.Equal(player3.GetInGameId(), game2.GetListOfPlayer()[firstPlayerGame2].GetInGameId());
     }
 
 

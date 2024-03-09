@@ -57,7 +57,7 @@ namespace Models
             DominoDistribution();
             //first player to play
             //TODO give a game id between 0 and numberOfPlayer to each player when we add him
-            int currentPlayer=FirstPlayerToPlay();
+            int currentPlayer = FirstPlayerToPlay();
         }
 
         //call once the game finish
@@ -296,15 +296,16 @@ namespace Models
             int biggestDouble = 0;
             int InGameIdPlayerWithBiggestDouble = -1;
             //iteration over every player's hand
-            for (int i = 0;i < numberOfPlayers;i++)
+            for (int i = 0; i < numberOfPlayers; i++)
             {
                 List<Domino> playerHand = listOfPlayer[i].GetHand().GetHand();//method name is bad
                 //search of the biggest double in a player hand
-                for (int j = 0;j < 7;j++) {
+                for (int j = 0; j < 7; j++)
+                {
                     if (playerHand[j].GetFace1() == playerHand[j].GetFace2()) //we've found a double
                     {
                         biggestDouble = playerHand[j].SumOfGivenDomino();
-                        InGameIdPlayerWithBiggestDouble=  listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                        InGameIdPlayerWithBiggestDouble = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
                     }
                 }
             }
@@ -316,6 +317,7 @@ namespace Models
         {
             int biggestDomino = 0;
             int inGameIdPlayerWithBiggestDomino = -1;
+            int temp = 0;
             //iteration over every player's hand
             for (int i = 0; i < numberOfPlayers; i++)
             {
@@ -323,8 +325,12 @@ namespace Models
                 for (int j = 0; j < 7; j++)
                 {
                     //search of the biggest domino in a player hand
-                    biggestDomino = playerHand[j].SumOfGivenDomino();
-                    inGameIdPlayerWithBiggestDomino = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                    temp = playerHand[j].SumOfGivenDomino();
+                    if (temp > biggestDomino)
+                    {
+                        biggestDomino = playerHand[j].SumOfGivenDomino();
+                        inGameIdPlayerWithBiggestDomino = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                    }
                 }
             }
             return inGameIdPlayerWithBiggestDomino;
@@ -335,12 +341,13 @@ namespace Models
         //TODO test
         public int FirstPlayerToPlay()
         {
-            int firstPlayerId=PlayerWithBiggestDouble();
-            if(firstPlayerId != -1) { //check this
+            int firstPlayerId = PlayerWithBiggestDouble();
+            if (firstPlayerId != -1)
+            { //check this
                 return firstPlayerId;
             }
             //if we arrive here it means that no player have a double in his hand
-            return PlayerWithBiggestDifferentSide(); 
+            return PlayerWithBiggestDifferentSide();
         }
 
     }
