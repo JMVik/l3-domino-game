@@ -30,7 +30,6 @@ namespace Models
         private int currentPlayer;
         //us for the round
         private int inGameId;
-        private int commonInGameId;
 
         public Game(GameMode mode)
         {
@@ -39,7 +38,7 @@ namespace Models
             SetMode(mode); // check if the type of game is valid might be useless
             listOfPlayer = new List<Player>();
             gameboard = new GameBoard();
-            commonInGameId = 0;
+            inGameId = 0;
         }
 
         /* #################### everything time related code section ####################################*/
@@ -228,8 +227,8 @@ namespace Models
         public void AddPlayerToGame(Player player)
         {
             //each player has a in game id
-            player.SetInGameId(commonInGameId);
-            commonInGameId++;
+            player.SetInGameId(inGameId);
+            inGameId++;
             if (numberOfPlayers <= 3)
             {
                 listOfPlayer.Add(player);
