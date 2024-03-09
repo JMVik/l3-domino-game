@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
 using Models;
-using DominoCommon.com.domino.common.Scripts.Exceptions;
 namespace UnitTests;
 
 public class GameTest
@@ -357,7 +352,7 @@ public class GameTest
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         //set rank manually
         //Domino list
-        Domino domino1=new Domino(1,2);
+        Domino domino1 = new Domino(1, 2);
         Domino domino3 = new Domino(6, 6);
         //we dont have a method to check if multiple domino have the same value
         //because when we generate the stack we wont have that
@@ -455,10 +450,10 @@ public class GameTest
         player3.GetHand().AddDominoToHand(domino1);
         player3.GetHand().AddDominoToHand(domino1);
         player3.GetHand().AddDominoToHand(domino1);
-        player2.GetHand().AddDominoToHand(domino1);
         player3.GetHand().AddDominoToHand(domino1);
         player3.GetHand().AddDominoToHand(domino1);
-        player3.GetHand().AddDominoToHand(domino3);//player3 is suppose to start in game 2
+        player3.GetHand().AddDominoToHand(domino1);
+        player3.GetHand().AddDominoToHand(domino3);//player3 is suppose to start in game 2 inGameId=1
 
         int firstPlayerGame1 = game1.FirstPlayerToPlay();
         int firstPlayerGame2 = game2.FirstPlayerToPlay();
