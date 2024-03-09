@@ -17,5 +17,5 @@ DELIMITER ;
 
     ## utilisation:
 
-INSERT INTO Users (login, password, email, date_nais) VALUES ('test', bcrypt_hash('password1@'), 'test@example.com', '2020-01-01');
+INSERT INTO Users (login, password, email, birthday) VALUES ('test', bcrypt_hash('password1@'), 'test@example.com', '2020-01-01');
 
