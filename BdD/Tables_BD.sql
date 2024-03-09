@@ -48,7 +48,7 @@ CREATE TABLE `Users`(
     `email` VARCHAR(255) NOT NULL UNIQUE,
     `date_inscription` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     `user_avatar` VARCHAR(255),
-    `date_nais` DATE NOT NULL,
+    `birthday` DATE NOT NULL,
     `date_deletion` TIMESTAMP NULL,
      CONSTRAINT Password_check CHECK (LENGTH(password) >= 8 AND
                                       password REGEXP '[A-Za-z]' AND
@@ -56,7 +56,7 @@ CREATE TABLE `Users`(
                                       password REGEXP '[^A-Za-z0-9]'),
      CONSTRAINT Login_check CHECK (login REGEXP '^[A-Za-z]+[A-Za-z0-9]*$'),
      CONSTRAINT Email_check CHECK (email REGEXP '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
-     CONSTRAINT Date_nais_check CHECK (date_nais <= date_inscription AND date_nais >= '1940-01-01')
+     CONSTRAINT Birthday_check CHECK (birthday <= date_inscription AND birthday >= '1940-01-01')
 );
 
 CREATE TABLE `Score`(
