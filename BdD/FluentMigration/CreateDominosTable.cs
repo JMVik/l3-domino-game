@@ -1,6 +1,6 @@
 using FluentMigrator;
 
-[Migration(202203011208)]
+[Migration(2024030302)]
 public class CreateDominosTable : Migration
 {
     public override void Up()
