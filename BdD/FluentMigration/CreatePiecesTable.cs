@@ -1,6 +1,6 @@
 using FluentMigrator;
 
-[Migration(202203011204)]
+[Migration(2024030315)]
 public class CreatePiecesTable : Migration
 {
     public override void Up()
