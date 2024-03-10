@@ -1,6 +1,6 @@
 using FluentMigrator;
 
-[Migration(202203011207)]
+[Migration(2024030309)]
 public class CreateTournInscriptionTable : Migration
 {
     public override void Up()
