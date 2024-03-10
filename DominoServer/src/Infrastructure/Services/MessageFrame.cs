@@ -7,6 +7,7 @@ namespace Infrastructure.Services;
 public class MessageFrame
 {
     private const int NumberOfByteForFrameSize = 4;
+    private const int NumberOfByteOfGuid = 16;
 
     public FrameCommandType IdCmd { get; private set; }
     public int IdClient { get; private set; }
@@ -17,7 +18,7 @@ public class MessageFrame
     public MessageFrame(FrameCommandType idCmd, string message)
     {
         IdCmd = idCmd;
-        TokenClient = new Guid(new byte[16]); // TODO méthode extension : Guid avec que des 0
+        TokenClient = new byte[NumberOfByteOfGuid].GuidWithOnlyZero();
         Message = message;
         FrameSize = CalculateFrameSize();
     }
@@ -70,5 +71,10 @@ public static class MessageFrameExtensionMethods
                 throw new ArgumentException("Unknown frame field");
         }
         return resultArray;
+    }
+
+    public static Guid GuidWithOnlyZero(this byte[] bytes)
+    {
+        return new Guid(bytes);
     }
 }
