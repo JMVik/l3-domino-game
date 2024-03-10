@@ -1,6 +1,6 @@
 using FluentMigrator;
 
-[Migration(202203011201)]
+[Migration(2024030306)]
 public class CreateChatTable : Migration
 {
     public override void Up()
