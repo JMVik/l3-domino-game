@@ -1,6 +1,6 @@
 using FluentMigrator;
 
-[Migration(202203011203)]
+[Migration(2024030307)]
 public class CreateBansTable : Migration
 {
     public override void Up()
