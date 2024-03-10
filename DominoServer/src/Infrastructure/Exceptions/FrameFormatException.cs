@@ -2,5 +2,5 @@
 
 public class FrameFormatException : Exception
 {
-    public FrameFormatException() : base("FrameFormatException : The frame format is unknown") { }
+    public FrameFormatException(string message) : base($"FrameFormatException : {message}") { }
 }

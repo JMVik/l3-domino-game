@@ -24,7 +24,7 @@ public static class MessageFrameProcess
     {
         if (frameData.Length < MinimalFrameSize)
         {
-            throw new FrameFormatException();
+            throw new FrameFormatException($"Size of the frame must be higher than {MinimalFrameSize} bytes");
         }
 
         byte[] idCmdBytes = frameData.GetFrameByte(FrameFields.IdCmd);
@@ -34,7 +34,7 @@ public static class MessageFrameProcess
 
         FrameCommandType idCmd = (FrameCommandType)BitConverter.ToInt32(idCmdBytes, 0);
         int idClient = BitConverter.ToInt32(idClientBytes, 0);
-        Guid tokenClient = new Guid(tokenClientBytes);
+        Guid tokenClient = new(tokenClientBytes);
         string message = Encoding.UTF8.GetString(messageBytes);
 
         return new MessageFrame(idCmd, idClient, tokenClient, message);
