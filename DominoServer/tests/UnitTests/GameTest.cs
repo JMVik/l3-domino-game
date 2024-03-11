@@ -281,10 +281,10 @@ public class GameTest
         game1.AddPlayerToGame(player4); //5th player has 10 000 points
         //set rank manually
         game1.StartGame();
-        Assert.Equal(7, player1.Hand.GetHand().Count);
-        Assert.Equal(7, player2.Hand.GetHand().Count);
-        Assert.Equal(7, player3.Hand.GetHand().Count);
-        Assert.Equal(7, player4.Hand.GetHand().Count);
+        Assert.Equal(7, player1.Hand.PlayerHand.Count);
+        Assert.Equal(7, player2.Hand.PlayerHand.Count);
+        Assert.Equal(7, player3.Hand.PlayerHand.Count);
+        Assert.Equal(7, player4.Hand.PlayerHand.Count);
         Assert.Empty(game1.GetGameBoard().GetDominoStack());
     }
 
@@ -301,9 +301,9 @@ public class GameTest
         game1.AddPlayerToGame(player3); //5th player has 10 000 points
         //set rank manually
         game1.StartGame();
-        Assert.Equal(7, player1.Hand.GetHand().Count);
-        Assert.Equal(7, player2.Hand.GetHand().Count);
-        Assert.Equal(7, player3.Hand.GetHand().Count);
+        Assert.Equal(7, player1.Hand.PlayerHand.Count);
+        Assert.Equal(7, player2.Hand.PlayerHand.Count);
+        Assert.Equal(7, player3.Hand.PlayerHand.Count);
         Assert.Equal(7, game1.GetGameBoard().GetDominoStack().Count);
     }
 
@@ -318,8 +318,8 @@ public class GameTest
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         //set rank manually
         game1.DominoDistribution();
-        Assert.Equal(7, player1.Hand.GetHand().Count);
-        Assert.Equal(7, player2.Hand.GetHand().Count);
+        Assert.Equal(7, player1.Hand.PlayerHand.Count);
+        Assert.Equal(7, player2.Hand.PlayerHand.Count);
         Assert.Equal(14, game1.GetGameBoard().GetDominoStack().Count);
     }
 

@@ -297,7 +297,7 @@ namespace Models
             //iteration over every player's hand
             for (int i = 0; i < numberOfPlayers; i++)
             {
-                List<Domino> playerHand = listOfPlayer[i].Hand.GetHand();//method name is bad
+                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;//method name is bad
                 //search of the biggest double in a player hand
                 for (int j = 0; j < 7; j++)
                 {
@@ -320,7 +320,7 @@ namespace Models
             //iteration over every player's hand
             for (int i = 0; i < numberOfPlayers; i++)
             {
-                List<Domino> playerHand = listOfPlayer[i].Hand.GetHand();//method name is bad
+                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;//method name is bad
                 for (int j = 0; j < 7; j++)
                 {
                     //search of the biggest domino in a player hand
