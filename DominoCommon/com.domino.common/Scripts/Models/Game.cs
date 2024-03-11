@@ -301,7 +301,7 @@ namespace Models
                 //search of the biggest double in a player hand
                 for (int j = 0; j < 7; j++)
                 {
-                    if (playerHand[j].GetFace1() == playerHand[j].GetFace2()) //we've found a double
+                    if (playerHand[j].Side1 == playerHand[j].Side2) //we've found a double
                     {
                         biggestDouble = playerHand[j].SumOfGivenDomino();
                         InGameIdPlayerWithBiggestDouble = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
