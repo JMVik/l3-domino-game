@@ -81,9 +81,9 @@ namespace Models
             for (int i = 0; i < numberOfPlayers; i++)
             {
                 //each player give some of his level point for the bet
-                bet += (int)(listOfPlayer[i].GetLevel() * percentageOfLevelBetted) + 10;
-                int newLevel = listOfPlayer[i].GetLevel() - ((int)(listOfPlayer[i].GetLevel() * percentageOfLevelBetted) + 10);
-                listOfPlayer[i].SetLevel(newLevel);
+                bet += (int)(listOfPlayer[i].Level * percentageOfLevelBetted) + 10;
+                int newLevel = listOfPlayer[i].Level - ((int)(listOfPlayer[i].Level * percentageOfLevelBetted) + 10);
+                listOfPlayer[i].Level=newLevel;
             }
             return bet;
         }
@@ -108,7 +108,7 @@ namespace Models
         //the share depends on the ranking of each player
         private int ScoreDistribution2Players(int bet, Player player)
         {
-            switch (player.GetRanking())
+            switch (player.PlayerRanking)
             {
                 case 1:
                     return bet;
@@ -122,7 +122,7 @@ namespace Models
         //the share depends on the ranking of each player
         private int scoreDistribution3Players(int bet, Player player)
         {
-            switch (player.GetRanking())
+            switch (player.PlayerRanking)
             {
                 case 1:
                     return (int)(bet * 0.65);
@@ -138,7 +138,7 @@ namespace Models
         //the share depends on the ranking of each player
         private int scoreDistribution4Players(int bet, Player player)
         {
-            switch (player.GetRanking())
+            switch (player.PlayerRanking)
             {
                 case 1:
                     return (int)(bet * 0.5);
@@ -169,15 +169,15 @@ namespace Models
                 {
                     case 2:
                         pointEarned = ScoreDistribution2Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
+                        listOfPlayer[i].Level = listOfPlayer[i].Level  +pointEarned;
                         continue;
                     case 3:
                         pointEarned = scoreDistribution3Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
+                        listOfPlayer[i].Level = listOfPlayer[i].Level +pointEarned;
                         continue;
                     case 4:
                         pointEarned = scoreDistribution4Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].SetLevel(listOfPlayer[i].GetLevel() + pointEarned);
+                        listOfPlayer[i].Level = listOfPlayer[i].Level +pointEarned;
                         continue;
                 }
 
@@ -227,7 +227,7 @@ namespace Models
         public void AddPlayerToGame(Player player)
         {
             //each player has a in game id
-            player.SetInGameId(inGameId);
+            player.InGameId=inGameId;
             inGameId++;
             if (numberOfPlayers <= 3)
             {
@@ -254,7 +254,7 @@ namespace Models
             {
                 for (int j = 0; j < numberOfPlayers; j++)
                 {
-                    listOfPlayer[j].GetHand().AddDominoToHand(gameboard.GetDominoStack()[0]);
+                    listOfPlayer[j].Hand.AddDominoToHand(gameboard.GetDominoStack()[0]);
                     gameboard.RemoveDominoInStackByIndex(0);
                 }
             }
@@ -284,7 +284,7 @@ namespace Models
         //TODO test this
         public void DominoPlayed(Domino dominoPlayed)
         {
-            listOfPlayer[currentPlayer].GetHand().RemoveDominoFromHand(dominoPlayed);
+            listOfPlayer[currentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
             gameboard.AddDominoToGameBoard(dominoPlayed);
         }
 
@@ -297,14 +297,14 @@ namespace Models
             //iteration over every player's hand
             for (int i = 0; i < numberOfPlayers; i++)
             {
-                List<Domino> playerHand = listOfPlayer[i].GetHand().GetHand();//method name is bad
+                List<Domino> playerHand = listOfPlayer[i].Hand.GetHand();//method name is bad
                 //search of the biggest double in a player hand
                 for (int j = 0; j < 7; j++)
                 {
                     if (playerHand[j].GetFace1() == playerHand[j].GetFace2()) //we've found a double
                     {
                         biggestDouble = playerHand[j].SumOfGivenDomino();
-                        InGameIdPlayerWithBiggestDouble = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                        InGameIdPlayerWithBiggestDouble = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
                     }
                 }
             }
@@ -320,7 +320,7 @@ namespace Models
             //iteration over every player's hand
             for (int i = 0; i < numberOfPlayers; i++)
             {
-                List<Domino> playerHand = listOfPlayer[i].GetHand().GetHand();//method name is bad
+                List<Domino> playerHand = listOfPlayer[i].Hand.GetHand();//method name is bad
                 for (int j = 0; j < 7; j++)
                 {
                     //search of the biggest domino in a player hand
@@ -328,7 +328,7 @@ namespace Models
                     if (temp > biggestDomino)
                     {
                         biggestDomino = playerHand[j].SumOfGivenDomino();
-                        inGameIdPlayerWithBiggestDomino = listOfPlayer[i].GetInGameId(); //Possible error here because of non initialization of the list
+                        inGameIdPlayerWithBiggestDomino = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
                     }
                 }
             }

@@ -21,36 +21,35 @@ namespace Models
             Avatar3
         }
 
-        private static int playerGeneralId;
-        private int idPlayer;
-        private string login;
-        private Avatar avatar;
+
         private int age;
-        private Role role = Role.Player; //Default role is Player
-        private static int tourneyGeneralId;
-        private int tourneyId;
-        private DateTime deletionDate;
-        private DateTime inscriptionDate;
-        private DateTime lastLogin;
-        private int level = 10000; //might be remove and we'll only use the database.
-        //Update ranking after each game
-        private int playerRanking;
-        //hand of the player
-        private Hand hand;
-        //in game id use for the round
-        private int inGameId;
+
+        public static int PlayerGeneralId { get; set; }
+        public int IdPlayer { get; set; }
+        public string Login { get; set; }
+        public Avatar PlayerAvatar { get; set; }
+        public Role PlayerRole { get; set; } = Role.Player;
+        public static int TourneyGeneralId { get; set; }
+        public int TourneyId { get; set; }
+        public DateTime DeletionDate { get; set; }
+        public DateTime InscriptionDate { get; set; }
+        public DateTime LastLogin { get; set; }
+        public int Level { get; set; } = 10000;
+        public int PlayerRanking { get; set; }
+        public Hand Hand { get; set; }
+        public int InGameId { get; set; }
 
         //Called when a new player sign up
         //Default Role is player
         public Player(string login, Avatar avatar, int age)
         {
-            idPlayer = playerGeneralId++;
+            IdPlayer = PlayerGeneralId++;
             //TODO login unicity checking
-            this.login = login;
+            Login = login;
             //We'll have some image of avatar. Once we've clicked on one it will automatically
             //assign a value to the parameter avatar using the enum
-            this.avatar = avatar;
-            hand = new Hand();
+            PlayerAvatar = avatar;
+            Hand = new Hand();
             SetAge(age);
             RegisterInscriptionDate();
         }
@@ -60,19 +59,19 @@ namespace Models
         //Called when the player log in 
         public void RegisterLastLogin()
         {
-            lastLogin = DateTime.Now;
+            LastLogin = DateTime.Now;
         }
 
         //Called when the player delete his account
         public void RegisterDeletionDate()
         {
-            deletionDate = DateTime.Now;
+            DeletionDate = DateTime.Now;
         }
 
         //Called when the player sign up
         public void RegisterInscriptionDate()
         {
-            inscriptionDate = DateTime.Now;
+            InscriptionDate = DateTime.Now;
         }
 
         /* #################### Getters & Setters ####################################*/
@@ -87,51 +86,6 @@ namespace Models
             {
                 this.age = age;
             }
-        }
-
-        public int GetLevel()
-        {
-            return level;
-        }
-        public void SetLevel(int level)
-        {
-            this.level = level;
-        }
-
-        public int GetId()
-        {
-            return idPlayer;
-        }
-
-        public int GetRanking()
-        {
-            return playerRanking;
-        }
-
-        //use to test the score function
-        public void SetRanking(int ranking)
-        {
-            playerRanking = ranking;
-        }
-
-        public int GetIdPlayer()
-        {
-            return idPlayer;
-        }
-
-        public Hand GetHand()
-        {
-            return hand;
-        }
-
-        public int GetInGameId()
-        {
-            return inGameId;
-        }
-
-        public void SetInGameId(int inGameId)
-        {
-            this.inGameId = inGameId;
         }
     }
 
