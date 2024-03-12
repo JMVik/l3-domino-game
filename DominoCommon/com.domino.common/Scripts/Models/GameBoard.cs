@@ -4,8 +4,8 @@ namespace Models
 {
     public class GameBoard
     {
-        private List<Domino> dominoStack = new List<Domino>();
-        private List<Domino> listOfPlayedDomino = new List<Domino>(); //list of all the played domino  
+        public List<Domino> DominoStack { get; set; }  = new List<Domino>();
+        public List<Domino> ListOfPlayedDomino { get; set; }  = new List<Domino>(); //list of all the played domino  
 
         //called each time a Game is created
         //in order to initiate the game board
@@ -23,16 +23,16 @@ namespace Models
         private void DominoShuffle()
         {
             Random random = new Random();
-            int listSize = dominoStack.Count;
+            int listSize = DominoStack.Count;
             int rand = 0;
             Domino temp;
             while (listSize > 1)
             {
                 listSize--;
                 rand = random.Next(listSize + 1);
-                temp = dominoStack[rand];
-                dominoStack[rand] = dominoStack[listSize];
-                dominoStack[listSize] = temp;
+                temp = DominoStack[rand];
+                DominoStack[rand] = DominoStack[listSize];
+                DominoStack[listSize] = temp;
             }
         }
 
@@ -48,39 +48,21 @@ namespace Models
                 for (int j = i; j < 7; j++)
                 {
                     Domino newDomino = new Domino(i, j);
-                    dominoStack.Add(newDomino);
+                    DominoStack.Add(newDomino);
                 }
             }
             DominoShuffle();
         }
 
-        //on peux surement supprimer cette fonction 
-        //et juste remelanger a chaque partie
-        public void EmptyDominoStack()
-        {
-            dominoStack = new List<Domino>();
-        }
-
-        //remove avery played domino from the gameboard
-        public void EmptyListOfPlayedDomino()
-        {
-            listOfPlayedDomino = new List<Domino>();
-        }
-
-        public List<Domino> GetDominoStack()
-        {
-            return dominoStack;
-        }
-
         public void RemoveDominoInStackByIndex(int index)
         {
-            dominoStack.RemoveAt(index);
+            DominoStack.RemoveAt(index);
         }
 
         //use when a player plays a domino in order to add the domino on the gameboard
         public void AddDominoToGameBoard(Domino playedDomino)
         {
-            listOfPlayedDomino.Add(playedDomino);
+            ListOfPlayedDomino.Add(playedDomino);
         }
     }
 }

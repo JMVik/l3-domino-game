@@ -1,4 +1,6 @@
-﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
+﻿using DominoCommon.com.domino.common.Scripts.Enums;
+using DominoCommon.com.domino.common.Scripts.Exceptions;
+using DominoCommon.com.domino.common.Scripts.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,47 +8,35 @@ namespace Models
 {
     public class Game
     {
-        //Check the different field with the team
-        //message de Olivier du 24/02/2024 à 16:07 dans base-de-donnee sur discord
-        public enum GameMode
-        {
-            Ranked,    //partie normale
-            UnRanked, //partie test
-            Tourney  //tournoi
-        }
-
         private static int gameGeneralId = 0;
-        private int gameId;
-        private DateTime startTime;
-        //DateTime represents a date
-        private DateTime endTime;
-        private GameMode mode;
-        //TimeSpam represent a duration 
-        private TimeSpan gameDuration;
-        private List<Player> listOfPlayer;
-        private int tableId;
-        private GameBoard gameboard;
-        private int numberOfPlayers;
-        private int currentPlayer;
-        //us for the round
-        private int inGameId;
+        public int GameId { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
+        public GameMode Mode { get; set; }
+        public TimeSpan GameDuration { get; set; }
+        public List<Player> ListOfPlayer { get; set; }
+        public int TableId { get; set; }
+        public GameBoard Gameboard { get; set; }
+        public int NumberOfPlayers { get; set; }
+        public int CurrentPlayer { get; set; }
+        public int InGamePlayerId { get; set; }
 
         public Game(GameMode mode)
         {
-            gameId = gameGeneralId++;
-            startTime = DateTime.Now;
+            GameId = gameGeneralId++; //a retirer et mettre dans bdd
+            StartTime = DateTime.Now;
             SetMode(mode); // check if the type of game is valid might be useless
-            listOfPlayer = new List<Player>();
-            gameboard = new GameBoard();
-            inGameId = 0;
+            ListOfPlayer = new List<Player>();
+            Gameboard = new GameBoard();
+            InGamePlayerId = 0;
         }
 
         /* #################### everything time related code section ####################################*/
         //set gameDuration field with the duration of the game
-        private void GameDuration()
+        private void GameTotalDuration()
         {
-            endTime = DateTime.Now;
-            gameDuration = endTime - startTime;
+            EndTime = DateTime.Now;
+            GameDuration = EndTime - StartTime;
         }
 
         //call to start a domino game
@@ -62,148 +52,12 @@ namespace Models
         //call once the game finish
         public void EndGame()
         {
-            GameDuration();
-            UpdateScore();
-            EmptyListOfPlayer();
-
-            //empty every domino list in the class GameBoard
-            //might remove those method
-            gameboard.EmptyDominoStack();
-            gameboard.EmptyListOfPlayedDomino();
-        }
-
-        /* #################### everything level related code section ####################################*/
-
-        //compute the total bet for the current game
-        private int StartingBet(double percentageOfLevelBetted)
-        {
-            int bet = 0;
-            for (int i = 0; i < numberOfPlayers; i++)
-            {
-                //each player give some of his level point for the bet
-                bet += (int)(listOfPlayer[i].Level * percentageOfLevelBetted) + 10;
-                int newLevel = listOfPlayer[i].Level - ((int)(listOfPlayer[i].Level * percentageOfLevelBetted) + 10);
-                listOfPlayer[i].Level=newLevel;
-            }
-            return bet;
-        }
-
-        //GetBet call StartingBet with a parameter associated with the type of game 
-        //and return the computed bet
-        private int GetBet()
-        {
-            switch (mode)
-            {
-                case GameMode.Ranked:
-                    return StartingBet(0.01);
-                case GameMode.UnRanked:
-                    return 0;
-                case GameMode.Tourney:
-                    return StartingBet(0.1);//we might change the value
-                default: throw new InvalidTypeGameException();
-            }
-        }
-
-        //split the bet between two player
-        //the share depends on the ranking of each player
-        private int ScoreDistribution2Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return bet;
-                case 2:
-                    return 0;
-                default: throw new InvalidRankingException();
-            }
-        }
-
-        //split the bet between three player
-        //the share depends on the ranking of each player
-        private int scoreDistribution3Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.65);
-                case 2:
-                    return (int)(bet * 0.35);
-                case 3:
-                    return 0;
-                default: throw new InvalidRankingException();
-            }
-        }
-
-        //split the bet between four player
-        //the share depends on the ranking of each player
-        private int scoreDistribution4Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.5);
-                case 2:
-                    return (int)(bet * 0.3);
-                case 3:
-                    return (int)(bet * 0.2);
-                case 4:
-                    return 0;
-                default: throw new InvalidRankingException();
-            }
-
-        }
-
-        //total bet of the game is stored in the variable bet
-        //the loop iterate over every player of the game and 
-        //update his score with the point he earned based on his ranking
-        //the number of player and the type of game
-        private void BetDistribution()
-        {
-            int bet = GetBet();
-            int pointEarned = 0;
-            for (int i = 0; i < numberOfPlayers; i++)
-            {
-                //The Number of player cannot be more than 4 due to 
-                // AddPlayerToGame method
-                switch (numberOfPlayers)
-                {
-                    case 2:
-                        pointEarned = ScoreDistribution2Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].Level = listOfPlayer[i].Level  +pointEarned;
-                        continue;
-                    case 3:
-                        pointEarned = scoreDistribution3Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].Level = listOfPlayer[i].Level +pointEarned;
-                        continue;
-                    case 4:
-                        pointEarned = scoreDistribution4Players(bet, listOfPlayer[i]);
-                        listOfPlayer[i].Level = listOfPlayer[i].Level +pointEarned;
-                        continue;
-                }
-
-            }
-        }
-
-        //Only UpdateScore is accessible from outside this class
-        //this method manage the score for each player and game
-        public void UpdateScore()
-        {
-            BetDistribution();
+            GameTotalDuration();
+            Bet.UpdateScore(Mode);
         }
 
 
         /* #################### Getters & Setters ####################################*/
-        public int GetId()
-        {
-            return gameId;
-        }
-
-        public List<Player> GetListOfPlayer()
-        {
-            return listOfPlayer;
-        }
-
-        public GameBoard GetGameBoard() { return gameboard; }
 
         private void SetMode(GameMode mode)
         {
@@ -213,7 +67,7 @@ namespace Models
             }
             else
             {
-                this.mode = mode;
+                this.Mode = mode;
             }
         }
 
@@ -227,23 +81,17 @@ namespace Models
         public void AddPlayerToGame(Player player)
         {
             //each player has a in game id
-            player.InGameId=inGameId;
-            inGameId++;
-            if (numberOfPlayers <= 3)
+            player.InGameId = InGamePlayerId;
+            InGamePlayerId++;
+            if (NumberOfPlayers <= 3)
             {
-                listOfPlayer.Add(player);
-                numberOfPlayers++;
+                ListOfPlayer.Add(player);
+                NumberOfPlayers++;
             }
             else
             {
                 throw new InvalidNumberOfPlayerException();
             }
-        }
-
-        //make listOfPlayer empty (end of the game)
-        private void EmptyListOfPlayer()
-        {
-            listOfPlayer = new List<Player>();
         }
 
         // distribute the domino between the different player
@@ -252,10 +100,10 @@ namespace Models
         {
             for (int i = 0; i < 7; i++)
             {
-                for (int j = 0; j < numberOfPlayers; j++)
+                for (int j = 0; j < NumberOfPlayers; j++)
                 {
-                    listOfPlayer[j].Hand.AddDominoToHand(gameboard.GetDominoStack()[0]);
-                    gameboard.RemoveDominoInStackByIndex(0);
+                    ListOfPlayer[j].Hand.AddDominoToHand(Gameboard.DominoStack[0]);
+                    Gameboard.RemoveDominoInStackByIndex(0);
                 }
             }
         }
@@ -265,13 +113,13 @@ namespace Models
         //TODO test with inGameId call first
         public void SetCurrentPlayer()
         {
-            currentPlayer = (currentPlayer + 1) % numberOfPlayers;
+            CurrentPlayer = (CurrentPlayer + 1) % NumberOfPlayers;
         }
 
         //TODO test with inGameId call first
         public int GetCurrentPlayer()
         {
-            return currentPlayer;
+            return CurrentPlayer;
         }
 
         /* #################### Round managment (timer, player turn ...) section ####################################*/
@@ -284,8 +132,8 @@ namespace Models
         //TODO test this
         public void DominoPlayed(Domino dominoPlayed)
         {
-            listOfPlayer[currentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
-            gameboard.AddDominoToGameBoard(dominoPlayed);
+            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+            Gameboard.AddDominoToGameBoard(dominoPlayed);
         }
 
         //use to detect the biggest Double in a domino hand if there is not then it return null
@@ -295,16 +143,16 @@ namespace Models
             int biggestDouble = 0;
             int InGameIdPlayerWithBiggestDouble = -1;
             //iteration over every player's hand
-            for (int i = 0; i < numberOfPlayers; i++)
+            for (int i = 0; i < NumberOfPlayers; i++)
             {
-                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;//method name is bad
+                List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;//method name is bad
                 //search of the biggest double in a player hand
                 for (int j = 0; j < 7; j++)
                 {
                     if (playerHand[j].Side1 == playerHand[j].Side2) //we've found a double
                     {
                         biggestDouble = playerHand[j].SumOfGivenDomino();
-                        InGameIdPlayerWithBiggestDouble = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
+                        InGameIdPlayerWithBiggestDouble = ListOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
                     }
                 }
             }
@@ -318,9 +166,9 @@ namespace Models
             int inGameIdPlayerWithBiggestDomino = -1;
             int temp = 0;
             //iteration over every player's hand
-            for (int i = 0; i < numberOfPlayers; i++)
+            for (int i = 0; i < NumberOfPlayers; i++) //for each
             {
-                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;//method name is bad
+                List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;//method name is bad
                 for (int j = 0; j < 7; j++)
                 {
                     //search of the biggest domino in a player hand
@@ -328,7 +176,7 @@ namespace Models
                     if (temp > biggestDomino)
                     {
                         biggestDomino = playerHand[j].SumOfGivenDomino();
-                        inGameIdPlayerWithBiggestDomino = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
+                        inGameIdPlayerWithBiggestDomino = ListOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
                     }
                 }
             }

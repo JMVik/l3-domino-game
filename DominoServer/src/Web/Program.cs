@@ -1,19 +1,13 @@
-﻿using Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace DominoCommon.com.domino.common.Scripts.Models
+namespace Web
 {
-    public class Programm
+    public class Program
     {
-        public static void Main()
-        {
-            GameBoard board = new GameBoard();
-            //the stack of domino is already initiate in the constructor of GameBoard
-            foreach (Domino element in board.GetDominoStack())
-            {
-                Console.WriteLine(element);
-            }
-        }
+        public static void Main(string[] args) { }
     }
 }
