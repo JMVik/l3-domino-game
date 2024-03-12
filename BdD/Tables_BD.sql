@@ -24,7 +24,8 @@ CREATE TABLE `Players`(
     `end_time` TIMESTAMP NOT NULL,
     `status` INT NOT NULL ,
     `points` INT NOT NULL,
-     PRIMARY KEY(`game_id`, `player_id`)
+     PRIMARY KEY(`game_id`, `user_id`),
+     UNIQUE(`game_id`, `player_id`)
 );
 
 CREATE TABLE `Bans`(
@@ -44,12 +45,28 @@ CREATE TABLE `Pieces`(
 CREATE TABLE `Users`(
     `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `login` VARCHAR(255) NOT NULL UNIQUE,
-    `password` VARCHAR(255) NOT NULL UNIQUE,
+    `password` VARCHAR(255) NOT NULL,
     `email` VARCHAR(255) NOT NULL UNIQUE,
-    `date_inscription` TIMESTAMP NOT NULL,
+    `date_inscription` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     `user_avatar` VARCHAR(255),
-    `date_nais` DATE NOT NULL,
-    `date_deletion` TIMESTAMP NULL
+    `birthday` DATE NOT NULL,
+    `date_deletion` TIMESTAMP NULL,
+     CONSTRAINT Password_check CHECK (LENGTH(password) >= 8 AND
+                                      password REGEXP '[A-Za-z]' AND
+                                      password REGEXP '[0-9]' AND
+                                      password REGEXP '[^A-Za-z0-9]'),
+     CONSTRAINT Login_check CHECK (login REGEXP '^[A-Za-z]+[A-Za-z0-9]*$'),
+     CONSTRAINT Email_check CHECK (email REGEXP '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
+     CONSTRAINT Birthday_check CHECK (birthday <= date_inscription AND birthday >= '1940-01-01')
+);
+
+CREATE TABLE `Friendship`(
+    `user_id` INT UNSIGNED NOT NULL,
+    `friend_id` INT UNSIGNED NOT NULL,
+    `date_start` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `date_end`TIMESTAMP NULL,
+    `is_active` BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (`user_id`, `friend_id`)
 );
 
 CREATE TABLE `Score`(
@@ -102,7 +119,7 @@ CREATE TABLE `Ranks`(
     `min_points` INT NOT NULL
 );
 CREATE TABLE `Spectators`(
-	`game_id` INT UNSIGNED NOT NULL,
+    `game_id` INT UNSIGNED NOT NULL,
     `spect_id` INT UNSIGNED NOT NULL,
     `user_id` INT UNSIGNED NOT NULL
 );
@@ -121,7 +138,7 @@ ALTER TABLE
     `Players` ADD CONSTRAINT `players_game_id_foreign` FOREIGN KEY(`game_id`) REFERENCES `Pieces`(`game_id`);
     
 ALTER TABLE 
-	`Pieces` ADD CONSTRAINT `pieces_player_id` FOREIGN KEY (`player_id`) REFERENCES `Players`(`player_id`);
+    `Pieces` ADD CONSTRAINT `pieces_player_id` FOREIGN KEY (`player_id`) REFERENCES `Players`(`player_id`);
 
 
     
@@ -166,3 +183,8 @@ ALTER TABLE
     `Chat` ADD CONSTRAINT `chat_user_id_foreign` FOREIGN KEY(`user_id`) REFERENCES `Users`(`user_id`);
     
 
+ALTER TABLE 
+    `Friendship` ADD CONSTRAINT `friendship_user_id_foreing` FOREIGN KEY (`user_id`) REFERENCES `Users`(`user_id`);
+
+ALTER TABLE
+    `Friendship` ADD CONSTRAINT `friendship_friend_id_foreing` FOREIGN KEY (`friend_id`) REFERENCES `Users`(`user_id`);
