@@ -1,0 +1,53 @@
+﻿using Application.Interfaces;
+
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace Web;
+
+public class Server
+{
+    private readonly int port;
+    private readonly IServiceProvider provider;
+    private readonly ILogger<Server> logger;
+    private readonly ITcpServer tcpServer;
+    private readonly IClientManager clientManager;
+
+    public Server(IServiceProvider provider, int port, int maxClients)
+    {
+        this.provider = provider;
+        this.port = port;
+        tcpServer = provider.GetRequiredService<ITcpServer>();
+        logger = provider.GetRequiredService<ILogger<Server>>();
+        clientManager = provider.GetRequiredService<IClientManager>();
+        clientManager.ConfigureMaxClients(maxClients);
+    }
+
+    public async Task StartAsync(CancellationToken token)
+    {
+        tcpServer.StartListening(port);
+        logger.LogInformation("Server listening on {port}", port);
+
+        while (tcpServer.Running(token))
+        {
+            await CheckForNewClientsAsync();
+        }
+    }
+
+    private async Task CheckForNewClientsAsync()
+    {
+        await Task.Delay(1); // Magic but needed for a test
+
+        if (!tcpServer.ClientWantsToConnect()) return;
+
+        if (clientManager.HasEnoughSpaceForAnotherClient())
+        {
+            logger.LogInformation("New client connected");
+            clientManager.HandleNewClient(await tcpServer.AcceptClientAsync());
+        }
+        else
+        {
+            await tcpServer.RejectConnectionAsync();
+        }
+    }
+}
