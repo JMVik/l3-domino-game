@@ -10,20 +10,25 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public static class Bet
     {
+        private const double PercentageOfLevelBettedRanked = 0.01;
+        private const double PercentageOfLevelBettedTourney = 0.1; // we might change the value
+        private const int FlatBet = 10;
+
         /* #################### everything level related code section ####################################*/
 
         //compute the total bet for the current game
-        private static int StartingBet(double percentageOfLevelBetted,List<Player> listOfPlayer)
+        private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer)
         {
-            int bet = 0;
+            int totalBet = 0;
             foreach (Player player in listOfPlayer)
             {
                 //each player give some of his level point for the bet
-                bet += (int)(player.Level * percentageOfLevelBetted) + 10;
-                int newLevel = player.Level - ((int)(player.Level * percentageOfLevelBetted) + 10);
+                int playerBet = (int)(player.Level * percentageOfLevelBetted) + FlatBet;
+                totalBet += playerBet;
+                int newLevel = player.Level - playerBet;
                 player.Level = newLevel;
             }
-            return bet;
+            return totalBet;
         }
 
         //GetBet call StartingBet with a parameter associated with the type of game 
@@ -33,12 +38,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             switch (mode)
             {
                 case GameMode.Ranked:
-                    return StartingBet(0.01,listOfPlayer);
+                    return StartingBet(PercentageOfLevelBettedRanked, listOfPlayer);
                 case GameMode.UnRanked:
                     return 0;
                 case GameMode.Tourney:
-                    return StartingBet(0.1, listOfPlayer);//we might change the value
-                default: throw new InvalidTypeGameException();
+                    return StartingBet(PercentageOfLevelBettedTourney, listOfPlayer);
+                default: throw new InvalidTypeGameException("The type of the selected game is unknown");
             }
         }
 
@@ -52,7 +57,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     return bet;
                 case 2:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("The given rank is invalid");
             }
         }
 
@@ -68,7 +73,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     return (int)(bet * 0.35);
                 case 3:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("The given rank is invalid");
             }
         }
 
@@ -86,7 +91,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     return (int)(bet * 0.2);
                 case 4:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("The given rank is invalid");
             }
 
         }
@@ -95,38 +100,51 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //the loop iterate over every player of the game and 
         //update his score with the point he earned based on his ranking
         //the number of player and the type of game
-        private static void BetDistribution(List<Player> listOfPlayer)
+        private static void BetDistribution(List<Player> listOfPlayer, GameMode mode)
         {
-            int bet = GetBet(listOfPlayer, );
-            int pointEarned = 0;
-            for (int i = 0; i < NumberOfPlayers; i++)
+            int bet = GetBet(listOfPlayer, mode);
+            foreach (Player player in listOfPlayer)
             {
                 //The Number of player cannot be more than 4 due to 
                 // AddPlayerToGame method
-                switch (NumberOfPlayers)
+                switch (listOfPlayer.Count)
                 {
                     case 2:
-                        pointEarned = ScoreDistribution2Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
+                        player.Level += ScoreDistribution2Players(bet, player);
+                        break;
                     case 3:
-                        pointEarned = scoreDistribution3Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
+                        player.Level += scoreDistribution3Players(bet, player);
+                        break;
                     case 4:
-                        pointEarned = scoreDistribution4Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
+                        player.Level += scoreDistribution4Players(bet, player);
+                        break;
+                    default:
+                        player.Level += ScoreDistributionPlayers(bet, listOfPlayer);
+                        break;
                 }
 
             }
         }
 
+        private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
+        {
+            int somme = 0;
+            for (int i = 1; i < listOfPlayer.Count; i++)
+            {
+                somme += i;
+            }
+
+            foreach (Player player in listOfPlayer)
+            {
+                player.Level += (listOfPlayer.Count - player.PlayerRanking)/somme;
+            }
+        }
+
         //Only UpdateScore is accessible from outside this class
         //this method manage the score for each player and game
-        public static void UpdateScore()
+        public static void UpdateScore(List<Player> listOfPlayer, GameMode mode)
         {
-            BetDistribution();
+            BetDistribution(listOfPlayer, mode);
         }
     }
 }

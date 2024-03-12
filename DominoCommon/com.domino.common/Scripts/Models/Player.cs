@@ -28,7 +28,7 @@ namespace Models
 
         //Called when a new player sign up
         //Default Role is player
-        public Player(string login, Avatar avatar, int age,Role playerRole=Role.Player)
+        public Player(string login, Avatar avatar, int age, Role playerRole=Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
             //TODO login unicity checking

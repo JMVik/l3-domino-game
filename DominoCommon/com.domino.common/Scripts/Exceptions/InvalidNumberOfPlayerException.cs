@@ -6,6 +6,6 @@ namespace DominoCommon.com.domino.common.Scripts.Exceptions
 {
     public class InvalidNumberOfPlayerException : Exception
     {
-        public InvalidNumberOfPlayerException():base("InvalidNumberOfPlayerException : Number of player invalid.") { }
+        public InvalidNumberOfPlayerException(string message) : base(message) { }
     }
 }

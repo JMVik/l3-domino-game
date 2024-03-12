@@ -8,6 +8,8 @@ namespace Models
 {
     public class Game
     {
+        private const int MaxNumberOfPlayer = 4;
+        private const int MaxNumberOfDominoPerPlayer = 7;
         private static int gameGeneralId = 0;
         public int GameId { get; set; }
         public DateTime StartTime { get; set; }
@@ -53,7 +55,7 @@ namespace Models
         public void EndGame()
         {
             GameTotalDuration();
-            Bet.UpdateScore(Mode);
+            Bet.UpdateScore(ListOfPlayer, Mode);
         }
 
 
@@ -63,7 +65,7 @@ namespace Models
         {
             if (!(Enum.IsDefined(typeof(GameMode), mode)))
             {
-                throw new InvalidTypeGameException();
+                throw new InvalidTypeGameException("The type of the selected game is unknown");
             }
             else
             {
@@ -83,14 +85,14 @@ namespace Models
             //each player has a in game id
             player.InGameId = InGamePlayerId;
             InGamePlayerId++;
-            if (NumberOfPlayers <= 3)
+            if (NumberOfPlayers < MaxNumberOfPlayer)
             {
                 ListOfPlayer.Add(player);
                 NumberOfPlayers++;
             }
             else
             {
-                throw new InvalidNumberOfPlayerException();
+                throw new InvalidNumberOfPlayerException("The given rank is invalid");
             }
         }
 
@@ -98,7 +100,7 @@ namespace Models
         //might switch this back to private
         public void DominoDistribution()
         {
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < MaxNumberOfDominoPerPlayer; i++)
             {
                 for (int j = 0; j < NumberOfPlayers; j++)
                 {
@@ -147,7 +149,7 @@ namespace Models
             {
                 List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;//method name is bad
                 //search of the biggest double in a player hand
-                for (int j = 0; j < 7; j++)
+                for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
                 {
                     if (playerHand[j].Side1 == playerHand[j].Side2) //we've found a double
                     {
@@ -169,7 +171,7 @@ namespace Models
             for (int i = 0; i < NumberOfPlayers; i++) //for each
             {
                 List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;//method name is bad
-                for (int j = 0; j < 7; j++)
+                for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
                 {
                     //search of the biggest domino in a player hand
                     temp = playerHand[j].SumOfGivenDomino();
