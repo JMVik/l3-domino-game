@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\DominoGame",
+    "\\DominoGame\\Assets",
+    "\\DominoGame\\Assets\\Scripts",
+    "\\DominoGame\\Assets\\Scripts\\src",
+    "\\DominoServer",
+    "\\DominoServer\\src",
+    "\\DominoServer\\src\\Application",
+    "\\DominoServer\\src\\Application\\Commands",
+    "\\DominoServer\\src\\Application\\Interfaces"
+  ],
+  "SelectedNode": "\\DominoServer\\src\\Application\\Commands\\CreateUserCommand.cs",
+  "PreviewInSolutionExplorer": false
+}
