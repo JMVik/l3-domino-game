@@ -348,6 +348,78 @@ namespace Models
             //if we arrive here it means that no player have a double in his hand
             return PlayerWithBiggestDifferentSide();
         }
+        // Function that calculates whether a single player has all 7 pieces of a given number (argument)
+        // If true, then a X Exception is thrown InvalidCardDistributionException
+        // TODO test
+        public void PlayerHasAll7Pieces()
+        {
+            
+            // Parcourir toute la liste de joueurs
+            for (int i = 0; i < numberOfPlayers; i++)
+            {
+                int sumZero = 0;
+                int sumUn = 0;
+                int sumDeux = 0;
+                int sumTrois = 0;
+                int sumQuatre = 0;
+                int sumCinq = 0;
+                int sumSix = 0;
+                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand; //method name is bad
+                // We assume that hands, at this point, are already full of the 7 dominoes.
+
+                // Iteration over the domino pieces of the hand of a given player
+                for (int j = 0; j < 7; j++)
+                {
+                    // Tester pour les cas 0 - 6
+                    // Cas 0
+                    if (playerHand[j].Side1 == 0 || playerHand[j].Side2 == 0)
+                    {
+                        sumZero++;
+                    }
+
+                    // Cas 1
+                    if (playerHand[j].Side1 == 1 || playerHand[j].Side2 == 1)
+                    {
+                        sumUn++;
+                    }
+
+                    // Cas 2
+                    if (playerHand[j].Side1 == 2 || playerHand[j].Side2 == 2)
+                    {
+                        sumDeux++;
+                    }
+
+                    // Cas 3
+                    if (playerHand[j].Side1 == 3 || playerHand[j].Side2 == 3)
+                    {
+                        sumTrois++;
+                    }
+
+                    // Cas 4
+                    if (playerHand[j].Side1 == 4 || playerHand[j].Side2 == 4)
+                    {
+                        sumQuatre++;
+                    }
+
+                    // Cas 5
+                    if (playerHand[j].Side1 == 5 || playerHand[j].Side2 == 5)
+                    {
+                        sumCinq++;
+                    }
+
+                    // Cas 6
+                    if (playerHand[j].Side1 == 6 || playerHand[j].Side2 == 6)
+                    {
+                        sumSix++;
+                    }
+                }
+
+                if (sumZero == 7 || sumUn == 7 || sumDeux == 7 || sumTrois == 7 || sumQuatre == 7 || sumCinq == 7 || sumSix == 7)
+                {
+                    throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
+                }
+            }
+        }
 
     }
 }
