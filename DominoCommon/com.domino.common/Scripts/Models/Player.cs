@@ -6,16 +6,13 @@ namespace Models
 {
     public class Player
     {
-        //constant
-        private int minimumAge = 0;
-
+        private const int minimumAge = 0;
         private int age;
-
         public static int PlayerGeneralId { get; private set; }
         public int IdPlayer { get; private set; }
         public string Login { get; private set; }
         public Avatar PlayerAvatar { get; private set; }
-        public Role PlayerRole { get; private set;}
+        public Role PlayerRole { get; private set; }
         public static int TourneyGeneralId { get; set; }
         public int TourneyId { get; set; }
         public DateTime DeletionDate { get; private set; }
@@ -26,9 +23,7 @@ namespace Models
         public Hand Hand { get; set; }
         public int InGameId { get; set; }
 
-        //Called when a new player sign up
-        //Default Role is player
-        public Player(string login, Avatar avatar, int age, Role playerRole=Role.Player)
+        public Player(string login, Avatar avatar, int age, Role playerRole = Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
             //TODO login unicity checking
@@ -42,27 +37,21 @@ namespace Models
             RegisterInscriptionDate();
         }
 
-        /* #################### player registration section ####################################*/
-
-        //Called when the player log in 
         public void RegisterLastLogin()
         {
             LastLogin = DateTime.Now;
         }
 
-        //Called when the player delete his account
         public void RegisterDeletionDate()
         {
             DeletionDate = DateTime.Now;
         }
 
-        //Called when the player sign up
         public void RegisterInscriptionDate()
         {
             InscriptionDate = DateTime.Now;
         }
 
-        /* #################### Getters & Setters ####################################*/
         public void SetAge(int age)
         {
             //temporary minimal age

@@ -21,22 +21,11 @@ public class PlayerTest
         Assert.Throws<InvalidAgeException>(() => new Player("elias", Avatar.Avatar1, 0));
     }
 
-    //TODO check if needed
     [Fact]
     public void Age_GreaterThan0Test()
     {
-        // Catch any exception possible
         var exception = Record.Exception(() => new Player("elias", Avatar.Avatar1, 1));
 
-        // Check if no exception was raised
         Assert.Null(exception);
     }
-
-    //TODO check if needed
-    /*[Fact]
-    public void IdPlayer_Test()
-    {
-        Assert.Equal(0, player1.GetId());
-        Assert.Equal(1, player2.GetId());
-    }*/
 }

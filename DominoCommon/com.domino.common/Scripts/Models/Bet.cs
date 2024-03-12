@@ -11,7 +11,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     public static class Bet
     {
         private const double PercentageOfLevelBettedRanked = 0.01;
-        private const double PercentageOfLevelBettedTourney = 0.1; // we might change the value
+        private const double PercentageOfLevelBettedTourney = 0.1; 
         private const int FlatBet = 10;
 
         private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer)
@@ -19,7 +19,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int totalBet = 0;
             foreach (Player player in listOfPlayer)
             {
-                //each player give some of his level point for the bet
                 int playerBet = (int)(player.Level * percentageOfLevelBetted) + FlatBet;
                 totalBet += playerBet;
                 int newLevel = player.Level - playerBet;
@@ -28,8 +27,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return totalBet;
         }
 
-        //GetBet call StartingBet with a parameter associated with the type of game 
-        //and return the computed bet
         private static int GetBet(List<Player> listOfPlayer, GameMode mode)
         {
             switch (mode)
@@ -69,10 +66,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        //total bet of the game is stored in the variable totalbet
-        //the loop iterate over every player of the game and 
-        //update his score with the point he earned based on his ranking
-        //the number of player and the type of game
         private static void BetDistribution(List<Player> listOfPlayer, GameMode mode)
         {
             int totalBet = GetBet(listOfPlayer, mode);
@@ -80,8 +73,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             ScoreDistributionPlayers(totalBet, listOfPlayer);
         }
 
-        //Only UpdateScore is accessible from outside this class
-        //this method manage the score for each player and game
         public static void UpdateScore(Game game)
         {
             BetDistribution(game.ListOfPlayer, game.Mode);

@@ -21,7 +21,6 @@ namespace Models
             return Side1 + Side2;
         }
 
-        //ToString Domino
         public override string ToString()
         {
             return $"[{Side1}|{Side2}]";
