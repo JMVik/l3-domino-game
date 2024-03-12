@@ -498,6 +498,46 @@ public class GameTest
         
     }
 
+    [Fact]
+    public void PlayerLowestScore_Test()
+    {
+        //Ranked game with two player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("Leonhard", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("Gottfried", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        //set rank manually
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(3, 6);
+        //we dont have a method to check if multiple domino have the same value
+        //because when we generate the stack we wont have that
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        
+        // Player one has to have 30 points
+
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino3);
+        
+        // Player two has to have 27 points
+        
+        // Player two should start
+        Assert.Equal(player2.InGameId, game1.LowestScore());
+    }
+
 
 }
 

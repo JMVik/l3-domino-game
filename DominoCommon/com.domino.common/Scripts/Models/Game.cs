@@ -350,7 +350,6 @@ namespace Models
         }
         // Function that calculates whether a single player has all 7 pieces of a given number (argument)
         // If true, then a X Exception is thrown InvalidCardDistributionException
-        // TODO test
         public void PlayerHasAll7Pieces()
         {
             
@@ -419,6 +418,35 @@ namespace Models
                     throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
                 }
             }
+        }
+        
+        // Function that calculates the score of all players, stores them in an array that is subsequently sorted
+        // in order to find the smallest value, which is the winner if the game is blocked.
+        // Return: The InGameId of the Player with the lowest points
+        public int LowestScore()
+        {
+            // Ajouter Exception
+            int id_PlayerLowestScore = -1;
+            int scores = 100; // 100 is the magic number
+            
+            for (int i = 0; i < numberOfPlayers; i++)
+            {
+                int temp = 0;
+                List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;
+                for (int j = 0; j < 7; j++) // utiliser for each plutot
+                {
+                    temp += playerHand[j].SumOfGivenDomino();
+                }
+
+                if (temp < scores)
+                {
+                    scores = temp;
+                    id_PlayerLowestScore = listOfPlayer[i].InGameId;
+                }
+                
+            }
+
+            return id_PlayerLowestScore;
         }
 
     }
