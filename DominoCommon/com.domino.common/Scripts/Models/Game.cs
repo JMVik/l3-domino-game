@@ -292,6 +292,7 @@ namespace Models
         //TODO test
         private int PlayerWithBiggestDouble()
         {
+            int currentDoubleFound = 0;
             int biggestDouble = 0;
             int InGameIdPlayerWithBiggestDouble = -1;
             //iteration over every player's hand
@@ -303,8 +304,12 @@ namespace Models
                 {
                     if (playerHand[j].Side1 == playerHand[j].Side2) //we've found a double
                     {
-                        biggestDouble = playerHand[j].SumOfGivenDomino();
-                        InGameIdPlayerWithBiggestDouble = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
+                        currentDoubleFound = playerHand[j].SumOfGivenDomino();
+                        if (currentDoubleFound > biggestDouble)
+                        {
+                            biggestDouble = currentDoubleFound;
+                            InGameIdPlayerWithBiggestDouble = listOfPlayer[i].InGameId; //Possible error here because of non initialization of the list
+                        }
                     }
                 }
             }
