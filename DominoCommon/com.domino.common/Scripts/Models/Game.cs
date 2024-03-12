@@ -55,7 +55,7 @@ namespace Models
         public void EndGame()
         {
             GameTotalDuration();
-            Bet.UpdateScore(ListOfPlayer, Mode);
+            Bet.UpdateScore(this);
         }
 
 

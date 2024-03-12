@@ -1,5 +1,6 @@
 ﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
 using DominoCommon.com.domino.common.Scripts.Enums;
+using DominoCommon.com.domino.common.Scripts.Models;
 using Models;
 namespace UnitTests;
 
@@ -15,7 +16,7 @@ public class GameTest
     }*/
 
     [Fact]
-    public void scoreDistribution2Players_Test()
+    public void scoreDistribution2PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
         Player player1 = new Player("elias", Avatar.Avatar1, 10);
@@ -25,11 +26,11 @@ public class GameTest
         player1.PlayerRanking = -10;
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
-        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => Bet.UpdateScore(game1));
     }
 
     [Fact]
-    public void scoreDistribution3Players_Test()
+    public void scoreDistribution3PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
         Player player1 = new Player("elias", Avatar.Avatar1, 10);
@@ -41,11 +42,11 @@ public class GameTest
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
         game1.AddPlayerToGame(player2);
-        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => Bet.UpdateScore(game1));
     }
 
     [Fact]
-    public void scoreDistribution4Players_Test()
+    public void scoreDistribution4PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
         Player player1 = new Player("elias", Avatar.Avatar1, 10);
@@ -59,7 +60,7 @@ public class GameTest
         game1.AddPlayerToGame(player2);
         game1.AddPlayerToGame(player3);
         game1.AddPlayerToGame(player4);
-        Assert.Throws<InvalidRankingException>(() => game1.UpdateScore());
+        Assert.Throws<InvalidRankingException>(() => Bet.UpdateScore(game1));
     }
 
     [Fact]
@@ -79,7 +80,7 @@ public class GameTest
     }
 
     [Fact]
-    public void TwoPlayerRankedGame_Test()
+    public void TwoPlayerRankedGameScoreUpdate_Test()
     {
         //Ranked game with two player 
         Game game1 = new Game(GameMode.Ranked);
@@ -90,13 +91,13 @@ public class GameTest
         //set rank manually
         player3.PlayerRanking=1; //player 3 is first he won 
         player4.PlayerRanking=2; //player 4 is last he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(10110, player3.Level);
         Assert.Equal(9890, player4.Level);
     }
 
     [Fact]
-    public void TwoPlayerUnrankedGame_Test()
+    public void TwoPlayerUnrankedGameScoreUpdate_Test()
     {
         //Ranked game with two player 
         Game game1 = new Game(GameMode.UnRanked);
@@ -107,13 +108,13 @@ public class GameTest
         //set rank manually
         player3.PlayerRanking = 1; //player 3 is first he won 
         player4.PlayerRanking = 2; //player 4 is last he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(10000, player3.Level);
         Assert.Equal(10000, player4.Level);
     }
 
     [Fact]
-    public void TwoPlayerTourneyGame_Test()
+    public void TwoPlayerTourneyGameScoreUpdate_Test()
     {
         //Ranked game with two player 
         Game game1 = new Game(GameMode.Tourney);
@@ -124,13 +125,13 @@ public class GameTest
         //set rank manually
         player3.PlayerRanking = 1; //player 3 is first he won 
         player4.PlayerRanking = 2; //player 4 is last he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(11010, player3.Level);
         Assert.Equal(8990, player4.Level);
     }
 
     [Fact]
-    public void ThreePlayerRankedGame_Test()
+    public void ThreePlayerRankedGameScoreUpdate_Test()
     {
         //Ranked game with three player 
         Game game1 = new Game(GameMode.Ranked);
@@ -144,14 +145,14 @@ public class GameTest
         player1.PlayerRanking = 1; //player 3 is first he won 
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
-        game1.UpdateScore();
-        Assert.Equal(10104, player1.Level);
-        Assert.Equal(10005, player2.Level);
+        Bet.UpdateScore(game1);
+        Assert.Equal(10110, player1.Level);//changer la mise
+        Assert.Equal(10000, player2.Level);
         Assert.Equal(9890, player3.Level);
     }
 
     [Fact]
-    public void ThreePlayerUnrankedGame_Test()
+    public void ThreePlayerUnrankedGameScoreUpdate_Test()
     {
         //Unnranked game with three player 
         Game game1 = new Game(GameMode.UnRanked);
@@ -165,14 +166,14 @@ public class GameTest
         player1.PlayerRanking = 1; //player 3 is first he won 
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(10000, player1.Level);
         Assert.Equal(10000, player2.Level);
         Assert.Equal(10000, player3.Level);
     }
 
     [Fact]
-    public void ThreePlayerTourneyGame_Test()
+    public void ThreePlayerTourneyGameScoreUpdate_Test()
     {
         //Tourney game with three player 
         Game game1 = new Game(GameMode.Tourney);
@@ -186,14 +187,14 @@ public class GameTest
         player1.PlayerRanking = 1; //player 3 is first he won 
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
-        game1.UpdateScore();
-        Assert.Equal(10959, player1.Level);
-        Assert.Equal(10050, player2.Level);
+        Bet.UpdateScore(game1);
+        Assert.Equal(11010, player1.Level);
+        Assert.Equal(10000, player2.Level);
         Assert.Equal(8990, player3.Level);
     }
 
     [Fact]
-    public void FourPlayerRankedGame_Test()
+    public void FourPlayerRankedGameScoreUpdate_Test()
     {
         //Ranked game with three player 
         Game game1 = new Game(GameMode.Ranked);
@@ -210,15 +211,15 @@ public class GameTest
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
         player4.PlayerRanking = 4; //player 5 is second he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(10110, player1.Level);
-        Assert.Equal(10022, player2.Level);
-        Assert.Equal(9978, player3.Level    );
+        Assert.Equal(10036, player2.Level);
+        Assert.Equal(9963, player3.Level    );
         Assert.Equal(9890, player4.Level);
     }
 
     [Fact]
-    public void FourPlayerUnrankedGame_Test()
+    public void FourPlayerUnrankedGameScoreUpdate_Test()
     {
         //Ranked game with three player 
         Game game1 = new Game(GameMode.UnRanked);
@@ -235,7 +236,7 @@ public class GameTest
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
         player4.PlayerRanking = 4; //player 5 is second he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(10000, player1.Level);
         Assert.Equal(10000, player2.Level);
         Assert.Equal(10000, player3.Level);
@@ -243,7 +244,7 @@ public class GameTest
     }
 
     [Fact]
-    public void FourPlayerTourneyGame_Test()
+    public void FourPlayerTourneyGameScoreUpdate_Test()
     {
         //Ranked game with three player 
         Game game1 = new Game(GameMode.Tourney);
@@ -260,10 +261,10 @@ public class GameTest
         player2.PlayerRanking = 2; //player 4 is second he won 0 points
         player3.PlayerRanking = 3; //player 5 is second he won 0 points
         player4.PlayerRanking = 4; //player 5 is second he won 0 points
-        game1.UpdateScore();
+        Bet.UpdateScore(game1);
         Assert.Equal(11010, player1.Level);
-        Assert.Equal(10202, player2.Level);
-        Assert.Equal(9798, player3.Level);
+        Assert.Equal(10336, player2.Level);
+        Assert.Equal(9663, player3.Level);
         Assert.Equal(8990, player4.Level);
     }
 
@@ -286,7 +287,7 @@ public class GameTest
         Assert.Equal(7, player2.Hand.PlayerHand.Count);
         Assert.Equal(7, player3.Hand.PlayerHand.Count);
         Assert.Equal(7, player4.Hand.PlayerHand.Count);
-        Assert.Empty(game1.GetGameBoard().DominoStack);
+        Assert.Empty(game1.Gameboard.DominoStack);
     }
 
     [Fact]
@@ -305,7 +306,7 @@ public class GameTest
         Assert.Equal(7, player1.Hand.PlayerHand.Count);
         Assert.Equal(7, player2.Hand.PlayerHand.Count);
         Assert.Equal(7, player3.Hand.PlayerHand.Count);
-        Assert.Equal(7, game1.GetGameBoard().DominoStack.Count);
+        Assert.Equal(7, game1.Gameboard.DominoStack.Count);
     }
 
     [Fact]
@@ -321,7 +322,7 @@ public class GameTest
         game1.DominoDistribution();
         Assert.Equal(7, player1.Hand.PlayerHand.Count);
         Assert.Equal(7, player2.Hand.PlayerHand.Count);
-        Assert.Equal(14, game1.GetGameBoard().DominoStack.Count);
+        Assert.Equal(14, game1.Gameboard.DominoStack.Count);
     }
 
     [Fact]
@@ -336,16 +337,16 @@ public class GameTest
         //set rank manually
         game1.StartGame();
         int currentPlayer = 0;
-        Assert.Equal(player1, game1.GetListOfPlayer()[currentPlayer]);
+        Assert.Equal(player1, game1.ListOfPlayer[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player2, game1.GetListOfPlayer()[currentPlayer]);
+        Assert.Equal(player2, game1.ListOfPlayer[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player1, game1.GetListOfPlayer()[currentPlayer]);
+        Assert.Equal(player1, game1.ListOfPlayer[currentPlayer]);
         game1.SetCurrentPlayer();
         currentPlayer = game1.GetCurrentPlayer();
-        Assert.Equal(player2, game1.GetListOfPlayer()[currentPlayer]);
+        Assert.Equal(player2, game1.ListOfPlayer[currentPlayer]);
     }
 
     [Fact]
@@ -380,7 +381,7 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino1);//player1 is suppose to start
 
         int firstPlayer = game1.FirstPlayerToPlay();
-        Assert.Equal(player1.InGameId, game1.GetListOfPlayer()[firstPlayer].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[firstPlayer].InGameId);
     }
 
     [Fact]
@@ -415,7 +416,7 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino1);//player1 is suppose to start
 
         int firstPlayer = game1.FirstPlayerToPlay();
-        Assert.Equal(player1.InGameId, game1.GetListOfPlayer()[firstPlayer].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[firstPlayer].InGameId);
     }
 
     [Fact]
@@ -464,8 +465,8 @@ public class GameTest
 
         int firstPlayerGame1 = game1.FirstPlayerToPlay();
         int firstPlayerGame2 = game2.FirstPlayerToPlay();
-        Assert.Equal(player1.InGameId, game1.GetListOfPlayer()[firstPlayerGame1].InGameId);
-        Assert.Equal(player3.InGameId, game2.GetListOfPlayer()[firstPlayerGame2].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[firstPlayerGame1].InGameId);
+        Assert.Equal(player3.InGameId, game2.ListOfPlayer[firstPlayerGame2].InGameId);
     }
 
 

@@ -14,9 +14,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private const double PercentageOfLevelBettedTourney = 0.1; // we might change the value
         private const int FlatBet = 10;
 
-        /* #################### everything level related code section ####################################*/
-
-        //compute the total bet for the current game
         private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer)
         {
             int totalBet = 0;
@@ -47,104 +44,47 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        //split the bet between two player
-        //the share depends on the ranking of each player
-        private static int ScoreDistribution2Players(int bet, Player player)
+        private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
         {
-            switch (player.PlayerRanking)
+            int sum= 0;
+            int pointEarned = 0;
+            double share = 0;
+            for (int i = 1; i < listOfPlayer.Count; i++)
             {
-                case 1:
-                    return bet;
-                case 2:
-                    return 0;
-                default: throw new InvalidRankingException("The given rank is invalid");
+                sum += i;
+            }
+
+            foreach (Player player in listOfPlayer)
+            {
+                if (player.PlayerRanking > 0 && player.PlayerRanking <= listOfPlayer.Count)
+                {
+                    share = listOfPlayer.Count - player.PlayerRanking;
+                    pointEarned = (int)((share / sum) * bet);
+                    player.Level += pointEarned;
+                }
+                else
+                {
+                    throw new InvalidRankingException("The player ranking is invalid. Should be between 1 and number of players");
+                }
             }
         }
 
-        //split the bet between three player
-        //the share depends on the ranking of each player
-        private static int scoreDistribution3Players(int bet, Player player) //factoriser ca 
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.65);
-                case 2:
-                    return (int)(bet * 0.35);
-                case 3:
-                    return 0;
-                default: throw new InvalidRankingException("The given rank is invalid");
-            }
-        }
-
-        //split the bet between four player
-        //the share depends on the ranking of each player
-        private static int scoreDistribution4Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.5);
-                case 2:
-                    return (int)(bet * 0.3);
-                case 3:
-                    return (int)(bet * 0.2);
-                case 4:
-                    return 0;
-                default: throw new InvalidRankingException("The given rank is invalid");
-            }
-
-        }
-
-        //total bet of the game is stored in the variable bet
+        //total bet of the game is stored in the variable totalbet
         //the loop iterate over every player of the game and 
         //update his score with the point he earned based on his ranking
         //the number of player and the type of game
         private static void BetDistribution(List<Player> listOfPlayer, GameMode mode)
         {
-            int bet = GetBet(listOfPlayer, mode);
-            foreach (Player player in listOfPlayer)
-            {
-                //The Number of player cannot be more than 4 due to 
-                // AddPlayerToGame method
-                switch (listOfPlayer.Count)
-                {
-                    case 2:
-                        player.Level += ScoreDistribution2Players(bet, player);
-                        break;
-                    case 3:
-                        player.Level += scoreDistribution3Players(bet, player);
-                        break;
-                    case 4:
-                        player.Level += scoreDistribution4Players(bet, player);
-                        break;
-                    default:
-                        player.Level += ScoreDistributionPlayers(bet, listOfPlayer);
-                        break;
-                }
+            int totalBet = GetBet(listOfPlayer, mode);
 
-            }
-        }
-
-        private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
-        {
-            int somme = 0;
-            for (int i = 1; i < listOfPlayer.Count; i++)
-            {
-                somme += i;
-            }
-
-            foreach (Player player in listOfPlayer)
-            {
-                player.Level += (listOfPlayer.Count - player.PlayerRanking)/somme;
-            }
+            ScoreDistributionPlayers(totalBet, listOfPlayer);
         }
 
         //Only UpdateScore is accessible from outside this class
         //this method manage the score for each player and game
-        public static void UpdateScore(List<Player> listOfPlayer, GameMode mode)
+        public static void UpdateScore(Game game)
         {
-            BetDistribution(listOfPlayer, mode);
+            BetDistribution(game.ListOfPlayer, game.Mode);
         }
     }
 }
