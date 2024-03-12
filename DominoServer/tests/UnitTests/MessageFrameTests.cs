@@ -1,5 +1,5 @@
 ﻿using Application.Enums;
-
+using Infrastructure.Exceptions;
 using Infrastructure.Services;
 
 namespace UnitTests;
@@ -44,6 +44,7 @@ public class MessageFrameTests
         byte[] invalidFrameData = new byte[10];
 
         Check.ThatCode(() => MessageFrameProcess.Decode(invalidFrameData))
-            .Throws<Exception>();
+            .Throws<FrameFormatException>()
+            .WithMessage($"Size of the frame must be higher than {MinimalFrameSize} bytes");
     }
 }
