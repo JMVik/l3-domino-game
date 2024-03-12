@@ -633,7 +633,7 @@ GameObject:
   m_Component:
   - component: {fileID: 172362896}
   m_Layer: 0
-  m_Name: InputMotDePass
+  m_Name: InputMotDePasse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2924,8 +2924,8 @@ MonoBehaviour:
   m_VerticalScrollbarEventHandler: {fileID: 0}
   m_LayoutGroup: {fileID: 0}
   m_ScrollSensitivity: 1
-  m_ContentType: 0
-  m_InputType: 0
+  m_ContentType: 7
+  m_InputType: 2
   m_AsteriskChar: 42
   m_KeyboardType: 0
   m_LineType: 0
@@ -5262,7 +5262,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: mot de pass
+  m_text: mot de passe
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
   m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
@@ -6257,12 +6257,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8379f0b60079664b8ade6da630137c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EmailInput: {fileID: 38671235}
-  PasswordInput: {fileID: 1597803156}
-  PseudoInput: {fileID: 925276543}
-  DateDeNaissanceInput: {fileID: 677335696}
-  ErrorMessage: {fileID: 1291900792}
-  SInscrire: {fileID: 297553835}
 --- !u!4 &1990084244
 Transform:
   m_ObjectHideFlags: 0
