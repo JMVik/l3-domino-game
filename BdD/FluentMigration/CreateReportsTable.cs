@@ -1,31 +1,20 @@
 using FluentMigrator;
 
-[Migration(2024030312)]
-public class CreatePlayersTable : Migration
+[Migration(2024031223)]
+public class CreateReportsTable : Migration
 {
     public override void Up()
     {
-        Create.Table("Players")
-            .WithColumn("game_id").AsInt32().NotNullable()
-            .WithColumn("player_id").AsInt32().NotNullable()
-            .WithColumn("user_id").AsInt32().NotNullable()
-            .WithColumn("end_time").AsDateTime().NotNullable()
-            .WithColumn("status").AsInt32().NotNullable()
-            .WithColumn("points").AsInt32().NotNullable();
-
-        Create.PrimaryKey("PK_Players").OnTable("Players").Columns("game_id", "player_id");
-
-        Create.ForeignKey("FK_Players_GameId")
-            .FromTable("Players").ForeignColumn("game_id")
-            .ToTable("Games").PrimaryColumn("game_id");
-
-        Create.ForeignKey("FK_Players_UserId")
-            .FromTable("Players").ForeignColumn("user_id")
-            .ToTable("Users").PrimaryColumn("user_id");
+        Create.Table("Reports")
+            .WithColumn("rep_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("combinant_id").AsInt32().NotNullable()
+            .WithColumn("offender_id").AsInt32().NotNullable()
+            .WithColumn("date_report").AsDateTime().NotNullable()
+            .WithColumn("reason").AsString().NotNullable();
     }
 
     public override void Down()
     {
-        Delete.Table("Players");
+        Delete.Table("Reports");
     }
 }
