@@ -1500,10 +1500,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 535725037}
-  - component: {fileID: 535725039}
-  - component: {fileID: 535725038}
-  - component: {fileID: 535725040}
+  - component: {fileID: 653151312}
+  - component: {fileID: 653151314}
+  - component: {fileID: 653151313}
   m_Layer: 5
   m_Name: Titre
   m_TagString: Untagged
@@ -1584,8 +1583,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -3861,19 +3860,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398628547}
   m_CullTransparentMesh: 1
---- !u!114 &535725040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535725036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e9a998d53bdc4941a3931d4f8168d6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: {fileID: 535725038}
 --- !u!1 &1404588425
 GameObject:
   m_ObjectHideFlags: 0
