@@ -467,6 +467,37 @@ public class GameTest
         Assert.Equal(player3.InGameId, game2.GetListOfPlayer()[firstPlayerGame2].InGameId);
     }
 
+    [Fact]
+    public void AllSevenCardsInOneHand_Test()
+    {
+        //Ranked game with three player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("elias", Player.Avatar.Avatar1, 10);
+        Player player2 = new Player("test", Player.Avatar.Avatar1, 10);
+        game1.AddPlayerToGame(player1); //3rd player has 10 000 points
+        game1.AddPlayerToGame(player2); //4th player has 10 000 points
+        //set rank manually
+        //Domino list
+        Domino domino1 = new Domino(1, 0);
+        Domino domino2 = new Domino(1, 1);
+        Domino domino3 = new Domino(1, 2);
+        Domino domino4 = new Domino(1, 3);
+        Domino domino5 = new Domino(1, 4);
+        Domino domino6 = new Domino(1, 5);
+        Domino domino7 = new Domino(1, 6);
+        
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino4);
+        player1.Hand.AddDominoToHand(domino5);
+        player1.Hand.AddDominoToHand(domino6);
+        player1.Hand.AddDominoToHand(domino7);//player1 is suppose to start in game 1
+        
+        Assert.Throws<InvalidCardDistributionException>(() => game1.PlayerHasAll7Pieces());
+        
+    }
+
 
 }
 
