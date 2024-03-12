@@ -69,6 +69,28 @@ CREATE TABLE `Friendship`(
     UNIQUE (`user_id`, `friend_id`)
 );
 
+CREATE TABLE `Roles`(
+    `role_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `role_name` VARCHAR(255) NOT NULL
+);
+
+
+CREATE TABLE `User_role`(
+    `user_id` INT UNSIGNED NOT NULL UNIQUE,
+    `role_id` INT UNSIGNED NULL,
+    `role_start` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `role_end` TIMESTAMP NULL,
+    `role_is_active` BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (`user_id`, `role_id`)
+);
+
+ALTER TABLE
+    `User_role` ADD CONSTRAINT `user_role_user_id_foreing` FOREIGN KEY (`user_id`) REFERENCES `Users`(`user_id`);
+    
+ALTER TABLE
+    `User_role` ADD CONSTRAINT `user_role_role_id_foreing` FOREIGN KEY (`role_id`) REFERENCES `Roles`(`role_id`);
+
+
 CREATE TABLE `Score`(
     `user_id` INT UNSIGNED NOT NULL UNIQUE,
     `points_total` INT NOT NULL,
