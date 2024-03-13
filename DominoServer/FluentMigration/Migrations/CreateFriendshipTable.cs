@@ -6,12 +6,11 @@ public class CreateFriendshipTable : Migration
     public override void Up()
     {
         Create.Table("Friendship")
-            .WithColumn("user_id").AsInt32().NotNullable()
-            .WithColumn("friend_id").AsInt32().NotNullable()
+            .WithColumn("user_id").AsInt32().NotNullable().PrimaryKey()
+            .WithColumn("friend_id").AsInt32().NotNullable().PrimaryKey()
             .WithColumn("date_start").AsDateTime().NotNullable().WithDefault(SystemMethods.CurrentDateTime)
             .WithColumn("date_end").AsDateTime().Nullable()
-            .WithColumn("is_active").AsBoolean().NotNullable().WithDefaultValue(true)
-            .WithUniqueConstraint("UC_UserFriend", "user_id", "friend_id");
+            .WithColumn("is_active").AsBoolean().NotNullable().WithDefaultValue(true);
 
         Create.ForeignKey("FK_Friendship_UserId")
             .FromTable("Friendship").ForeignColumn("user_id")
