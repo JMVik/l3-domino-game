@@ -4,6 +4,8 @@ namespace Models
 {
     public class GameBoard
     {
+        private const int MaxNumberOfDominoPerPlayer = 7;
+
         public List<Domino> DominoStack { get; set; }  = new List<Domino>();
         public List<Domino> ListOfPlayedDomino { get; set; }  = new List<Domino>(); 
 
@@ -32,9 +34,9 @@ namespace Models
         private void InitiateDominoStack()
         {
             //side 0 is the blank side of a domino
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < MaxNumberOfDominoPerPlayer; i++)
             {
-                for (int j = i; j < 7; j++)
+                for (int j = i; j < MaxNumberOfDominoPerPlayer; j++)
                 {
                     Domino newDomino = new Domino(i, j);
                     DominoStack.Add(newDomino);

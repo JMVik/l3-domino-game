@@ -21,8 +21,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 int playerBet = (int)(player.Level * percentageOfLevelBetted) + FlatBet;
                 totalBet += playerBet;
-                int newLevel = player.Level - playerBet;
-                player.Level = newLevel;
+                player.Level -= playerBet;
             }
             return totalBet;
         }
@@ -44,8 +43,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
         {
             int sum= 0;
-            int pointEarned = 0;
-            double share = 0;
             for (int i = 1; i < listOfPlayer.Count; i++)
             {
                 sum += i;
@@ -55,8 +52,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 if (player.PlayerRanking > 0 && player.PlayerRanking <= listOfPlayer.Count)
                 {
-                    share = listOfPlayer.Count - player.PlayerRanking;
-                    pointEarned = (int)((share / sum) * bet);
+                    double share = listOfPlayer.Count - player.PlayerRanking;
+                    int pointEarned = (int)((share / sum) * bet);
                     player.Level += pointEarned;
                 }
                 else
