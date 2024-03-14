@@ -10,7 +10,7 @@ build_server:
   extends: .dotnet_default
   script:
     - cd DominoServer
-    - dotnet build --no-self-contained # Compiler le projet
+    - dotnet build --no-self-contained
   artifacts:
     name: "DominoServerBuild"
     paths:
@@ -18,15 +18,18 @@ build_server:
       - DominoServer/src/Web/obj
       - DominoServer/tests/UnitTests/bin
       - DominoServer/tests/UnitTests/obj
+      - DominoServer/tests/IntegrationTests/obj
+      - DominoServer/tests/IntegrationTests/obj
 
-server_unit_tests:
+.server_tests_base:
   stage: tests
   extends: .dotnet_default
   needs: ["build_server"]
   dependencies:
     - build_server
   script:
-    - dotnet test DominoServer/tests/UnitTests/ --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+    # Assume variable TESTS_DIR is set
+    - dotnet test DominoServer/tests/$TESTS_DIR --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
   artifacts:
     when: always
     paths:
@@ -34,3 +37,13 @@ server_unit_tests:
     reports:
       junit:
         - ./**/*test-result.xml
+
+server_unit_tests:
+  extends: .server_tests_base
+  variables:
+    TESTS_DIR: UnitTests
+
+server_integration_tests:
+  extends: .server_tests_base
+  variables:
+    TESTS_DIR: IntegrationTests
