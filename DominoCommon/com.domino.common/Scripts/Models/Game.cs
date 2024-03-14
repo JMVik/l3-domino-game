@@ -453,6 +453,33 @@ namespace Models
 
             return id_PlayerLowestScore;
         }
+        
+        // Function that determines the winner, the argument is set to be the return of other 
+        // function that determines whether the game is blocked or not
+        public int winner(Boolean blocked)
+        {
+            // Change later once a way to determine whether the game is blocked or not
+            int id_winner = -1;
+            if (!blocked)
+            {
+                List<Player> listPlayers = listOfPlayer;
+                for (int i = 0; i < numberOfPlayers; i++)
+                {
+                    List<Domino> playerHand = listOfPlayer[i].Hand.PlayerHand;
+                    if (playerHand.Count == 0)
+                    {
+                        id_winner = listPlayers[i].InGameId;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                id_winner = LowestScore();
+            }
+            
+            return id_winner;
+        }
 
     }
 }

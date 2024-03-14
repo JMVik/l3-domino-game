@@ -538,6 +538,53 @@ public class GameTest
         Assert.Equal(player2.InGameId, game1.LowestScore());
     }
 
+    [Fact]
+    public void Winner_Test()
+    {
+        // Two Cases: Blocked game and not blocked game
+        // public int winner(Boolean blocked)
+        //Ranked game with two player 
+        Game game1 = new Game(Game.GameMode.UnRanked);
+        Player player1 = new Player("Benoit", Player.Avatar.Avatar1, 23);
+        Player player2 = new Player("Kurt", Player.Avatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(3, 6);
+        
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        
+        // Player 2's hand is empty, we will pretend we do not have a blocked game
+        // Player 2 ought to be the winner then
+        
+        Assert.Equal(player2.InGameId, game1.winner(false));
+        
+        // We then add cards to the hand of player2, he has got a lower amount of points, so, if the game
+        // is blocked, he should win
+        
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+
+        Assert.Equal(player2.InGameId, game1.winner(true));
+        
+        // Further Elaborate
+        
+    }
+
 
 }
 
