@@ -17,7 +17,7 @@ public class PlayerTest
     [Fact]
     public void Age_EqualTo0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player("elias", Player.Avatar.Avatar1, 0));
+        Assert.Throws<InvalidAgeException>(() => new Player("eric", Player.Avatar.Avatar1, 0));
     }
 
     //TODO check if needed
@@ -25,7 +25,7 @@ public class PlayerTest
     public void Age_GreaterThan0Test()
     {
         // Catch any exception possible
-        var exception = Record.Exception(() => new Player("elias", Player.Avatar.Avatar1, 1));
+        var exception = Record.Exception(() => new Player("Richard", Player.Avatar.Avatar1, 1));
 
         // Check if no exception was raised
         Assert.Null(exception);
@@ -38,4 +38,11 @@ public class PlayerTest
         Assert.Equal(0, player1.GetId());
         Assert.Equal(1, player2.GetId());
     }*/
+
+    [Fact]
+    public void LoginUnicity_Test()
+    {
+        Player player1 = new Player("Robert", Player.Avatar.Avatar1, 10);
+        Assert.Throws<ArgumentException>(() => new Player("elias", Player.Avatar.Avatar1, 10));
+    }
 }

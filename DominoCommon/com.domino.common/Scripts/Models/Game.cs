@@ -14,7 +14,7 @@ namespace Models
             UnRanked, //partie test
             Tourney  //tournoi
         }
-
+        public static HashSet<string> RegisteredLogins = new HashSet<string>();
         private static int gameGeneralId = 0;
         private int gameId;
         private DateTime startTime;
@@ -100,7 +100,7 @@ namespace Models
                     return 0;
                 case GameMode.Tourney:
                     return StartingBet(0.1);//we might change the value
-                default: throw new InvalidTypeGameException();
+                default: throw new InvalidTypeGameException("InvalidTypeGameException : The type of the selected game is unknown");
             }
         }
 
@@ -114,7 +114,7 @@ namespace Models
                     return bet;
                 case 2:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
             }
         }
 
@@ -130,7 +130,7 @@ namespace Models
                     return (int)(bet * 0.35);
                 case 3:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
             }
         }
 
@@ -148,7 +148,7 @@ namespace Models
                     return (int)(bet * 0.2);
                 case 4:
                     return 0;
-                default: throw new InvalidRankingException();
+                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
             }
 
         }
@@ -209,7 +209,7 @@ namespace Models
         {
             if (!(Enum.IsDefined(typeof(GameMode), mode)))
             {
-                throw new InvalidTypeGameException();
+                throw new InvalidTypeGameException("InvalidTypeGameException : The type of the selected game is unknown");
             }
             else
             {
@@ -236,7 +236,7 @@ namespace Models
             }
             else
             {
-                throw new InvalidNumberOfPlayerException();
+                throw new InvalidNumberOfPlayerException("InvalidNumberOfPlayerException : Number of player invalid.");
             }
         }
 
