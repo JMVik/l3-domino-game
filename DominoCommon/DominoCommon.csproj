@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove=".gitignore" />
+    <None Remove="com.domino.common\com.domino.common.asmdef" />
+    <None Remove="com.domino.common\*.meta" />
+    <None Remove="com.domino.common\Scripts\*.meta" />
+  </ItemGroup>
+
+</Project>
