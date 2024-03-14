@@ -20,6 +20,8 @@ build_server:
       - DominoServer/tests/UnitTests/obj
       - DominoServer/tests/IntegrationTests/obj
       - DominoServer/tests/IntegrationTests/obj
+      - DominoServer/tests/AcceptanceTests/bin
+      - DominoServer/tests/AcceptanceTests/obj
 
 .server_tests_base:
   stage: tests
@@ -47,3 +49,8 @@ server_integration_tests:
   extends: .server_tests_base
   variables:
     TESTS_DIR: IntegrationTests
+
+server_acceptance_tests:
+  extends: .server_tests_base
+  variables:
+    TESTS_DIR: AcceptanceTests
