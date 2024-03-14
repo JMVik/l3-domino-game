@@ -10,7 +10,7 @@ build_server:
   extends: .dotnet_default
   script:
     - cd DominoServer
-    - dotnet build --no-self-contained
+    - dotnet build --no-self-contained /m:1 # Max cpu count set to 1 => https://github.com/dotnet/sdk/issues/2076
   artifacts:
     name: "DominoServerBuild"
     paths:
