@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
+//using DominoServer;
 
 public class MenuPrincipale : MonoBehaviour
 {
@@ -47,7 +48,7 @@ public class MenuPrincipale : MonoBehaviour
         SceneManager.LoadScene(1);
     }
     
-    public void Inscription()
+    public void ClearInscription()
     {
         EmailInput.text="";
         PasswordInput.text="";
