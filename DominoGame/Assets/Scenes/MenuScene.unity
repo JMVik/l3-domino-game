@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 38671236}
   - component: {fileID: 38671235}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputMail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -467,7 +467,7 @@ GameObject:
   m_Component:
   - component: {fileID: 113885861}
   m_Layer: 0
-  m_Name: InputMotDePass
+  m_Name: InputMotDePasseC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1153,6 +1153,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1990084243}
+        m_TargetAssemblyTypeName: MenuPrincipale, Assembly-CSharp
+        m_MethodName: Inscription
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &297553836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1346,7 +1358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 501227258}
   m_Layer: 0
-  m_Name: InputDateDN
+  m_Name: InputDateDNC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1470,7 +1482,7 @@ GameObject:
   m_Component:
   - component: {fileID: 610803918}
   m_Layer: 0
-  m_Name: InputPseudo
+  m_Name: InputPseudoC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1639,7 +1651,7 @@ GameObject:
   - component: {fileID: 677335697}
   - component: {fileID: 677335696}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputDateDN
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2005,7 +2017,7 @@ GameObject:
   - component: {fileID: 925276544}
   - component: {fileID: 925276543}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputPseudo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4529,7 +4541,7 @@ GameObject:
   - component: {fileID: 1597803157}
   - component: {fileID: 1597803156}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputMotDePasse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5349,7 +5361,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1820812420}
   m_Layer: 0
-  m_Name: InputMail
+  m_Name: InputMailC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6257,6 +6269,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8379f0b60079664b8ade6da630137c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EmailInput: {fileID: 38671235}
+  PasswordInput: {fileID: 1597803156}
+  PseudoInput: {fileID: 925276543}
+  DateDeNaissanceInput: {fileID: 677335696}
+  ErrorMessage: {fileID: 1291900792}
+  SInscrire: {fileID: 297553835}
 --- !u!4 &1990084244
 Transform:
   m_ObjectHideFlags: 0

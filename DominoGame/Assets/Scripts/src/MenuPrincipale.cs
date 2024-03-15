@@ -15,6 +15,7 @@ public class MenuPrincipale : MonoBehaviour
     public TMP_InputField DateDeNaissanceInput;
     public TMP_Text ErrorMessage;
     public Button SInscrire;
+    private string previousValue = "";
 
     // Start is called before the first frame update
     void Start()
@@ -37,6 +38,7 @@ public class MenuPrincipale : MonoBehaviour
         else
         {
             SInscrire.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
+            SInscrire.enabled = false;
         }
     }
 
@@ -47,8 +49,11 @@ public class MenuPrincipale : MonoBehaviour
     
     public void Inscription()
     {
-        
-    }
+        EmailInput.text="";
+        PasswordInput.text="";
+        PseudoInput.text = "";
+        DateDeNaissanceInput.text = "";
+}
     
     public void Deconnexion()
     {
@@ -71,20 +76,16 @@ public class MenuPrincipale : MonoBehaviour
 
     public void DateFormat()
     {
-        if (!String.IsNullOrEmpty(DateDeNaissanceInput.text))
+        string input = DateDeNaissanceInput.text;
+        if (!String.IsNullOrEmpty(input))
         {
-            string input = DateDeNaissanceInput.text;
-            // Check if the input matches the pattern of either two or four characters
-            if (Regex.IsMatch(input, @"^\d{2}$") || Regex.IsMatch(input, @"^\d{4}$"))
+            if ((input.Length == 2 || input.Length == 5) && previousValue.Length < input.Length)
             {
-                // Append a slash to the input
                 input += "/";
-                // Update the input field's text
                 DateDeNaissanceInput.text = input;
-                // Set the caret position to the end
-                DateDeNaissanceInput.caretPosition=input.Length;
+                DateDeNaissanceInput.stringPosition = input.Length;
             }
-
         }
+        previousValue = input;
     }
 }
