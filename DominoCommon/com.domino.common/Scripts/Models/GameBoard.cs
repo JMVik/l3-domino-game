@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml.Schema;
+
 namespace Models
 {
     public class GameBoard
@@ -81,6 +83,12 @@ namespace Models
         public void AddDominoToGameBoard(Domino playedDomino)
         {
             listOfPlayedDomino.Add(playedDomino);
+        }
+        
+        // Use to determine if the Stack is empty
+        public Boolean StackIsEmpty()
+        {
+            return dominoStack.Count == 0;
         }
     }
 }
