@@ -6,8 +6,8 @@ namespace Models
 {
     public class GameBoard
     {
-        private List<Domino> dominoStack = new List<Domino>();
-        private List<Domino> listOfPlayedDomino = new List<Domino>(); //list of all the played domino  
+        private List<Domino> dominoStack { get; set;} = new List<Domino>();
+        private List<Domino> listOfPlayedDomino { get; set; } = new List<Domino>(); //list of all the played domino  
 
         //called each time a Game is created
         //in order to initiate the game board
@@ -73,7 +73,7 @@ namespace Models
         {
             return dominoStack;
         }
-
+        
         public void RemoveDominoInStackByIndex(int index)
         {
             dominoStack.RemoveAt(index);

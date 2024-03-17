@@ -23,7 +23,7 @@ namespace Models
         private GameMode mode;
         //TimeSpam represent a duration 
         private TimeSpan gameDuration;
-        private List<Player> listOfPlayer;
+        private static List<Player> listOfPlayer;
         private int tableId;
         private GameBoard gameboard;
         private int numberOfPlayers;
@@ -198,7 +198,7 @@ namespace Models
             return gameId;
         }
 
-        public List<Player> GetListOfPlayer()
+        public static List<Player> GetListOfPlayer()
         {
             return listOfPlayer;
         }
@@ -456,6 +456,7 @@ namespace Models
         
         // Function that determines the winner, the argument is set to be the return of other 
         // function that determines whether the game is blocked or not
+        // TODO: Modify for the possibility of ties
         public int winner(Boolean blocked)
         {
             // Change later once a way to determine whether the game is blocked or not
