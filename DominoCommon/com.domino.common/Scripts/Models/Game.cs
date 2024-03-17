@@ -35,7 +35,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public int CurrentPlayer { get; set; }
         public int InGamePlayerId { get; set; }
         private const int allDominoOfCategories = 7;
-        
+
         public Game(GameMode mode)
         {
             GameId = gameGeneralId++; //a retirer et mettre dans bdd
@@ -63,19 +63,19 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             GameTotalDuration();
             Bet.UpdateScore(this);
         }
-        
+
         /* #################### everything level related code section ####################################*/
 
         //compute the total bet for the current game
         private int StartingBet(double percentageOfLevelBetted)
         {
             int bet = 0;
-            for (int i = 0; i < NumberOfPlayers ; i++)
+            for (int i = 0; i < NumberOfPlayers; i++)
             {
                 //each player give some of his level point for the bet
                 bet += (int)(ListOfPlayer[i].Level * percentageOfLevelBetted) + 10;
                 int newLevel = ListOfPlayer[i].Level - ((int)(ListOfPlayer[i].Level * percentageOfLevelBetted) + 10);
-                ListOfPlayer[i].Level=newLevel;
+                ListOfPlayer[i].Level = newLevel;
             }
             return bet;
         }
@@ -153,23 +153,23 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             int bet = GetBet();
             int pointEarned = 0;
-            for (int i = 0; i < NumberOfPlayers ; i++)
+            for (int i = 0; i < NumberOfPlayers; i++)
             {
                 //The Number of player cannot be more than 4 due to 
                 // AddPlayerToGame method
-                switch (NumberOfPlayers )
+                switch (NumberOfPlayers)
                 {
                     case 2:
                         pointEarned = ScoreDistribution2Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level  +pointEarned;
+                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
                         continue;
                     case 3:
                         pointEarned = scoreDistribution3Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level +pointEarned;
+                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
                         continue;
                     case 4:
                         pointEarned = scoreDistribution4Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level +pointEarned;
+                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
                         continue;
                 }
 
@@ -196,7 +196,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //}
 
         public GameBoard GetGameBoard() { return Gameboard; }
-        
+
         private void SetMode(GameMode mode)
         {
             if (!(Enum.IsDefined(typeof(GameMode), mode)))
@@ -267,7 +267,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     if (playerHand[j].Side1 == playerHand[j].Side2)
                     {
 
-                        temp= playerHand[j].SumOfGivenDomino();
+                        temp = playerHand[j].SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
                             biggestDouble = temp;
@@ -338,7 +338,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
             }
         }
-        
+
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: The InGameId of the Player with the lowest points
@@ -346,28 +346,26 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // Ajouter Exception
             int id_PlayerLowestScore = -1;
-            int scores = 100; // 100 is the magic number
-            
-            for (int i = 0; i < NumberOfPlayers; i++)
+            int scores = 100; // 100 is the magic number default value
+            int totalPointPlayer = 0;
+            foreach (Player player in ListOfPlayer)
             {
-                int temp = 0;
-                List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;
-                for (int j = 0; j < 7; j++) // utiliser for each plutot
+                totalPointPlayer = 0;
+                List<Domino> playerHand = player.Hand.PlayerHand;
+                foreach (Domino domino in playerHand) // utiliser for each plutot
                 {
-                    temp += playerHand[j].SumOfGivenDomino();
+                    totalPointPlayer += domino.SumOfGivenDomino();
                 }
 
-                if (temp < scores)
+                if (totalPointPlayer < scores)
                 {
-                    scores = temp;
-                    id_PlayerLowestScore = ListOfPlayer[i].InGameId;
+                    scores = totalPointPlayer;
+                    id_PlayerLowestScore = player.InGameId;
                 }
-                
             }
-
             return id_PlayerLowestScore;
         }
-        
+
         // Function that determines the winner, the argument is set to be the return of other 
         // function that determines whether the game is blocked or not
         // TODO: Modify for the possibility of ties
@@ -392,10 +390,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 id_winner = LowestScore();
             }
-            
+
             return id_winner;
         }
-        
+
         // Function that determines whether a Game is blocked or not.
         // For a game to be blocked, the stack needs to be empty and no player has to have a valid
         // piece corresponding to either the end or the start of the played dominoes on the Board.
