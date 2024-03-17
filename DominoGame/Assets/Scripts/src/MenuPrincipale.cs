@@ -10,25 +10,44 @@ using System.Text.RegularExpressions;
 
 public class MenuPrincipale : MonoBehaviour
 {
-    public TMP_InputField EmailInput;
-    public TMP_InputField PasswordInput;
+    public TMP_InputField EmailInputInscription;
+    public TMP_InputField PasswordInputInscription;
     public TMP_InputField PseudoInput;
     public TMP_InputField DateDeNaissanceInput;
+    public TMP_InputField EmailInputConnexion;
+    public TMP_InputField PasswordInputConnexion;
     public TMP_Text ErrorMessage;
     public Button SInscrire;
+    public Button SeConnecter;
+    public Button toggleShowPasswordInscription;
+    public Button toggleShowPasswordConnexion;
+    public Sprite VisibleSprite;
+    public Sprite HiddenSprite;
     private string previousValue = "";
+    private bool ShowPasswordConnexion;
+    private bool ShowPasswordInscription;
+    private Image ShowPasswordSpriteInscription;
+    private Image ShowPasswordSpriteConnexion;
 
     // Start is called before the first frame update
     void Start()
     {
         SInscrire.enabled= false;
+        SeConnecter.enabled= false;
+        ShowPasswordInscription = false;
+        toggleShowPasswordInscription.onClick.AddListener(TogglePasswordVisibilityInscription);
+        ShowPasswordSpriteInscription = toggleShowPasswordInscription.GetComponent<Image>();
+        ShowPasswordConnexion = false;
+        toggleShowPasswordConnexion.onClick.AddListener(TogglePasswordVisibilityConnexion);
+        ShowPasswordSpriteConnexion = toggleShowPasswordConnexion.GetComponent<Image>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(!String.IsNullOrWhiteSpace(EmailInput.text) &&
-           !String.IsNullOrWhiteSpace(PasswordInput.text) &&
+        //Bouton inscription check valide
+        if(!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
+           !String.IsNullOrWhiteSpace(PasswordInputInscription.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
            !String.IsNullOrWhiteSpace(DateDeNaissanceInput.text)
            ) 
@@ -41,6 +60,19 @@ public class MenuPrincipale : MonoBehaviour
             SInscrire.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
             SInscrire.enabled = false;
         }
+        //Bouton coneexion check valide
+        if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
+           !String.IsNullOrWhiteSpace(PasswordInputConnexion.text)
+           )
+        {
+            SeConnecter.GetComponent<Image>().color = new Color(100f/255f,255f/255f,142f/255f);
+            SeConnecter.enabled = true;
+        }
+        else
+        {
+            SeConnecter.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
+            SeConnecter.enabled = false;
+        }
     }
 
     public void Connexion()
@@ -50,11 +82,11 @@ public class MenuPrincipale : MonoBehaviour
     
     public void ClearInscription()
     {
-        EmailInput.text="";
-        PasswordInput.text="";
+        EmailInputInscription.text="";
+        PasswordInputInscription.text="";
         PseudoInput.text = "";
         DateDeNaissanceInput.text = "";
-}
+    }
     
     public void Deconnexion()
     {
@@ -88,5 +120,37 @@ public class MenuPrincipale : MonoBehaviour
             }
         }
         previousValue = input;
+    }
+
+    public void TogglePasswordVisibilityInscription()
+    {
+        ShowPasswordInscription = !ShowPasswordInscription;
+        if (ShowPasswordInscription)
+        {
+            PasswordInputInscription.contentType = TMP_InputField.ContentType.Standard;
+            ShowPasswordSpriteInscription.sprite = VisibleSprite;
+        }
+        else
+        {
+            PasswordInputInscription.contentType = TMP_InputField.ContentType.Password;
+            ShowPasswordSpriteInscription.sprite = HiddenSprite;
+        }
+        PasswordInputInscription.ForceLabelUpdate();
+    }
+
+    public void TogglePasswordVisibilityConnexion()
+    {
+        ShowPasswordConnexion = !ShowPasswordConnexion;
+        if (ShowPasswordConnexion)
+        {
+            PasswordInputConnexion.contentType = TMP_InputField.ContentType.Standard;
+            ShowPasswordSpriteConnexion.sprite = VisibleSprite;
+        }
+        else
+        {
+            PasswordInputConnexion.contentType = TMP_InputField.ContentType.Password;
+            ShowPasswordSpriteConnexion.sprite = HiddenSprite;
+        }
+        PasswordInputConnexion.ForceLabelUpdate();
     }
 }
