@@ -242,7 +242,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             CurrentPlayer = (CurrentPlayer + 1) % NumberOfPlayers;
             //FindWinner(); //might switch this to a new playerMove method
-            //if there is a winner we need to change a class variable to the winner id
+            //if there is a winner we need to change a class variable to the winner id and stop the game
         }
 
         public int GetCurrentPlayer()
@@ -332,7 +332,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     {
                         dominoCount[domino.Side2]++;
                     }
-                    else if (dominoCount.Contains(allDominoOfCategories))
+                    if (dominoCount.Contains(allDominoOfCategories))
                     {
                         //need to catch that somewhere to re distribute the dominoes
                         throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
@@ -374,7 +374,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //I think it can be a grat idea to call this function at each turn 
         //to check wether or not ther is a winner and to auto-check if the game is blocked
         // see SetCurrentPlayer for exemple
-        public int FindWinner()
+        public int FindWinner() //generate error but its normal well need to discuss
         {
             // Change later once a way to determine whether the game is blocked or not
             bool blocked = IsBlocked();
@@ -401,7 +401,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that determines whether a Game is blocked or not.
         // For a game to be blocked, the stack needs to be empty and no player has to have a valid
         // piece corresponding to either the end or the start of the played dominoes on the Board.
-        public Boolean IsBlocked()
+        public bool IsBlocked()
         {
             // Check is the stack is Empty
             if (Gameboard.GetDominoStack().Count != 0)

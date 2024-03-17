@@ -553,7 +553,7 @@ public class GameTest
         // Player 2's hand is empty, we will pretend we do not have a blocked game
         // Player 2 ought to be the winner then
         
-        Assert.Equal(player2.InGameId, game1.winner(false));
+        Assert.Equal(player2.InGameId, game1.FindWinner());
         
         // We then add cards to the hand of player2, he has got a lower amount of points, so, if the game
         // is blocked, he should win
@@ -566,7 +566,7 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino1);
         player2.Hand.AddDominoToHand(domino1);
 
-        Assert.Equal(player2.InGameId, game1.winner(true));
+        Assert.Equal(player2.InGameId, game1.FindWinner());
         
         // Further Elaborate
         Game.RegisteredLogins.Clear();
