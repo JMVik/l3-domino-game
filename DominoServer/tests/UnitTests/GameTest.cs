@@ -573,6 +573,51 @@ public class GameTest
         
     }
 
+    [Fact]
+    public void BlockedGame_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit", Avatar.Avatar1, 23);
+        Player player2 = new Player("Kurt", Avatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(3, 4);
+        
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.Gameboard.DominoStack.Clear();
+        
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+
+        for (int i = 0; i < 7; i++)
+        {
+            game1.Gameboard.AddDominoToGameBoard(domino1);
+            player1.Hand.RemoveDominoFromHand(domino1);
+            player1.Hand.AddDominoToHand(domino2);
+        }
+        
+        // Now player 1 and 2 have no valid cards to play and the game is supposed to be blocked
+        
+        Assert.True(game1.IsBlocked());
+        
+        Game.RegisteredLogins.Clear();
+    }
+
 
 }
 

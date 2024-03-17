@@ -435,6 +435,47 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             
             return id_winner;
         }
+        
+        // Function that determines whether a Game is blocked or not.
+        // For a game to be blocked, the stack needs to be empty and no player has to have a valid
+        // piece corresponding to either the end or the start of the played dominoes on the Board.
+        public Boolean IsBlocked()
+        {
+            // Check is the stack is Empty
+            if (Gameboard.GetDominoStack().Count != 0)
+            {
+                return false;
+            }
+            // Check for both ends of the list of Dominoes
+            List<Domino> PlayedDominos = Gameboard.ListOfPlayedDomino;
+
+            int start = PlayedDominos[0].Side1;
+
+            int end = PlayedDominos[PlayedDominos.Count - 1].Side2;
+
+            // Iterate through the players and their hand
+            List<Player> Players = ListOfPlayer;
+
+            Boolean isBlocked = true;
+
+            // Get number of players
+            for (int i = 0; i < NumberOfPlayers; i++)
+            {
+                List<Domino> CurrentHand = Players[i].Hand.PlayerHand;
+                for (int j = 0; j < 7; j++)
+                {
+                    // Iterate through all the elements of the player hand, if none are 
+                    if (CurrentHand[j].Side1 == start || CurrentHand[j].Side1 == end || CurrentHand[j].Side2 == start ||
+                        CurrentHand[j].Side2 == end)
+                    {
+                        isBlocked = false;
+                    }
+                }
+            }
+
+            return isBlocked;
+
+        }
 
     }
 }
