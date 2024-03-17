@@ -6,6 +6,8 @@ namespace DominoCommon.com.domino.common.Scripts.Exceptions
 {
     public class InvalidRankingException:Exception
     {
+
         public InvalidRankingException(string message) { }
+
     }
 }

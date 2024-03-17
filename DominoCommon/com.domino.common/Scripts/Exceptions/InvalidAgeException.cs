@@ -7,7 +7,9 @@ namespace DominoCommon.com.domino.common.Scripts.Exceptions
 {
     public class InvalidAgeException : Exception
     {
+
         public InvalidAgeException(string message){ }
+
     }
 
 }

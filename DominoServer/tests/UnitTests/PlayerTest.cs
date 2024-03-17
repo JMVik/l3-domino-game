@@ -3,33 +3,37 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Models;
+using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using DominoCommon.com.domino.common.Scripts.Enums;
+
 namespace UnitTests;
 public class PlayerTest
 {
     [Fact]
     public void Age_LessThan0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player("elias", Player.Avatar.Avatar1, -2));
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", Avatar.Avatar1, -2));
     }
 
     [Fact]
     public void Age_EqualTo0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player("eric", Player.Avatar.Avatar1, 0));
+
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", Avatar.Avatar1, 0));
+
     }
 
-    //TODO check if needed
     [Fact]
     public void Age_GreaterThan0Test()
     {
-        // Catch any exception possible
-        var exception = Record.Exception(() => new Player("Richard", Player.Avatar.Avatar1, 1));
 
-        // Check if no exception was raised
+        var exception = Record.Exception(() => new Player("elias", Avatar.Avatar1, 1));
+
+
         Assert.Null(exception);
     }
+
 
     //TODO check if needed
     /*[Fact]
@@ -42,7 +46,8 @@ public class PlayerTest
     [Fact]
     public void LoginUnicity_Test()
     {
-        Player player1 = new Player("Robert", Player.Avatar.Avatar1, 10);
-        Assert.Throws<ArgumentException>(() => new Player("elias", Player.Avatar.Avatar1, 10));
+        Player player1 = new Player("Robert", Avatar.Avatar1, 10);
+        Assert.Throws<ArgumentException>(() => new Player("elias", Avatar.Avatar1, 10));
     }
+
 }

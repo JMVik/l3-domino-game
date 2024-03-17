@@ -8,5 +8,6 @@ namespace DominoCommon.com.domino.common.Scripts.Exceptions
     {
         public InvalidTypeGameException(string message){ }
         // public InvalidTypeGameException(string message) : base("InvalidTypeGameException : The type of the selected game is unknown") { }
+
     }
 }
