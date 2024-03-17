@@ -241,6 +241,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void SetCurrentPlayer()
         {
             CurrentPlayer = (CurrentPlayer + 1) % NumberOfPlayers;
+            //FindWinner(); //might switch this to a new playerMove method
+            //if there is a winner we need to change a class variable to the winner id
         }
 
         public int GetCurrentPlayer()
@@ -347,7 +349,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Ajouter Exception
             int id_PlayerLowestScore = -1;
             int scores = 100; // 100 is the magic number default value
-            int totalPointPlayer = 0;
+            int totalPointPlayer;
             foreach (Player player in ListOfPlayer)
             {
                 totalPointPlayer = 0;
@@ -369,29 +371,31 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that determines the winner, the argument is set to be the return of other 
         // function that determines whether the game is blocked or not
         // TODO: Modify for the possibility of ties
-        public int winner(Boolean blocked)
+        //I think it can be a grat idea to call this function at each turn 
+        //to check wether or not ther is a winner and to auto-check if the game is blocked
+        // see SetCurrentPlayer for exemple
+        public int FindWinner()
         {
             // Change later once a way to determine whether the game is blocked or not
+            bool blocked = IsBlocked();
             int id_winner = -1;
+            List<Domino> playerHand;
             if (!blocked)
             {
-                List<Player> listPlayers = ListOfPlayer;
-                for (int i = 0; i < NumberOfPlayers; i++)
+                foreach (Player player in ListOfPlayer)
                 {
-                    List<Domino> playerHand = listPlayers[i].Hand.PlayerHand;
+                    playerHand = player.Hand.PlayerHand;
                     if (playerHand.Count == 0)
                     {
-                        id_winner = listPlayers[i].InGameId;
-                        break;
+                        return player.InGameId;
                     }
                 }
             }
             else
             {
-                id_winner = LowestScore();
+                return LowestScore();
             }
-
-            return id_winner;
+            return id_winner; //if there is no winner the game continue 
         }
 
         // Function that determines whether a Game is blocked or not.
