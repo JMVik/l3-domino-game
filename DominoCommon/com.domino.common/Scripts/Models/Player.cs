@@ -28,7 +28,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             IdPlayer = PlayerGeneralId++;
             //TODO login unicity checking
-            SetLogin(login);
+            //SetLogin(login);
             //We'll have some image of avatar. Once we've clicked on one it will automatically
             //assign a value to the parameter avatar using the enum
             PlayerAvatar = avatar;

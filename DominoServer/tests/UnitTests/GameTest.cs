@@ -468,7 +468,7 @@ public class GameTest
         Domino domino5 = new Domino(1, 4);
         Domino domino6 = new Domino(1, 5);
         Domino domino7 = new Domino(1, 6);
-        
+
         player1.Hand.AddDominoToHand(domino1);
         player1.Hand.AddDominoToHand(domino2);
         player1.Hand.AddDominoToHand(domino3);

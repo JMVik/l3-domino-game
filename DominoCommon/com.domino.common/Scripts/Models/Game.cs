@@ -34,6 +34,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public int NumberOfPlayers { get; set; }
         public int CurrentPlayer { get; set; }
         public int InGamePlayerId { get; set; }
+        private const int allDominoOfCategories = 7;
+        
         public Game(GameMode mode)
         {
             GameId = gameGeneralId++; //a retirer et mettre dans bdd
@@ -323,9 +325,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 // Iteration over the domino pieces of the hand of a given player
                 foreach (Domino domino in playerHand)
                 {
-                    nbDominoOfEachCategories[domino.Side1]++;
-                    nbDominoOfEachCategories[domino.Side2]++;
-                    if (nbDominoOfEachCategories.Contains(7))
+                    if (domino.Side1 != domino.Side2)
+                    {
+                        nbDominoOfEachCategories[domino.Side1]++;
+                        nbDominoOfEachCategories[domino.Side2]++;
+                    }
+                    else
+                    {
+                        nbDominoOfEachCategories[domino.Side1]++;
+                    }
+                    if (nbDominoOfEachCategories.Contains(allDominoOfCategories))
                     {
                         //need to catch that somewhere to re distribute the dominoes
                         throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
