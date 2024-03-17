@@ -314,27 +314,23 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // If true, then a X Exception is thrown InvalidCardDistributionException
         public void PlayerHasAll7Pieces()
         {
-            List<int> nbDominoOfEachCategories;
+            List<int> dominoCount;
             // Parcourir toute la liste de joueurs
             foreach (Player player in ListOfPlayer)
             {
-                nbDominoOfEachCategories = new List<int>() { 0, 0, 0, 0, 0, 0, 0 }; //variable name is bad
+                dominoCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0 }; //variable name is bad
                 List<Domino> playerHand = player.Hand.PlayerHand; //method name is bad
                 // We assume that hands, at this point, are already full of the 7 dominoes.
 
                 // Iteration over the domino pieces of the hand of a given player
                 foreach (Domino domino in playerHand)
                 {
+                    dominoCount[domino.Side1]++;
                     if (domino.Side1 != domino.Side2)
                     {
-                        nbDominoOfEachCategories[domino.Side1]++;
-                        nbDominoOfEachCategories[domino.Side2]++;
+                        dominoCount[domino.Side2]++;
                     }
-                    else
-                    {
-                        nbDominoOfEachCategories[domino.Side1]++;
-                    }
-                    if (nbDominoOfEachCategories.Contains(allDominoOfCategories))
+                    else if (dominoCount.Contains(allDominoOfCategories))
                     {
                         //need to catch that somewhere to re distribute the dominoes
                         throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
