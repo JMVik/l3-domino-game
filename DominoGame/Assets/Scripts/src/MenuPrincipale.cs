@@ -7,9 +7,18 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 //using DominoServer;
+using System.Net;
+using System.Net.Sockets;
 
 public class MenuPrincipale : MonoBehaviour
 {
+    public static MenuPrincipale Instance;
+    public static int DataBufferSize = 4096;
+    public string Ip = "127.0.0.1";
+    public int Port = 21001;
+    public int MyId = 0;
+    public TCP Tcp;
+
     public TMP_InputField EmailInputInscription;
     public TMP_InputField PasswordInputInscription;
     public TMP_InputField PseudoInput;
@@ -29,9 +38,23 @@ public class MenuPrincipale : MonoBehaviour
     private Image ShowPasswordSpriteInscription;
     private Image ShowPasswordSpriteConnexion;
 
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Debug.Log("L'instance existe déjà, destruction de l'objet");
+            Destroy(this);
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
+        Tcp = new TCP();
         SInscrire.enabled= false;
         SeConnecter.enabled= false;
         ShowPasswordInscription = false;
@@ -72,6 +95,68 @@ public class MenuPrincipale : MonoBehaviour
         {
             SeConnecter.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
             SeConnecter.enabled = false;
+        }
+    }
+
+    public void ConnectToServer()
+    {
+
+    }
+
+    public class TCP
+    {
+        public TcpClient socket;
+
+        private NetworkStream Stream;
+        private byte[] ReceiveBuffer;
+
+        public void Connect()
+        {
+            socket = new TcpClient
+            {
+                ReceiveBufferSize = DataBufferSize,
+                SendBufferSize = DataBufferSize
+            };
+
+            ReceiveBuffer = new byte[DataBufferSize];
+            socket.BeginConnect(Instance.Ip, Instance.Port, ConnectCallback, socket);
+        }
+
+        private void ConnectCallback(IAsyncResult _result)
+        {
+            socket.EndConnect(_result);
+
+            if (!socket.Connected)
+            {
+                return;
+            }
+
+            Stream = socket.GetStream();
+
+            Stream.BeginRead(ReceiveBuffer, 0 , DataBufferSize, ReceiveCallback, null);
+        }
+
+        private void ReceiveCallback(IAsyncResult _result)
+        {
+            try
+            {
+                int _byteLength = Stream.EndRead(_result);
+                if (_byteLength <= 0)
+                {
+                    //TODO déconnexion
+                    return;
+                }
+
+                byte[] _data = new byte[_byteLength];
+                Array.Copy(ReceiveBuffer, _data, _byteLength);
+
+                //TODO Gérer les données
+                Stream.BeginRead(ReceiveBuffer, 0, DataBufferSize, ReceiveCallback, null);
+            }
+            catch
+            {
+                //TODO déconnexion
+            }
         }
     }
 
