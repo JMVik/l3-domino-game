@@ -54,6 +54,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             DominoStack.RemoveAt(index);
         }
         
+
         // We need to add a function that determines whether the addition of the given Dominop
         // Is valid. (Same number)
         // 0 means to the left (beginnign of the list), 1 means to the right (end) of the list

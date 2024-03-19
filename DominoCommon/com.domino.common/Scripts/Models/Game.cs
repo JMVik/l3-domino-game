@@ -96,22 +96,27 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             return CurrentPlayer;
         }
-        
-           //TODO correct this
-        public bool ValidPlacement(Domino domino) // TODO : Check
+
+        //TODO correct this
+        public bool LeftSideValidPlacement(Domino domino) // TODO : Check
         {
-            int leftExtremity=0;
-            int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
+            int leftExtremity = 0;
             return (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
         }
+
+        public bool RightSideValidPlacement(Domino domino) // TODO : Check
+        {
+            int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
+            return (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1);
+        }
+
 
         //This function is use to check a move and if its legal to process it
         public void DominoPlayed(Domino dominoPlayed, int position)
         {
-            if (ValidPlacement(dominoPlayed))
+            if (LeftSideValidPlacement(dominoPlayed)||RightSideValidPlacement(dominoPlayed))
             {
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.AddDominoToGameBoard(dominoPlayed, position);// TODO : the player need to be able to choose left or right by himself
@@ -270,7 +275,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 foreach (Domino domino in player.Hand.PlayerHand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
-                    if (ValidPlacement(domino)) //TODO:  extract method ValidPlacment?
+                    if (LeftSideValidPlacement(domino)||RightSideValidPlacement(domino)) //TODO:  extract method ValidPlacment?
                     {
                         isBlocked = false;
                     }
@@ -305,7 +310,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Verify if whether the piece is playable or not
             // If playable, we add it and then move on to the next player
             // If not playable, we move on to the next player
-            if (ValidPlacement(drawedPiece))
+            if (LeftSideValidPlacement(drawedPiece)|| RightSideValidPlacement(drawedPiece))
             {
                 // Valid Placement, we ask the player where he wanna play the domino
                 int position = 0;
