@@ -1,0 +1,20 @@
+﻿Feature: Connexion
+
+Scenario: Connexion d'un client quand il y a de place
+	Given Le serveur est en écoute sur le port 12000
+	And Le serveur a encore de la place pour 1 personne
+	When Un client se connecte
+	Then Le serveur accepte sa connexion
+
+Scenario: Connexion d'un client quand il n'y a plus de place
+	Given Le serveur est en écoute sur le port 12000
+	And Le serveur n'a plus de place
+	When Un client se connecte
+	Then Le serveur refuse sa connexion
+
+Scenario: Déconnexion d'un client 
+	Given Le serveur est en écoute sur le port 12000
+	And Le serveur a encore de la place pour 1 personne
+	And Un client est connecté au serveur
+	When Le client se déconnecte
+	Then Le client n'est plus connecté au serveur
