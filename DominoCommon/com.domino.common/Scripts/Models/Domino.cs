@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-//namespace Models
-namespace DominoCommon.com.domino.common.Scripts.Models
+﻿namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public class Domino
     {
-        public int Side1 { get; private set; }
-        public int Side2 { get; private set; }
+        public int Side1 { get; }
+        public int Side2 { get; }
 
         public Domino(int side1, int side2)
         {

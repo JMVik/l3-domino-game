@@ -2,7 +2,6 @@
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 
-//namespace Models
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public class Player
@@ -28,7 +27,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             IdPlayer = PlayerGeneralId++;
             //TODO login unicity checking
-            //SetLogin(login);
+            Login = login;
             //We'll have some image of avatar. Once we've clicked on one it will automatically
             //assign a value to the parameter avatar using the enum
             PlayerAvatar = avatar;
@@ -58,23 +57,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             //temporary minimal age
             if (age <= minimumAge)
             {
-                throw new InvalidAgeException("InvalidAgeException : The age must be greater than 0");
-
+                throw new InvalidAgeException("The age must be greater than 0");
             }
             else
             {
                 this.age = age;
             }
-        }
-
-        public void SetLogin(string login)
-        {
-            if (Game.RegisteredLogins.Contains(login))
-            {
-                throw new ArgumentException("Login already exists.", nameof(login));
-            }
-            Login = login;
-            Game.RegisteredLogins.Add(login);
         }
     }
 

@@ -31,21 +31,4 @@ public class PlayerTest
 
         Assert.Null(exception);
     }
-
-
-    //TODO check if needed
-    /*[Fact]
-    public void IdPlayer_Test()
-    {
-        Assert.Equal(0, player1.GetId());
-        Assert.Equal(1, player2.GetId());
-    }*/
-
-    [Fact]
-    public void LoginUnicity_Test()
-    {
-        Player player1 = new Player("Robert", Avatar.Avatar1, 10);
-        Assert.Throws<ArgumentException>(() => new Player("elias", Avatar.Avatar1, 10));
-    }
-
 }

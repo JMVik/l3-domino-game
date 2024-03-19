@@ -1,17 +1,13 @@
 ﻿using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
-using DominoCommon.com.domino.common.Scripts.Models;
-using System;
 using System.Collections.Generic;
-using System.Text;
-
 
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public static class Bet
     {
         private const double PercentageOfLevelBettedRanked = 0.01;
-        private const double PercentageOfLevelBettedTourney = 0.1; 
+        private const double PercentageOfLevelBettedTourney = 0.1;
         private const int FlatBet = 10;
 
         private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer)
@@ -42,7 +38,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
         {
-            int sum= 0;
+            int sum = 0;
             for (int i = 1; i < listOfPlayer.Count; i++)
             {
                 sum += i;

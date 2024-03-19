@@ -1,28 +1,19 @@
-﻿using DominoCommon.com.domino.common.Scripts.Enums;
-using DominoCommon.com.domino.common.Scripts.Exceptions;
-using DominoCommon.com.domino.common.Scripts.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-//namespace Models
+using DominoCommon.com.domino.common.Scripts.Enums;
+using DominoCommon.com.domino.common.Scripts.Exceptions;
+
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public class Game
     {
-        //Check the different field with the team
-        //message de Olivier du 24/02/2024 à 16:07 dans base-de-donnee sur discord
-        /*public enum GameMode
-        {
-            Ranked,    //partie normale
-            UnRanked, //partie test
-            Tourney  //tournoi
-        }*/
-
-        public static HashSet<string> RegisteredLogins = new HashSet<string>();
         private const int MaxNumberOfPlayer = 4;
         private const int MaxNumberOfDominoPerPlayer = 7;
         private const int impossibleId = -1;
         private static int gameGeneralId = 0;
+        private const int allDominoOfCategories = 7;
+        public static HashSet<string> RegisteredLogins = new HashSet<string>();
+
         public int GameId { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
@@ -34,7 +25,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public int NumberOfPlayers { get; set; }
         public int CurrentPlayer { get; set; }
         public int InGamePlayerId { get; set; }
-        private const int allDominoOfCategories = 7;
 
         public Game(GameMode mode)
         {
@@ -64,145 +54,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             Bet.UpdateScore(this);
         }
 
-        /* #################### everything level related code section ####################################*/
-
-        //compute the total bet for the current game
-        private int StartingBet(double percentageOfLevelBetted)
-        {
-            int bet = 0;
-            for (int i = 0; i < NumberOfPlayers; i++)
-            {
-                //each player give some of his level point for the bet
-                bet += (int)(ListOfPlayer[i].Level * percentageOfLevelBetted) + 10;
-                int newLevel = ListOfPlayer[i].Level - ((int)(ListOfPlayer[i].Level * percentageOfLevelBetted) + 10);
-                ListOfPlayer[i].Level = newLevel;
-            }
-            return bet;
-        }
-
-        //GetBet call StartingBet with a parameter associated with the type of game 
-        //and return the computed bet
-        private int GetBet()
-        {
-            switch (Mode)
-            {
-                case GameMode.Ranked:
-                    return StartingBet(0.01);
-                case GameMode.UnRanked:
-                    return 0;
-                case GameMode.Tourney:
-                    return StartingBet(0.1);//we might change the value
-                default: throw new InvalidTypeGameException("InvalidTypeGameException : The type of the selected game is unknown");
-            }
-        }
-
-        //split the bet between two player
-        //the share depends on the ranking of each player
-        private int ScoreDistribution2Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return bet;
-                case 2:
-                    return 0;
-                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
-            }
-        }
-
-        //split the bet between three player
-        //the share depends on the ranking of each player
-        private int scoreDistribution3Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.65);
-                case 2:
-                    return (int)(bet * 0.35);
-                case 3:
-                    return 0;
-                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
-            }
-        }
-
-        //split the bet between four player
-        //the share depends on the ranking of each player
-        private int scoreDistribution4Players(int bet, Player player)
-        {
-            switch (player.PlayerRanking)
-            {
-                case 1:
-                    return (int)(bet * 0.5);
-                case 2:
-                    return (int)(bet * 0.3);
-                case 3:
-                    return (int)(bet * 0.2);
-                case 4:
-                    return 0;
-                default: throw new InvalidRankingException("InvalidRankingException : The given rank is invalid");
-            }
-
-        }
-
-        //total bet of the game is stored in the variable bet
-        //the loop iterate over every player of the game and 
-        //update his score with the point he earned based on his ranking
-        //the number of player and the type of game
-        private void BetDistribution()
-        {
-            int bet = GetBet();
-            int pointEarned = 0;
-            for (int i = 0; i < NumberOfPlayers; i++)
-            {
-                //The Number of player cannot be more than 4 due to 
-                // AddPlayerToGame method
-                switch (NumberOfPlayers)
-                {
-                    case 2:
-                        pointEarned = ScoreDistribution2Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
-                    case 3:
-                        pointEarned = scoreDistribution3Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
-                    case 4:
-                        pointEarned = scoreDistribution4Players(bet, ListOfPlayer[i]);
-                        ListOfPlayer[i].Level = ListOfPlayer[i].Level + pointEarned;
-                        continue;
-                }
-
-            }
-        }
-
-        //Only UpdateScore is accessible from outside this class
-        //this method manage the score for each player and game
-        public void UpdateScore()
-        {
-            BetDistribution();
-        }
-
-
-        /* #################### Getters & Setters ####################################*/
-        public int GetId()
-        {
-            return GameId;
-        }
-
-        //public static List<Player> GetListOfPlayer()
-        //{
-        //    return ListOfPlayer;
-        //}
-
-        public GameBoard GetGameBoard() { return Gameboard; }
-
         private void SetMode(GameMode mode)
         {
             if (!(Enum.IsDefined(typeof(GameMode), mode)))
             {
-                throw new InvalidTypeGameException("InvalidTypeGameException : The type of the selected game is unknown");
-
+                throw new InvalidTypeGameException("The type of the selected game is unknown");
             }
             else
             {
@@ -221,8 +77,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                throw new InvalidNumberOfPlayerException("InvalidNumberOfPlayerException : Number of player invalid.");
-
+                throw new InvalidNumberOfPlayerException("The given rank is invalid");
             }
         }
 
@@ -241,8 +96,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void SetCurrentPlayer()
         {
             CurrentPlayer = (CurrentPlayer + 1) % NumberOfPlayers;
-            //FindWinner(); //might switch this to a new playerMove method
-            //if there is a winner we need to change a class variable to the winner id and stop the game
         }
 
         public int GetCurrentPlayer()
@@ -255,9 +108,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
             Gameboard.AddDominoToGameBoard(dominoPlayed);
         }
+
         private int PlayerWithBiggestDouble()
         {
-            //int currentDoubleFound = 0;
             int biggestDouble = 0;
             int InGameIdPlayerWithBiggestDouble = impossibleId;
             int temp = 0;
@@ -268,7 +121,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 {
                     if (playerHand[j].Side1 == playerHand[j].Side2)
                     {
-
                         temp = playerHand[j].SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
@@ -438,6 +290,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return isBlocked;
 
         }
+
 
     }
 }

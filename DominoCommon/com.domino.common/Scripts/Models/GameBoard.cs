@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Xml.Schema;
 
-//namespace Models
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
     public class GameBoard
@@ -50,19 +48,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             DominoShuffle();
         }
 
-        //on peux surement supprimer cette fonction 
-        //et juste remelanger a chaque partie
-        public void EmptyDominoStack()
-        {
-            DominoStack = new List<Domino>();
-        }
-
-        //remove avery played domino from the gameboard
-        public void EmptyListOfPlayedDomino()
-        {
-            ListOfPlayedDomino = new List<Domino>();
-        }
-
         public List<Domino> GetDominoStack()
         {
             return DominoStack;
@@ -77,12 +62,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void AddDominoToGameBoard(Domino playedDomino)
         {
             ListOfPlayedDomino.Add(playedDomino);
-        }
-        
-        // Use to determine if the Stack is empty
-        public bool StackIsEmpty()
-        {
-            return DominoStack.Count == 0;
         }
     }
 }
