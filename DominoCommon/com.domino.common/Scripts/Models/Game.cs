@@ -16,13 +16,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public static HashSet<string> RegisteredLogins = new HashSet<string>();
 
         public int GameId { get; set; }
-        public DateTime StartTime { get; set; }
+        public DateTime StartTime { get; set; } = DateTime.Now;
         public DateTime EndTime { get; set; }
         public GameMode Mode { get; set; }
         public TimeSpan GameDuration { get; set; }
-        public List<Player> ListOfPlayer { get; set; }
+        public List<Player> ListOfPlayer { get; set; } = new List<Player>();
         public int TableId { get; set; }
-        public GameBoard Gameboard { get; set; }
+        public GameBoard Gameboard { get; set; } = new GameBoard();
         public int NumberOfPlayers { get; set; }
         public int CurrentPlayer { get; set; }
         public int InGamePlayerId { get; set; }
@@ -30,11 +30,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public Game(GameMode mode)
         {
             GameId = gameGeneralId++; //a retirer et mettre dans bdd
-            StartTime = DateTime.Now;
             SetMode(mode); // check if the type of game is valid might be useless
-            ListOfPlayer = new List<Player>();
-            Gameboard = new GameBoard();
-            InGamePlayerId = 0;
         }
 
         private void GameTotalDuration()
@@ -46,10 +42,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void StartGame()
         {
             DominoDistribution();
-            int currentPlayer = FirstPlayerToPlay();
+            CurrentPlayer = FirstPlayerToPlay();
         }
 
-        public void EndGame()
+        public void EndGame() // TODO: ref ?
         {
             GameTotalDuration();
             Bet.UpdateScore(this);
@@ -61,10 +57,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 throw new InvalidTypeGameException("The type of the selected game is unknown");
             }
-            else
-            {
-                this.Mode = mode;
-            }
+            Mode = mode;
         }
 
         public void AddPlayerToGame(Player player)
@@ -104,7 +97,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return CurrentPlayer;
         }
 
-        public void DominoPlayed(Domino dominoPlayed)
+        public void DominoPlayed(Domino dominoPlayed) // TODO: ref ?
         {
             ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
             Gameboard.AddDominoToGameBoard(dominoPlayed);
@@ -113,25 +106,24 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private int PlayerWithBiggestDouble()
         {
             int biggestDouble = 0;
-            int InGameIdPlayerWithBiggestDouble = impossibleId;
-            int temp = 0;
-            for (int i = 0; i < NumberOfPlayers; i++)
+            int inGameIdPlayerWithBiggestDouble = impossibleId;
+            for (int i = 0; i < NumberOfPlayers; i++) // TODO: foreach
             {
                 List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;
                 for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
                 {
                     if (playerHand[j].Side1 == playerHand[j].Side2)
                     {
-                        temp = playerHand[j].SumOfGivenDomino();
+                        int temp = playerHand[j].SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
                             biggestDouble = temp;
-                            InGameIdPlayerWithBiggestDouble = ListOfPlayer[i].InGameId;
+                            inGameIdPlayerWithBiggestDouble = ListOfPlayer[i].InGameId;
                         }
                     }
                 }
             }
-            return InGameIdPlayerWithBiggestDouble;
+            return inGameIdPlayerWithBiggestDouble;
         }
 
         private int PlayerWithBiggestDifferentSide()
@@ -139,7 +131,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int biggestDomino = 0;
             int inGameIdPlayerWithBiggestDomino = impossibleId;
             int temp = 0;
-            for (int i = 0; i < NumberOfPlayers; i++)
+            for (int i = 0; i < NumberOfPlayers; i++) // TODO: foreach
             {
                 List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;
                 for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
@@ -167,13 +159,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         // Function that calculates whether a single player has all 7 pieces of a given number (argument)
         // If true, then a X Exception is thrown InvalidCardDistributionException
-        public void PlayerHasAll7Pieces()
+        public void PlayerHasAll7Pieces() // TODO: bool et pas d'exception
         {
             List<int> dominoCount;
             // Parcourir toute la liste de joueurs
             foreach (Player player in ListOfPlayer)
             {
-                dominoCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0 }; //variable name is bad
+                dominoCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0 }; // TODO: variable name is bad + liste magique
                 List<Domino> playerHand = player.Hand.PlayerHand; //method name is bad
                 // We assume that hands, at this point, are already full of the 7 dominoes.
 
@@ -188,7 +180,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     if (dominoCount.Contains(allDominoOfCategories))
                     {
                         //need to catch that somewhere to re distribute the dominoes
-                        throw new InvalidCardDistributionException("InvalidCardDistributionException : A single player possesses all 7 pieces of a number");
+                        throw new InvalidCardDistributionException("A single player possesses all 7 pieces of a number");
                     }
                 }
             }
@@ -197,7 +189,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: The InGameId of the Player with the lowest points
-        public int LowestScore()
+        public int LowestScore() //TODO: Changer le nom
         {
             // Ajouter Exception
             int idPlayerLowestScore = -1;
@@ -234,7 +226,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 foreach (Player player in ListOfPlayer)
                 {
                     playerHand = player.Hand.PlayerHand;
-                    if (playerHand.Count == 0)
+                    if (playerHand.Count == 0) //TODO: Methode empty
                     {
                         return player.InGameId;
                     }
@@ -253,31 +245,30 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool IsBlocked()
         {
             // Check is the stack is Empty
-            if (Gameboard.GetDominoStack().Count != 0)
+            if (Gameboard.GetDominoStack().Count != 0) //TODO:  methode
             {
                 return false;
             }
             // Check for both ends of the list of Dominoes
-            List<Domino> PlayedDominos = Gameboard.ListOfPlayedDomino;
+            List<Domino> PlayedDominos = Gameboard.ListOfPlayedDomino; //TODO:  pourquoi var locale ?
 
-            int start = PlayedDominos[0].Side1;
-
-            int end = PlayedDominos[PlayedDominos.Count - 1].Side2;
+            int start = PlayedDominos[0].Side1; 
+            int end = PlayedDominos[PlayedDominos.Count - 1].Side2; 
 
             // Iterate through the players and their hand
-            List<Player> Players = ListOfPlayer;
+            List<Player> Players = ListOfPlayer; //TODO:  pourquoi var locale ?
 
             bool isBlocked = true;
 
             // Get number of players
-            for (int i = 0; i < NumberOfPlayers; i++)
+            for (int i = 0; i < NumberOfPlayers; i++) //TODO:  foreach
             {
                 List<Domino> CurrentHand = Players[i].Hand.PlayerHand;
                 for (int j = 0; j < 7; j++)
                 {
                     // Iterate through all the elements of the player hand, if none are 
                     if (CurrentHand[j].Side1 == start || CurrentHand[j].Side1 == end || CurrentHand[j].Side2 == start ||
-                        CurrentHand[j].Side2 == end)
+                        CurrentHand[j].Side2 == end) //TODO:  extract method
                     {
                         isBlocked = false;
                     }
