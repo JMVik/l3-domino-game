@@ -148,16 +148,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int biggestDomino = 0;
             int inGameIdPlayerWithBiggestDomino = impossibleId;
             int temp = 0;
-            for (int i = 0; i < NumberOfPlayers; i++) // TODO: foreach
+            foreach(Player player in ListOfPlayer) // TODO: foreach
             {
-                List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;
+                List<Domino> playerHand = player.Hand.PlayerHand;
                 for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
                 {
                     temp = playerHand[j].SumOfGivenDomino();
                     if (temp > biggestDomino)
                     {
                         biggestDomino = playerHand[j].SumOfGivenDomino();
-                        inGameIdPlayerWithBiggestDomino = ListOfPlayer[i].InGameId;
+                        inGameIdPlayerWithBiggestDomino = player.InGameId;
                     }
                 }
             }
