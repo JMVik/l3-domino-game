@@ -214,7 +214,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: The InGameId of the Player with the lowest points
-        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
+        private int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
             // Ajouter Exception
             int idPlayerLowestScore = impossibleId;
@@ -233,6 +233,19 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return idPlayerLowestScore;
         }
 
+        private int PlayerWithEmptyHand()
+        {
+            foreach (Player player in ListOfPlayer)
+            {
+                if (player.Hand.EmptyHand())
+                {
+                    return player.InGameId;
+                }
+            }
+            //No player has an empty hand
+            return impossibleId;
+        }
+
         // Function that determines the winner, the argument is set to be the return of other 
         // function that determines whether the game is blocked or not
         // TODO: Modify for the possibility of ties
@@ -242,23 +255,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public int FindWinner() //generate error but its normal well need to discuss
         {
             // Change later once a way to determine whether the game is blocked or not
-            bool blocked = IsBlocked();
-            int idWinner = impossibleId;
-            if (!blocked)
+            if (!IsBlocked())
             {
-                foreach (Player player in ListOfPlayer)
-                {
-                    if (player.Hand.EmptyHand()) 
-                    {
-                        return player.InGameId;
-                    }
-                }
+                return PlayerWithEmptyHand();
             }
             else
             {
                 return PlayerWithLowestTotalPointInHand();
             }
-            return idWinner; //if there is no winner the game continue 
         }
 
         // Function that determines whether a Game is blocked or not.

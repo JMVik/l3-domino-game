@@ -35,7 +35,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        private void InitiateDominoStack()
+        public void InitiateDominoStack()
         {
             //side 0 is the blank side of a domino
             for (int i = 0; i < MaxNumberOfDominoPerPlayer; i++)
