@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
-//using DominoServer;
+using DominoCommon.com.domino.common.Scripts;
 using System.Net;
 using System.Net.Sockets;
 
@@ -37,6 +37,7 @@ public class MenuPrincipale : MonoBehaviour
     private bool ShowPasswordInscription;
     private Image ShowPasswordSpriteInscription;
     private Image ShowPasswordSpriteConnexion;
+    private User UserI;
 
     private void Awake()
     {
@@ -68,33 +69,42 @@ public class MenuPrincipale : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        InscriptionValide();
+        ConnexionValide();
+        
+    }
+    private void ConnexionValide()
+    {
+        //Bouton coneexion check valide
+        if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
+           !String.IsNullOrWhiteSpace(PasswordInputConnexion.text)
+           )
+        {
+            SeConnecter.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
+            SeConnecter.enabled = true;
+        }
+        else
+        {
+            SeConnecter.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
+            SeConnecter.enabled = false;
+        }
+    }
+    private void InscriptionValide()
+    {
         //Bouton inscription check valide
-        if(!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
+        if (!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
            !String.IsNullOrWhiteSpace(PasswordInputInscription.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
            !String.IsNullOrWhiteSpace(DateDeNaissanceInput.text)
-           ) 
+           )
         {
             SInscrire.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
             SInscrire.enabled = true;
         }
         else
         {
-            SInscrire.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
+            SInscrire.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
             SInscrire.enabled = false;
-        }
-        //Bouton coneexion check valide
-        if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
-           !String.IsNullOrWhiteSpace(PasswordInputConnexion.text)
-           )
-        {
-            SeConnecter.GetComponent<Image>().color = new Color(100f/255f,255f/255f,142f/255f);
-            SeConnecter.enabled = true;
-        }
-        else
-        {
-            SeConnecter.GetComponent<Image>().color = new Color(170f/255f,170f/255f,170f/255f);
-            SeConnecter.enabled = false;
         }
     }
 
@@ -165,7 +175,11 @@ public class MenuPrincipale : MonoBehaviour
         SceneManager.LoadScene(1);
     }
     
-    public void ClearInscription()
+    public void Inscripiton()
+    {
+        ClearInscription();
+    }
+    private void ClearInscription()
     {
         EmailInputInscription.text="";
         PasswordInputInscription.text="";

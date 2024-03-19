@@ -1277,7 +1277,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1990084243}
         m_TargetAssemblyTypeName: MenuPrincipale, Assembly-CSharp
-        m_MethodName: ClearInscription
+        m_MethodName: Inscripiton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6523,8 +6523,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b73a872e3525a364091525e0a263f741, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ip: 127.0.0.1
-  port: 21001
+  Ip: 127.0.0.1
+  Port: 21001
+  MyId: 0
   EmailInputInscription: {fileID: 38671235}
   PasswordInputInscription: {fileID: 1597803156}
   PseudoInput: {fileID: 925276543}
