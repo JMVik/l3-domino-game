@@ -529,7 +529,7 @@ public class GameTest
     public void Winner_Test()
     {
         // Two Cases: Blocked game and not blocked game
-        // public int winner(Boolean blocked)
+        // public int winner
         //Ranked game with two player 
         Game game1 = new Game(GameMode.UnRanked);
         Player player1 = new Player("Benoit", Avatar.Avatar1, 23);

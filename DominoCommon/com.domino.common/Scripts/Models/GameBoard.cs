@@ -80,7 +80,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
         
         // Use to determine if the Stack is empty
-        public Boolean StackIsEmpty()
+        public bool StackIsEmpty()
         {
             return DominoStack.Count == 0;
         }

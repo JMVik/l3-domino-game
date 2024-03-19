@@ -418,7 +418,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Iterate through the players and their hand
             List<Player> Players = ListOfPlayer;
 
-            Boolean isBlocked = true;
+            bool isBlocked = true;
 
             // Get number of players
             for (int i = 0; i < NumberOfPlayers; i++)
