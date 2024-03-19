@@ -12,18 +12,6 @@ using System.Net.Sockets;
 
 public class MenuPlayScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void Deconnexion()
     {
         SceneManager.LoadScene(0);
