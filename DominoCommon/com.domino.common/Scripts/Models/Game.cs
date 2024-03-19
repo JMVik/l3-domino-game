@@ -96,11 +96,28 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             return CurrentPlayer;
         }
-
-        public void DominoPlayed(Domino dominoPlayed) // TODO: ref ?
+        
+        public bool ValidPlacement(Domino domino)
         {
-            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
-            Gameboard.AddDominoToGameBoard(dominoPlayed);
+            int ListOfPlayedDominoIndex = Gameboard.ListOfPlayedDomino.Count - 1;
+            return (domino.Side2 == Gameboard.ListOfPlayedDomino[0].Side1) ||
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[0].Side1) ||
+                   (domino.Side2 == Gameboard.ListOfPlayedDomino[ListOfPlayedDominoIndex].Side2) ||
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[ListOfPlayedDominoIndex].Side2);
+        }
+
+        public void DominoPlayed(Domino dominoPlayed, int position)
+        {
+            // TODO: if(verification):
+            if (ValidPlacement(dominoPlayed))
+            {
+                ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+                Gameboard.AddDominoToGameBoard(dominoPlayed, position);
+            }
+            else
+            {
+                Draw();
+            }
         }
 
         private int PlayerWithBiggestDouble()
@@ -277,6 +294,52 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
             return isBlocked;
 
+        }
+        
+        
+        // Function that takes n pieces off of the stack of dominoes until we find something playable
+        // Basic version: Take 1 single piece, if not playable, pass turn on to next player
+        public void Draw()
+        {
+            // Piocher en anglais
+            if (Gameboard.StackIsEmpty())
+            {
+                // Pass turn to the next player
+                SetCurrentPlayer();
+                return;
+            }
+            
+            List<Domino> Stack = Gameboard.DominoStack;
+
+            int TopElement = Stack.Count - 1;
+            Domino piece = Stack[TopElement];
+            // TODO: Replace with call to AddDominoToHandFromStack Method
+            Gameboard.DominoStack.RemoveAt(TopElement);
+            ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(piece);
+            // -----------------------------------------------------------
+            int PlayedDominoIndex = Gameboard.ListOfPlayedDomino.Count - 1;
+            // Verify if whether the piece is playable or not
+            // Check at the beginning
+            if (Gameboard.ListOfPlayedDomino[0].Side1 == piece.Side1 ||
+                Gameboard.ListOfPlayedDomino[0].Side1 == piece.Side2)
+            {
+                // Valid Placement, we add to the beginning
+
+                DominoPlayed(piece, 0);
+                //Gameboard.AddDominoToGameBoard(piece, 0);
+                //ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(piece);
+            }
+            else if (Gameboard.ListOfPlayedDomino[PlayedDominoIndex].Side2 == piece.Side1 ||
+                      Gameboard.ListOfPlayedDomino[PlayedDominoIndex].Side2 == piece.Side2)
+            {
+                // Valid Placement, we add to the beginning
+                //Gameboard.AddDominoToGameBoard(piece, 1);
+                //ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(piece);
+                DominoPlayed(piece, 1);
+            }
+            SetCurrentPlayer();
+            // If playable, we add it and then move on to the next player
+            // If not playable, we move on to the next player
         }
 
 
