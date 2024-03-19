@@ -79,9 +79,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             for (int i = 0; i < MaxNumberOfDominoPerPlayer; i++)
             {
-                for (int j = 0; j < NumberOfPlayers; j++)
+                foreach (Player player in ListOfPlayer)
                 {
-                    ListOfPlayer[j].Hand.AddDominoToHand(Gameboard.DominoStack[0]);
+                    player.Hand.AddDominoToHand(Gameboard.DominoStack[0]);
                     Gameboard.RemoveDominoInStackByIndex(0);
                 }
             }
@@ -97,7 +97,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return CurrentPlayer;
         }
         
-        public bool ValidPlacement(Domino domino)
+        public bool ValidPlacement(Domino domino) // TODO : Check
         {
             int ListOfPlayedDominoIndex = Gameboard.ListOfPlayedDomino.Count - 1;
             return (domino.Side2 == Gameboard.ListOfPlayedDomino[0].Side1) ||
