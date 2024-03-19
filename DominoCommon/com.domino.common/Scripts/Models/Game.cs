@@ -150,13 +150,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int temp = 0;
             foreach(Player player in ListOfPlayer) // TODO: foreach
             {
-                List<Domino> playerHand = player.Hand.PlayerHand;
-                for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
+                foreach (Domino domino in player.Hand.PlayerHand)
                 {
-                    temp = playerHand[j].SumOfGivenDomino();
+                    temp = domino.SumOfGivenDomino();
                     if (temp > biggestDomino)
                     {
-                        biggestDomino = playerHand[j].SumOfGivenDomino();
+                        biggestDomino = domino.SumOfGivenDomino();
                         inGameIdPlayerWithBiggestDomino = player.InGameId;
                     }
                 }
