@@ -76,7 +76,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
                 else
                 {
-                    throw new InvalidPieceException("InvalidPieceException: Emplacement non valide");
+                    throw new InvalidPieceException("Emplacement non valide");
                     
                 }
             }
@@ -93,7 +93,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
                 else
                 {
-                    throw new InvalidPieceException("InvalidPieceException: Emplacement non valide");
+                    throw new InvalidPieceException("Emplacement non valide");
                 }
             }
             else
