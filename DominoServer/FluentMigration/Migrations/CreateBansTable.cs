@@ -18,6 +18,6 @@ public class CreateBansTable : Migration
 
     public override void Down()
     {
-        Delete.Table("Bans");
+        Delete.Table("Bans"); // yo
     }
 }
