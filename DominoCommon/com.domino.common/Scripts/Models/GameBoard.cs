@@ -47,13 +47,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
             }
             DominoShuffle();
-        }
-
-        public List<Domino> GetDominoStack()
-        {
-            return DominoStack;
-        }
-        
+        }        
 
         public void RemoveDominoInStackByIndex(int index)
         {

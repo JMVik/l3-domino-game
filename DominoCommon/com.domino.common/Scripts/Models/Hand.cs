@@ -17,5 +17,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             PlayerHand.Remove(domino);
         }
+
+        public bool EmptyHand()
+        {
+            return PlayerHand.Count == 0;  
+        }
     }
 }
