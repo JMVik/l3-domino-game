@@ -7,18 +7,10 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common.Scripts;
-using System.Net;
-using System.Net.Sockets;
+using static MenuPlayScript;
 
-public class MenuPrincipale : MonoBehaviour
+public class MenuPrincipal : MonoBehaviour
 {
-    public static MenuPrincipale Instance;
-    public static int DataBufferSize = 4096;
-    public string Ip = "127.0.0.1";
-    public int Port = 21001;
-    public int MyId = 0;
-    public TCP Tcp;
-
     public TMP_InputField EmailInputInscription;
     public TMP_InputField PasswordInputInscription;
     public TMP_InputField PseudoInput;
@@ -30,8 +22,8 @@ public class MenuPrincipale : MonoBehaviour
     public Button SeConnecter;
     public Button toggleShowPasswordInscription;
     public Button toggleShowPasswordConnexion;
-    public Sprite VisibleSprite;
-    public Sprite HiddenSprite;
+    public Sprite SpriteShowPassword;
+    public Sprite SpriteHidePassword;
     private string previousValue = "";
     private bool ShowPasswordConnexion;
     private bool ShowPasswordInscription;
@@ -39,23 +31,9 @@ public class MenuPrincipale : MonoBehaviour
     private Image ShowPasswordSpriteConnexion;
     private User UserI;
 
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else if (Instance != this)
-        {
-            Debug.Log("L'instance existe déjà, destruction de l'objet");
-            Destroy(this);
-        }
-    }
-
     // Start is called before the first frame update
     void Start()
     {
-        Tcp = new TCP();
         SInscrire.enabled= false;
         SeConnecter.enabled= false;
         ShowPasswordInscription = false;
@@ -71,11 +49,11 @@ public class MenuPrincipale : MonoBehaviour
     {
         InscriptionValide();
         ConnexionValide();
-        
     }
+
     private void ConnexionValide()
     {
-        //Bouton coneexion check valide
+        //Bouton connexion check valide
         if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
            !String.IsNullOrWhiteSpace(PasswordInputConnexion.text)
            )
@@ -89,6 +67,7 @@ public class MenuPrincipale : MonoBehaviour
             SeConnecter.enabled = false;
         }
     }
+
     private void InscriptionValide()
     {
         //Bouton inscription check valide
@@ -108,68 +87,6 @@ public class MenuPrincipale : MonoBehaviour
         }
     }
 
-    public void ConnectToServer()
-    {
-
-    }
-
-    public class TCP
-    {
-        public TcpClient socket;
-
-        private NetworkStream Stream;
-        private byte[] ReceiveBuffer;
-
-        public void Connect()
-        {
-            socket = new TcpClient
-            {
-                ReceiveBufferSize = DataBufferSize,
-                SendBufferSize = DataBufferSize
-            };
-
-            ReceiveBuffer = new byte[DataBufferSize];
-            socket.BeginConnect(Instance.Ip, Instance.Port, ConnectCallback, socket);
-        }
-
-        private void ConnectCallback(IAsyncResult _result)
-        {
-            socket.EndConnect(_result);
-
-            if (!socket.Connected)
-            {
-                return;
-            }
-
-            Stream = socket.GetStream();
-
-            Stream.BeginRead(ReceiveBuffer, 0 , DataBufferSize, ReceiveCallback, null);
-        }
-
-        private void ReceiveCallback(IAsyncResult _result)
-        {
-            try
-            {
-                int _byteLength = Stream.EndRead(_result);
-                if (_byteLength <= 0)
-                {
-                    //TODO déconnexion
-                    return;
-                }
-
-                byte[] _data = new byte[_byteLength];
-                Array.Copy(ReceiveBuffer, _data, _byteLength);
-
-                //TODO Gérer les données
-                Stream.BeginRead(ReceiveBuffer, 0, DataBufferSize, ReceiveCallback, null);
-            }
-            catch
-            {
-                //TODO déconnexion
-            }
-        }
-    }
-
     public void Connexion()
     {
         SceneManager.LoadScene(1);
@@ -179,31 +96,13 @@ public class MenuPrincipale : MonoBehaviour
     {
         ClearInscription();
     }
+
     private void ClearInscription()
     {
         EmailInputInscription.text="";
         PasswordInputInscription.text="";
         PseudoInput.text = "";
         DateDeNaissanceInput.text = "";
-    }
-    
-    public void Deconnexion()
-    {
-        SceneManager.LoadScene(0);
-    }
-
-    public void Jouer()
-    {
-        SceneManager.LoadScene(2);
-    }
-
-    public void QuitterJeu()
-    {
-        SceneManager.LoadScene(1);
-    }
-    public void Quitter()
-    {
-        Application.Quit();
     }
 
     public void DateFormat()
@@ -227,12 +126,12 @@ public class MenuPrincipale : MonoBehaviour
         if (ShowPasswordInscription)
         {
             PasswordInputInscription.contentType = TMP_InputField.ContentType.Standard;
-            ShowPasswordSpriteInscription.sprite = VisibleSprite;
+            ShowPasswordSpriteInscription.sprite = SpriteShowPassword;
         }
         else
         {
             PasswordInputInscription.contentType = TMP_InputField.ContentType.Password;
-            ShowPasswordSpriteInscription.sprite = HiddenSprite;
+            ShowPasswordSpriteInscription.sprite = SpriteHidePassword;
         }
         PasswordInputInscription.ForceLabelUpdate();
     }
@@ -243,12 +142,12 @@ public class MenuPrincipale : MonoBehaviour
         if (ShowPasswordConnexion)
         {
             PasswordInputConnexion.contentType = TMP_InputField.ContentType.Standard;
-            ShowPasswordSpriteConnexion.sprite = VisibleSprite;
+            ShowPasswordSpriteConnexion.sprite = SpriteShowPassword;
         }
         else
         {
             PasswordInputConnexion.contentType = TMP_InputField.ContentType.Password;
-            ShowPasswordSpriteConnexion.sprite = HiddenSprite;
+            ShowPasswordSpriteConnexion.sprite = SpriteHidePassword;
         }
         PasswordInputConnexion.ForceLabelUpdate();
     }

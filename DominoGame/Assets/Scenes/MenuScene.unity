@@ -1728,7 +1728,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -6520,12 +6520,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990084242}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b73a872e3525a364091525e0a263f741, type: 3}
+  m_Script: {fileID: 11500000, guid: d891472bab5f0604aa6a8712268d0a39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Ip: 127.0.0.1
-  Port: 21001
-  MyId: 0
   EmailInputInscription: {fileID: 38671235}
   PasswordInputInscription: {fileID: 1597803156}
   PseudoInput: {fileID: 925276543}
@@ -6537,8 +6534,8 @@ MonoBehaviour:
   SeConnecter: {fileID: 1051795818}
   toggleShowPasswordInscription: {fileID: 109244010}
   toggleShowPasswordConnexion: {fileID: 1260090556}
-  VisibleSprite: {fileID: 21300000, guid: d2833ddef7f4d054fb447fb2d0103b49, type: 3}
-  HiddenSprite: {fileID: 21300000, guid: cf9e25282e00ec04a89b0cdd50bd117c, type: 3}
+  SpriteShowPassword: {fileID: 21300000, guid: d2833ddef7f4d054fb447fb2d0103b49, type: 3}
+  SpriteHidePassword: {fileID: 21300000, guid: cf9e25282e00ec04a89b0cdd50bd117c, type: 3}
 --- !u!4 &1990084244
 Transform:
   m_ObjectHideFlags: 0
