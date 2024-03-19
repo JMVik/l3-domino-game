@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 
@@ -199,25 +200,21 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public int LowestScore()
         {
             // Ajouter Exception
-            int id_PlayerLowestScore = -1;
-            int scores = 100; // 100 is the magic number default value
+            int idPlayerLowestScore = -1;
+            int minScore = int.MaxValue; // search for a min value
             int totalPointPlayer;
             foreach (Player player in ListOfPlayer)
             {
-                totalPointPlayer = 0;
                 List<Domino> playerHand = player.Hand.PlayerHand;
-                foreach (Domino domino in playerHand) // utiliser for each plutot
-                {
-                    totalPointPlayer += domino.SumOfGivenDomino();
-                }
+                totalPointPlayer = playerHand.Sum(d => d.SumOfGivenDomino());
 
-                if (totalPointPlayer < scores)
+                if (totalPointPlayer < minScore)
                 {
-                    scores = totalPointPlayer;
-                    id_PlayerLowestScore = player.InGameId;
+                    minScore = totalPointPlayer;
+                    idPlayerLowestScore = player.InGameId;
                 }
             }
-            return id_PlayerLowestScore;
+            return idPlayerLowestScore;
         }
 
         // Function that determines the winner, the argument is set to be the return of other 
