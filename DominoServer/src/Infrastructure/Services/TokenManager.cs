@@ -4,20 +4,14 @@ namespace Infrastructure.Services;
 
 public class TokenManager
 {
-    public Dictionary<int, Guid> TokenDict { get; private set; }
-
-    public TokenManager()
-    {
-        TokenDict = [];
-    }
+    public Dictionary<int, Guid> TokenDict { get; } = [];
 
     public void AddToken(int id, Guid token)
     {
-        if (TokenDict.ContainsKey(id))
+        if (!TokenDict.TryAdd(id, token))
         {
-            throw new IDAlreadyHaveTokenException("This ID has already a token");
+            throw new PlayerIdAlreadyHaveTokenException("This Id has already a token");
         }
-        TokenDict.Add(id, token);
     }
 
     public void RemoveToken(int id)

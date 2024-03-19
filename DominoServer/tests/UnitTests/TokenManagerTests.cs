@@ -39,7 +39,7 @@ public class TokenManagerTests
         tm.AddToken(idTest, tokenTest);
 
         Check.ThatCode(() => tm.AddToken(idTest, tokenTest))
-            .Throws<IDAlreadyHaveTokenException>()
-            .WithMessage("This ID has already a token");
+            .Throws<PlayerIdAlreadyHaveTokenException>()
+            .WithMessage("This Id has already a token");
     }
 }

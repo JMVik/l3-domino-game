@@ -40,6 +40,8 @@ public class ClientManager : IClientManager
         logger.LogInformation("Thread created for new client");
         var buffer = new byte[1024];
 
+        // Générer le token et lui envoyer
+
         while (client.IsConnected())
         {
             int readTotal = client.Read(buffer, 0, 1024);
