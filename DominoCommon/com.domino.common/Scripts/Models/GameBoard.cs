@@ -106,7 +106,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             ListOfPlayedDomino.Add(playedDomino);
         }
-        
+        // Modification
         public bool StackIsEmpty()
         {
             return DominoStack.Count == 0;
