@@ -124,18 +124,17 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             int biggestDouble = 0;
             int inGameIdPlayerWithBiggestDouble = impossibleId;
-            for (int i = 0; i < NumberOfPlayers; i++) // TODO: foreach
+            foreach (Player player in ListOfPlayer) // TODO: foreach
             {
-                List<Domino> playerHand = ListOfPlayer[i].Hand.PlayerHand;
-                for (int j = 0; j < MaxNumberOfDominoPerPlayer; j++)
+                foreach (Domino domino in player.Hand.PlayerHand)
                 {
-                    if (playerHand[j].Side1 == playerHand[j].Side2)
+                    if (domino.Side1 == domino.Side2)
                     {
-                        int temp = playerHand[j].SumOfGivenDomino();
+                        int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
                             biggestDouble = temp;
-                            inGameIdPlayerWithBiggestDouble = ListOfPlayer[i].InGameId;
+                            inGameIdPlayerWithBiggestDouble = player.InGameId;
                         }
                     }
                 }
@@ -182,13 +181,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             foreach (Player player in ListOfPlayer)
             {
                 dominoCount = new List<int>() { 0, 0, 0, 0, 0, 0, 0 }; // TODO: variable name is bad + liste magique
-                List<Domino> playerHand = player.Hand.PlayerHand; //method name is bad
                 // We assume that hands, at this point, are already full of the 7 dominoes.
 
                 // Iteration over the domino pieces of the hand of a given player
-                foreach (Domino domino in playerHand)
+                foreach (Domino domino in player.Hand.PlayerHand)
                 {
-                    dominoCount[domino.Side1]++;
+                    dominoCount[domino.Side1]++; //check  side
                     if (domino.Side1 != domino.Side2)
                     {
                         dominoCount[domino.Side2]++;
@@ -205,7 +203,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: The InGameId of the Player with the lowest points
-        public int LowestScore() //TODO: Changer le nom
+        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
             // Ajouter Exception
             int idPlayerLowestScore = -1;
@@ -250,7 +248,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                return LowestScore();
+                return PlayerWithLowestTotalPointInHand();
             }
             return id_winner; //if there is no winner the game continue 
         }

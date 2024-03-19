@@ -520,7 +520,7 @@ public class GameTest
         // Player two has to have 27 points
         
         // Player two should start
-        Assert.Equal(player2.InGameId, game1.LowestScore());
+        Assert.Equal(player2.InGameId, game1.PlayerWithLowestTotalPointInHand());
         
         Game.RegisteredLogins.Clear();
     }
