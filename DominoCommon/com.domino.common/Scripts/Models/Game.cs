@@ -175,7 +175,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         // Function that calculates whether a single player has all 7 pieces of a given number (argument)
         // If true, then a X Exception is thrown InvalidCardDistributionException
-        public void PlayerHasAll7Pieces() // TODO: bool et pas d'exception
+        public bool PlayerHasAll7Pieces() // TODO: bool et pas d'exception
         {
             // Parcourir toute la liste de joueurs
             foreach (Player player in ListOfPlayer)
@@ -194,10 +194,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     if (dominoCount.Contains(allDominoOfCategories))
                     {
                         //need to catch that somewhere to re distribute the dominoes
-                        throw new InvalidCardDistributionException("A single player possesses all 7 pieces of a number");
+                        return true;
                     }
                 }
             }
+            return false;
         }
 
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
@@ -292,18 +293,18 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return;
         }
 
-        public void FullStackDraw()
+
+        private void FullStackDraw()
         {
             //The stack is not empty
             Domino drawedPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
 
-            // TODO: Replace with call to AddDominoToHandFromStack Method
-            Gameboard.DominoStack.RemoveAt(Gameboard.DominoStack.Count - 1);
-            ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawedPiece);
-            // -----------------------------------------------------------
+            //Remove the drawed domino from stack
+            Gameboard.RemoveDominoInStackByIndex(Gameboard.DominoStack.Count - 1);
 
             // Verify if whether the piece is playable or not
-            // Check at the beginning
+            // If playable, we add it and then move on to the next player
+            // If not playable, we move on to the next player
             if (ValidPlacement(drawedPiece))
             {
                 // Valid Placement, we ask the player where he wanna play the domino
@@ -312,10 +313,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
+                //if the player can't play the domino he had it to his hand
+                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawedPiece);
                 SetCurrentPlayer();
             }
-            // If playable, we add it and then move on to the next player
-            // If not playable, we move on to the next player
 
         }
 
