@@ -42,6 +42,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void StartGame()
         {
             DominoDistribution();
+            //while a player has all 7 pieces we shuffle and redistribute
+            while (PlayerHasAll7Pieces())
+            {
+                Gameboard.InitiateDominoStack();
+                DominoDistribution();
+            }
             CurrentPlayer = FirstPlayerToPlay();
         }
 
@@ -98,14 +104,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         //TODO correct this
-        public bool LeftSideValidPlacement(Domino domino) // TODO : Check
+        public bool LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int leftExtremity = 0;
             return (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
                    (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
         }
 
-        public bool RightSideValidPlacement(Domino domino) // TODO : Check
+        public bool RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
             return (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
@@ -198,7 +204,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     }
                     if (dominoCount.Contains(allDominoOfCategories))
                     {
-                        //need to catch that somewhere to re distribute the dominoes
                         return true;
                     }
                 }

@@ -54,50 +54,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             DominoStack.RemoveAt(index);
         }
         
-
-        // We need to add a function that determines whether the addition of the given Dominop
-        // Is valid. (Same number)
-        // 0 means to the left (beginnign of the list), 1 means to the right (end) of the list
-        public void AddDominoToGameBoard(Domino playedDomino, int position)
-        {
-            // Add to the left (beginning) of the list
-            if (position == 0)
-            {
-                // Verify if placement is valid
-                if (playedDomino.Side2 == ListOfPlayedDomino[0].Side1 ||
-                    playedDomino.Side1 == ListOfPlayedDomino[0].Side1)
-                {
-                    ListOfPlayedDomino.Insert(0,playedDomino);
-                }
-                else
-                {
-                    throw new InvalidPieceException("Emplacement non valide");
-                    
-                }
-            }
-            // Add to the right
-            if (position == 1)
-            {
-                // Verify if placement is valid
-                int LastDominoIndex = ListOfPlayedDomino.Count - 1;
-                if (playedDomino.Side2 == ListOfPlayedDomino[LastDominoIndex].Side2 ||
-                    playedDomino.Side1 == ListOfPlayedDomino[LastDominoIndex].Side2)
-                {
-                    ListOfPlayedDomino.Add(playedDomino);
-                    
-                }
-                else
-                {
-                    throw new InvalidPieceException("Emplacement non valide");
-                }
-            }
-            else
-            {
-                throw new InvalidSideException("Côté non valide");
-            }
-        }
-
-        public void AddDominoToGameBoard(Domino playedDomino)
+        public void AddDominoToGameBoard(Domino playedDomino,int position)
         {
             ListOfPlayedDomino.Add(playedDomino);
         }
