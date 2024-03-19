@@ -7,7 +7,6 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common.Scripts;
-using static MenuPlayScript;
 
 public class MenuPrincipal : MonoBehaviour
 {
