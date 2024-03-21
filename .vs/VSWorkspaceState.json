@@ -1,11 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\DominoCommon",
-    "\\DominoCommon\\com.domino.common",
-    "\\DominoCommon\\com.domino.common\\Scripts",
     "\\DominoGame",
     "\\DominoGame\\Assets",
+    "\\DominoGame\\Assets\\Scenes",
     "\\DominoGame\\Assets\\Scripts",
     "\\DominoGame\\Assets\\Scripts\\src",
     "\\DominoServer",
@@ -14,6 +12,6 @@
     "\\DominoServer\\src\\Application\\Commands",
     "\\DominoServer\\src\\Application\\Interfaces"
   ],
-  "SelectedNode": "\\DominoGame\\Assets\\Scripts\\src\\BackgroundScroll.cs",
+  "SelectedNode": "\\DominoGame\\Assets\\Scenes\\JeuScene.unity",
   "PreviewInSolutionExplorer": false
 }

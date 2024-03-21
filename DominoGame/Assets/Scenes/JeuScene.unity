@@ -421,6 +421,7 @@ RectTransform:
   m_Children:
   - {fileID: 771961229}
   - {fileID: 1234039704}
+  - {fileID: 243535118}
   m_Father: {fileID: 470675588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1757,6 +1758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b862841c54cf94a84d512fb111f8d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scrollbar: {fileID: 0}
 --- !u!114 &614003414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2177,7 +2179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.7132075, g: 0.3212651, b: 0.127839, a: 1}
+  m_Color: {r: 0.16226411, g: 0.07415296, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
