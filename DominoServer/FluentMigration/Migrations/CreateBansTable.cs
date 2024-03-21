@@ -9,11 +9,8 @@ public class CreateBansTable : Migration
             .WithColumn("ban_id").AsInt32().PrimaryKey().Identity()
             .WithColumn("start_banActive").AsDate().Nullable()
             .WithColumn("end_banActive").AsDate().Nullable()
-            .WithColumn("user_id").AsInt32().NotNullable();
-
-        Create.ForeignKey("FK_Bans_UserId")
-            .FromTable("Bans").ForeignColumn("user_id")
-            .ToTable("Users").PrimaryColumn("user_id");
+            .WithColumn("user_id").AsInt32().NotNullable()
+            .ForeignKey("FK_Bans_UserId").FromTable("Bans").ForeignColumn("user_id").ToTable("Users").PrimaryColumn("user_id");
     }
 
     public override void Down()

@@ -11,17 +11,11 @@ public class CreatePlayersTable : Migration
             .WithColumn("user_id").AsInt32().NotNullable()
             .WithColumn("end_time").AsDateTime().NotNullable()
             .WithColumn("status").AsInt32().NotNullable()
-            .WithColumn("points").AsInt32().NotNullable();
+            .WithColumn("points").AsInt32().NotNullable()
+            .ForeignKey("FK_Players_GameId").FromTable("Players").ForeignColumn("game_id").ToTable("Games").PrimaryColumn("game_id")
+            .ForeignKey("FK_Players_UserId").FromTable("Players").ForeignColumn("user_id").ToTable("Users").PrimaryColumn("user_id");
 
         Create.PrimaryKey("PK_Players").OnTable("Players").Columns("game_id", "player_id");
-
-        Create.ForeignKey("FK_Players_GameId")
-            .FromTable("Players").ForeignColumn("game_id")
-            .ToTable("Games").PrimaryColumn("game_id");
-
-        Create.ForeignKey("FK_Players_UserId")
-            .FromTable("Players").ForeignColumn("user_id")
-            .ToTable("Users").PrimaryColumn("user_id");
     }
 
     public override void Down()

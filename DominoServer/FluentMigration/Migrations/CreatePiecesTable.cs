@@ -9,21 +9,12 @@ public class CreatePiecesTable : Migration
             .WithColumn("game_id").AsInt32().NotNullable()
             .WithColumn("player_id").AsInt32().NotNullable()
             .WithColumn("piece_id").AsInt32().NotNullable()
-            .WithColumn("dom_id").AsInt32().NotNullable();
+            .WithColumn("dom_id").AsInt32().NotNullable()
+            .ForeignKey("FK_Pieces_GameId").FromTable("Pieces").ForeignColumn("game_id").ToTable("Games").PrimaryColumn("game_id")
+            .ForeignKey("FK_Pieces_PlayerId").FromTable("Pieces").ForeignColumn("player_id").ToTable("Players").PrimaryColumn("player_id")
+            .ForeignKey("FK_Pieces_DomId").FromTable("Pieces").ForeignColumn("dom_id").ToTable("Dominos").PrimaryColumn("dom_id");
 
         Create.PrimaryKey("PK_Pieces").OnTable("Pieces").Columns("game_id", "player_id", "piece_id");
-
-        Create.ForeignKey("FK_Pieces_GameId")
-            .FromTable("Pieces").ForeignColumn("game_id")
-            .ToTable("Games").PrimaryColumn("game_id");
-
-        Create.ForeignKey("FK_Pieces_PlayerId")
-            .FromTable("Pieces").ForeignColumn("player_id")
-            .ToTable("Players").PrimaryColumn("player_id");
-
-        Create.ForeignKey("FK_Pieces_DomId")
-            .FromTable("Pieces").ForeignColumn("dom_id")
-            .ToTable("Dominos").PrimaryColumn("dom_id");
     }
 
     public override void Down()
