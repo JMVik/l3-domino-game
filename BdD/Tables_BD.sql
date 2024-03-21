@@ -47,7 +47,7 @@ CREATE TABLE `Users`(
     `login` VARCHAR(255) NOT NULL UNIQUE,
     `password` VARCHAR(255) NOT NULL,
     `email` VARCHAR(255) NOT NULL UNIQUE,
-    `date_inscription` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `date_signup` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     `user_avatar` VARCHAR(255),
     `birthday` DATE NOT NULL,
     `date_deletion` TIMESTAMP NULL,
@@ -97,7 +97,7 @@ CREATE TABLE `Score`(
     `rank_id` INT UNSIGNED NOT NULL
 );
 
-CREATE TABLE `Tourn_inscription`(
+CREATE TABLE `Tourney_signup`(
     `tourney_id` INT UNSIGNED NOT NULL,
     `user_id` INT UNSIGNED NOT NULL
 );

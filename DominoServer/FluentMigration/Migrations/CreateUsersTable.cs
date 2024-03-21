@@ -10,9 +10,9 @@ public class CreateUsersTable : Migration
             .WithColumn("login").AsString().NotNullable().Unique()
             .WithColumn("password").AsString().NotNullable().Unique()
             .WithColumn("email").AsString().NotNullable().Unique()
-            .WithColumn("date_inscription").AsDateTime().NotNullable()
+            .WithColumn("date_signup").AsDateTime().NotNullable()
             .WithColumn("user_avatar").AsString().Nullable()
-            .WithColumn("date_nais").AsDate().NotNullable()
+            .WithColumn("birthday").AsDate().NotNullable()
             .WithColumn("date_deletion").AsDateTime().Nullable();
 
         //Create.Index("IX_Users_Login").OnTable("Users").OnColumn("login").Unique();
