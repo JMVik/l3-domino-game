@@ -19,9 +19,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CommonTests", "tests\Common
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IntegrationTests", "tests\IntegrationTests\IntegrationTests.csproj", "{70F6488E-71E1-4DDD-A660-869ECAD32EBA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "src\Application\Application.csproj", "{DBCA1498-BE5D-4D26-A730-15C049E235F5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "src\Application\Application.csproj", "{DBCA1498-BE5D-4D26-A730-15C049E235F5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{D5B535A6-9AC8-4CF6-B90B-7CFEE2196152}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{D5B535A6-9AC8-4CF6-B90B-7CFEE2196152}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FluentMigration", "FluentMigration\FluentMigration.csproj", "{AE5413CF-EA7D-4F7E-923C-0F51EE203482}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -61,6 +63,10 @@ Global
 		{D5B535A6-9AC8-4CF6-B90B-7CFEE2196152}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D5B535A6-9AC8-4CF6-B90B-7CFEE2196152}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D5B535A6-9AC8-4CF6-B90B-7CFEE2196152}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE5413CF-EA7D-4F7E-923C-0F51EE203482}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE5413CF-EA7D-4F7E-923C-0F51EE203482}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE5413CF-EA7D-4F7E-923C-0F51EE203482}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE5413CF-EA7D-4F7E-923C-0F51EE203482}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
