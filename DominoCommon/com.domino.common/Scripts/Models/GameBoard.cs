@@ -63,5 +63,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             return DominoStack.Count == 0;
         }
+
+        public bool ListOfPlayedDominoIsEmpty()
+        {
+            return ListOfPlayedDomino.Count ==0;
+        }
     }
 }

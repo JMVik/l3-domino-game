@@ -107,15 +107,17 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int leftExtremity = 0;
-            return (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
+            return Gameboard.ListOfPlayedDominoIsEmpty() ||
+                   (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
                    (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
         }
 
         public bool RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
-            return (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1);
+            return Gameboard.ListOfPlayedDominoIsEmpty() ||
+                   (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1); 
         }
 
 
