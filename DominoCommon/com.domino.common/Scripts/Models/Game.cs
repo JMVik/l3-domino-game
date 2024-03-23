@@ -126,6 +126,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
             Gameboard.AddDominoToGameBoard(dominoPlayed, position);// TODO : the player need to be able to choose left or right by himself
+            SetCurrentPlayer();//each time a move is played we switch player
         }
 
         private int PlayerWithBiggestDouble()
@@ -320,8 +321,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 //if the player can't play the domino he add it to his hand
                 ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawedPiece);
+                SetCurrentPlayer();//each time a move is played we switch player
             }
-            SetCurrentPlayer();//each time a move is played we switch player
+            
         }
 
         // Function that takes n pieces off of the stack of dominoes until we find something playable
