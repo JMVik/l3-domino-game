@@ -477,7 +477,7 @@ public class GameTest
         player1.Hand.AddDominoToHand(domino6);
         player1.Hand.AddDominoToHand(domino7);//player1 is suppose to start in game 1
         
-        Assert.Throws<InvalidCardDistributionException>(() => game1.PlayerHasAll7Pieces());
+        Assert.True(game1.PlayerHasAll7Pieces());
         
         Game.RegisteredLogins.Clear();
         
@@ -606,7 +606,7 @@ public class GameTest
 
         for (int i = 0; i < 7; i++)
         {
-            game1.Gameboard.AddDominoToGameBoard(domino1);
+            game1.Gameboard.AddDominoToGameBoard(domino1,0); //TODO : Check position
             player1.Hand.RemoveDominoFromHand(domino1);
             player1.Hand.AddDominoToHand(domino2);
         }

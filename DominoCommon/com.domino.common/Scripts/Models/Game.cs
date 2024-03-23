@@ -214,7 +214,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: The InGameId of the Player with the lowest points
-        private int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
+        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
             // Ajouter Exception
             int idPlayerLowestScore = impossibleId;
@@ -269,13 +269,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // For a game to be blocked, the stack needs to be empty and no player has to have a valid
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
-        {
-            // Check is the stack is Empty
-            if (Gameboard.StackIsEmpty()) 
-            {
-                return false;
-            }
-            
+        {            
             bool isBlocked = true;
 
             // Get number of players
@@ -290,7 +284,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     }
                 }
             }
-            return isBlocked;
+            return isBlocked&& Gameboard.StackIsEmpty();
         }
         
         private void EmptyStackDraw()
