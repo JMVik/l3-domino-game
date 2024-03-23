@@ -1,21 +1,31 @@
-﻿using Infrastructure.Exceptions;
+﻿using Application.Interfaces;
+using Infrastructure.Exceptions;
 
 namespace Infrastructure.Services;
 
 public class TokenManager
 {
-    public Dictionary<int, Guid> TokenDict { get; } = [];
+    private readonly Dictionary<IClient, Guid> tokens = [];
 
-    public void AddToken(int id, Guid token)
+    public Guid GenerateTokenForClient(IClient client)
     {
-        if (!TokenDict.TryAdd(id, token))
+        Guid guid = Guid.NewGuid();
+
+        if (!tokens.TryAdd(client, guid))
         {
-            throw new PlayerIdAlreadyHaveTokenException("This Id has already a token");
+            throw new ClientAlreadyHaveTokenException("This client has already a token");
         }
+
+        return guid;
     }
 
-    public void RemoveToken(int id)
+    public Guid GetTokenForClient(IClient client)
     {
-        TokenDict.Remove(id);
+        return tokens[client];
+    }
+
+    public void RemoveTokenForClient(IClient client)
+    {
+        tokens.Remove(client);
     }
 }

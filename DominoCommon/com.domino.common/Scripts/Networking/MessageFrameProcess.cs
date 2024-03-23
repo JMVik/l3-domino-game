@@ -10,7 +10,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static byte[] Encode(MessageFrame frame)
         {
-            byte[] idCmdBytes = BitConverter.GetBytes((int)frame.IdCmd);
+            byte[] idCmdBytes = BitConverter.GetBytes((int)frame.CommandType);
             byte[] idClientBytes = BitConverter.GetBytes(frame.IdClient);
             byte[] tokenClientBytes = frame.TokenClient.ToByteArray();
             byte[] messageBytes = Encoding.UTF8.GetBytes(frame.Message);

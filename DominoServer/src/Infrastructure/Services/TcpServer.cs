@@ -7,6 +7,8 @@ namespace Infrastructure.Services;
 
 public class TcpServer : ITcpServer
 {
+    private static int id = 1; // TODO: Autre manière de gérer les id des clients ?
+
     private TcpListener? tcpListener;
 
     public void StartListening(int port)
@@ -24,7 +26,7 @@ public class TcpServer : ITcpServer
     public async Task<IClient> AcceptClientAsync()
     {
         TcpClient tcpClient = await tcpListener!.AcceptTcpClientAsync();
-        return new Client(tcpClient);
+        return new Client(tcpClient, id++);
     }
 
     public async Task RejectConnectionAsync()

@@ -1,4 +1,5 @@
 ﻿using Application.Exceptions;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Infrastructure.Services;
@@ -13,7 +14,7 @@ public class ServerCommandHandler
 
     public static bool ConnexionAction(MessageFrame frame)
     {
-        if (frame.IdCmd == FrameCommandType.Connexion)
+        if (frame.CommandType == FrameCommandType.Connexion)
         {
             return true;
         }
@@ -22,7 +23,7 @@ public class ServerCommandHandler
 
     public static bool DefaultAction(MessageFrame frame)
     {
-        if (frame.IdCmd == FrameCommandType.Default)
+        if (frame.CommandType == FrameCommandType.Default)
         {
             return true;
         }
@@ -31,12 +32,10 @@ public class ServerCommandHandler
 
     public static Func<MessageFrame, bool> GetAction(MessageFrame frame)
     {
-        if (commandHandlers.TryGetValue(frame.IdCmd, out Func<MessageFrame, bool>? action))
+        if (commandHandlers.TryGetValue(frame.CommandType, out Func<MessageFrame, bool>? action))
         {
             return action;
         }
-        throw new CmdIdNotExistingException($"No handler for FrameCommandType : {frame.IdCmd}");
+        throw new CmdIdNotExistingException($"No handler for FrameCommandType : {frame.CommandType}");
     }
-
-
 }

@@ -1,7 +1,12 @@
-﻿namespace Application.Interfaces;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
+
+namespace Application.Interfaces;
 
 public interface IClient
 {
-    int Read(byte[] buffer, int offset, int count);
+    int Id { get; }
+
     bool IsConnected();
+    Task<MessageFrame> ReceiveAsync();
+    Task SendAsync(MessageFrame frame);
 }

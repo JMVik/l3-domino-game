@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 
 using CommonTests.Fixtures;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -32,7 +33,10 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     [When("Un client se connecte")]
     public async Task WhenUnClientSeConnecte()
     {
-        tcpServerMock.SetClientWantsToConnectReturns(new[] { true, false });
+        ClientMock client = new();
+        Clients.Add(client);
+        tcpServerMock.SetNewClient(client);
+        tcpServerMock.SetClientWantsToConnectReturns([true, false]);
         await WaitOneCycle();
     }
 
@@ -56,9 +60,19 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
         Check.That(tcpServerMock.AcceptTcpClientAsyncCalled).IsTrue();
     }
 
-    [Then("Le serveur refuse sa connexion")]
-    public void ThenLeServeurRefuseSaConnexion()
+    [Then("Le client reçoit son token")]
+    public async Task ThenLeClientRecoitSonToken()
     {
+        await WaitOneCycle();
+        Check.That(Clients[0].FrameSended.CommandType).IsEqualTo(FrameCommandType.TokenAndIdSharing);
+        Tuple<int, Guid> idAndToken = MessageFormat.DecodeIdAndTokenFromMessage(Clients[0].FrameSended.Message);
+        Check.That(idAndToken.Item2).IsNotEqualTo("");
+    }
+
+    [Then("Le serveur refuse sa connexion")]
+    public async Task ThenLeServeurRefuseSaConnexion()
+    {
+        await WaitOneCycle();
         Check.That(tcpServerMock.RejectConnectionAsyncCalled).IsTrue();
     }
 }

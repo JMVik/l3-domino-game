@@ -5,6 +5,7 @@ Scenario: Connexion d'un client quand il y a de place
 	And Le serveur a encore de la place pour 1 personne
 	When Un client se connecte
 	Then Le serveur accepte sa connexion
+	And Le client reçoit son token
 
 Scenario: Connexion d'un client quand il n'y a plus de place
 	Given Le serveur est en écoute sur le port 12000

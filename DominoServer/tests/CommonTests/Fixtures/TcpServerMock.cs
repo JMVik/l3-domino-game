@@ -8,6 +8,7 @@ public class TcpServerMock : ITcpServer
 
     private bool[] returnsClientWantsToConnect = { false };
     private int returnsClientWantsToConnectCount;
+    private ClientMock newClient = new();
 
     public bool StartListeningCalled { get; private set; }
     public bool RejectConnectionAsyncCalled { get; private set; }
@@ -33,7 +34,7 @@ public class TcpServerMock : ITcpServer
     {
         AcceptTcpClientAsyncCalled = true;
         await Task.CompletedTask;
-        return new ClientMock();
+        return newClient;
     }
 
     public bool ClientWantsToConnect()
@@ -47,5 +48,10 @@ public class TcpServerMock : ITcpServer
     {
         RejectConnectionAsyncCalled = true;
         return Task.CompletedTask;
+    }
+
+    public void SetNewClient(ClientMock client)
+    {
+        newClient = client;
     }
 }

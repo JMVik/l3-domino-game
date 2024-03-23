@@ -6,26 +6,28 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 {
     public class MessageFrame
     {
+        public const int BufferSize = 2048;
+
         private const int NumberOfByteForFrameSize = 4;
         private const int NumberOfByteOfGuid = 16;
 
-        public FrameCommandType IdCmd { get; private set; }
-        public int IdClient { get; private set; }
+        public FrameCommandType CommandType { get; }
+        public int IdClient { get; }
         public int FrameSize { get; private set; }
-        public Guid TokenClient { get; private set; }
-        public string Message { get; private set; }
+        public Guid TokenClient { get; }
+        public string Message { get; }
 
-        public MessageFrame(FrameCommandType idCmd, string message)
+        public MessageFrame(FrameCommandType commandType, string message)
         {
-            IdCmd = idCmd;
+            CommandType = commandType;
             TokenClient = new byte[NumberOfByteOfGuid].GuidWithOnlyZero();
             Message = message;
             FrameSize = CalculateFrameSize();
         }
 
-        public MessageFrame(FrameCommandType idCmd, int idClient, Guid tokenClient, string message)
+        public MessageFrame(FrameCommandType commandType, int idClient, Guid tokenClient, string message)
         {
-            IdCmd = idCmd;
+            CommandType = commandType;
             IdClient = idClient;
             TokenClient = tokenClient;
             Message = message;
@@ -34,7 +36,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public int CalculateFrameSize()
         {
-            byte[] idCmdBytes = BitConverter.GetBytes((int)IdCmd);
+            byte[] idCmdBytes = BitConverter.GetBytes((int)CommandType);
             byte[] idClientBytes = BitConverter.GetBytes(IdClient);
             byte[] tokenClientBytes = TokenClient.ToByteArray();
             byte[] messageBytes = Encoding.UTF8.GetBytes(Message);

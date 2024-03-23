@@ -1,21 +1,15 @@
-﻿using System.Text;
+﻿using Application.Interfaces;
 
-using Application.Interfaces;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class ClientManager : IClientManager
+public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenManager) : IClientManager
 {
     public int MaxClients { get; private set; }
-    private readonly List<IClient> clients = new();
-    private readonly ILogger<ClientManager> logger;
-
-    public ClientManager(ILogger<ClientManager> logger)
-    {
-        this.logger = logger;
-    }
+    private readonly List<IClient> clients = [];
 
     public void ConfigureMaxClients(int maxClients)
     {
@@ -30,25 +24,36 @@ public class ClientManager : IClientManager
     public void HandleNewClient(IClient newClient)
     {
         clients.Add(newClient);
-        Thread thread = new(ThreadHandleClient);
-        thread.Start(newClient);
+        Task.Factory.StartNew(async() => await HandleClientAsync(newClient), TaskCreationOptions.LongRunning);
     }
 
-    private void ThreadHandleClient(object? obj)
+    private async Task HandleClientAsync(IClient client)
     {
-        if (obj is not IClient client) return;
-        logger.LogInformation("Thread created for new client");
-        var buffer = new byte[1024];
+        logger.LogInformation("Thread created for new client {id}", client.Id);
 
-        // Générer le token et lui envoyer
-
-        while (client.IsConnected())
+        try
         {
-            int readTotal = client.Read(buffer, 0, 1024);
-            string message = Encoding.UTF8.GetString(buffer, 0, readTotal);
-            logger.LogInformation("Message from client {client} : {message}", client, message);
-        }
+            await SendTokenToClient(client);
 
-        clients.Remove(client);
+            while (client.IsConnected())
+            {
+                MessageFrame frame = await client.ReceiveAsync();
+                logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
+        }
+        finally
+        {
+            clients.Remove(client);
+        }
+    }
+
+    private async Task SendTokenToClient(IClient client)
+    {
+        Guid guid = tokenManager.GenerateTokenForClient(client);
+        await client.SendAsync(new MessageFrame(FrameCommandType.TokenAndIdSharing, MessageFormat.EncodeIdAndTokenInMessage(client.Id, guid)));
     }
 }

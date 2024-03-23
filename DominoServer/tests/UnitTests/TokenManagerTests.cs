@@ -1,4 +1,6 @@
-﻿using Infrastructure.Exceptions;
+﻿using CommonTests.Fixtures;
+
+using Infrastructure.Exceptions;
 using Infrastructure.Services;
 
 namespace UnitTests;
@@ -6,40 +8,49 @@ namespace UnitTests;
 public class TokenManagerTests
 {
     [Fact]
-    public void ValidAddToken()
+    public void ValidGeneration()
     {
         TokenManager tm = new();
-        int idTest = 9;
-        Guid tokenTest = Guid.NewGuid();
-        tm.AddToken(idTest, tokenTest);
+        ClientMock client1 = new();
+        ClientMock client2 = new();
 
-        Check.That(tm.TokenDict.ContainsKey(idTest));
-        Check.That(tm.TokenDict.ContainsValue(tokenTest));
+        Guid guid1 = tm.GenerateTokenForClient(client1);
+        Guid guid2 = tm.GenerateTokenForClient(client2);
+
+        Check.That(guid1).IsNotEqualTo(guid2);
+    }
+
+    [Fact]
+    public void ValidGet()
+    {
+        TokenManager tm = new();
+        ClientMock client = new();
+
+        Guid guidGenerated = tm.GenerateTokenForClient(client);
+        Guid guidGet = tm.GetTokenForClient(client);
+
+        Check.That(guidGenerated).IsEqualTo(guidGet);
     }
 
     [Fact]
     public void ValidRemoveToken()
     {
         TokenManager tm = new();
-        int idTest = 9;
-        Guid tokenTest = Guid.NewGuid();
-        tm.AddToken(idTest, tokenTest);
-        tm.RemoveToken(idTest);
+        ClientMock client = new();
 
-        Check.That(!tm.TokenDict.ContainsKey(idTest));
-        Check.That(!tm.TokenDict.ContainsValue(tokenTest));
+        tm.GenerateTokenForClient(client);
+        Check.ThatCode(() => tm.RemoveTokenForClient(client)).DoesNotThrow();
+        Check.ThatCode(() => tm.GetTokenForClient(client)).Throws<Exception>();
     }
 
     [Fact]
-    public void InvalidAddToken()
+    public void ClientAlreadyHasToken()
     {
         TokenManager tm = new();
-        int idTest = 9;
-        Guid tokenTest = Guid.NewGuid();
-        tm.AddToken(idTest, tokenTest);
+        ClientMock client = new();
 
-        Check.ThatCode(() => tm.AddToken(idTest, tokenTest))
-            .Throws<PlayerIdAlreadyHaveTokenException>()
-            .WithMessage("This Id has already a token");
+        tm.GenerateTokenForClient(client);
+
+        Check.ThatCode(() => tm.GenerateTokenForClient(client)).Throws<ClientAlreadyHaveTokenException>();
     }
 }

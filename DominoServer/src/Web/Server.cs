@@ -42,8 +42,8 @@ public class Server
 
         if (clientManager.HasEnoughSpaceForAnotherClient())
         {
-            logger.LogInformation("New client connected");
             clientManager.HandleNewClient(await tcpServer.AcceptClientAsync());
+            logger.LogInformation("New client connected");
         }
         else
         {

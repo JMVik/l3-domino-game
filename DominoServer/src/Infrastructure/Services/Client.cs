@@ -1,28 +1,34 @@
 ﻿using System.Net.Sockets;
 
 using Application.Interfaces;
+
+using DominoCommon.com.domino.common.Scripts.Networking;
+
 using Infrastructure.ExtensionMethods;
 
 namespace Infrastructure.Services;
 
-public class Client : IClient
+public class Client(TcpClient tcpClient, int id) : IClient
 {
-    private readonly TcpClient tcpClient;
-    private readonly NetworkStream stream;
+    public int Id { get; } = id;
 
-    public Client(TcpClient tcpClient)
-    {
-        this.tcpClient = tcpClient;
-        stream = tcpClient.GetStream();
-    }
-
-    public int Read(byte[] buffer, int offset, int count)
-    {
-        return stream.Read(buffer, offset, count);
-    }
-
+    private readonly NetworkStream stream = tcpClient.GetStream();
+    
     public bool IsConnected()
     {
         return tcpClient.IsConnected();
+    }
+
+    public async Task<MessageFrame> ReceiveAsync()
+    {
+        var buffer = new byte[MessageFrame.BufferSize];
+        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
+        return MessageFrameProcess.Decode(buffer);
+    }
+
+    public async Task SendAsync(MessageFrame frame)
+    {
+        byte[] buffer = MessageFrameProcess.Encode(frame);
+        await stream.WriteAsync(buffer, 0, buffer.Length);
     }
 }
