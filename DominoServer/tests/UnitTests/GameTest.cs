@@ -534,17 +534,12 @@ public class GameTest
         game1.AddPlayerToGame(player2); 
         
         //Domino list
-        Domino domino1 = new Domino(1, 2);
+        Domino domino1 = new Domino(1, 1);
         Domino domino2 = new Domino(6, 6);
-        Domino domino3 = new Domino(3, 6);
-        
+        Domino domino3 = new Domino(5, 5);
+
         player1.Hand.AddDominoToHand(domino1);
         player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino2);
         
         // Player 2's hand is empty, we will pretend we do not have a blocked game
         // Player 2 ought to be the winner then
@@ -554,15 +549,14 @@ public class GameTest
         // We then add cards to the hand of player2, he has got a lower amount of points, so, if the game
         // is blocked, he should win
         
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
 
-        Assert.Equal(player2.InGameId, game1.FindWinner());
+        //We add a domino to the gameboard to block the game 
+        //we empty the stack
+        game1.DominoPlayed(domino3, 0);
+        game1.Gameboard.DominoStack = new List<Domino>();
+        Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is suppose to win
         
         // Further Elaborate
         Game.RegisteredLogins.Clear();
