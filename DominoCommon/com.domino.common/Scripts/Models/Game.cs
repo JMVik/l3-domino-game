@@ -124,15 +124,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //This function is use to check a move and if its legal to process it
         public void DominoPlayed(Domino dominoPlayed, int position)
         {
-            if (LeftSideValidPlacement(dominoPlayed)||RightSideValidPlacement(dominoPlayed))
-            {
-                ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
-                Gameboard.AddDominoToGameBoard(dominoPlayed, position);// TODO : the player need to be able to choose left or right by himself
-            }
-            else
-            {
-                return;
-            }
+            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+            Gameboard.AddDominoToGameBoard(dominoPlayed, position);// TODO : the player need to be able to choose left or right by himself
         }
 
         private int PlayerWithBiggestDouble()
@@ -297,12 +290,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 SetCurrentPlayer();
                 return;
             }
-            //else we need to stop the game because its blocked
-            //int winner = PlayerWithLowestTotalPointInHand();
-            //EndGame();
-            return;
+            else
+            {
+                //else we need to stop the game because its blocked
+                //int winner = PlayerWithLowestTotalPointInHand();
+                //EndGame();
+                return;
+            }
         }
-
 
         private void FullStackDraw()
         {
@@ -323,11 +318,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                //if the player can't play the domino he had it to his hand
+                //if the player can't play the domino he add it to his hand
                 ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawedPiece);
-                SetCurrentPlayer();
             }
-
+            SetCurrentPlayer();//each time a move is played we switch player
         }
 
         // Function that takes n pieces off of the stack of dominoes until we find something playable
@@ -344,7 +338,5 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 FullStackDraw();
             }
         }
-
-
     }
 }
