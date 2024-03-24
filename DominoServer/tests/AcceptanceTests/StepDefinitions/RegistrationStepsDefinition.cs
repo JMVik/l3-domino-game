@@ -9,14 +9,10 @@ namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
 [Scope(Feature = "Registration")]
-public class RegistrationStepsDefinition : BaseStepsDefinition
+public class RegistrationStepsDefinition(ScenarioContext context) : BaseStepsDefinition(context)
 {
     private string? userEmail;
     private Exception? exception;
-
-    public RegistrationStepsDefinition(ScenarioContext context) : base(context)
-    {
-    }
 
     [Given("Un client qui veut s'inscrire")]
     public void GivenUnClientQuiVeutSinscrire()
@@ -62,7 +58,7 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         Check.That(await DbContext.Users.AnyAsync(u => u.Email.Equals(userEmail))).IsTrue();
     }
 
-    [Then(@"Le client n'est pas inscrit")]
+    [Then("Le client n'est pas inscrit")]
     public void ThenLeClientNestPasInscrit()
     {
         Check.That(exception).IsNotNull();

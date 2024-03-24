@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Common;
+using Application.Interfaces;
 
 using CommonTests.Fixtures;
 
@@ -12,11 +13,14 @@ namespace AcceptanceTests.Common;
 
 public static class ServiceCollectionBuilder
 {
-    public static IServiceCollection BuildServices()
+    public const string MockIMessageHandler = "mock-imessagehandler";
+    public const string MockIMessageDispatcher = "mock-imessagedispatcher";
+
+    public static IServiceCollection BuildServices(ScenarioContext context)
     {
         return Web.Program.ConfigureServices()
             .ConfigureInMemoryDatabase()
-            .SubstituteServices();
+            .SubstituteServices(context);
     }
 
     private static IServiceCollection ConfigureInMemoryDatabase(this IServiceCollection services)
@@ -34,10 +38,21 @@ public static class ServiceCollectionBuilder
         return services;
     }
 
-    private static IServiceCollection SubstituteServices(this IServiceCollection services)
+    private static IServiceCollection SubstituteServices(this IServiceCollection services, ScenarioContext context)
     {
-        return services
-            .ReplaceService<ITcpServer, TcpServerMock>();
+        services.ReplaceService<ITcpServer, TcpServerMock>();
+
+        if (context.ContainsKey(MockIMessageHandler))
+        {
+            services.ReplaceService<IMessageFrameHandler, MessageFrameHandlerMock>();
+        }
+
+        if (context.ContainsKey(MockIMessageDispatcher))
+        {
+            services.ReplaceService<IMessageDispatcher, MessageDispatcherMock>();
+        }
+
+        return services;
     }
 
     private static IServiceCollection ReplaceService<T, U>(this IServiceCollection services)

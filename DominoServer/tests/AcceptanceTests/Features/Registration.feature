@@ -9,4 +9,3 @@ Scenario: Un client veut s'inscrire avec un email déjà pris
 	Given Un client déjà inscrit avec l'email "user@user"
 	When Le client demande à s inscrire avec l email "user@user", le login "login" et le mdp "password"
 	Then Le client n'est pas inscrit
-	

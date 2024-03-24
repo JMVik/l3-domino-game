@@ -13,6 +13,13 @@ Scenario: Connexion d'un client quand il n'y a plus de place
 	When Un client se connecte
 	Then Le serveur refuse sa connexion
 
+Scenario: Client connecté envoie une requête
+	Given Le serveur est en écoute sur le port 12000
+	And Le serveur a encore de la place pour 1 personne
+	And Un client est connecté au serveur
+	When Le client envoie une requête au serveur
+	Then La requête est bien lue par le serveur
+
 Scenario: Déconnexion d'un client 
 	Given Le serveur est en écoute sur le port 12000
 	And Le serveur a encore de la place pour 1 personne

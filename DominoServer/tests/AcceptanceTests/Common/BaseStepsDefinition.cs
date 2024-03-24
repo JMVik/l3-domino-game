@@ -12,10 +12,10 @@ namespace AcceptanceTests.Common;
 [Binding]
 public class BaseStepsDefinition
 {
-    public ScenarioContext Context { get; }
-    public TestEnvironment TestEnvironment => Context.Get<TestEnvironment>();
+    protected ScenarioContext Context { get; }
+    protected TestEnvironment TestEnvironment => Context.Get<TestEnvironment>();
     protected Server? Server { get; set; }
-    protected List<ClientMock> Clients { get; set; } = new();
+    protected List<ClientMock> Clients { get; set; } = [];
     protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
     protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     private Task? ServerTask { get; set; }
@@ -50,6 +50,11 @@ public class BaseStepsDefinition
     {
         var service = (T?)TestEnvironment.ServiceProvider.GetService(typeof(T));
         return service is null ? throw new Exception($"No service of type {typeof(T).Name} was found.") : service;
+    }
+
+    protected void ReplaceTestEnvironment()
+    {
+        Context.Set(TestEnvironment.BuildScope(ServiceCollectionBuilder.BuildServices(Context)));
     }
 
     [AfterScenario]

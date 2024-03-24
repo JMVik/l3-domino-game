@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 
 using CommonTests.Fixtures;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -10,9 +11,11 @@ namespace AcceptanceTests.StepDefinitions;
 public class ConnexionStepsDefinition : BaseStepsDefinition
 {
     private readonly TcpServerMock tcpServerMock;
-
+    
     public ConnexionStepsDefinition(ScenarioContext context) : base(context)
     {
+        context.Set(true, ServiceCollectionBuilder.MockIMessageHandler);
+        ReplaceTestEnvironment();
         tcpServerMock = (GetService<ITcpServer>() as TcpServerMock)!;
     }
 
@@ -47,12 +50,20 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
-    [Then("Le client n'est plus connecté au serveur")]
-    public void ThenLeClientNestPlusConnecteAuServeur()
+    [When("Le client envoie une requête au serveur")]
+    public async Task WhenLeClientEnvoieUneRequeteAuServeur()
     {
-        Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
+        Clients[0].ReceiveAsyncReturns = new MessageFrame(FrameCommandType.Connexion, 1, Guid.NewGuid(), "Tqt");
+        await WaitOneCycle();
     }
 
+    [Then("Le client n'est plus connecté au serveur")]
+    public async Task ThenLeClientNestPlusConnecteAuServeur()
+    {
+        await WaitOneCycle();
+        Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
+    }
+    
     [Then("Le serveur accepte sa connexion")]
     public void ThenLeServeurAccepteSaConnexion()
     {
@@ -74,5 +85,14 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     {
         await WaitOneCycle();
         Check.That(tcpServerMock.RejectConnectionAsyncCalled).IsTrue();
+    }
+
+    [Then("La requête est bien lue par le serveur")]
+    public async Task ThenLaRequeteEstBienLueParLeServeur()
+    {
+        await WaitOneCycle();
+        await WaitOneCycle(); // Magic but needed
+        MessageFrameHandlerMock mock = (GetService<IMessageFrameHandler>() as MessageFrameHandlerMock)!;
+        Check.That(mock.CommandTypeWasCalled(FrameCommandType.Connexion)).IsTrue();
     }
 }

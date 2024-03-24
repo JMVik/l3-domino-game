@@ -1,5 +1,5 @@
 ﻿using Application.Interfaces;
-
+using Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -8,19 +8,18 @@ namespace Web;
 public class Server
 {
     private readonly int port;
-    private readonly IServiceProvider provider;
     private readonly ILogger<Server> logger;
     private readonly ITcpServer tcpServer;
     private readonly IClientManager clientManager;
 
     public Server(IServiceProvider provider, int port, int maxClients)
     {
-        this.provider = provider;
         this.port = port;
         tcpServer = provider.GetRequiredService<ITcpServer>();
         logger = provider.GetRequiredService<ILogger<Server>>();
         clientManager = provider.GetRequiredService<IClientManager>();
         clientManager.ConfigureMaxClients(maxClients);
+        provider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
     }
 
     public async Task StartAsync(CancellationToken token)
