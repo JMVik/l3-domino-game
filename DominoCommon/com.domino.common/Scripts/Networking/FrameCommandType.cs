@@ -3,9 +3,26 @@
     public enum FrameCommandType
     {
         Default = 1,
-        Connexion, /* Used when a client wants to connect to the server  */
+        // Account Command Type
+        Registration,
+        Connexion,
         Deconnexion,
-        TokenAndIdSharing, // Only server -> client
-        Registration
+        InfoProfile,
+        UpdateProfile,
+        // Game Creation Command Type
+        CreationLobby,
+        JoinLobby,
+        // In Game Command Type
+        PlayerPoints,
+        Draw,
+        ValidMovements,
+        // Chat Command Type
+        JoinGlobalChat,
+        JoinChat,
+        SendChatMessage,
+        LeaveChat,
+        Report,
+        // Other
+        TokenAndIdSharing // Only server -> client
     }
 }

@@ -15,6 +15,8 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     public void RegisterHandlers()
     {
         handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback);
+        handler.RegisterHandler(FrameCommandType.Connexion, ConnexionCallback);
+        handler.RegisterHandler(FrameCommandType.Deconnexion, DeconnexionCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -32,6 +34,39 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         catch (Exception ex)
         {
             logger.LogError("Error with client {id} while registrating : {ex}", client.Id, ex);
+        }
+    }
+
+    private async Task ConnexionCallback(MessageFrame frame, IClient client)
+    {
+        try
+        {
+            ConnexionDto dto = frame.Message.FromBase64ToObject<ConnexionDto>();
+            await dispatcher.Dispatch(new ConnectUserCommand
+            {
+                Login = dto.Login,
+                Password = dto.Password
+            });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError("Error with client {id} while connecting : {ex}", client.Id, ex);
+        }
+    }
+
+    private async Task DeconnexionCallback(MessageFrame frame, IClient client)
+    {
+        try
+        {
+            DeconnexionDto dto = frame.Message.FromBase64ToObject<DeconnexionDto>();
+            await dispatcher.Dispatch(new DeconnectUserCommand
+            {
+                Login = dto.Login
+            });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError("Error with client {id} while connecting : {ex}", client.Id, ex);
         }
     }
 }
