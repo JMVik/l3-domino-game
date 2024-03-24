@@ -4,32 +4,103 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
+    /// <summary>
+    /// Represents a player in the game.
+    /// </summary>
     public class Player
     {
+        /// <summary>
+        /// The minimum age allowed for a player.
+        /// </summary>
         private const int minimumAge = 0;
+
+        /// <summary>
+        /// The age of the player.
+        /// </summary>
         private int age;
+
+        /// <summary>
+        /// Gets the general identifier for players.
+        /// </summary>
         public static int PlayerGeneralId { get; private set; }
+
+        /// <summary>
+        /// Gets the unique identifier for the player.
+        /// </summary>
         public int IdPlayer { get; private set; }
+
+        /// <summary>
+        /// Gets the login name of the player.
+        /// </summary>
         public string Login { get; private set; }
+
+        /// <summary>
+        /// Gets the avatar of the player.
+        /// </summary>
         public Avatar PlayerAvatar { get; private set; }
+
+        /// <summary>
+        /// Gets the role of the player.
+        /// </summary>
         public Role PlayerRole { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the general identifier for tournaments.
+        /// </summary>
         public static int TourneyGeneralId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the identifier for the tournament the player is in.
+        /// </summary>
         public int TourneyId { get; set; }
+
+        /// <summary>
+        /// Gets the deletion date of the player account.
+        /// </summary>
         public DateTime DeletionDate { get; private set; }
+
+        /// <summary>
+        /// Gets the date of player registration.
+        /// </summary>
         public DateTime InscriptionDate { get; private set; }
+
+        /// <summary>
+        /// Gets the date of the player's last login.
+        /// </summary>
         public DateTime LastLogin { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the player's level.
+        /// </summary>
         public int Level { get; set; } = 10000;
+
+        /// <summary>
+        /// Gets or sets the player's ranking.
+        /// </summary>
         public int PlayerRanking { get; set; }
+
+        /// <summary>
+        /// Gets or sets the hand of the player.
+        /// </summary>
         public Hand Hand { get; set; }
+
+        /// <summary>
+        /// Gets or sets the in-game identifier of the player.
+        /// </summary>
         public int InGameId { get; set; }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Player"/> class.
+        /// </summary>
+        /// <param name="login">The login name of the player.</param>
+        /// <param name="avatar">The avatar of the player.</param>
+        /// <param name="age">The age of the player.</param>
+        /// <param name="playerRole">The role of the player (default is Player).</param>
         public Player(string login, Avatar avatar, int age, Role playerRole = Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
-            //TODO login unicity checking
+            // TODO: Implement login uniqueness checking
             Login = login;
-            //We'll have some image of avatar. Once we've clicked on one it will automatically
-            //assign a value to the parameter avatar using the enum
             PlayerAvatar = avatar;
             PlayerRole = playerRole;
             Hand = new Hand();
@@ -37,24 +108,37 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             RegisterInscriptionDate();
         }
 
+        /// <summary>
+        /// Registers the last login of the player.
+        /// </summary>
         public void RegisterLastLogin()
         {
             LastLogin = DateTime.Now;
         }
 
+        /// <summary>
+        /// Registers the deletion date of the player account.
+        /// </summary>
         public void RegisterDeletionDate()
         {
             DeletionDate = DateTime.Now;
         }
 
+        /// <summary>
+        /// Registers the inscription date of the player.
+        /// </summary>
         public void RegisterInscriptionDate()
         {
             InscriptionDate = DateTime.Now;
         }
 
+        /// <summary>
+        /// Sets the age of the player.
+        /// </summary>
+        /// <param name="age">The age of the player.</param>
+        /// <exception cref="InvalidAgeException">Thrown when the age is less than or equal to 0.</exception>
         public void SetAge(int age)
         {
-            //temporary minimal age
             if (age <= minimumAge)
             {
                 throw new InvalidAgeException("The age must be greater than 0");
@@ -65,5 +149,4 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
     }
-
 }
