@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DominoCommon</name>
+    </assembly>
+    <members>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.SetCurrentPlayer">
+            <summary>
+            Méthode pour définir le joueur actuel.
+            </summary>
+            <remarks>
+            Cette méthode incrémente le joueur actuel et assure que le nombre reste dans les limites des joueurs disponibles.
+            </remarks>
+        </member>
+    </members>
+</doc>

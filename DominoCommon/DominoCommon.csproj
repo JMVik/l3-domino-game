@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <DocumentationFile>C:\Users\elias\OneDrive\Desktop\ProjetIntegrateur\projet-integrateur-6b-domino\DominoCommon\doc.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
