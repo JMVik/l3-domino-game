@@ -112,6 +112,8 @@ x64/
 *.ilk
 *.meta
 !*.png.meta
+!*.jpg.meta
+!*.prefab.meta
 !*.asset.meta
 !*.ttf.meta
 !*.cs.meta
