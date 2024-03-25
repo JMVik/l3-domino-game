@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common.Scripts;
+using UnityEngine.EventSystems;
 
 public class MenuPrincipal : MonoBehaviour
 {
@@ -29,6 +30,7 @@ public class MenuPrincipal : MonoBehaviour
     private Image ShowPasswordSpriteInscription;
     private Image ShowPasswordSpriteConnexion;
     private User UserI;
+    EventSystem system;
 
     // Start is called before the first frame update
     void Start()
@@ -41,6 +43,7 @@ public class MenuPrincipal : MonoBehaviour
         ShowPasswordConnexion = false;
         toggleShowPasswordConnexion.onClick.AddListener(TogglePasswordVisibilityConnexion);
         ShowPasswordSpriteConnexion = toggleShowPasswordConnexion.GetComponent<Image>();
+        system = EventSystem.current;
     }
 
     // Update is called once per frame
@@ -48,6 +51,7 @@ public class MenuPrincipal : MonoBehaviour
     {
         InscriptionValide();
         ConnexionValide();
+        TabOuMajTabPresse();
     }
 
     private void ConnexionValide()
@@ -83,6 +87,35 @@ public class MenuPrincipal : MonoBehaviour
         {
             SInscrire.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
             SInscrire.enabled = false;
+        }
+    }
+
+    private void TabOuMajTabPresse()
+    {
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            GameObject CurrentGameObject = system.currentSelectedGameObject;
+
+            if (CurrentGameObject != null)
+            {
+                Selectable New = CurrentGameObject.GetComponent<Selectable>();
+                if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                {
+                    New = New.FindSelectableOnUp(); 
+                }
+                else
+                {
+                    New = New.FindSelectableOnDown(); 
+                }
+                if (New != null)
+                {
+                    InputField Inputfield = New.GetComponent<InputField>();
+                    if (Inputfield != null)
+                        Inputfield.OnPointerClick(new PointerEventData(system));
+
+                    system.SetSelectedGameObject(New.gameObject, new BaseEventData(system));
+                }
+            }
         }
     }
 
