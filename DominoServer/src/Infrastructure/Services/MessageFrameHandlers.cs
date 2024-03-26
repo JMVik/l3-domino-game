@@ -18,6 +18,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.Connexion, ConnexionCallback);
         handler.RegisterHandler(FrameCommandType.Deconnexion, DeconnexionCallback);
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
+        handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -58,6 +59,16 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Creator = dto.Creator,
             MaxNumberOfPlayer = dto.MaxNumberOfPlayer
+        });
+    }
+
+    private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
+    {
+        JoinLobbyDto dto = frame.Message.FromJsonToObject<JoinLobbyDto>();
+        await dispatcher.Dispatch(new JoinLobbyCommand
+        {
+            JoiningPlayer = dto.JoiningPlayer,
+            LobbyToJoin = dto.LobbyToJoin
         });
     }
 }
