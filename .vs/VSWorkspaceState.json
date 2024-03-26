@@ -1,0 +1,17 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\DominoGame",
+    "\\DominoGame\\Assets",
+    "\\DominoGame\\Assets\\Scenes",
+    "\\DominoGame\\Assets\\Scripts",
+    "\\DominoGame\\Assets\\Scripts\\src",
+    "\\DominoServer",
+    "\\DominoServer\\src",
+    "\\DominoServer\\src\\Application",
+    "\\DominoServer\\src\\Application\\Commands",
+    "\\DominoServer\\src\\Application\\Interfaces"
+  ],
+  "SelectedNode": "\\DominoGame\\Assets\\Scenes\\JeuScene.unity",
+  "PreviewInSolutionExplorer": false
+}
