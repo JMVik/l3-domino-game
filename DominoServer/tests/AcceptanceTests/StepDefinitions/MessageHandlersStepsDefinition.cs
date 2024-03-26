@@ -26,7 +26,7 @@ public class MessageHandlersStepsDefinition : BaseStepsDefinition
     [When("Le client envoie la requête d'inscription")]
     public async Task WhenLeClientEnvoieLaRequeteDinscription()
     {
-        string message = new RegistrationDto().ToBase64();
+        string message = new RegistrationDto().ToJson();
         await GetService<IMessageFrameHandler>().HandleAsync(new MessageFrame(FrameCommandType.Registration, message), new ClientMock());
     }
 

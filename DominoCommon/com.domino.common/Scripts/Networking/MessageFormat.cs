@@ -8,12 +8,12 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
     {
         public static string EncodeIdAndTokenInMessage(int id, Guid token)
         {
-            return $"{id}:{token}".ToBase64();
+            return $"{id}:{token}".ToJson();
         }
 
         public static Tuple<int, Guid> DecodeIdAndTokenFromMessage(string message)
         {
-            string msg = message.FromBase64();
+            string msg = message.FromJsonToObject<string>();
 
             string[] splits = msg.Split(':');
             int id = int.Parse(splits[0]);

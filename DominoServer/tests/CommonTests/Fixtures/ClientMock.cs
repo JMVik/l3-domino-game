@@ -11,7 +11,7 @@ public class ClientMock : IClient, IDisposable
     public const int ThreadSleepTime = 250;
     public bool IsConnectedReturns { get; set; } = true;
     public MessageFrame ReceiveAsyncReturns { get; set; } = new(FrameCommandType.Default, string.Empty);
-    public MessageFrame FrameSended { get; private set; }
+    public MessageFrame? FrameSended { get; private set; }
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
     private static int id;
 

@@ -1,32 +1,15 @@
-﻿using Newtonsoft.Json;
-using System;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
-using System.Text;
+﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
+
+using Newtonsoft.Json;
 
 namespace DominoCommon.com.domino.common.Scripts.ExtensionMethods
 {
     public static class StringExtensionMethods
     {
-        public static string ToBase64(this string baseString)
+        public static T FromJsonToObject<T>(this string message)
         {
-            string json = JsonConvert.SerializeObject(baseString);
-            byte[] bytes = Encoding.Default.GetBytes(json);
-            return Convert.ToBase64String(bytes);
-        }
-
-        public static string FromBase64(this string baseString)
-        {
-            byte[] bytes = Convert.FromBase64String(baseString);
-            string json = Encoding.Default.GetString(bytes);
-            return JsonConvert.DeserializeObject<string>(json);
-        }
-
-        public static T FromBase64ToObject<T>(this string baseString)
-        {
-            byte[] bytes = Convert.FromBase64String(baseString);
-            string json = Encoding.Default.GetString(bytes);
-            return JsonConvert.DeserializeObject<T>(json);
+            T obj = JsonConvert.DeserializeObject<T>(message);
+            return obj == null ? throw new DeserializationFailedException($"Failed to deserialize to {typeof(T)}") : obj;
         }
     }
 }

@@ -1,12 +1,12 @@
 ﻿using Application.Commands;
 using Application.Common;
 using Application.Interfaces;
-
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 
 namespace Infrastructure.Services;
 
@@ -22,18 +22,19 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
     {
-        RegistrationDto dto = frame.Message.FromBase64ToObject<RegistrationDto>();
+        RegistrationDto? dto = frame.Message.FromJsonToObject<RegistrationDto>();
         await dispatcher.Dispatch(new CreateUserCommand
         {
             Login = dto.Login,
             Password = dto.Password,
             Email = dto.Email
         });
+        logger.LogInformation("New User registrated");
     }
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
-        ConnexionDto dto = frame.Message.FromBase64ToObject<ConnexionDto>();
+        ConnexionDto dto = frame.Message.FromJsonToObject<ConnexionDto>();
         await dispatcher.Dispatch(new ConnectUserCommand
         {
             Login = dto.Login,
@@ -43,7 +44,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        DeconnexionDto dto = frame.Message.FromBase64ToObject<DeconnexionDto>();
+        DeconnexionDto dto = frame.Message.FromJsonToObject<DeconnexionDto>();
         await dispatcher.Dispatch(new DeconnectUserCommand
         {
             Login = dto.Login
@@ -52,7 +53,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
     {
-        CreateLobbyDto dto = frame.Message.FromBase64ToObject<CreateLobbyDto>();
+        CreateLobbyDto dto = frame.Message.FromJsonToObject<CreateLobbyDto>();
         await dispatcher.Dispatch(new CreateLobbyCommand
         {
             Creator = dto.Creator,

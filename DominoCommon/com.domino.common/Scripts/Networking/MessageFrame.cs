@@ -45,6 +45,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
             return frameSize;
         }
+
+        public override string ToString()
+        {
+            return $"MessageFrame of type {CommandType}";
+        }
     }
 
     public static class MessageFrameExtensionMethods

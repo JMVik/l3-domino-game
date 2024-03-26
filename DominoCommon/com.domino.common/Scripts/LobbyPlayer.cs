@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace DominoCommon.com.domino.common.Scripts
+﻿namespace DominoCommon.com.domino.common.Scripts
 {
     public class LobbyPlayer
     {

@@ -23,6 +23,7 @@
         LeaveChat,
         Report,
         // Other
-        TokenAndIdSharing // Only server -> client
+        TokenAndIdSharing, // Only server -> client
+        Error
     }
 }

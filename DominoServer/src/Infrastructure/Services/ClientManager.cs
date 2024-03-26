@@ -1,6 +1,8 @@
 ﻿using Application.Interfaces;
 
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Microsoft.Extensions.Logging;
 
@@ -31,32 +33,39 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
     {
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
-        try
-        {
-            await SendTokenToClient(client);
+        await SendTokenToClient(client);
 
-            while (client.IsConnected())
+        while (client.IsConnected())
+        {
+            try
             {
                 MessageFrame frame = await client.ReceiveAsync();
                 logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
                 await messageFrameHandler.HandleAsync(frame, client);
+            } 
+            catch (Exception ex)
+            {
+                logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
+                await SendErrorToClient(client, ex);
             }
         }
-        catch (Exception ex)
-        {
-            logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
-        }
-        finally
-        {
-            // Si exception on kick le client ?
-            clients.Remove(client);
-        }
+        clients.Remove(client);
     }
 
     private async Task SendTokenToClient(IClient client)
     {
         Guid guid = tokenManager.GenerateTokenForClient(client);
         MessageFrame frame = new(FrameCommandType.TokenAndIdSharing, MessageFormat.EncodeIdAndTokenInMessage(client.Id, guid));
+        await client.SendAsync(frame);
+    }
+
+    private static async Task SendErrorToClient(IClient client, Exception exception)
+    {
+        ErrorDto dto = new()
+        {
+            Type = exception.GetType().ToString()
+        };
+        MessageFrame frame = new(FrameCommandType.Error, dto.ToJson());
         await client.SendAsync(frame);
     }
 }

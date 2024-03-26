@@ -13,7 +13,7 @@ public class TokenManager
 
         if (!tokens.TryAdd(client, guid))
         {
-            throw new ClientAlreadyHaveTokenException("This client has already a token");
+            throw new ClientAlreadyHaveTokenException($"The client {client.Id} has already a token");
         }
 
         return guid;
