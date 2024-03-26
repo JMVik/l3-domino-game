@@ -27,12 +27,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private const int ImpossibleId = -1;
 
         /// <summary>
-        /// Bool to identify whether the game is set to continue or stup
+        /// Bool to identify whether the game is set to continue or stup test
         /// </summary>
         public bool isRunning { get; set; }
 
         /// <summary>
-        /// The unique identifier for the game instance.
+        /// The unique identifier for the game instance. 
         /// </summary>
         private static int gameGeneralId = 0;
 
