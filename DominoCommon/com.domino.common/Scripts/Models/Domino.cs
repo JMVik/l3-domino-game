@@ -1,0 +1,47 @@
+﻿namespace DominoCommon.com.domino.common.Scripts.Models
+{
+    /// <summary>
+    /// Represents a domino tile.
+    /// </summary>
+    public class Domino
+    {
+        /// <summary>
+        /// Gets the value of the first side of the domino.
+        /// </summary>
+        public int Side1 { get; }
+
+        /// <summary>
+        /// Gets the value of the second side of the domino.
+        /// </summary>
+        public int Side2 { get; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Domino"/> class with the specified side values.
+        /// </summary>
+        /// <param name="side1">The value of the first side of the domino.</param>
+        /// <param name="side2">The value of the second side of the domino.</param>
+        public Domino(int side1, int side2)
+        {
+            Side1 = side1;
+            Side2 = side2;
+        }
+
+        /// <summary>
+        /// Calculates the sum of the values on both sides of the domino.
+        /// </summary>
+        /// <returns>The sum of the values on both sides.</returns>
+        public int SumOfGivenDomino()
+        {
+            return Side1 + Side2;
+        }
+
+        /// <summary>
+        /// Returns a string representation of the domino in the format [Side1|Side2].
+        /// </summary>
+        /// <returns>A string representation of the domino.</returns>
+        public override string ToString()
+        {
+            return $"[{Side1}|{Side2}]";
+        }
+    }
+}
