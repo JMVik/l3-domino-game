@@ -8,6 +8,8 @@ using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
+[Binding]
+[Scope(Feature = "Lobby")]
 public class LobbyStepsDefinition : BaseStepsDefinition
 {
     private ClientMock clientMock = new()
