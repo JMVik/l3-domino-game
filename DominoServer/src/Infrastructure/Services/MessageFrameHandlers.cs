@@ -69,4 +69,21 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             logger.LogError("Error with client {id} while connecting : {ex}", client.Id, ex);
         }
     }
+
+    private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
+    {
+        try
+        {
+            CreateLobbyDto dto = frame.Message.FromBase64ToObject<CreateLobbyDto>();
+            await dispatcher.Dispatch(new CreateLobbyCommand
+            {
+                CreatorId = dto.CreatorId,
+                NumberOfPlayer = dto.NumberOfPlayer
+            });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError("Error with client {id} while creating a lobby : {ex}", client.Id, ex);
+        }
+    }
 }
