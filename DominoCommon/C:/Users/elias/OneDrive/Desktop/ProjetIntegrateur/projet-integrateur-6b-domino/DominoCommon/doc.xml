@@ -1,0 +1,520 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DominoCommon</name>
+    </assembly>
+    <members>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.Bet">
+            <summary>
+            Handles bet distribution and score update logic.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Bet.StartingBet(System.Double,System.Collections.Generic.List{DominoCommon.com.domino.common.Scripts.Models.Player})">
+            <summary>
+            Calculates the starting bet based on the percentage of level betted and flat bet for each player.
+            </summary>
+            <param name="percentageOfLevelBetted">The percentage of the player's level to be betted.</param>
+            <param name="listOfPlayer">The list of players participating in the game.</param>
+            <returns>The total bet.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Bet.GetBet(System.Collections.Generic.List{DominoCommon.com.domino.common.Scripts.Models.Player},DominoCommon.com.domino.common.Scripts.Enums.GameMode)">
+            <summary>
+            Determines the bet based on the game mode.
+            </summary>
+            <param name="listOfPlayer">The list of players participating in the game.</param>
+            <param name="mode">The mode of the game.</param>
+            <returns>The total bet.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Bet.ScoreDistributionPlayers(System.Int32,System.Collections.Generic.List{DominoCommon.com.domino.common.Scripts.Models.Player})">
+            <summary>
+            Distributes the earned score among players based on their rankings.
+            </summary>
+            <param name="bet">The total bet.</param>
+            <param name="listOfPlayer">The list of players participating in the game.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Bet.BetDistribution(System.Collections.Generic.List{DominoCommon.com.domino.common.Scripts.Models.Player},DominoCommon.com.domino.common.Scripts.Enums.GameMode)">
+            <summary>
+            Distributes bets among players and updates their scores.
+            </summary>
+            <param name="listOfPlayer">The list of players participating in the game.</param>
+            <param name="mode">The mode of the game.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Bet.UpdateScore(DominoCommon.com.domino.common.Scripts.Models.Game)">
+            <summary>
+            Updates the scores of players after the game ends.
+            </summary>
+            <param name="game">The current game instance.</param>
+        </member>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.Domino">
+            <summary>
+            Represents a domino tile.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Domino.Side1">
+            <summary>
+            Gets the value of the first side of the domino.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Domino.Side2">
+            <summary>
+            Gets the value of the second side of the domino.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Domino.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DominoCommon.com.domino.common.Scripts.Models.Domino"/> class with the specified side values.
+            </summary>
+            <param name="side1">The value of the first side of the domino.</param>
+            <param name="side2">The value of the second side of the domino.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Domino.SumOfGivenDomino">
+            <summary>
+            Calculates the sum of the values on both sides of the domino.
+            </summary>
+            <returns>The sum of the values on both sides.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Domino.ToString">
+            <summary>
+            Returns a string representation of the domino in the format [Side1|Side2].
+            </summary>
+            <returns>A string representation of the domino.</returns>
+        </member>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.Game">
+            <summary>
+            Represents a game.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.MaxNumberOfPlayers">
+            <summary>
+            The maximum number of players allowed in the game.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.MaxNumberOfDominoesPerPlayer">
+            <summary>
+            The maximum number of dominoes per player.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.ImpossibleId">
+            <summary>
+            The identifier used when no valid ID is present.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.isRunning">
+            <summary>
+            Bool to identify whether the game is set to continue or stup
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.gameGeneralId">
+            <summary>
+            The unique identifier for the game instance.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.AllDominoesOfCategories">
+            <summary>
+            The total number of dominoes in all categories.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Game.RegisteredLogins">
+            <summary>
+            The set of registered logins.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.GameId">
+            <summary>
+            Gets or sets the unique identifier of the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.StartTime">
+            <summary>
+            Gets or sets the start time of the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.EndTime">
+            <summary>
+            Gets or sets the end time of the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.Mode">
+            <summary>
+            Gets or sets the mode of the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.GameDuration">
+            <summary>
+            Gets or sets the duration of the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.ListOfPlayer">
+            <summary>
+            Gets or sets the list of players in the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.TableId">
+            <summary>
+            Gets or sets the identifier of the table associated with the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.Gameboard">
+            <summary>
+            Gets or sets the game board.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.NumberOfPlayers">
+            <summary>
+            Gets or sets the number of players in the game.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.CurrentPlayer">
+            <summary>
+            Gets or sets the current player's index.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Game.InGamePlayerId">
+            <summary>
+            Gets or sets the in-game player ID.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.#ctor(DominoCommon.com.domino.common.Scripts.Enums.GameMode)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DominoCommon.com.domino.common.Scripts.Models.Game"/> class with the specified mode.
+            </summary>
+            <param name="mode">The mode of the game.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.GameTotalDuration">
+            <summary>
+            Calculates the total duration of the game.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.StartGame">
+            <summary>
+            Initiates the start of the game by distributing dominoes to players.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.EndGame">
+            <summary>
+            Concludes the game by calculating its total duration and updating scores.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.SetMode(DominoCommon.com.domino.common.Scripts.Enums.GameMode)">
+            <summary>
+            Sets the mode of the game.
+            </summary>
+            <param name="mode">The mode to set.</param>
+            <exception cref="T:DominoCommon.com.domino.common.Scripts.Exceptions.InvalidTypeGameException">Thrown when the specified game mode is invalid.</exception>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.AddPlayerToGame(DominoCommon.com.domino.common.Scripts.Models.Player)">
+            <summary>
+            Adds a player to the game.
+            </summary>
+            <param name="player">The player to add.</param>
+            <exception cref="T:DominoCommon.com.domino.common.Scripts.Exceptions.InvalidNumberOfPlayerException">Thrown when the maximum number of players is reached.</exception>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.DominoDistribution">
+            <summary>
+            Distributes dominoes to players at the start of the game.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.SetCurrentPlayer">
+            <summary>
+            Sets the current player in the game.
+            </summary>
+            <remarks>
+            This method increments the current player and ensures that the number stays within the bounds of available players.
+            </remarks>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.GetCurrentPlayer">
+            <summary>
+            Gets the current player index.
+            </summary>
+            <returns>The index of the current player.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.LeftSideValidPlacement(DominoCommon.com.domino.common.Scripts.Models.Domino)">
+            <summary>
+            Checks if a domino can be placed on the left side of the played domino.
+            </summary>
+            <param name="domino">The domino to check.</param>
+            <returns>True if the placement is valid, otherwise false.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.RightSideValidPlacement(DominoCommon.com.domino.common.Scripts.Models.Domino)">
+            <summary>
+            Checks if a domino can be placed on the right side of the played domino.
+            </summary>
+            <param name="domino">The domino to check.</param>
+            <returns>True if the placement is valid, otherwise false.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.DominoPlayed(DominoCommon.com.domino.common.Scripts.Models.Domino,System.Int32)">
+            <summary>
+            Processes a played domino and updates the game state accordingly.
+            </summary>
+            <param name="dominoPlayed">The domino that was played.</param>
+            <param name="position">The position on the game board where the domino was played.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.PlayerWithBiggestDouble">
+            <summary>
+            Determines the player with the highest double domino.
+            </summary>
+            <returns>The in-game ID of the player with the highest double domino.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.PlayerWithBiggestDifferentSide">
+            <summary>
+            Determines the player with the highest sum of the domino's sides.
+            </summary>
+            <returns>The in-game ID of the player with the highest sum of domino sides.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.FirstPlayerToPlay">
+            <summary>
+            Determines the first player to play based on the dominoes they hold.
+            </summary>
+            <returns>The in-game ID of the first player to play.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.PlayerHasAll7Pieces">
+            <summary>
+            Checks if any player has all 7 domino pieces.
+            </summary>
+            <returns>True if a player has all 7 pieces, otherwise false.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.PlayerWithLowestTotalPointInHand">
+            <summary>
+            Calculates the player with the lowest total points in hand.
+            </summary>
+            <returns>The InGameId of the player with the lowest total points.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.PlayerWithEmptyHand">
+            <summary>
+            Finds the player with an empty hand.
+            </summary>
+            <returns>The InGameId of the player with an empty hand.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.FindWinner">
+            <summary>
+            Determines the winner of the game.
+            </summary>
+            <returns>The InGameId of the winner.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.IsBlocked">
+            <summary>
+            Checks if the game is blocked.
+            </summary>
+            <returns>True if the game is blocked, otherwise false.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.EmptyStackDraw">
+            <summary>
+            Initiates a draw when the stack is empty.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.FullStackDraw">
+            <summary>
+            Draws a piece from the stack.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Game.Draw">
+            <summary>
+            Draws a piece from the stack.
+            </summary>
+        </member>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.GameBoard">
+            <summary>
+            Represents the game board.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.GameBoard.MaxNumberOfDominoPerPlayer">
+            <summary>
+            The max number of dominoes per player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.GameBoard.DominoStack">
+            <summary>
+            Gets or sets the stack of dominoes.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.GameBoard.ListOfPlayedDomino">
+            <summary>
+            Gets or sets the list of played dominoes.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DominoCommon.com.domino.common.Scripts.Models.GameBoard"/> class.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.DominoShuffle">
+            <summary>
+            Shuffles the dominoes in the stack.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.InitiateDominoStack">
+            <summary>
+            Initializes the domino stack.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.RemoveDominoInStackByIndex(System.Int32)">
+            <summary>
+            Removes a domino from the stack by its index.
+            </summary>
+            <param name="index">The index of the domino to remove.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.AddDominoToGameBoard(DominoCommon.com.domino.common.Scripts.Models.Domino,System.Int32)">
+            <summary>
+            Adds a played domino to the list of played dominoes.
+            </summary>
+            <param name="playedDomino">The domino that was played.</param>
+            <param name="position">The position where the domino was played.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.StackIsEmpty">
+            <summary>
+            Checks if the stack of dominoes is empty.
+            </summary>
+            <returns>True if the stack is empty, otherwise false.</returns>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.GameBoard.ListOfPlayedDominoIsEmpty">
+            <summary>
+            Checks if the list of played dominoes is empty.
+            </summary>
+            <returns>True if the list is empty, otherwise false.</returns>
+        </member>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.Hand">
+            <summary>
+            Represents the hand of a player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Hand.PlayerHand">
+            <summary>
+            Gets or sets the dominoes in the player's hand.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Hand.AddDominoToHand(DominoCommon.com.domino.common.Scripts.Models.Domino)">
+            <summary>
+            Adds a domino to the player's hand.
+            </summary>
+            <param name="domino">The domino to add.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Hand.RemoveDominoFromHand(DominoCommon.com.domino.common.Scripts.Models.Domino)">
+            <summary>
+            Removes a domino from the player's hand.
+            </summary>
+            <param name="domino">The domino to remove.</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Hand.EmptyHand">
+            <summary>
+            Checks if the player's hand is empty.
+            </summary>
+            <returns>True if the hand is empty, otherwise false.</returns>
+        </member>
+        <member name="T:DominoCommon.com.domino.common.Scripts.Models.Player">
+            <summary>
+            Represents a player in the game.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Player.minimumAge">
+            <summary>
+            The minimum age allowed for a player.
+            </summary>
+        </member>
+        <member name="F:DominoCommon.com.domino.common.Scripts.Models.Player.age">
+            <summary>
+            The age of the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.PlayerGeneralId">
+            <summary>
+            Gets the general identifier for players.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.IdPlayer">
+            <summary>
+            Gets the unique identifier for the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.Login">
+            <summary>
+            Gets the login name of the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.PlayerAvatar">
+            <summary>
+            Gets the avatar of the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.PlayerRole">
+            <summary>
+            Gets the role of the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.TourneyGeneralId">
+            <summary>
+            Gets or sets the general identifier for tournaments.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.TourneyId">
+            <summary>
+            Gets or sets the identifier for the tournament the player is in.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.DeletionDate">
+            <summary>
+            Gets the deletion date of the player account.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.InscriptionDate">
+            <summary>
+            Gets the date of player registration.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.LastLogin">
+            <summary>
+            Gets the date of the player's last login.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.Level">
+            <summary>
+            Gets or sets the player's level.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.PlayerRanking">
+            <summary>
+            Gets or sets the player's ranking.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.Hand">
+            <summary>
+            Gets or sets the hand of the player.
+            </summary>
+        </member>
+        <member name="P:DominoCommon.com.domino.common.Scripts.Models.Player.InGameId">
+            <summary>
+            Gets or sets the in-game identifier of the player.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Player.#ctor(System.String,DominoCommon.com.domino.common.Scripts.Enums.Avatar,System.Int32,DominoCommon.com.domino.common.Scripts.Enums.Role)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DominoCommon.com.domino.common.Scripts.Models.Player"/> class.
+            </summary>
+            <param name="login">The login name of the player.</param>
+            <param name="avatar">The avatar of the player.</param>
+            <param name="age">The age of the player.</param>
+            <param name="playerRole">The role of the player (default is Player).</param>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Player.RegisterLastLogin">
+            <summary>
+            Registers the last login of the player.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Player.RegisterDeletionDate">
+            <summary>
+            Registers the deletion date of the player account.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Player.RegisterInscriptionDate">
+            <summary>
+            Registers the inscription date of the player.
+            </summary>
+        </member>
+        <member name="M:DominoCommon.com.domino.common.Scripts.Models.Player.SetAge(System.Int32)">
+            <summary>
+            Sets the age of the player.
+            </summary>
+            <param name="age">The age of the player.</param>
+            <exception cref="T:DominoCommon.com.domino.common.Scripts.Exceptions.InvalidAgeException">Thrown when the age is less than or equal to 0.</exception>
+        </member>
+    </members>
+</doc>

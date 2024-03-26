@@ -27,6 +27,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private const int ImpossibleId = -1;
 
         /// <summary>
+        /// Bool to identify whether the game is set to continue or stup
+        /// </summary>
+        public bool isRunning { get; set; }
+
+        /// <summary>
         /// The unique identifier for the game instance.
         /// </summary>
         private static int gameGeneralId = 0;
@@ -120,6 +125,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         public void StartGame()
         {
+            isRunning = true;
             DominoDistribution();
             // While a player has all 7 pieces, we shuffle and redistribute.
             while (PlayerHasAll7Pieces())
@@ -427,9 +433,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             else
             {
                 // We need to stop the game because it's blocked
-                //int winner = PlayerWithLowestTotalPointInHand();
-                //EndGame();
-                return;
+                int winner = PlayerWithLowestTotalPointInHand();
+                EndGame();
+                // Trouver le moyen de completement arreter la partie
+                //return;
             }
         }
 
