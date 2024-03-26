@@ -23,6 +23,7 @@ public static class DependencyInjection
 
         services.AddScoped<MessageFrameHandlers>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddSingleton<ILobbyManager, LobbyManager>();
 
         return services;
     }

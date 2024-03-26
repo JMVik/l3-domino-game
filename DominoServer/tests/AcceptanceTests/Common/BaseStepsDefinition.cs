@@ -2,11 +2,9 @@
 using Application.Interfaces;
 
 using CommonTests.Fixtures;
-
+using DominoCommon.com.domino.common.Scripts.Networking;
 using Infrastructure.Database;
-
 using Web;
-
 namespace AcceptanceTests.Common;
 
 [Binding]
@@ -39,6 +37,11 @@ public class BaseStepsDefinition
         ClientMock client = new();
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
+    }
+
+    protected async Task SendRequest(MessageFrame frame, IClient client)
+    {
+        await GetService<IMessageFrameHandler>().HandleAsync(frame, client);
     }
 
     protected static async Task WaitOneCycle()

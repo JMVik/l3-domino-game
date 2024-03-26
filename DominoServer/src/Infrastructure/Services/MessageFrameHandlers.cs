@@ -17,6 +17,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback);
         handler.RegisterHandler(FrameCommandType.Connexion, ConnexionCallback);
         handler.RegisterHandler(FrameCommandType.Deconnexion, DeconnexionCallback);
+        handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -77,8 +78,8 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             CreateLobbyDto dto = frame.Message.FromBase64ToObject<CreateLobbyDto>();
             await dispatcher.Dispatch(new CreateLobbyCommand
             {
-                CreatorId = dto.CreatorId,
-                NumberOfPlayer = dto.NumberOfPlayer
+                Creator = dto.Creator,
+                MaxNumberOfPlayer = dto.MaxNumberOfPlayer
             });
         }
         catch (Exception ex)

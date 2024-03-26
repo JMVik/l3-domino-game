@@ -1,6 +1,6 @@
-﻿using System;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
+﻿using Newtonsoft.Json;
+using System;
+using System.Text;
 
 namespace DominoCommon.com.domino.common.Scripts.ExtensionMethods
 {
@@ -8,11 +8,9 @@ namespace DominoCommon.com.domino.common.Scripts.ExtensionMethods
     {
         public static string ToBase64(this object obj)
         {
-            using (var memoryStream = new MemoryStream())
-            {
-                new BinaryFormatter().Serialize(memoryStream, obj);
-                return Convert.ToBase64String(memoryStream.ToArray());
-            }
+            string json = JsonConvert.SerializeObject(obj);
+            byte[] bytes = Encoding.Default.GetBytes(json);
+            return Convert.ToBase64String(bytes);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Exceptions;
-using Application.Interfaces.Repositories;
+using Application.Interfaces;
 using DominoCommon.com.domino.common.Scripts;
 
 using MediatR;
@@ -9,28 +9,23 @@ namespace Application.Commands;
 
 public class CreateLobbyCommand : ICommand
 {
-    public long CreatorId { get; set; }
-    public int NumberOfPlayer { get; set; }
-    public List<User> PlayersInLobby { get; set; }
+    public required LobbyPlayer Creator { get; set; }
+    public required int MaxNumberOfPlayer { get; set; }
 }
 
-public class CreateLobbyCommandHandler(ILobbyRepository lobbyRepository) : ICommandHandler<CreateLobbyCommand, Unit>
+public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<CreateLobbyCommand, Unit>
 {
     public async Task<Unit> Handle(CreateLobbyCommand request, CancellationToken cancellationToken)
     {
-        if (await lobbyRepository.UserHasAlreadyCreateALobby(request.CreatorId))
+        if (lobbyManager.PlayerHasAlreadyALobby(request.Creator))
         {
-            throw new UserAlreadyCreatedALobby("User already created a lobby");
+            throw new UserAlreadyCreatedALobbyException("User already created a lobby");
         }
 
-        Lobby lobby = new()
-        {
-            CreatorId = request.CreatorId,
-            NumberOfPlayer = request.NumberOfPlayer
-        };
+        lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer);
 
-        await lobbyRepository.Create(lobby);
-        
+        await Task.CompletedTask;
+
         return Unit.Value;
     }
 }

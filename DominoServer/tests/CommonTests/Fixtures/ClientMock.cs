@@ -15,7 +15,7 @@ public class ClientMock : IClient, IDisposable
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
     private static int id;
 
-    public int Id { get; } = id++;
+    public int Id { get; set; } = id++;
 
     public ClientMock()
     {
