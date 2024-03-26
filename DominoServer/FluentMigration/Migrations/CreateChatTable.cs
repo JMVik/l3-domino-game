@@ -13,8 +13,9 @@ public class CreateChatTable : Migration
             .WithColumn("message_time").AsDateTime().NotNullable()
             .WithColumn("message_type").AsString(255).NotNullable()
             .WithColumn("recipient_id").AsInt32().Nullable();
-            .ForeignKey("FK_Chat_UserId").FromTable("Chat").ForeignColumn("user_id").ToTable("Users").PrimaryColumn("user_id")
-            .ForeignKey("FK_Chat_RecipientId").FromTable("Chat").ForeignColumn("recipient_id").ToTable("Users").PrimaryColumn("user_id");
+
+        Create.ForeignKey("FK_Chat_UserId").FromTable("Chat").ForeignColumn("user_id").ToTable("Users").PrimaryColumn("user_id");
+        Create.ForeignKey("FK_Chat_RecipientId").FromTable("Chat").ForeignColumn("recipient_id").ToTable("Users").PrimaryColumn("user_id");
     }
 
     public override void Down()

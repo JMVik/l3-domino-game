@@ -15,9 +15,9 @@ public class CreateUsersTable : Migration
             .WithColumn("birthday").AsDate().NotNullable()
             .WithColumn("date_deletion").AsDateTime().Nullable();
 
-        //Create.Index("IX_Users_Login").OnTable("Users").OnColumn("login").Unique();
-        //Create.Index("IX_Users_Password").OnTable("Users").OnColumn("password").Unique();
-        //Create.Index("IX_Users_Email").OnTable("Users").OnColumn("email").Unique();
+        Create.Index("IX_Users_Login").OnTable("Users").OnColumn("login").Unique();
+        Create.Index("IX_Users_Password").OnTable("Users").OnColumn("password").Unique();
+        Create.Index("IX_Users_Email").OnTable("Users").OnColumn("email").Unique();
     }
 
     public override void Down()
