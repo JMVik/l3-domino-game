@@ -22,69 +22,41 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
     {
-        try
+        RegistrationDto dto = frame.Message.FromBase64ToObject<RegistrationDto>();
+        await dispatcher.Dispatch(new CreateUserCommand
         {
-            RegistrationDto dto = frame.Message.FromBase64ToObject<RegistrationDto>();
-            await dispatcher.Dispatch(new CreateUserCommand
-            {
-                Login = dto.Login,
-                Password = dto.Password,
-                Email = dto.Email
-            });
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error with client {id} while registrating : {ex}", client.Id, ex);
-        }
+            Login = dto.Login,
+            Password = dto.Password,
+            Email = dto.Email
+        });
     }
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
-        try
+        ConnexionDto dto = frame.Message.FromBase64ToObject<ConnexionDto>();
+        await dispatcher.Dispatch(new ConnectUserCommand
         {
-            ConnexionDto dto = frame.Message.FromBase64ToObject<ConnexionDto>();
-            await dispatcher.Dispatch(new ConnectUserCommand
-            {
-                Login = dto.Login,
-                Password = dto.Password
-            });
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error with client {id} while connecting : {ex}", client.Id, ex);
-        }
+            Login = dto.Login,
+            Password = dto.Password
+        });
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        try
+        DeconnexionDto dto = frame.Message.FromBase64ToObject<DeconnexionDto>();
+        await dispatcher.Dispatch(new DeconnectUserCommand
         {
-            DeconnexionDto dto = frame.Message.FromBase64ToObject<DeconnexionDto>();
-            await dispatcher.Dispatch(new DeconnectUserCommand
-            {
-                Login = dto.Login
-            });
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error with client {id} while connecting : {ex}", client.Id, ex);
-        }
+            Login = dto.Login
+        });
     }
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
     {
-        try
+        CreateLobbyDto dto = frame.Message.FromBase64ToObject<CreateLobbyDto>();
+        await dispatcher.Dispatch(new CreateLobbyCommand
         {
-            CreateLobbyDto dto = frame.Message.FromBase64ToObject<CreateLobbyDto>();
-            await dispatcher.Dispatch(new CreateLobbyCommand
-            {
-                Creator = dto.Creator,
-                MaxNumberOfPlayer = dto.MaxNumberOfPlayer
-            });
-        }
-        catch (Exception ex)
-        {
-            logger.LogError("Error with client {id} while creating a lobby : {ex}", client.Id, ex);
-        }
+            Creator = dto.Creator,
+            MaxNumberOfPlayer = dto.MaxNumberOfPlayer
+        });
     }
 }

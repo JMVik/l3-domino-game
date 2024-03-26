@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.Exceptions;
+using Application.Interfaces;
 using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
@@ -17,6 +18,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Id = 55
     };
 
+    private Exception? exception;
+
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
     {
         GetService<MessageFrameHandlers>().RegisterHandlers();
@@ -33,7 +36,14 @@ public class LobbyStepsDefinition : BaseStepsDefinition
                 Login = string.Empty
             },
         };
-        await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, clientMock.Id, new Guid(), dto.ToBase64()), clientMock);
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, clientMock.Id, new Guid(), dto.ToBase64()), clientMock);
+        }
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
     }
 
     [Then("Un nouveau lobby est créé")]
@@ -42,5 +52,25 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
         Check.That(lobby).IsNotNull();
         Check.That(lobby!.Creator.Id).IsEqualTo(55);
+    }
+
+    [Given(@"Le client a déjà un lobby")]
+    public void GivenLeClientADejaUnLobby()
+    {
+        var creator = new LobbyPlayer()
+        {
+            Id = clientMock.Id,
+            Login = string.Empty
+        };
+        GetService<ILobbyManager>().CreateLobby(creator, 4);
+        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
+        Check.That(lobby).IsNotNull();
+    }
+
+    [Then(@"Une erreur de création de lobby est envoyée au client")]
+    public void ThenUneErreurDeCreationDeLobbyEstEnvoyeeAuClient()
+    {
+        Check.That(exception).IsNotNull();
+        Check.That(exception).IsInstanceOf<UserAlreadyCreatedALobbyException>();
     }
 }
