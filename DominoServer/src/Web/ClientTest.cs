@@ -1,6 +1,6 @@
-﻿using System.IO;
-using System.Net;
+﻿using System.Net;
 using System.Net.Sockets;
+
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -9,25 +9,31 @@ namespace Web;
 
 public class ClientTest
 {
-    private readonly TcpClient tcpClient = new();
+    public TcpClient TcpClient { get; } = new();
+    private NetworkStream? stream;
 
     private readonly List<Choice> choices =
     [
         new Choice(1, "Registration", ChoiceLogic.Registration),
-        new Choice(2, "Connexion", ChoiceLogic.Connexion)
+        new Choice(2, "Connexion", ChoiceLogic.Connexion),
+        new Choice(3, "Deconnexion", ChoiceLogic.Deconnexion)
     ];
 
     public async Task ConnectAsync(string host, int port)
     {
         IPEndPoint endpoint = new(IPAddress.Parse(host), port);
         Console.WriteLine($"ClientTest trying to connect to {host}:{port}");
-        await tcpClient.ConnectAsync(endpoint);
-        await using NetworkStream stream = tcpClient.GetStream();
+        await TcpClient.ConnectAsync(endpoint);
+        stream = TcpClient.GetStream();
+
+        MessageFrame frame = Receive();
+        Console.WriteLine($"> {frame}");
+        TokenAndIdDto tokenAndId = frame.Message.FromJsonToObject<TokenAndIdDto>();
+        Console.WriteLine($"> [Id, Token] : [{tokenAndId.Id}, {tokenAndId.Token}]");
 
         while (true)
         {
-            ShowChoices();
-            int choiceId = int.Parse(Console.ReadLine()!);
+            int choiceId = GetChoiceOfUser();
             Choice? choice = choices.FirstOrDefault(c => c.Id == choiceId);
             if (choice is null)
             {
@@ -35,30 +41,48 @@ public class ClientTest
                 continue;
             }
 
-            choice.Handler(stream);
+            choice.Handler(this);
         }
     }
 
-    private void ShowChoices()
+    public void Send(MessageFrame frame)
     {
+        byte[] buffer = MessageFrameProcess.Encode(frame);
+        stream!.WriteAsync(buffer, 0, buffer.Length);
+    }
+
+    public MessageFrame Receive()
+    {
+        var buffer = new byte[MessageFrame.BufferSize];
+        int _ = stream!.Read(buffer, 0, MessageFrame.BufferSize);
+        return MessageFrameProcess.Decode(buffer);
+    }
+
+    private int GetChoiceOfUser()
+    {
+        Console.WriteLine("");
+        Console.WriteLine("####################");
         foreach (Choice choice in choices)
         {
             Console.WriteLine($"{choice.Id} : {choice.Name}");
         }
-        Console.WriteLine("Choice ?");
+        Console.Write("Choice ? ");
+        int choiceId = int.Parse(Console.ReadLine()!);
+        Console.WriteLine("");
+        return choiceId;
     }
 }
 
-public class Choice(int id, string name, Action<NetworkStream> handler)
+public class Choice(int id, string name, Action<ClientTest> handler)
 {   
     public string Name { get; } = name;
     public int Id { get; } = id;
-    public Action<NetworkStream> Handler { get; } = handler;
+    public Action<ClientTest> Handler { get; } = handler;
 }
 
 public static class ChoiceLogic
 {
-    public static void Registration(NetworkStream stream)
+    public static void Registration(ClientTest client)
     {
         RegistrationDto dto = new()
         {
@@ -66,25 +90,32 @@ public static class ChoiceLogic
             Login = "test",
             Password = "test"
         };
-        Send(stream, new MessageFrame(FrameCommandType.Registration, dto.ToJson()));
-        Console.WriteLine(Receive(stream));
+        client.Send(new MessageFrame(FrameCommandType.Registration, dto.ToJson()));
+        ShowResponse(client);
     }
 
-    public static void Connexion(NetworkStream stream)
+    public static void Connexion(ClientTest client)
     {
-
+        LoggingDto dto = new()
+        {
+            Login = "test",
+            Password = "test"
+        };
+        client.Send(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()));
+        ShowResponse(client);
     }
 
-    private static void Send(NetworkStream stream, MessageFrame frame)
+    public static void Deconnexion(ClientTest client)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        stream.WriteAsync(buffer, 0, buffer.Length);
+        client.Send(new MessageFrame(FrameCommandType.Deconnexion, string.Empty));
+        ShowResponse(client);
     }
 
-    private static MessageFrame Receive(NetworkStream stream)
+    private static void ShowResponse(ClientTest client)
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = stream.Read(buffer, 0, MessageFrame.BufferSize);
-        return MessageFrameProcess.Decode(buffer);
+        MessageFrame frame = client.Receive();
+        Console.WriteLine($"> {frame}");
+        ResponseDto response = frame.Message.FromJsonToObject<ResponseDto>();
+        Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
     }
 }

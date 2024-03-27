@@ -1,4 +1,4 @@
-﻿using Application.Commands;
+﻿using Application.Commands.User;
 using Application.Exceptions;
 
 using Infrastructure.Database.Entities;

@@ -4,6 +4,8 @@ using Application.Interfaces;
 using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using Infrastructure.Database;
+using Infrastructure.Services;
+
 using Web;
 namespace AcceptanceTests.Common;
 
@@ -31,12 +33,10 @@ public class BaseStepsDefinition
         ServerTask = Server.StartAsync(CancellationTokenSource.Token);
     }
 
-    [Given("Un client est connecté au serveur")]
-    public void GivenUnClientEstConnecteAuServeur()
+    [Given("Un client d'id (.*) connecté au serveur")]
+    public void GivenUnClientDidConnecteAuServeur(int clientId)
     {
-        ClientMock client = new();
-        Clients.Add(client);
-        GetService<IClientManager>().HandleNewClient(client);
+        Clients.Add(new ClientMock(clientId));
     }
 
     protected async Task SendRequest(MessageFrame frame, IClient client)

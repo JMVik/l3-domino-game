@@ -1,8 +1,9 @@
 ﻿using Application.Interfaces;
 
 using CommonTests.Fixtures;
-
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -31,6 +32,14 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     {
         GetService<IClientManager>().ConfigureMaxClients(0);
         Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsFalse();
+    }
+
+    [Given("Un client est connecté au serveur")]
+    public void GivenUnClientEstConnecteAuServeur()
+    {
+        ClientMock client = new();
+        Clients.Add(client);
+        GetService<IClientManager>().HandleNewClient(client);
     }
 
     [When("Un client se connecte")]
@@ -75,9 +84,9 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     public async Task ThenLeClientRecoitSonToken()
     {
         await WaitOneCycle();
-        Check.That(Clients[0].FrameSended.CommandType).IsEqualTo(FrameCommandType.TokenAndIdSharing);
-        Tuple<int, Guid> idAndToken = MessageFormat.DecodeIdAndTokenFromMessage(Clients[0].FrameSended.Message);
-        Check.That(idAndToken.Item2).IsNotEqualTo("");
+        Check.That(Clients[0].FrameSended!.CommandType).IsEqualTo(FrameCommandType.TokenAndIdSharing);
+        TokenAndIdDto dto = Clients[0].FrameSended!.Message.FromJsonToObject<TokenAndIdDto>();
+        Check.That(dto.Token).IsNotEqualTo("");
     }
 
     [Then("Le serveur refuse sa connexion")]

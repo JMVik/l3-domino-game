@@ -1,4 +1,4 @@
-﻿using Application.Commands;
+﻿using Application.Commands.User;
 using Application.Common;
 using Application.Interfaces;
 

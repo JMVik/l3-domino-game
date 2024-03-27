@@ -1,6 +1,7 @@
 ﻿using System.Timers;
 
 using Application.Interfaces;
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using Timer = System.Timers.Timer;
 
@@ -12,9 +13,11 @@ public class ClientMock : IClient, IDisposable
     public bool IsConnectedReturns { get; set; } = true;
     public MessageFrame ReceiveAsyncReturns { get; set; } = new(FrameCommandType.Default, string.Empty);
     public MessageFrame? FrameSended { get; private set; }
+    public int Id { get; set; } = idCounter++;
+    public bool IsLoggedIn { get; set; } = false;
+    public User? User { get; set; } = null;
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
     private static int idCounter;
-    public int Id { get; set; } = idCounter++;
 
     public ClientMock(int? id = null)
     {

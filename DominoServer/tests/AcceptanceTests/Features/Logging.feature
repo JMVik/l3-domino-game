@@ -1,0 +1,31 @@
+﻿Feature: Logging
+
+Scenario: Un client se connecte avec les bons identifiants
+	Given Un client d'id 1 connecté au serveur
+	And Un client inscrit avec l'email "test@test.com", le login "test" et le mdp "password"
+	When Le client demande à se connecter avec les bons identifiants
+	Then Le client est connecté
+
+Scenario: Un client se connecte avec un login inconnu
+	Given Un client d'id 1 connecté au serveur
+	And Un client inscrit avec l'email "test@test.com", le login "test" et le mdp "password"
+	When Le client demande à se connecter avec un login inconnu
+	Then Le client reçoit une erreur
+
+Scenario: Un client se connecte avec un mauvais mot de passe
+	Given Un client d'id 1 connecté au serveur
+	And Un client inscrit avec l'email "test@test.com", le login "test" et le mdp "password"
+	When Le client demande à se connecter avec un mauvais mot de passe
+	Then Le client reçoit une erreur
+
+Scenario: Un client se déconnecte
+	Given Un client d'id 1 connecté au serveur
+	And Le client est logged in
+	When Le client demande à se déconnecter
+	Then Le client est déconnecté
+
+Scenario: Un client se déconnecte sans être logged in
+	Given Un client d'id 1 connecté au serveur
+	And Le client n'est pas logged in
+	When Le client demande à se déconnecter
+	Then Le client reçoit une erreur

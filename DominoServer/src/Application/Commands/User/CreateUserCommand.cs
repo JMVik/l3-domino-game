@@ -2,11 +2,11 @@
 using Application.Exceptions;
 using Application.Interfaces.Repositories;
 
-using DominoCommon.com.domino.common.Scripts;
-
 using MediatR;
 
-namespace Application.Commands;
+namespace Application.Commands.User;
+
+using DominoCommon.com.domino.common.Scripts;
 
 public class CreateUserCommand : ICommand
 {
@@ -31,7 +31,7 @@ public class CreateUserCommandHandler(IUserRepository userRepository) : ICommand
         };
 
         await userRepository.Create(user, request.Password);
-        
+
         return Unit.Value;
     }
 }

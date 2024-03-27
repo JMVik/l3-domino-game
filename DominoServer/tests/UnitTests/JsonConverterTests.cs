@@ -1,4 +1,6 @@
 ﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 namespace UnitTests;
 
@@ -7,15 +9,30 @@ public class JsonConverterTests
     [Fact]
     public void MustConvertCorrectly()
     {
-        string base64 = new TestObj(5, "test@gmail.com").ToJson();
-        TestObj testObj = base64.FromJsonToObject<TestObj>();
-        Check.That(testObj.A).IsEqualTo(5);
-        Check.That(testObj.B).IsEqualTo("test@gmail.com");
+        string json = new LoggingDto
+        {
+            Login = "login",
+            Password = "password"
+        }.ToJson();
+        LoggingDto testObj = json.FromJsonToObject<LoggingDto>();
+        Check.That(testObj.Login).IsEqualTo("login");
+        Check.That(testObj.Password).IsEqualTo("password");
     }
 
-    public class TestObj(int a, string b)
+    [Fact]
+    public void MustNotSerializeIgnoreFieldWhenNull()
     {
-        public int A { get; set; } = a;
-        public string B { get; set; } = b;
+        string json = new ResponseDto
+        {
+            OkResult = true
+        }.ToJson();
+        Check.That(json).DoesNotContain("ErrorType");
+
+        string json2 = new ResponseDto
+        {
+            OkResult = false,
+            ErrorType = ErrorTypes.Unknown
+        }.ToJson();
+        Check.That(json2).Contains("ErrorType");
     }
 }

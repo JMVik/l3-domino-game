@@ -24,6 +24,6 @@
         Report,
         // Other
         TokenAndIdSharing, // Only server -> client
-        Error
+        Response // Good or bad result
     }
 }

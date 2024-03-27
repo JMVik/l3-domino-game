@@ -1,5 +1,5 @@
-﻿using Application.Commands;
-using Application.Commands.Lobby;
+﻿using Application.Commands.Lobby;
+using Application.Commands.User;
 using Application.Common;
 using Application.Interfaces;
 
@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher, ILogger<MessageFrameHandlers> logger)
+public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher, ILogger<MessageFrameHandlers> logger, TokenManager tokenManager)
 {
     public void RegisterHandlers()
     {
@@ -31,26 +31,28 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Password = dto.Password,
             Email = dto.Email
         });
-        logger.LogInformation("New User registrated");
+        await SendOkToClient(client);
     }
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
-        ConnexionDto dto = frame.Message.FromJsonToObject<ConnexionDto>();
-        await dispatcher.Dispatch(new ConnectUserCommand
+        LoggingDto dto = frame.Message.FromJsonToObject<LoggingDto>();
+        await dispatcher.Dispatch(new LoginUserCommand
         {
             Login = dto.Login,
-            Password = dto.Password
+            Password = dto.Password,
+            Client = client
         });
+        await SendOkToClient(client);
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        DeconnexionDto dto = frame.Message.FromJsonToObject<DeconnexionDto>();
-        await dispatcher.Dispatch(new DeconnectUserCommand
+        await dispatcher.Dispatch(new LogoutUserCommand
         {
-            Login = dto.Login
+            Client = client
         });
+        await SendOkToClient(client);
     }
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
@@ -71,5 +73,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             JoiningPlayer = dto.JoiningPlayer,
             LobbyIdToJoin = dto.LobbyIdToJoin
         });
+    }
+
+    private static async Task SendOkToClient(IClient client)
+    {
+        await client.SendAsync(new MessageFrame(FrameCommandType.Response, ResponseDto.Ok().ToJson()));
     }
 }
