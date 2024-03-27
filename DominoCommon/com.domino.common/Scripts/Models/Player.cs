@@ -37,7 +37,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets the avatar of the player.
         /// </summary>
-        public Avatar PlayerAvatar { get; private set; }
+        public PlayerAvatar PlayerAvatar { get; private set; }
 
         /// <summary>
         /// Gets the role of the player.
@@ -96,7 +96,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="avatar">The avatar of the player.</param>
         /// <param name="age">The age of the player.</param>
         /// <param name="playerRole">The role of the player (default is Player).</param>
-        public Player(string login, Avatar avatar, int age, Role playerRole = Role.Player)
+        public Player(string login, PlayerAvatar avatar, int age, Role playerRole = Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
             // TODO: Implement login uniqueness checking

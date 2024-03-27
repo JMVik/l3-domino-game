@@ -8,12 +8,12 @@
         /// <summary>
         /// Gets the value of the first side of the domino.
         /// </summary>
-        public int Side1 { get; }
+        public int Side1 { get; set; }
 
         /// <summary>
         /// Gets the value of the second side of the domino.
         /// </summary>
-        public int Side2 { get; }
+        public int Side2 { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Domino"/> class with the specified side values.
