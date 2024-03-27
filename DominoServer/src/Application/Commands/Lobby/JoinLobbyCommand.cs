@@ -1,16 +1,17 @@
 ﻿using Application.Common;
 using Application.Exceptions;
 using Application.Interfaces;
-using DominoCommon.com.domino.common.Scripts;
 
 using MediatR;
 
-namespace Application.Commands;
+namespace Application.Commands.Lobby;
+
+using DominoCommon.com.domino.common.Scripts;
 
 public class JoinLobbyCommand : ICommand
 {
     public required LobbyPlayer JoiningPlayer { get; set; }
-    public required Lobby LobbyToJoin { get; set; }
+    public required int LobbyIdToJoin { get; set; }
 }
 
 public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Unit>
@@ -21,12 +22,13 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
         {
             throw new PlayerAlreadyInALobbyException("User is already in a lobby");
         }
-        if (lobbyManager.MaxNumberOfPlayerReached(request.JoiningPlayer, request.LobbyToJoin))
+
+        if (lobbyManager.MaxNumberOfPlayerReached(request.JoiningPlayer, request.LobbyIdToJoin))
         {
             throw new MaxNumberOfPlayerReachedException("The limit of player in the lobby has been reached");
         }
 
-        lobbyManager.AddPlayerToLobby(request.JoiningPlayer, request.LobbyToJoin);
+        lobbyManager.AddPlayerToLobby(request.JoiningPlayer, request.LobbyIdToJoin);
 
         await Task.CompletedTask;
 

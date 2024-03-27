@@ -16,59 +16,76 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "Lobby")]
 public class LobbyStepsDefinition : BaseStepsDefinition
 {
-    private readonly ClientMock clientMock = new()
-    {
-        Id = 55
-    };
-
-    private readonly ClientMock clientMock2 = new()
-    {
-        Id = 90
-    };
+    private readonly List<ClientMock> clients = [];
 
     private Exception? exception;
+    private Lobby? lobby;
 
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
     {
         GetService<MessageFrameHandlers>().RegisterHandlers();
     }
 
-    [Given("Le client a déjà un lobby")]
-    public void GivenLeClientADejaUnLobby()
+    [Given("Un client d'id (.*)")]
+    public void GivenUnClientDid(int clientId)
     {
-        var creator = new LobbyPlayer
-        {
-            Id = clientMock.Id,
-            Login = string.Empty
-        };
-        GetService<ILobbyManager>().CreateLobby(creator, 4);
-        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
+        clients.Add(new ClientMock(clientId));
+    }
+
+    [Given("Le client (.*) a déjà un lobby")]
+    public void GivenLeClientADejaUnLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(PlayerForClient(client), 4);
+        lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(lobby).IsNotNull();
     }
 
-    [Given(@"Un client a créé un lobby")]
-    public void GivenUnClientACreeUnLobby()
+    [Given("Le lobby est complet")]
+    public void GivenLeLobbyEstComplet()
     {
-        var creator = new LobbyPlayer
-        {
-            Id = clientMock.Id,
-            Login = string.Empty
-        };
-        GetService<ILobbyManager>().CreateLobby(creator, 4);
-        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
-        Check.That(lobby).IsNotNull();
+        lobby!.MaxNumberOfPlayer = 1;
     }
 
-    [When("Le client envoie une requête pour créer un lobby")]
-    public async Task WhenUnClientEnvoieUneRequetePourCreerUnLobby()
+    [Given("Le client (.*) a rejoint le lobby")]
+    public void GivenLeClientARejointLeLobby(int clientId)
     {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().AddPlayerToLobby(PlayerForClient(client), lobby!.Id);
+    }
+
+    [When("Le client (.*) envoie une requête pour créer un lobby")]
+    public async Task WhenLeClientEnvoieUneRequetePourCreerUnLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
         CreateLobbyDto dto = new()
         {
-            Creator = PlayerForClient(clientMock)
+            Creator = PlayerForClient(client)
         };
+
         try
         {
-            await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, clientMock.Id, new Guid(), dto.ToJson()), clientMock);
+            await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, client.Id, new Guid(), dto.ToJson()), client);
+        } 
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
+    }
+
+    [When("Le client (.*) envoie une requête pour rejoindre le lobby")]
+    public async Task WhenLeClientEnvoieUneRequetePourRejoindreLeLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        JoinLobbyDto dto = new()
+        {
+            JoiningPlayer = PlayerForClient(client),
+            LobbyIdToJoin = lobby!.Id,
+        };
+
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.JoinLobby, client.Id, new Guid(), dto.ToJson()), client);
         }
         catch (Exception ex)
         {
@@ -76,25 +93,11 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [When(@"Le client envoie une requête pour rejoindre le lobby")]
-    public void WhenLeClientEnvoieUneRequetePourRejoindreLeLobby()
+    [Then("Le client (.*) rejoint le lobby")]
+    public void ThenLeClientRejointLeLobby(int clientId)
     {
-        var joiningPlayer = new LobbyPlayer
-        {
-            Id = clientMock2.Id,
-            Login = string.Empty
-        };
-        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
-        Check.That(lobby).IsNotNull();
-        GetService<ILobbyManager>().AddPlayerToLobby(joiningPlayer, lobby!);
-    }
-
-    [Then("Un nouveau lobby est créé")]
-    public void ThenUnNouveauLobbyEstCree()
-    {
-        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
-        Check.That(lobby).IsNotNull();
-        Check.That(lobby!.Creator.Id).IsEqualTo(55);
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(PlayerForClient(client))).IsTrue();
     }
 
     [Then("Une erreur de création de lobby est envoyée au client")]
@@ -104,16 +107,18 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(exception).IsInstanceOf<UserAlreadyCreatedALobbyException>();
     }
 
-    [Then(@"Le client rejoint le lobby")]
-    public void ThenLeClientRejointLeLobby()
+    [Then("Une erreur de rejoignement est envoyée au client")]
+    public void ThenUneErreurDeRejoignementEstEnvoyeeAuClient()
     {
-        var joiningPlayer = new LobbyPlayer
-        {
-            Id = clientMock2.Id,
-            Login = string.Empty
-        };
-        Lobby? lobby = GetService<ILobbyManager>().GetLobbyForClient(clientMock);
-        Check.That(lobby!.PlayersInLobby).Contains(joiningPlayer);
+        Check.That(exception).IsNotNull();
+        Check.That(exception).IsAnInstanceOfOneOf([typeof(PlayerAlreadyInALobbyException), typeof(MaxNumberOfPlayerReachedException)]);
+    }
+
+    [Then("Un nouveau lobby pour le client (.*) est créé")]
+    public void ThenUnNouveauLobbyPourLeClientEstCree(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNotNull();
     }
 
     private static LobbyPlayer PlayerForClient(IClient client) => new()
@@ -121,4 +126,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Id = client.Id,
         Login = "NiceClient"
     };
+
+    private ClientMock GetClientWithId(int id) => clients.First(c => c.Id == id);
 }

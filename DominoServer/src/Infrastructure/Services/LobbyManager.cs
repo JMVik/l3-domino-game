@@ -1,30 +1,28 @@
 ﻿using Application.Interfaces;
+
 using DominoCommon.com.domino.common.Scripts;
 
 namespace Infrastructure.Services;
 
 public class LobbyManager : ILobbyManager
 {
+    private int lobbyIdCounter = 1;
     private readonly List<Lobby> lobbyList = [];
 
     public void CreateLobby(LobbyPlayer creator, int maxNumberOfPlayer)
     {
         lobbyList.Add(new Lobby
         {
+            Id = lobbyIdCounter++,
             Creator = creator,
             MaxNumberOfPlayer = maxNumberOfPlayer,
             PlayersInLobby = [creator]
         });
     }
 
-    public void AddPlayerToLobby(LobbyPlayer player, Lobby lobbyToJoin)
+    public void AddPlayerToLobby(LobbyPlayer player, int lobbyId)
     {
-        lobbyToJoin.PlayersInLobby.Add(player);
-    }
-
-    public void Remove(Lobby lobby)
-    {
-        lobbyList.Remove(lobby);
+        lobbyList.First(l => l.Id == lobbyId).PlayersInLobby.Add(player);
     }
 
     public Lobby? GetLobbyForClient(IClient client)
@@ -42,8 +40,9 @@ public class LobbyManager : ILobbyManager
         return lobbyList.Any(l => l.PlayersInLobby.Contains(joiningPlayer));
     }
 
-    public bool MaxNumberOfPlayerReached(LobbyPlayer joiningPlayer, Lobby lobbyToJoin)
+    public bool MaxNumberOfPlayerReached(LobbyPlayer joiningPlayer, int lobbyId)
     {
-        return lobbyToJoin.PlayersInLobby.Count == lobbyToJoin.MaxNumberOfPlayer;
+        Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
+        return lobby.PlayersInLobby.Count == lobby.MaxNumberOfPlayer;
     }
 }

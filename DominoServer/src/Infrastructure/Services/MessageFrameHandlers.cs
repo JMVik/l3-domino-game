@@ -1,12 +1,13 @@
 ﻿using Application.Commands;
+using Application.Commands.Lobby;
 using Application.Common;
 using Application.Interfaces;
+
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json;
 
 namespace Infrastructure.Services;
 
@@ -68,7 +69,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await dispatcher.Dispatch(new JoinLobbyCommand
         {
             JoiningPlayer = dto.JoiningPlayer,
-            LobbyToJoin = dto.LobbyToJoin
+            LobbyIdToJoin = dto.LobbyIdToJoin
         });
     }
 }

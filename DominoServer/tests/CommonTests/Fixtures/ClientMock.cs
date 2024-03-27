@@ -13,12 +13,12 @@ public class ClientMock : IClient, IDisposable
     public MessageFrame ReceiveAsyncReturns { get; set; } = new(FrameCommandType.Default, string.Empty);
     public MessageFrame? FrameSended { get; private set; }
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
-    private static int id;
+    private static int idCounter;
+    public int Id { get; set; } = idCounter++;
 
-    public int Id { get; set; } = id++;
-
-    public ClientMock()
+    public ClientMock(int? id = null)
     {
+        if (id is not null) Id = id.Value;
         timer.Elapsed += OnTimeElapsed;
         timer.Start();
     }
