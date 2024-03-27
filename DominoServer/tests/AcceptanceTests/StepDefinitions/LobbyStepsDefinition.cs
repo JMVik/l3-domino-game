@@ -93,6 +93,46 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
+    [When(@"Le client (.*) envoie une requête pour quitter le lobby")]
+    public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        LeaveLobbyDto dto = new()
+        {
+            LeavingPlayer = PlayerForClient(client),
+            LobbyIdToLeave = lobby!.Id,
+        };
+
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.LeaveLobby, client.Id, new Guid(), dto.ToJson()), client);
+        }
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
+    }
+
+    [When(@"Le client (.*) envoie une requête pour quitter le lobby (.*)")]
+    public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId, int lobbyId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        LeaveLobbyDto dto = new()
+        {
+            LeavingPlayer = PlayerForClient(client),
+            LobbyIdToLeave = lobbyId,
+        };
+
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.LeaveLobby, client.Id, new Guid(), dto.ToJson()), client);
+        }
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
+    }
+
     [Then("Le client (.*) rejoint le lobby")]
     public void ThenLeClientRejointLeLobby(int clientId)
     {
@@ -119,6 +159,26 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNotNull();
+    }
+
+    [Then(@"Le client (.*) quitte le lobby")]
+    public void ThenLeClientQuitteLeLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNull();
+    }
+
+    [Then(@"Le lobby est supprimé")]
+    public void ThenLeLobbyEstSupprime()
+    {
+        Check.That(GetService<ILobbyManager>().GetLobbyById(lobby!.Id)).IsNull();
+    }
+
+    [Then(@"Une erreur de départ du lobby est envoyée au client")]
+    public void ThenUneErreurDeDepartDuLobbyEstEnvoyeeAuClient()
+    {
+        Check.That(exception).IsNotNull();
+        Check.That(exception).IsAnInstanceOfOneOf([typeof(PlayerNotInALobbyException), typeof(LobbyNotExistingException)]);
     }
 
     private static LobbyPlayer PlayerForClient(IClient client) => new()

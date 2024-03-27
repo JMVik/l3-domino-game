@@ -25,9 +25,24 @@ public class LobbyManager : ILobbyManager
         lobbyList.First(l => l.Id == lobbyId).PlayersInLobby.Add(player);
     }
 
+    public void RemovePlayerFromLobby(LobbyPlayer player, int lobbyId)
+    {
+        Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
+        lobby.PlayersInLobby.Remove(player);
+        if (lobby.PlayersInLobby.Count == 0)
+        {
+            lobbyList.Remove(lobby);
+        }
+    }
+
     public Lobby? GetLobbyForClient(IClient client)
     {
         return lobbyList.FirstOrDefault(l => l.Creator.Id.Equals(client.Id));
+    }
+
+    public Lobby? GetLobbyById(int lobbyId)
+    {
+        return lobbyList.FirstOrDefault(l => l.Id.Equals(lobbyId));
     }
 
     public bool PlayerHasAlreadyALobby(LobbyPlayer player)
@@ -40,7 +55,7 @@ public class LobbyManager : ILobbyManager
         return lobbyList.Any(l => l.PlayersInLobby.Contains(joiningPlayer));
     }
 
-    public bool MaxNumberOfPlayerReached(LobbyPlayer joiningPlayer, int lobbyId)
+    public bool MaxNumberOfPlayerReached(int lobbyId)
     {
         Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
         return lobby.PlayersInLobby.Count == lobby.MaxNumberOfPlayer;

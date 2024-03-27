@@ -23,7 +23,7 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
             throw new PlayerAlreadyInALobbyException("User is already in a lobby");
         }
 
-        if (lobbyManager.MaxNumberOfPlayerReached(request.JoiningPlayer, request.LobbyIdToJoin))
+        if (lobbyManager.MaxNumberOfPlayerReached(request.LobbyIdToJoin))
         {
             throw new MaxNumberOfPlayerReachedException("The limit of player in the lobby has been reached");
         }

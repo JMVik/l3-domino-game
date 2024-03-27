@@ -33,3 +33,30 @@ Scenario: Un client essaye de rejoindre un lobby alors qu'il est dans un lobby
 	And Le client 9 a rejoint le lobby
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Une erreur de rejoignement est envoyée au client
+
+Scenario: Un client quitte un lobby et il y a au moins un autre client
+	Given Un client d'id 1
+	And Un client d'id 9
+	And Le client 1 a déjà un lobby
+	And Le client 9 a rejoint le lobby
+	When Le client 9 envoie une requête pour quitter le lobby
+	Then Le client 9 quitte le lobby
+
+Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
+	Given Un client d'id 1
+	And Le client 1 a déjà un lobby
+	When Le client 1 envoie une requête pour quitter le lobby
+	Then Le lobby est supprimé
+
+Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
+	Given Un client d'id 1
+	And Un client d'id 9
+	And Le client 1 a déjà un lobby
+	When Le client 9 envoie une requête pour quitter le lobby
+	Then Une erreur de départ du lobby est envoyée au client
+
+Scenario: Un client souhaite quitter un lobby mais ce lobby n'existe pas
+	Given Un client d'id 1
+	And Le client 1 a déjà un lobby
+	When Le client 1 envoie une requête pour quitter le lobby 60
+	Then Une erreur de départ du lobby est envoyée au client

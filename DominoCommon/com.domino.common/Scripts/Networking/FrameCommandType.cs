@@ -12,6 +12,8 @@
         // Game Creation Command Type
         CreationLobby,
         JoinLobby,
+        LeaveLobby,
+        GameReadyToStart, // Only server -> client
         // In Game Command Type
         PlayerPoints,
         Draw,

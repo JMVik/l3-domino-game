@@ -20,6 +20,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.Deconnexion, DeconnexionCallback);
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
+        handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -72,6 +73,16 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             JoiningPlayer = dto.JoiningPlayer,
             LobbyIdToJoin = dto.LobbyIdToJoin
+        });
+    }
+
+    private async Task LeaveLobbyCallback(MessageFrame frame, IClient client)
+    {
+        LeaveLobbyDto dto = frame.Message.FromJsonToObject<LeaveLobbyDto>();
+        await dispatcher.Dispatch(new LeaveLobbyCommand
+        {
+            LeavingPlayer = dto.LeavingPlayer,
+            LobbyIdToLeave = dto.LobbyIdToLeave
         });
     }
 

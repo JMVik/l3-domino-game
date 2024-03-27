@@ -4,10 +4,12 @@ namespace Application.Interfaces;
 
 public interface ILobbyManager
 {
-    Lobby? GetLobbyForClient(IClient client);
     void CreateLobby(LobbyPlayer creator, int maxNumberOfPlayer);
     void AddPlayerToLobby(LobbyPlayer player, int lobbyId);
+    void RemovePlayerFromLobby(LobbyPlayer player, int lobbyId);
+    Lobby? GetLobbyForClient(IClient client);
+    Lobby? GetLobbyById(int lobbyId);
     bool PlayerHasAlreadyALobby(LobbyPlayer player);
     bool PlayerIsAlreadyInALobby(LobbyPlayer joiningPlayer);
-    bool MaxNumberOfPlayerReached(LobbyPlayer joiningPlayer, int lobbyId);
+    bool MaxNumberOfPlayerReached(int lobbyId);
 }
