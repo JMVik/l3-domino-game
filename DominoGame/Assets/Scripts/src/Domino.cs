@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class Domino : MonoBehaviour
 {
@@ -11,7 +10,6 @@ public class Domino : MonoBehaviour
         if (DominoOnMouse)
         {
             Vector3 mousePosition = Input.mousePosition;
-            Debug.Log(mousePosition.x + " " + mousePosition.y + " " + transform.position.z);
             mousePosition = Camera.main.ScreenToWorldPoint(mousePosition);
             transform.position = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
             if (Input.GetMouseButtonDown(0))
