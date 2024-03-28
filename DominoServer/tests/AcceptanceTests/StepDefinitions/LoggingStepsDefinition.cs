@@ -1,8 +1,12 @@
 ﻿using Application.Commands.User;
 using Application.Exceptions;
-
+using Application.Interfaces;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using Infrastructure.Database.Entities;
-
+using Infrastructure.Services;
+using SpecFlow.Internal.Json;
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
@@ -16,6 +20,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
 
     protected LoggingStepsDefinition(ScenarioContext context) : base(context)
     {
+        GetService<MessageFrameHandlers>().RegisterHandlers();
     }
 
     [Given(@"Un client inscrit avec l'email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
@@ -48,29 +53,35 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     [When("Le client demande à se connecter avec les bons identifiants")]
     public async Task WhenLeClientDemandeASeConnecterAvecLesBonsIdentifiants()
     {
-        LoginUserCommand cmd = new()
+        LoggingDto dto = new()
         {
             Login = login!,
-            Password = password!,
-            Client = Clients[0]
+            Password = password!
         };
-        await Dispatcher.Dispatch(cmd);
+
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        }
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
     }
 
     [When("Le client demande à se connecter avec un login inconnu")]
     public async Task WhenLeClientDemandeASeConnecterAvecUnLoginInconnu()
     {
-        LoginUserCommand cmd = new()
+        LoggingDto dto = new()
         {
             Login = string.Empty,
-            Password = password!,
-            Client = Clients[0]
+            Password = password!
         };
 
         try
         {
-            await Dispatcher.Dispatch(cmd);
-        } 
+            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        }
         catch (Exception ex)
         {
             exception = ex;
@@ -80,17 +91,16 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     [When("Le client demande à se connecter avec un mauvais mot de passe")]
     public async Task WhenLeClientDemandeASeConnecterAvecUnMauvaisMotDePasse()
     {
-        LoginUserCommand cmd = new()
+        LoggingDto dto = new()
         {
             Login = login!,
-            Password = string.Empty,
-            Client = Clients[0]
+            Password = string.Empty
         };
 
         try
         {
-            await Dispatcher.Dispatch(cmd);
-        } 
+            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        }
         catch (Exception ex)
         {
             exception = ex;
@@ -100,15 +110,11 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     [When("Le client demande à se déconnecter")]
     public async Task WhenLeClientDemandeASeDeconnecter()
     {
-        LogoutUserCommand cmd = new()
-        {
-            Client = Clients[0]
-        };
-
         try
         {
-            await Dispatcher.Dispatch(cmd);
-        } catch (Exception ex)
+            await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), Clients[0]);
+        }
+        catch (Exception ex)
         {
             exception = ex;
         }
