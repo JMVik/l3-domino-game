@@ -4,6 +4,7 @@ using UnityEngine;
 using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using UnityEngine.UI;
 
 
 public class GameSetUp : MonoBehaviour
@@ -35,6 +36,16 @@ public class GameSetUp : MonoBehaviour
             instance.name = "Domino"+i;
             DominoV = game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[i];
             instance.GetComponent<DominoUI>().DominoV = DominoV;
+
+            string number1SpritePath = "Images/Dots/Dots" + DominoV.Side1;
+            string number2SpritePath = "Images/Dots/Dots" + DominoV.Side2;
+            Sprite number1Sprite = Resources.Load<Sprite>(number1SpritePath);
+            Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);            
+            Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
+            Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
+            number1Image.sprite = number1Sprite;
+            number2Image.sprite = number2Sprite;
+
             position += new Vector3(100, 0, 0);
         }
     }
