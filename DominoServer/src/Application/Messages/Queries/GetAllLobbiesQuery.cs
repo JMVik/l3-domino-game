@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using DominoCommon.com.domino.common.Scripts;
 
-namespace Application.Queries;
+namespace Application.Messages.Queries;
 
 public class GetAllLobbiesQuery : IQuery<List<Lobby>>
 {

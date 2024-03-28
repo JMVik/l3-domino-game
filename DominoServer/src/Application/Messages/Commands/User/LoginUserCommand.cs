@@ -5,7 +5,7 @@ using Application.Interfaces.Repositories;
 
 using MediatR;
 
-namespace Application.Commands.User;
+namespace Application.Messages.Commands.User;
 
 using DominoCommon.com.domino.common.Scripts;
 
@@ -20,6 +20,11 @@ public class LoginUserCommandHandler(IUserRepository userRepository) : ICommandH
 {
     public async Task<Unit> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
+        if (request.Client.IsLoggedIn)
+        {
+            throw new ClientAlreadyLoggedInException("Client is already logged in");
+        }
+
         if (!await userRepository.ExistsByLogin(request.Login))
         {
             throw new UserNotExistingException("No user with this login exists");

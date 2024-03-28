@@ -1,4 +1,4 @@
-﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Dto
+﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 {
     public class JoinLobbyDto
     {

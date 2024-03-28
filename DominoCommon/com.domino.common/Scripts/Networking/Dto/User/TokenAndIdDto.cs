@@ -1,4 +1,4 @@
-﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Dto
+﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
 {
     public class TokenAndIdDto
     {

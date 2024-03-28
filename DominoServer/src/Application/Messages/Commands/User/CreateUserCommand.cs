@@ -4,7 +4,7 @@ using Application.Interfaces.Repositories;
 
 using MediatR;
 
-namespace Application.Commands.User;
+namespace Application.Messages.Commands.User;
 
 using DominoCommon.com.domino.common.Scripts;
 

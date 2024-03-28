@@ -1,6 +1,5 @@
-﻿using Application.Commands.User;
-using Application.Exceptions;
-
+﻿using Application.Exceptions;
+using Application.Messages.Commands.User;
 using Infrastructure.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;

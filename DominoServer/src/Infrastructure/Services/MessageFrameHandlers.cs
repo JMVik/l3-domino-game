@@ -1,11 +1,15 @@
-﻿using Application.Commands.Lobby;
-using Application.Commands.User;
-using Application.Common;
+﻿using Application.Common;
 using Application.Interfaces;
-using Application.Queries;
+using Application.Messages.Commands.Lobby;
+using Application.Messages.Commands.User;
+using Application.Messages.Queries;
+
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Microsoft.Extensions.Logging;
 
@@ -87,9 +91,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         });
     }
 
-    private async Task GetAllLobbiesCallback(MessageFrame frame, IClient client)
+    private async Task GetAllLobbiesCallback(MessageFrame _, IClient client)
     {
-        await dispatcher.Dispatch(new GetAllLobbiesQuery());
+        List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
+        await client.SendAsync(new MessageFrame(FrameCommandType.GetAllLobbies, new LobbiesDto(lobbies).ToJson()));
     }
 
     private static async Task SendOkToClient(IClient client)

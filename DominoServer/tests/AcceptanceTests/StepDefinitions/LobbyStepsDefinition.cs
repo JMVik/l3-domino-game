@@ -6,8 +6,7 @@ using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -93,7 +92,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [When(@"Le client (.*) envoie une requête pour quitter le lobby")]
+    [When("Le client (.*) envoie une requête pour quitter le lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
@@ -113,7 +112,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [When(@"Le client (.*) envoie une requête pour quitter le lobby (.*)")]
+    [When("Le client (.*) envoie une requête pour quitter le lobby (.*)")]
     public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId, int lobbyId)
     {
         ClientMock client = GetClientWithId(clientId);
@@ -133,7 +132,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [When(@"Le client (.*) envoie une requête pour obtenir la liste des lobby")]
+    [When("Le client (.*) envoie une requête pour obtenir la liste des lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
@@ -175,24 +174,42 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNotNull();
     }
 
-    [Then(@"Le client (.*) quitte le lobby")]
+    [Then("Le client (.*) quitte le lobby")]
     public void ThenLeClientQuitteLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNull();
     }
 
-    [Then(@"Le lobby est supprimé")]
+    [Then("Le lobby est supprimé")]
     public void ThenLeLobbyEstSupprime()
     {
         Check.That(GetService<ILobbyManager>().GetLobbyById(lobby!.Id)).IsNull();
     }
 
-    [Then(@"Une erreur de départ du lobby est envoyée au client")]
+    [Then("Une erreur de départ du lobby est envoyée au client")]
     public void ThenUneErreurDeDepartDuLobbyEstEnvoyeeAuClient()
     {
         Check.That(exception).IsNotNull();
         Check.That(exception).IsAnInstanceOfOneOf([typeof(PlayerNotInALobbyException), typeof(LobbyNotExistingException)]);
+    }
+
+    [Then("La liste des lobby est retourné au client (.*)")]
+    public void ThenLaListeDesLobbyEstRetourneAuClient(int clientId)
+    {
+        Check.That(exception).IsNull();
+        ClientMock client = GetClientWithId(clientId);
+        LobbiesDto dto = client.FrameSended!.Message.FromJsonToObject<LobbiesDto>();
+        Check.That(dto.Lobbies.Count).IsStrictlyGreaterThan(0);
+    }
+
+    [Then("La liste vide des lobby est retourné au client (.*)")]
+    public void ThenLaListeVideDesLobbyEstRetourneAuClient(int clientId)
+    {
+        Check.That(exception).IsNull();
+        ClientMock client = GetClientWithId(clientId);
+        LobbiesDto dto = client.FrameSended!.Message.FromJsonToObject<LobbiesDto>();
+        Check.That(dto.Lobbies.Count).IsEqualTo(0);
     }
 
     private static LobbyPlayer PlayerForClient(IClient client) => new()
@@ -200,12 +217,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Id = client.Id,
         Login = "NiceClient"
     };
-
-    [Then(@"La liste des lobby est retourné au client (.*)")]
-    public void ThenLaListeDesLobbyEstRetourneAuClient(int clientId)
-    {
-        Check.That(exception).IsNull();
-    }
 
     private ClientMock GetClientWithId(int id) => clients.First(c => c.Id == id);
 }

@@ -1,11 +1,11 @@
-﻿using Application.Commands.User;
-using Application.Exceptions;
-using Application.Interfaces;
+﻿using Application.Exceptions;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+
 using SpecFlow.Internal.Json;
 namespace AcceptanceTests.StepDefinitions;
 
@@ -132,7 +132,9 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     public void ThenLeClientRecoitUneErreur()
     {
         Check.That(exception).IsNotNull();
-        Check.That(exception).IsAnInstanceOfOneOf([typeof(UserNotExistingException), typeof(WrongPasswordException), typeof(ClientAlreadyLogoutException)]);
+        Check.That(exception).IsAnInstanceOfOneOf([
+                typeof(UserNotExistingException), typeof(WrongPasswordException), typeof(ClientAlreadyLogoutException), typeof(ClientAlreadyLoggedInException)
+        ]);
     }
 
     [Then("Le client est déconnecté")]

@@ -1,12 +1,11 @@
-﻿using Application.Commands.User;
-using Application.Common;
+﻿using Application.Common;
 using Application.Interfaces;
-
+using Application.Messages.Commands.User;
 using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Services;
 

@@ -3,7 +3,7 @@
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using Infrastructure.ExtensionMethods;
 
 using Microsoft.Extensions.Logging;

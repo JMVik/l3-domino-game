@@ -1,12 +1,11 @@
 ﻿using Application.Common;
 using Application.Exceptions;
 using Application.Interfaces;
-
 using DominoCommon.com.domino.common.Scripts;
 
 using MediatR;
 
-namespace Application.Commands.Lobby;
+namespace Application.Messages.Commands.Lobby;
 
 public class CreateLobbyCommand : ICommand
 {

@@ -71,4 +71,4 @@ Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un
 Scenario: Un client souhaite obtenir la liste des lobby et il n'existe aucun lobby
 	Given Un client d'id 1
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
-	Then La liste des lobby est retourné au client 1
+	Then La liste vide des lobby est retourné au client 1
