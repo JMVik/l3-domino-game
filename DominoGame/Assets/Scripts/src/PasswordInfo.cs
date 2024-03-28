@@ -6,7 +6,7 @@ public class PasswordInfo : MonoBehaviour
 {
     public Button ToggleShow;
     private bool Show;
-    public TMP_InputField Input;
+    public TMP_InputField InputPassword;
     public Image ShowSprite;
     public Sprite SpriteShow;
     public Sprite SpriteHide;
@@ -23,14 +23,14 @@ public class PasswordInfo : MonoBehaviour
         Show = !Show;
         if (Show)
         {
-            Input.contentType = TMP_InputField.ContentType.Standard;
+            InputPassword.contentType = TMP_InputField.ContentType.Standard;
             ShowSprite.sprite = SpriteShow;
         }
         else
         {
-            Input.contentType = TMP_InputField.ContentType.Password;
+            InputPassword.contentType = TMP_InputField.ContentType.Password;
             ShowSprite.sprite = SpriteHide;
         }
-        Input.ForceLabelUpdate();
+        InputPassword.ForceLabelUpdate();
     }
 }

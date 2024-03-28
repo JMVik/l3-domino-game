@@ -49,7 +49,7 @@ public class MenuPrincipal : MonoBehaviour
     {
         //Bouton connexion check valide
         if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
-           !String.IsNullOrWhiteSpace(PasswordConnexion.Input.text)
+           !String.IsNullOrWhiteSpace(PasswordConnexion.InputPassword.text)
            )
         {
             SeConnecter.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
@@ -66,14 +66,14 @@ public class MenuPrincipal : MonoBehaviour
     {
         //Bouton inscription check valide
         if (!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
-           !String.IsNullOrWhiteSpace(PasswordInscription.Input.text) &&
-           !String.IsNullOrWhiteSpace(PasswordRepeatInscription.Input.text) &&
+           !String.IsNullOrWhiteSpace(PasswordInscription.InputPassword.text) &&
+           !String.IsNullOrWhiteSpace(PasswordRepeatInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
            !String.IsNullOrWhiteSpace(DateDeNaissanceInput.text)
            )
         {
             //si les mots de passes sont identiques et l'email est valide
-            if ((PasswordInscription.Input.text == PasswordRepeatInscription.Input.text) && (Regex.IsMatch(EmailInputInscription.text, @"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")))
+            if ((PasswordInscription.InputPassword.text == PasswordRepeatInscription.InputPassword.text) && (Regex.IsMatch(EmailInputInscription.text, @"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")))
             {
                 SInscrire.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
                 SInscrire.enabled = true;
@@ -129,7 +129,7 @@ public class MenuPrincipal : MonoBehaviour
     private void ClearInscription()
     {
         EmailInputInscription.text="";
-        PasswordInscription.Input.text="";
+        PasswordInscription.InputPassword.text="";
         PseudoInput.text = "";
         DateDeNaissanceInput.text = "";
     }
