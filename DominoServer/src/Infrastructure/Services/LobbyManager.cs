@@ -45,6 +45,11 @@ public class LobbyManager : ILobbyManager
         return lobbyList.FirstOrDefault(l => l.Id.Equals(lobbyId));
     }
 
+    public List<Lobby> GetAllLobbies()
+    {
+        return new List<Lobby>(lobbyList);
+    }
+
     public bool PlayerHasAlreadyALobby(LobbyPlayer player)
     {
         return lobbyList.Any(l => l.Creator.Equals(player));

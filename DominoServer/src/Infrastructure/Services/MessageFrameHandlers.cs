@@ -2,7 +2,7 @@
 using Application.Commands.User;
 using Application.Common;
 using Application.Interfaces;
-
+using Application.Queries;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -21,6 +21,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
+        handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -84,6 +85,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             LeavingPlayer = dto.LeavingPlayer,
             LobbyIdToLeave = dto.LobbyIdToLeave
         });
+    }
+
+    private async Task GetAllLobbiesCallback(MessageFrame frame, IClient client)
+    {
+        await dispatcher.Dispatch(new GetAllLobbiesQuery());
     }
 
     private static async Task SendOkToClient(IClient client)

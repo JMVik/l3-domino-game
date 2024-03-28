@@ -13,6 +13,7 @@
         CreationLobby,
         JoinLobby,
         LeaveLobby,
+        GetAllLobbies,
         GameReadyToStart, // Only server -> client
         // In Game Command Type
         PlayerPoints,

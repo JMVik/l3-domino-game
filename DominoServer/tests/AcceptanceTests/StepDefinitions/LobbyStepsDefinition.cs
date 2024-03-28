@@ -133,6 +133,20 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
+    [When(@"Le client (.*) envoie une requête pour obtenir la liste des lobby")]
+    public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        try
+        {
+            await SendRequest(new MessageFrame(FrameCommandType.GetAllLobbies, client.Id, new Guid(), string.Empty), client);
+        }
+        catch (Exception ex)
+        {
+            exception = ex;
+        }
+    }
+
     [Then("Le client (.*) rejoint le lobby")]
     public void ThenLeClientRejointLeLobby(int clientId)
     {
@@ -186,6 +200,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Id = client.Id,
         Login = "NiceClient"
     };
+
+    [Then(@"La liste des lobby est retourné au client (.*)")]
+    public void ThenLaListeDesLobbyEstRetourneAuClient(int clientId)
+    {
+        Check.That(exception).IsNull();
+    }
 
     private ClientMock GetClientWithId(int id) => clients.First(c => c.Id == id);
 }

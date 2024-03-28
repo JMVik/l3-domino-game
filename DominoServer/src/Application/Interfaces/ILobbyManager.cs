@@ -9,6 +9,7 @@ public interface ILobbyManager
     void RemovePlayerFromLobby(LobbyPlayer player, int lobbyId);
     Lobby? GetLobbyForClient(IClient client);
     Lobby? GetLobbyById(int lobbyId);
+    List<Lobby> GetAllLobbies();
     bool PlayerHasAlreadyALobby(LobbyPlayer player);
     bool PlayerIsAlreadyInALobby(LobbyPlayer joiningPlayer);
     bool MaxNumberOfPlayerReached(int lobbyId);

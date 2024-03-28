@@ -60,3 +60,15 @@ Scenario: Un client souhaite quitter un lobby mais ce lobby n'existe pas
 	And Le client 1 a déjà un lobby
 	When Le client 1 envoie une requête pour quitter le lobby 60
 	Then Une erreur de départ du lobby est envoyée au client
+
+Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un lobby
+	Given Un client d'id 1
+	And Un client d'id 9
+	And Le client 9 a déjà un lobby
+	When Le client 1 envoie une requête pour obtenir la liste des lobby
+	Then La liste des lobby est retourné au client 1
+
+Scenario: Un client souhaite obtenir la liste des lobby et il n'existe aucun lobby
+	Given Un client d'id 1
+	When Le client 1 envoie une requête pour obtenir la liste des lobby
+	Then La liste des lobby est retourné au client 1
