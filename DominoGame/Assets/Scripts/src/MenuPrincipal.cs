@@ -15,7 +15,7 @@ public class MenuPrincipal : MonoBehaviour
     public TMP_InputField PseudoInput;
     public TMP_InputField EmailInputInscription;
     public TMP_InputField DateDeNaissanceInput;
-    public TMP_InputField EmailInputConnexion;
+    public TMP_InputField LoginInputConnexion;
     public TMP_Text ErrorMessage;
     public Button SInscrire;
     public Button SeConnecter;
@@ -31,9 +31,6 @@ public class MenuPrincipal : MonoBehaviour
     {
         SeConnecter.enabled = false;
         SInscrire.enabled = false;
-        PasswordConnexion = gameObject.AddComponent(typeof(PasswordInfo)) as PasswordInfo;
-        PasswordInscription = gameObject.AddComponent(typeof(PasswordInfo)) as PasswordInfo;
-        PasswordRepeatInscription = gameObject.AddComponent(typeof(PasswordInfo)) as PasswordInfo;
         system = EventSystem.current;
     }
 
@@ -48,7 +45,7 @@ public class MenuPrincipal : MonoBehaviour
     private void ConnexionValide()
     {
         //Bouton connexion check valide
-        if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
+        if (!String.IsNullOrWhiteSpace(LoginInputConnexion.text) &&
            !String.IsNullOrWhiteSpace(PasswordConnexion.InputPassword.text)
            )
         {
@@ -69,7 +66,7 @@ public class MenuPrincipal : MonoBehaviour
            !String.IsNullOrWhiteSpace(PasswordInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PasswordRepeatInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
-           !String.IsNullOrWhiteSpace(DateDeNaissanceInput.text)
+           (DateDeNaissanceInput.text.Length == 10)
            )
         {
             //si les mots de passes sont identiques et l'email est valide
@@ -139,11 +136,20 @@ public class MenuPrincipal : MonoBehaviour
         string input = DateDeNaissanceInput.text;
         if (!String.IsNullOrEmpty(input))
         {
-            if ((input.Length == 2 || input.Length == 5) && (previousValue.Length < input.Length))
+            if (input.Length == 2 || input.Length == 5)
             {
-                input += "/";
-                DateDeNaissanceInput.text = input;
-                DateDeNaissanceInput.stringPosition = input.Length;
+                if (previousValue.Length < input.Length)
+                {
+                    input += "/";
+                    DateDeNaissanceInput.text = input;
+                    DateDeNaissanceInput.stringPosition = input.Length;
+                }
+                else
+                {
+                    input = input.Remove(input.Length - 1);
+                    DateDeNaissanceInput.text = input;
+                    DateDeNaissanceInput.stringPosition = input.Length;
+                }
             }
         }
         previousValue = input;
