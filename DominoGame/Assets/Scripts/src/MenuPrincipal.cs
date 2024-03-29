@@ -29,6 +29,7 @@ public class MenuPrincipal : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        Screen.fullScreen = true;
         SeConnecter.enabled = false;
         SInscrire.enabled = false;
         system = EventSystem.current;
@@ -118,15 +119,21 @@ public class MenuPrincipal : MonoBehaviour
         SceneManager.LoadScene(1);
     }
     
-    public void Inscripiton()
+    public void Inscription()
     {
         ClearInscription();
+    }
+
+    public void Quitter()
+    {
+        Application.Quit();
     }
 
     private void ClearInscription()
     {
         EmailInputInscription.text="";
         PasswordInscription.InputPassword.text="";
+        PasswordRepeatInscription.InputPassword.text="";
         PseudoInput.text = "";
         DateDeNaissanceInput.text = "";
     }

@@ -6493,7 +6493,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1990084243}
-        m_TargetAssemblyTypeName: MenuPrincipale, Assembly-CSharp
+        m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
         m_MethodName: Quitter
         m_Mode: 1
         m_Arguments:

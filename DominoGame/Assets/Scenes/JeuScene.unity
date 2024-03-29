@@ -2815,7 +2815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   img: {fileID: 243208860}
-  x: 0.1
+  x: 0.03
   y: 0
 --- !u!114 &243208860
 MonoBehaviour:
@@ -6357,7 +6357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   img: {fileID: 515585288}
-  x: 0.03
+  x: 0.01
   y: 0
 --- !u!114 &515585288
 MonoBehaviour:
@@ -21587,7 +21587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   img: {fileID: 1941136525}
-  x: -0.03
+  x: -0.01
   y: 0
 --- !u!114 &1941136525
 MonoBehaviour:
