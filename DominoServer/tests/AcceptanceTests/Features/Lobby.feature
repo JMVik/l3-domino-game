@@ -76,3 +76,11 @@ Scenario: Un client souhaite obtenir la liste des lobby et il n'existe aucun lob
 	Given Un client d'id 1 connecté au serveur
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste vide des lobby est retourné au client 1
+
+Scenario: Un client dans un lobby se met prêt pour démarrer la partie
+	Given Un client d'id 1 connecté au serveur
+	And Un client d'id 2 connecté au serveur
+	And Le client 1 a déjà un lobby
+	And Le client 2 a rejoint le lobby
+	When Le client 1 envoie une requête pour se mettre prêt
+	Then Un timer est envoyé aux clients

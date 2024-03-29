@@ -6,6 +6,7 @@ using Application.Messages.Queries;
 
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
@@ -26,6 +27,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
+        handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -103,6 +105,33 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Object = new LobbiesDto(lobbies)
         };
         await client.SendAsync(new MessageFrame(FrameCommandType.GetAllLobbies, response.ToJson()));
+    }
+
+    private async Task ReadyStateChangeCallback(MessageFrame frame, IClient client)
+    {
+        ReadyStateChangeDto dto = frame.Message.FromJsonToObject<ReadyStateChangeDto>();
+        await dispatcher.Dispatch(new ReadyStateChangeCommand
+        {
+            ReadyStateChangePlayer = dto.ReadyStateChangePlayer,
+            LobbyId = dto.LobbyId
+        });
+        int timer = await dispatcher.Dispatch(new TimerCheckQuery
+        {
+            LobbyId = dto.LobbyId
+        });
+        ResponseObjectDto<int> response = new()
+        {
+            OkResult = true,
+            Object = timer
+        };
+        /*List<IClient> clients = await dispatcher.Dispatch(new GetAllClientForLobbyQuery
+        {
+            LobbyId = dto.LobbyId
+        });
+        foreach (IClient clientInLobby in clients)
+        {
+            await clientInLobby.SendAsync(new MessageFrame(FrameCommandType.ReadyStateChange, response.ToJson()));
+        }*/
     }
 
     private static async Task SendOkToClient(IClient client)

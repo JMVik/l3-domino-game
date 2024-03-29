@@ -14,7 +14,7 @@
         JoinLobby,
         LeaveLobby,
         GetAllLobbies,
-        GameReadyToStart, // Only server -> client
+        ReadyStateChange,
         // In Game Command Type
         PlayerPoints,
         Draw,

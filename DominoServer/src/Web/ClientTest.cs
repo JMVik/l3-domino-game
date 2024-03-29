@@ -126,7 +126,7 @@ public static class ChoiceLogic
         {
             Creator = new LobbyPlayer
             {
-                Id = client.ClientId,
+                ClientId = client.ClientId,
                 Login = "test"
             },
             MaxNumberOfPlayer = 4

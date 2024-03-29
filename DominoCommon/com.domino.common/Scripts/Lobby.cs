@@ -8,5 +8,6 @@ namespace DominoCommon.com.domino.common.Scripts
         public LobbyPlayer Creator { get; set; }
         public int MaxNumberOfPlayer { get; set; }
         public List<LobbyPlayer> PlayersInLobby { get; set; }
+        public int Timer { get; set; } = -1;
     }
 }

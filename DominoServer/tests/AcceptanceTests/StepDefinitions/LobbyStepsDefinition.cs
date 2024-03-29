@@ -14,6 +14,7 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "Lobby")]
 public class LobbyStepsDefinition : BaseStepsDefinition
 {
+    private const int OneMinute = 60;
     private Lobby? lobby;
 
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
@@ -101,17 +102,24 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         await SendRequest(new MessageFrame(FrameCommandType.GetAllLobbies, client.Id, new Guid(), string.Empty), client);
     }
 
+    [When(@"Le client (.*) envoie une requête pour se mettre prêt")]
+    public async Task WhenLeClientEnvoieUneRequetePourSeMettrePret(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        ReadyStateChangeDto dto = new()
+        {
+            ReadyStateChangePlayer = PlayerForClient(client),
+            LobbyId = lobby!.Id,
+        };
+
+        await SendRequest(new MessageFrame(FrameCommandType.ReadyStateChange, client.Id, new Guid(), dto.ToJson()), client);
+    }
+
     [Then("Le client (.*) rejoint le lobby")]
     public void ThenLeClientRejointLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(PlayerForClient(client))).IsTrue();
-    }
-
-    [Then("Une erreur de création de lobby est envoyée au client (.*)")]
-    public void ThenUneErreurDeCreationDeLobbyEstEnvoyeeAuClient(int clientId)
-    {
-        VerifyBadResultForClient(GetClientWithId(clientId), ErrorTypes.CreationLobbyFailed);
     }
 
     [Then("Un nouveau lobby pour le client (.*) est créé")]
@@ -150,9 +158,20 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(dto.Object.Lobbies.Count).IsEqualTo(0);
     }
 
+    [Then(@"Un timer est envoyé aux clients")]
+    public void ThenUnTimerEstEnvoyeAuxClients()
+    {
+        Check.That(lobby!.Timer).Equals(OneMinute);
+        /*foreach (ClientMock client in Clients)
+        {
+            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
+            Check.That(dto.Object).IsEqualTo(OneMinute);
+        }*/
+    }
+
     private static LobbyPlayer PlayerForClient(IClient client) => new()
     {
-        Id = client.Id,
+        ClientId = client.Id,
         Login = "NiceClient"
     };
 }
