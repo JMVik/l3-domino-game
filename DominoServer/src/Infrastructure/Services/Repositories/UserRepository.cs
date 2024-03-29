@@ -34,12 +34,6 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         return await dbContext.Users.AnyAsync(u => u.Login.Equals(login));
     }
 
-    public async Task<string?> GetUserEmailByLogin(string login)
-    {
-        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(login));
-        return user?.Email;
-    }
-
     public async Task<User?> Login(string login, string password)
     {
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(login));
