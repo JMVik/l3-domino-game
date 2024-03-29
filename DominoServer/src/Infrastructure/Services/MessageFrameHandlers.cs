@@ -69,6 +69,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Creator = dto.Creator,
             MaxNumberOfPlayer = dto.MaxNumberOfPlayer
         });
+        await SendOkToClient(client);
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
@@ -79,6 +80,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             JoiningPlayer = dto.JoiningPlayer,
             LobbyIdToJoin = dto.LobbyIdToJoin
         });
+        await SendOkToClient(client);
     }
 
     private async Task LeaveLobbyCallback(MessageFrame frame, IClient client)
@@ -89,6 +91,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             LeavingPlayer = dto.LeavingPlayer,
             LobbyIdToLeave = dto.LobbyIdToLeave
         });
+        await SendOkToClient(client);
     }
 
     private async Task GetAllLobbiesCallback(MessageFrame _, IClient client)

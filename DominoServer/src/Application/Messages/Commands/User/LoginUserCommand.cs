@@ -16,7 +16,7 @@ public class LoginUserCommand : ICommand
     public required IClient Client { get; set; }
 }
 
-public class LoginUserCommandHandler(IUserRepository userRepository) : ICommandHandler<LoginUserCommand, Unit>
+public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager) : ICommandHandler<LoginUserCommand, Unit>
 {
     public async Task<Unit> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
@@ -30,6 +30,11 @@ public class LoginUserCommandHandler(IUserRepository userRepository) : ICommandH
             throw new UserNotExistingException("No user with this login exists");
         }
 
+        if (AnotherClientIsLoggedInWithTheSameIdentifiers(request))
+        {
+            throw new ClientAlreadyLoggedInException("Another client is already logged in with the same identifiers");
+        }
+
         User? user = await userRepository.Login(request.Login, request.Password);
         if (user is null)
         {
@@ -40,5 +45,21 @@ public class LoginUserCommandHandler(IUserRepository userRepository) : ICommandH
         request.Client.IsLoggedIn = true;
 
         return Unit.Value;
+    }
+
+    private bool AnotherClientIsLoggedInWithTheSameIdentifiers(LoginUserCommand request)
+    {
+        List<IClient> clients = clientManager.GetAllClients();
+        foreach (IClient client in clients)
+        {
+            if (client.Id == request.Client.Id || !client.IsLoggedIn || !client.User!.Login.Equals(request.Login))
+            {
+                continue;
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }

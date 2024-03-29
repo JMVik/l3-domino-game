@@ -47,6 +47,7 @@ Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
 	And Le client 1 a déjà un lobby
 	When Le client 1 envoie une requête pour quitter le lobby
 	Then Le lobby est supprimé
+	And Le client 1 reçoit une confirmation
 
 Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
 	Given Un client d'id 1 connecté au serveur

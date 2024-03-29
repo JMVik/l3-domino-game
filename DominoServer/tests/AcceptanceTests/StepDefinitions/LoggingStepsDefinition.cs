@@ -1,4 +1,6 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using CommonTests.Fixtures;
+
+using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Database.Entities;
@@ -35,20 +37,22 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         DbContext.SaveChanges();
     }
 
-    [Given("Le client est logged in")]
-    public void GivenLeClientEstLoggedIn()
+    [Given("Le client (.*) est logged in")]
+    public void GivenLeClientEstLoggedIn(int cliendId)
     {
-        Clients[0].IsLoggedIn = true;
+        ClientMock client = GetClientWithId(cliendId);
+        client.IsLoggedIn = true;
+        client.User = DbContext.Users.First(u => u.Login.Equals(login)).ToDomainEntity();
     }
 
-    [Given("Le client n'est pas logged in")]
-    public void GivenLeClientNestPasLoggedIn()
+    [Given("Le client (.*) n'est pas logged in")]
+    public void GivenLeClientNestPasLoggedIn(int clientId)
     {
-        Check.That(Clients[0].IsLoggedIn).IsFalse();
+        Check.That(GetClientWithId(clientId).IsLoggedIn).IsFalse();
     }
 
-    [When("Le client demande à se connecter avec les bons identifiants")]
-    public async Task WhenLeClientDemandeASeConnecterAvecLesBonsIdentifiants()
+    [When("Le client (.*) demande à se connecter avec les bons identifiants")]
+    public async Task WhenLeClientDemandeASeConnecterAvecLesBonsIdentifiants(int cliendId)
     {
         LoggingDto dto = new()
         {
@@ -56,11 +60,11 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
     }
 
-    [When("Le client demande à se connecter avec un login inconnu")]
-    public async Task WhenLeClientDemandeASeConnecterAvecUnLoginInconnu()
+    [When("Le client (.*) demande à se connecter avec un login inconnu")]
+    public async Task WhenLeClientDemandeASeConnecterAvecUnLoginInconnu(int cliendId)
     {
         LoggingDto dto = new()
         {
@@ -68,11 +72,11 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
     }
 
-    [When("Le client demande à se connecter avec un mauvais mot de passe")]
-    public async Task WhenLeClientDemandeASeConnecterAvecUnMauvaisMotDePasse()
+    [When("Le client (.*) demande à se connecter avec un mauvais mot de passe")]
+    public async Task WhenLeClientDemandeASeConnecterAvecUnMauvaisMotDePasse(int cliendId)
     {
         LoggingDto dto = new()
         {
@@ -80,20 +84,21 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = string.Empty
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
     }
 
-    [When("Le client demande à se déconnecter")]
-    public async Task WhenLeClientDemandeASeDeconnecter()
+    [When("Le client (.*) demande à se déconnecter")]
+    public async Task WhenLeClientDemandeASeDeconnecter(int cliendId)
     {
-        await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), Clients[0]);
+        await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), GetClientWithId(cliendId));
     }
 
-    [Then("Le client est connecté")]
-    public void ThenLeClientEstConnecte()
+    [Then("Le client (.*) est connecté")]
+    public void ThenLeClientEstConnecte(int cliendId)
     {
-        Check.That(Clients[0].IsLoggedIn).IsTrue();
-        Check.That(Clients[0].User).IsNotNull();
+        ClientMock client = GetClientWithId(cliendId);
+        Check.That(client.IsLoggedIn).IsTrue();
+        Check.That(client.User).IsNotNull();
     }
 
     [Then("Le client (.*) reçoit une erreur")]
@@ -102,10 +107,11 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         VerifyBadResultForClient(GetClientWithId(cliendId));
     }
 
-    [Then("Le client est déconnecté")]
-    public void ThenLeClientEstDeconnecte()
+    [Then("Le client (.*) est déconnecté")]
+    public void ThenLeClientEstDeconnecte(int cliendId)
     {
-        Check.That(Clients[0].IsLoggedIn).IsFalse();
-        Check.That(Clients[0].User).IsNull();
+        ClientMock client = GetClientWithId(cliendId);
+        Check.That(client.IsLoggedIn).IsFalse();
+        Check.That(client.User).IsNull();
     }
 }

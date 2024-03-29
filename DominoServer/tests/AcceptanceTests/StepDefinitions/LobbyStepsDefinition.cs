@@ -106,6 +106,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(PlayerForClient(client))).IsTrue();
+        VerifyOkResultForClient<ResponseDto>(client);
     }
 
     [Then("Une erreur de création de lobby est envoyée au client (.*)")]
@@ -125,6 +126,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNotNull();
+        VerifyOkResultForClient<ResponseDto>(client);
     }
 
     [Then("Le client (.*) quitte le lobby")]
@@ -132,6 +134,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNull();
+        VerifyOkResultForClient<ResponseDto>(client);
     }
 
     [Then("Le lobby est supprimé")]
@@ -160,6 +163,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         ResponseObjectDto<LobbiesDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesDto>>(client);
         Check.That(dto.Object.Lobbies.Count).IsEqualTo(0);
+    }
+
+    [Then("Le client (.*) reçoit une confirmation")]
+    public void ThenLeClientRecoitUneConfirmation(int clientId)
+    {
+        VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
     }
 
     private static LobbyPlayer PlayerForClient(IClient client) => new()

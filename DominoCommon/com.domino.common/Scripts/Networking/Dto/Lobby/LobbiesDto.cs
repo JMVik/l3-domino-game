@@ -2,18 +2,27 @@
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 {
+    using DominoCommon.com.domino.common.Scripts;
+
     public class LobbiesDto
     {
         public List<LobbyDto> Lobbies { get; } = new List<LobbyDto>();
-        
-        public LobbiesDto(List<Scripts.Lobby> lobbies)
+
+        // Default constructor because of deserializer
+        public LobbiesDto()
         {
-            foreach (Scripts.Lobby lobby in lobbies)
+            
+        }
+
+        public LobbiesDto(List<Lobby> lobbies)
+        {
+            foreach (Lobby lobby in lobbies)
             {
                 Lobbies.Add(new LobbyDto
                 {
                     Id = lobby.Id,
-                    MaxNumberOfPlayer = lobby.MaxNumberOfPlayer
+                    MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
+                    NumberOfPlayer = lobby.PlayersInLobby.Count
                 });
             }
         }

@@ -2,9 +2,7 @@
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-using Infrastructure.ExtensionMethods;
 
 using Microsoft.Extensions.Logging;
 
@@ -29,6 +27,11 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
     {
         clients.Add(newClient);
         Task.Factory.StartNew(async() => await HandleClientAsync(newClient), TaskCreationOptions.LongRunning);
+    }
+
+    public List<IClient> GetAllClients()
+    {
+        return clients;
     }
 
     private async Task HandleClientAsync(IClient client)

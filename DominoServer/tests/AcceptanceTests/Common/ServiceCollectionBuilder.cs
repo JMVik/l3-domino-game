@@ -15,6 +15,7 @@ public static class ServiceCollectionBuilder
 {
     public const string MockIMessageHandler = "mock-imessagehandler";
     public const string MockIMessageDispatcher = "mock-imessagedispatcher";
+    public const string DontMockIClientManager = "no-mock-iclientmanager";
 
     public static IServiceCollection BuildServices(ScenarioContext context)
     {
@@ -50,6 +51,11 @@ public static class ServiceCollectionBuilder
         if (context.ContainsKey(MockIMessageDispatcher))
         {
             services.ReplaceService<IMessageDispatcher, MessageDispatcherMock>();
+        }
+
+        if (!context.ContainsKey(DontMockIClientManager))
+        {
+            services.ReplaceService<IClientManager, ClientManagerMock>();
         }
 
         return services;

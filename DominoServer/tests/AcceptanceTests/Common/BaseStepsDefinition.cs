@@ -41,7 +41,9 @@ public class BaseStepsDefinition
     [Given("Un client d'id (.*) connecté au serveur")]
     public void GivenUnClientDidConnecteAuServeur(int clientId)
     {
-        Clients.Add(new ClientMock(clientId));
+        ClientMock client = new(clientId);
+        Clients.Add(client);
+        GetService<IClientManager>().HandleNewClient(client);
     }
 
     protected async Task SendRequest(MessageFrame frame, IClient client)

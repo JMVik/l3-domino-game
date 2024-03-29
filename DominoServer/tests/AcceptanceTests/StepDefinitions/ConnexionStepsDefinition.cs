@@ -16,6 +16,7 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     public ConnexionStepsDefinition(ScenarioContext context) : base(context)
     {
         context.Set(true, ServiceCollectionBuilder.MockIMessageHandler);
+        context.Set(true, ServiceCollectionBuilder.DontMockIClientManager);
         ReplaceTestEnvironment();
         tcpServerMock = (GetService<ITcpServer>() as TcpServerMock)!;
     }

@@ -4,6 +4,7 @@
     {
         UserAlreadyExist,
         WrongLoggingOrPassword,
+        UserAlreadyCreatedALobby,
         Unknown
     }
 }

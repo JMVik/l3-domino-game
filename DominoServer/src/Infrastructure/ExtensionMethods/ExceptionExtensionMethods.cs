@@ -9,7 +9,8 @@ public static class ExceptionExtensionMethods
     private static readonly Dictionary<Type, ErrorTypes> TypesDict = new()
     {
         { typeof(UserAlreadyExistException), ErrorTypes.UserAlreadyExist },
-        { typeof(UserNotExistingException), ErrorTypes.WrongLoggingOrPassword }
+        { typeof(UserNotExistingException), ErrorTypes.WrongLoggingOrPassword },
+        { typeof(UserAlreadyCreatedALobbyException), ErrorTypes.UserAlreadyCreatedALobby }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

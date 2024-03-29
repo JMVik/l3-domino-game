@@ -1,9 +1,11 @@
 ﻿using System.Net;
 using System.Net.Sockets;
 
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 namespace Web;
@@ -11,13 +13,17 @@ namespace Web;
 public class ClientTest
 {
     public TcpClient TcpClient { get; } = new();
+    public int ClientId { get; private set; }
+    public Guid ClientToken { get; private set; }
     private NetworkStream? stream;
 
     private readonly List<Choice> choices =
     [
         new Choice(1, "Registration", ChoiceLogic.Registration),
         new Choice(2, "Connexion", ChoiceLogic.Connexion),
-        new Choice(3, "Deconnexion", ChoiceLogic.Deconnexion)
+        new Choice(3, "Deconnexion", ChoiceLogic.Deconnexion),
+        new Choice(4, "Create Lobby", ChoiceLogic.CreateLobby),
+        new Choice(5, "Get all lobbies", ChoiceLogic.GetAllLobbies),
     ];
 
     public async Task ConnectAsync(string host, int port)
@@ -30,6 +36,8 @@ public class ClientTest
         MessageFrame frame = Receive();
         Console.WriteLine($"> {frame}");
         TokenAndIdDto tokenAndId = frame.Message.FromJsonToObject<TokenAndIdDto>();
+        ClientId = tokenAndId.Id;
+        ClientToken = new Guid(tokenAndId.Token);
         Console.WriteLine($"> [Id, Token] : [{tokenAndId.Id}, {tokenAndId.Token}]");
 
         while (true)
@@ -109,6 +117,27 @@ public static class ChoiceLogic
     public static void Deconnexion(ClientTest client)
     {
         client.Send(new MessageFrame(FrameCommandType.Deconnexion, string.Empty));
+        ShowResponse(client);
+    }
+
+    public static void CreateLobby(ClientTest client)
+    {
+        CreateLobbyDto dto = new()
+        {
+            Creator = new LobbyPlayer
+            {
+                Id = client.ClientId,
+                Login = "test"
+            },
+            MaxNumberOfPlayer = 4
+        };
+        client.Send(new MessageFrame(FrameCommandType.CreationLobby, dto.ToJson()));
+        ShowResponse(client);
+    }
+
+    public static void GetAllLobbies(ClientTest client)
+    {
+        client.Send(new MessageFrame(FrameCommandType.GetAllLobbies, string.Empty));
         ShowResponse(client);
     }
 
