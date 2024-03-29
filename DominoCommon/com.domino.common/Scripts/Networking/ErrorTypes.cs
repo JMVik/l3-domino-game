@@ -2,9 +2,19 @@
 {
     public enum ErrorTypes
     {
+        // User
         UserAlreadyExist,
         WrongLoggingOrPassword,
-        UserAlreadyCreatedALobby,
+        UserAlreadyLoggedIn,
+        UserAlreadyLoggedOut,
+
+        // Lobby
+        CreationLobbyFailed,
+        LobbyFull,
+        AlreadyInALobby,
+        PlayerNotInALobby,
+        LobbyNotFound,
+
         Unknown
     }
 }

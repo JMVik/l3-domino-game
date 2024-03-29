@@ -1,6 +1,5 @@
 ﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Database.Entities;
@@ -45,21 +44,9 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         await SendRequest(new MessageFrame(FrameCommandType.Registration, dto.ToJson()), GetClientWithId(clientId));
     }
 
-    [Then("Le client (.*) reçoit une confirmation")]
-    public void ThenLeClientRecoitUneConfirmation(int clientId)
-    {
-        VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
-    }
-
     [Then("Le client est inscrit")]
     public async Task ThenLeClientEstInscrit()
     {
         Check.That(await DbContext.Users.AnyAsync(u => u.Email.Equals(userEmail))).IsTrue();
-    }
-
-    [Then("Le client (.*) reçoit une erreur")]
-    public void ThenLeClientRecoitUneErreur(int clientId)
-    {
-        VerifyBadResultForClient(GetClientWithId(clientId));
     }
 }

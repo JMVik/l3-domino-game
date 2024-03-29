@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces;
-
+using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
@@ -46,6 +46,18 @@ public class BaseStepsDefinition
         GetService<IClientManager>().HandleNewClient(client);
     }
 
+    [Then(@"Le client (.*) reçoit une erreur de type ""([^""]*)""")]
+    public void ThenLeClientRecoitUneErreurDeType(int clientId, string error)
+    {
+        VerifyBadResultForClient(GetClientWithId(clientId), error.ToErrorType());
+    }
+
+    [Then("Le client (.*) reçoit une confirmation")]
+    public void ThenLeClientRecoitUneConfirmation(int clientId)
+    {
+        VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
+    }
+
     protected async Task SendRequest(MessageFrame frame, IClient client)
     {
         await GetService<IMessageFrameHandler>().HandleAsync(frame, client);
@@ -56,9 +68,11 @@ public class BaseStepsDefinition
         await Task.Delay(TcpServerMock.ThreadSleepTime + 1);
     }
 
-    protected static void VerifyBadResultForClient(ClientMock client)
+    protected static void VerifyBadResultForClient(ClientMock client, ErrorTypes error)
     {
-        Check.That(client.FrameSended!.Message.FromJsonToObject<ResponseDto>().OkResult).IsFalse();
+        ResponseDto dto = client.FrameSended!.Message.FromJsonToObject<ResponseDto>();
+        Check.That(dto.OkResult).IsFalse();
+        Check.That(dto.ErrorType).IsEqualTo(error);
     }
 
     protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto

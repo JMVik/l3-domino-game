@@ -6,10 +6,11 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Exceptions;
 using Infrastructure.ExtensionMethods;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class MessageFrameHandler : IMessageFrameHandler
+public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessageFrameHandler
 {
     private readonly Dictionary<FrameCommandType, Func<MessageFrame, IClient, Task>> handlers = [];
 
@@ -35,8 +36,9 @@ public class MessageFrameHandler : IMessageFrameHandler
         }
         catch (BaseApplicationException exception)
         {
+            logger.LogError("Error with client {id} : {ex}", client.Id, exception);
             await SendErrorToClient(client, exception);
-        }
+        } 
     }
 
     private static async Task SendErrorToClient(IClient client, Exception exception)

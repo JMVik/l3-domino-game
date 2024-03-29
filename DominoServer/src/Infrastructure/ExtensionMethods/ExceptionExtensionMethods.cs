@@ -10,7 +10,14 @@ public static class ExceptionExtensionMethods
     {
         { typeof(UserAlreadyExistException), ErrorTypes.UserAlreadyExist },
         { typeof(UserNotExistingException), ErrorTypes.WrongLoggingOrPassword },
-        { typeof(UserAlreadyCreatedALobbyException), ErrorTypes.UserAlreadyCreatedALobby }
+        { typeof(UserAlreadyCreatedALobbyException), ErrorTypes.CreationLobbyFailed },
+        { typeof(MaxNumberOfPlayerReachedException), ErrorTypes.LobbyFull },
+        { typeof(PlayerAlreadyInALobbyException), ErrorTypes.AlreadyInALobby },
+        { typeof(PlayerNotInALobbyException), ErrorTypes.PlayerNotInALobby },
+        { typeof(LobbyNotExistingException), ErrorTypes.LobbyNotFound },
+        { typeof(WrongPasswordException), ErrorTypes.WrongLoggingOrPassword },
+        { typeof(ClientAlreadyLoggedInException), ErrorTypes.UserAlreadyLoggedIn },
+        { typeof(ClientAlreadyLogoutException), ErrorTypes.UserAlreadyLoggedOut },
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

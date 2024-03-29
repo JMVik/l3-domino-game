@@ -101,12 +101,6 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         Check.That(client.User).IsNotNull();
     }
 
-    [Then("Le client (.*) reçoit une erreur")]
-    public void ThenLeClientRecoitUneErreur(int cliendId)
-    {   
-        VerifyBadResultForClient(GetClientWithId(cliendId));
-    }
-
     [Then("Le client (.*) est déconnecté")]
     public void ThenLeClientEstDeconnecte(int cliendId)
     {
