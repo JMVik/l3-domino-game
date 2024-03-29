@@ -1,5 +1,8 @@
 ﻿Feature: Connexion
 
+Cette page de test est pour la connexion au sens "réseau" des clients i.e. TCP
+Si vous voulez voir pour la connexion au sens d'identifiant et de mot de passe => voir le fichier Logging.feature
+
 Scenario: Connexion d'un client quand il y a de place
 	Given Le serveur est en écoute sur le port 12000
 	And Le serveur a encore de la place pour 1 personne

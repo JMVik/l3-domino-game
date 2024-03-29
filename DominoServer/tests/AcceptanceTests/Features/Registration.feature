@@ -1,11 +1,13 @@
 ﻿Feature: Registration
 
 Scenario: Un client veut s'inscrire avec les bons champs
-	Given Un client qui veut s'inscrire
-	When Le client demande à s inscrire avec l email "user@user", le login "login" et le mdp "password"
-	Then Le client est inscrit
+	Given Un client d'id 1 connecté au serveur
+	When Le client 1 demande à s inscrire avec l email "user@user", le login "login" et le mdp "password"
+	Then Le client 1 reçoit une confirmation
+	And Le client est inscrit
 
 Scenario: Un client veut s'inscrire avec un email déjà pris
-	Given Un client déjà inscrit avec l'email "user@user"
-	When Le client demande à s inscrire avec l email "user@user", le login "login" et le mdp "password"
-	Then Le client n'est pas inscrit
+	Given Un client d'id 1 connecté au serveur
+	And Un client déjà inscrit avec l'email "user@user"
+	When Le client 1 demande à s inscrire avec l email "user@user", le login "login" et le mdp "password"
+	Then Le client 1 reçoit une erreur

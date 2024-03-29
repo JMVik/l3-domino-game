@@ -1,8 +1,11 @@
-﻿using Application.Interfaces;
-
+﻿using Application.Exceptions;
+using Application.Interfaces;
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Exceptions;
+using Infrastructure.ExtensionMethods;
 
 namespace Infrastructure.Services;
 
@@ -25,6 +28,25 @@ public class MessageFrameHandler : IMessageFrameHandler
         {
             throw new CommandTypeNotHandledException($"The command type {frame.CommandType} doesn't have an handler");
         }
-        await handler(frame, client);
+
+        try
+        {
+            await handler(frame, client);
+        }
+        catch (BaseApplicationException exception)
+        {
+            await SendErrorToClient(client, exception);
+        }
+    }
+
+    private static async Task SendErrorToClient(IClient client, Exception exception)
+    {
+        ResponseDto dto = new()
+        {
+            OkResult = false,
+            ErrorType = exception.ToErrorType()
+        };
+        MessageFrame frame = new(FrameCommandType.Response, dto.ToJson());
+        await client.SendAsync(frame);
     }
 }

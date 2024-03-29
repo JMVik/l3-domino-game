@@ -1,12 +1,10 @@
-﻿using Application.Exceptions;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Database.Entities;
-using Infrastructure.Services;
 
 using SpecFlow.Internal.Json;
+
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
@@ -16,11 +14,10 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     private string? email;
     private string? login;
     private string? password;
-    private Exception? exception;
 
     protected LoggingStepsDefinition(ScenarioContext context) : base(context)
     {
-        GetService<MessageFrameHandlers>().RegisterHandlers();
+        RegisterHandlers();
     }
 
     [Given(@"Un client inscrit avec l'email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
@@ -59,14 +56,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        try
-        {
-            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
     }
 
     [When("Le client demande à se connecter avec un login inconnu")]
@@ -78,14 +68,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        try
-        {
-            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
     }
 
     [When("Le client demande à se connecter avec un mauvais mot de passe")]
@@ -97,29 +80,14 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = string.Empty
         };
 
-        try
-        {
-            await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), Clients[0]);
     }
 
     [When("Le client demande à se déconnecter")]
     public async Task WhenLeClientDemandeASeDeconnecter()
     {
-        try
-        {
-            await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), Clients[0]);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), Clients[0]);
     }
-
 
     [Then("Le client est connecté")]
     public void ThenLeClientEstConnecte()
@@ -128,13 +96,10 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         Check.That(Clients[0].User).IsNotNull();
     }
 
-    [Then("Le client reçoit une erreur")]
-    public void ThenLeClientRecoitUneErreur()
-    {
-        Check.That(exception).IsNotNull();
-        Check.That(exception).IsAnInstanceOfOneOf([
-                typeof(UserNotExistingException), typeof(WrongPasswordException), typeof(ClientAlreadyLogoutException), typeof(ClientAlreadyLoggedInException)
-        ]);
+    [Then("Le client (.*) reçoit une erreur")]
+    public void ThenLeClientRecoitUneErreur(int cliendId)
+    {   
+        VerifyBadResultForClient(GetClientWithId(cliendId));
     }
 
     [Then("Le client est déconnecté")]

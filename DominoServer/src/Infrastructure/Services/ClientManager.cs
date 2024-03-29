@@ -45,17 +45,12 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
                 logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
                 await messageFrameHandler.HandleAsync(frame, client);
             }
-            catch (IOException ex)
-            {
-                // Connexion forcibly closed by the remote
-                logger.LogError("IOException occurs for client {id} : {ex}", client.Id, ex);
-                break;
-            } 
             catch (Exception ex)
             {
+                // IOException => Connexion forcibly closed by the remote
                 logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
-                await SendErrorToClient(client, ex);
-            }
+                break;
+            } 
         }
 
         clients.Remove(client);
@@ -71,17 +66,6 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
             Token = guid.ToString()
         };
         MessageFrame frame = new(FrameCommandType.TokenAndIdSharing, dto.ToJson());
-        await client.SendAsync(frame);
-    }
-
-    private static async Task SendErrorToClient(IClient client, Exception exception)
-    {
-        ResponseDto dto = new()
-        {
-            OkResult = false,
-            ErrorType = exception.ToErrorType()
-        };
-        MessageFrame frame = new(FrameCommandType.Response, dto.ToJson());
         await client.SendAsync(frame);
     }
 }

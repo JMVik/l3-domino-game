@@ -1,3 +1,3 @@
 ﻿namespace Application.Exceptions;
 
-public class ClientAlreadyLogoutException(string message) : Exception(message);
+public class ClientAlreadyLogoutException(string message) : BaseApplicationException(message);

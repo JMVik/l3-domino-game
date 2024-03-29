@@ -1,3 +1,3 @@
 ﻿namespace Application.Exceptions;
 
-public class PlayerAlreadyInALobbyException(string message) : Exception(message);
+public class PlayerAlreadyInALobbyException(string message) : BaseApplicationException(message);

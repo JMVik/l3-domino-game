@@ -1,5 +1,8 @@
-﻿using Application.Exceptions;
-using Application.Messages.Commands.User;
+﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
 using Infrastructure.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
@@ -8,15 +11,13 @@ namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
 [Scope(Feature = "Registration")]
-public class RegistrationStepsDefinition(ScenarioContext context) : BaseStepsDefinition(context)
+public class RegistrationStepsDefinition : BaseStepsDefinition
 {
     private string? userEmail;
-    private Exception? exception;
 
-    [Given("Un client qui veut s'inscrire")]
-    public void GivenUnClientQuiVeutSinscrire()
+    public RegistrationStepsDefinition(ScenarioContext context) : base(context)
     {
-        // Nothing
+        RegisterHandlers();
     }
 
     [Given(@"Un client déjà inscrit avec l'email ""([^""]*)""")]
@@ -31,24 +32,23 @@ public class RegistrationStepsDefinition(ScenarioContext context) : BaseStepsDef
         await DbContext.SaveChangesAsync();
     }
 
-    [When(@"Le client demande à s inscrire avec l email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
-    public async Task WhenLeClientDemandeAsInscrireAvecLEmailLeLoginEtLeMdp(string email, string login, string password)
+    [When(@"Le client (.*) demande à s inscrire avec l email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAsInscrireAvecLEmailLeLoginEtLeMdp(int clientId, string email, string login, string password)
     {
         userEmail = email;
-        CreateUserCommand command = new()
+        RegistrationDto dto = new()
         {
             Email = email,
             Login = login,
             Password = password
         };
-        try
-        {
-            await Dispatcher.Dispatch(command);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(new MessageFrame(FrameCommandType.Registration, dto.ToJson()), GetClientWithId(clientId));
+    }
+
+    [Then("Le client (.*) reçoit une confirmation")]
+    public void ThenLeClientRecoitUneConfirmation(int clientId)
+    {
+        VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
     }
 
     [Then("Le client est inscrit")]
@@ -57,10 +57,9 @@ public class RegistrationStepsDefinition(ScenarioContext context) : BaseStepsDef
         Check.That(await DbContext.Users.AnyAsync(u => u.Email.Equals(userEmail))).IsTrue();
     }
 
-    [Then("Le client n'est pas inscrit")]
-    public void ThenLeClientNestPasInscrit()
+    [Then("Le client (.*) reçoit une erreur")]
+    public void ThenLeClientRecoitUneErreur(int clientId)
     {
-        Check.That(exception).IsNotNull();
-        Check.That(exception).IsInstanceOf<UserAlreadyExistException>();
+        VerifyBadResultForClient(GetClientWithId(clientId));
     }
 }

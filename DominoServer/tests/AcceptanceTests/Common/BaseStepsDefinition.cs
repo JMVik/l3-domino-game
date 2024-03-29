@@ -3,9 +3,12 @@ using Application.Interfaces;
 
 using CommonTests.Fixtures;
 
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Database;
+using Infrastructure.Services;
 
 using Web;
 
@@ -51,6 +54,18 @@ public class BaseStepsDefinition
         await Task.Delay(TcpServerMock.ThreadSleepTime + 1);
     }
 
+    protected static void VerifyBadResultForClient(ClientMock client)
+    {
+        Check.That(client.FrameSended!.Message.FromJsonToObject<ResponseDto>().OkResult).IsFalse();
+    }
+
+    protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto
+    {
+        T obj = client.FrameSended!.Message.FromJsonToObject<T>();
+        Check.That(obj.OkResult).IsTrue();
+        return obj;
+    }
+
     protected T GetService<T>()
     {
         var service = (T?)TestEnvironment.ServiceProvider.GetService(typeof(T));
@@ -61,6 +76,13 @@ public class BaseStepsDefinition
     {
         Context.Set(TestEnvironment.BuildScope(ServiceCollectionBuilder.BuildServices(Context)));
     }
+
+    protected void RegisterHandlers()
+    {
+        GetService<MessageFrameHandlers>().RegisterHandlers();
+    }
+
+    protected ClientMock GetClientWithId(int id) => Clients.First(c => c.Id == id);
 
     [AfterScenario]
     public async Task FinishScenario()

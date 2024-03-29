@@ -4,7 +4,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto
 {
     public class ResponseDto
     {
-        public bool OkResult { get; set; }
+        public bool OkResult { get; set; } = true;
 
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public ErrorTypes? ErrorType { get; set; }

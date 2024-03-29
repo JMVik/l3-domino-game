@@ -94,7 +94,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task GetAllLobbiesCallback(MessageFrame _, IClient client)
     {
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
-        await client.SendAsync(new MessageFrame(FrameCommandType.GetAllLobbies, new LobbiesDto(lobbies).ToJson()));
+        ResponseObjectDto<LobbiesDto> response = new()
+        {
+            OkResult = true,
+            Object = new LobbiesDto(lobbies)
+        };
+        await client.SendAsync(new MessageFrame(FrameCommandType.GetAllLobbies, response.ToJson()));
     }
 
     private static async Task SendOkToClient(IClient client)

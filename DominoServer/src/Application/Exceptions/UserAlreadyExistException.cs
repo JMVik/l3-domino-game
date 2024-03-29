@@ -1,3 +1,3 @@
 ﻿namespace Application.Exceptions;
 
-public class UserAlreadyExistException(string message) : Exception(message);
+public class UserAlreadyExistException(string message) : BaseApplicationException(message);
