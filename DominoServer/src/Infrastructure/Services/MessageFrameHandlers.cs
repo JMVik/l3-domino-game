@@ -6,17 +6,14 @@ using Application.Messages.Queries;
 
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
-using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Microsoft.Extensions.Logging;
-
 namespace Infrastructure.Services;
 
-public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher, ILogger<MessageFrameHandlers> logger, TokenManager tokenManager)
+public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher)
 {
     public void RegisterHandlers()
     {

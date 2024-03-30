@@ -132,14 +132,18 @@ public static class ChoiceLogic
     public static void GetAllLobbies(ClientTest client)
     {
         client.Send(new MessageFrame(FrameCommandType.GetAllLobbies, string.Empty));
-        ShowResponse(client);
+        ShowResponse(client, true);
     }
 
-    private static void ShowResponse(ClientTest client)
+    private static void ShowResponse(ClientTest client, bool showMessage = false)
     {
         MessageFrame frame = client.Receive();
         Console.WriteLine($"> {frame}");
         ResponseDto response = frame.Message.FromJsonToObject<ResponseDto>();
         Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
+        if (showMessage)
+        {
+            Console.WriteLine($"Message : {frame.Message}");
+        }
     }
 }
