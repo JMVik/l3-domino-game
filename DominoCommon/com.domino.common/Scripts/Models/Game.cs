@@ -348,8 +348,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Calculates the player with the lowest total points in hand.
         /// </summary>
-        /// <returns>The InGameId of the player with the lowest total points.</returns>
-        public int PlayerWithLowestTotalPointInHand() //TODO: Rename this method
+        /// <returns>The InGameId of the player with the lowest total points, adapt for ties.</returns>
+        /*public int PlayerWithLowestTotalPointInHand() //TODO: Rename this method, adapt for ties
         {
             int idPlayerLowestScore = ImpossibleId;
             int minScore = int.MaxValue;
@@ -365,6 +365,31 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
             }
             return idPlayerLowestScore;
+        }*/
+
+        public List<int> PlayerWithLowestTotalPointInHand()
+        {
+            List<int> idPlayersLowestScore = new List<int>();
+            int minScore = int.MaxValue;
+
+            foreach (Player player in ListOfPlayer)
+            {
+                int totalPointPlayer = player.Hand.PlayerHand.Sum(d => d.SumOfGivenDomino());
+                if (totalPointPlayer < minScore)
+                {
+                    // If a new minimum score is found, clear the list and update the minimum score
+                    idPlayersLowestScore.Clear();
+                    minScore = totalPointPlayer;
+                }
+                
+                // If the current player has the minimum score, add their name to the list
+                if (totalPointPlayer == minScore)
+                {
+                    idPlayersLowestScore.Add(player.InGameId);
+                }
+            }
+
+            return idPlayersLowestScore;
         }
 
         /// <summary>
@@ -395,7 +420,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                return PlayerWithLowestTotalPointInHand();
+                return PlayerWithLowestTotalPointInHand()[0];
             }
         }
 
@@ -433,7 +458,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             else
             {
                 // We need to stop the game because it's blocked
-                int winner = PlayerWithLowestTotalPointInHand();
+                int winner = PlayerWithLowestTotalPointInHand()[0];
                 EndGame();
                 // Trouver le moyen de completement arreter la partie
                 //return;
