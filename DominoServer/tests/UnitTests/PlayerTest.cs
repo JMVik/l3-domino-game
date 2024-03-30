@@ -13,20 +13,20 @@ public class PlayerTest
     [Fact]
     public void Age_LessThan0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player("elias", Avatar.Avatar1, -2));
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", PlayerAvatar.Avatar1, -2));
     }
 
     /*[Fact]
     public void Age_EqualTo0Test()
     {
-        Assert.Throws<InvalidAgeException>(() => new Player("elias", Avatar.Avatar1, 0));
+        Assert.Throws<InvalidAgeException>(() => new Player("elias", PlayerAvatar.PlayerAvatar1, 0));
     }*/
 
     [Fact]
     public void Age_GreaterThan0Test()
     {
 
-        var exception = Record.Exception(() => new Player("elias", Avatar.Avatar1, 1));
+        var exception = Record.Exception(() => new Player("elias", PlayerAvatar.Avatar1, 1));
 
 
         Assert.Null(exception);
