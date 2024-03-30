@@ -43,6 +43,13 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         GetService<ILobbyManager>().AddPlayerToLobby(client, lobby!.Id);
     }
+    
+    [Given("Le client (.*) est déjà prêt")]
+    public void GivenLeClientEstDejaPret(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().ReadyPlayerStateChange(client, lobby!.Id);
+    }
 
     [When("Le client (.*) envoie une requête pour créer un lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourCreerUnLobby(int clientId)
@@ -156,6 +163,17 @@ public class LobbyStepsDefinition : BaseStepsDefinition
 
     [Then("Un timer est envoyé aux clients")]
     public void ThenUnTimerEstEnvoyeAuxClients()
+    {
+        Check.That(lobby!.Timer).Equals(OneMinute);
+        foreach (ClientMock client in Clients)
+        {
+            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
+            Check.That(dto.Object).IsEqualTo(OneMinute);
+        }
+    }
+    
+    [Then("Le timer envoyé aux clients est inchangé")]
+    public void ThenLeTimerEnvoyeAuxClientsEstInchange()
     {
         Check.That(lobby!.Timer).Equals(OneMinute);
         foreach (ClientMock client in Clients)

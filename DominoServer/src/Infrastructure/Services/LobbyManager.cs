@@ -43,7 +43,8 @@ public class LobbyManager : ILobbyManager
         Lobby lobby = lobbies.First(l => l.Id == lobbyId);
         LobbyPlayer lobbyPlayer = lobby.PlayersInLobby.First(p => p.ClientId == player.Id);
         lobbyPlayer.IsReady = !lobbyPlayer.IsReady;
-        lobby.Timer = lobby.PlayersInLobby.Any(p => p.IsReady) ? OneMinute : -1;
+        int numberOfPlayerReady = lobby.PlayersInLobby.Count(p => p.IsReady);
+        TimerManager.SetTimerInLobby(lobby, numberOfPlayerReady);
     }
 
     public Lobby? GetLobbyForClient(IClient client)

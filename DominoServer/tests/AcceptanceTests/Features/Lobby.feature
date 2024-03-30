@@ -84,3 +84,12 @@ Scenario: Un client dans un lobby se met prêt pour démarrer la partie
 	And Le client 2 a rejoint le lobby
 	When Le client 1 envoie une requête pour se mettre prêt
 	Then Un timer est envoyé aux clients
+
+Scenario: Un client se met prêt et il y a déjà un client de prêt
+	Given Un client d'id 1 connecté au serveur
+	And Un client d'id 2 connecté au serveur
+	And Le client 1 a déjà un lobby
+	And Le client 2 a rejoint le lobby
+	And Le client 1 est déjà prêt
+	When Le client 2 envoie une requête pour se mettre prêt
+	Then Le timer envoyé aux clients est inchangé
