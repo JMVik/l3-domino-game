@@ -16,10 +16,17 @@ public class MenuPlayScript : MonoBehaviour
     public TMP_Dropdown Resolution;
     public TMP_Dropdown Fenetre;
     public TMP_Dropdown Pays;
+    private int ResolutionLastAplliedValue = 0;
+    private int FenetreLastAplliedValue = 0;
+    private int ResolutionPreviousAppliedValue = 0;
+    private int FenetrePreviousAppliedValue = 0;
+    private float ScrollSpeed = 50.0f;
 
     public void Start()
     {
-        Pays.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = 50.0f; // Valeur de la vitesse de défilement
+        // Valeur de la vitesse de défilement
+        Resolution.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
+        Pays.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
 
         // Remplir les options de la combobox
         Pays.AddOptions(new List<string>(File.ReadAllLines(Path.Combine(Application.streamingAssetsPath, "countries.txt"))));
@@ -58,7 +65,30 @@ public class MenuPlayScript : MonoBehaviour
                 Screen.fullScreen = false;
                 break;
         }
+        if (ResolutionPreviousAppliedValue != ResolutionLastAplliedValue)
+        {
+            ResolutionPreviousAppliedValue = ResolutionLastAplliedValue;
+        }
+        if (FenetrePreviousAppliedValue != FenetreLastAplliedValue)
+        {
+            FenetrePreviousAppliedValue = FenetreLastAplliedValue;
+        }
+        ResolutionLastAplliedValue = Resolution.value;
+        FenetreLastAplliedValue = Fenetre.value;
     }
+
+    public void DefaultParametres()
+    {
+        Resolution.value = 0;
+        Fenetre.value = 0;
+    }
+
+    public void UndoParametres()
+    {
+        Resolution.value = ResolutionPreviousAppliedValue;
+        Fenetre.value = FenetrePreviousAppliedValue;
+    }
+
     public void Deconnexion()
     {
         SceneManager.LoadScene(0);
