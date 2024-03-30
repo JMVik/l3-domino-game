@@ -9,11 +9,21 @@ using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common;
 using System.Net;
 using System.Net.Sockets;
+using System.IO;
 
 public class MenuPlayScript : MonoBehaviour
 {
     public TMP_Dropdown Resolution;
     public TMP_Dropdown Fenetre;
+    public TMP_Dropdown Pays;
+
+    public void Start()
+    {
+        Pays.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = 50.0f; // Valeur de la vitesse de défilement
+
+        // Remplir les options de la combobox
+        Pays.AddOptions(new List<string>(File.ReadAllLines(Path.Combine(Application.streamingAssetsPath, "countries.txt"))));
+    }
 
     public void AppliquerParametres()
     {
