@@ -6,11 +6,9 @@ using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
-using DominoCommon.com.domino.common.Scripts;
-
 public class LeaveLobbyCommand : ICommand
 {
-    public required LobbyPlayer LeavingPlayer { get; set; }
+    public required IClient LeavingPlayer { get; set; }
     public required int LobbyIdToLeave { get; set; }
 }
 

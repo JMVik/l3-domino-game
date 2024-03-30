@@ -2,7 +2,6 @@
 {
     public class ReadyStateChangeDto
     {
-        public LobbyPlayer ReadyStateChangePlayer { get; set; }
         public int LobbyId { get; set; }
     }
 }

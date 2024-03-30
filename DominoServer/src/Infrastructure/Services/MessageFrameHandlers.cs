@@ -68,7 +68,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         CreateLobbyDto dto = frame.Message.FromJsonToObject<CreateLobbyDto>();
         await dispatcher.Dispatch(new CreateLobbyCommand
         {
-            Creator = dto.Creator,
+            Creator = client,
             MaxNumberOfPlayer = dto.MaxNumberOfPlayer
         });
         await SendOkToClient(client);
@@ -79,7 +79,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         JoinLobbyDto dto = frame.Message.FromJsonToObject<JoinLobbyDto>();
         await dispatcher.Dispatch(new JoinLobbyCommand
         {
-            JoiningPlayer = dto.JoiningPlayer,
+            JoiningPlayer = client,
             LobbyIdToJoin = dto.LobbyIdToJoin
         });
         await SendOkToClient(client);
@@ -90,7 +90,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         LeaveLobbyDto dto = frame.Message.FromJsonToObject<LeaveLobbyDto>();
         await dispatcher.Dispatch(new LeaveLobbyCommand
         {
-            LeavingPlayer = dto.LeavingPlayer,
+            LeavingPlayer = client,
             LobbyIdToLeave = dto.LobbyIdToLeave
         });
         await SendOkToClient(client);
@@ -112,10 +112,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         ReadyStateChangeDto dto = frame.Message.FromJsonToObject<ReadyStateChangeDto>();
         await dispatcher.Dispatch(new ReadyStateChangeCommand
         {
-            ReadyStateChangePlayer = dto.ReadyStateChangePlayer,
+            ReadyStateChangePlayer = client,
             LobbyId = dto.LobbyId
         });
-        int timer = await dispatcher.Dispatch(new TimerCheckQuery
+        int timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
         {
             LobbyId = dto.LobbyId
         });
@@ -124,14 +124,14 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             OkResult = true,
             Object = timer
         };
-        /*List<IClient> clients = await dispatcher.Dispatch(new GetAllClientForLobbyQuery
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
         {
             LobbyId = dto.LobbyId
         });
         foreach (IClient clientInLobby in clients)
         {
             await clientInLobby.SendAsync(new MessageFrame(FrameCommandType.ReadyStateChange, response.ToJson()));
-        }*/
+        }
     }
 
     private static async Task SendOkToClient(IClient client)

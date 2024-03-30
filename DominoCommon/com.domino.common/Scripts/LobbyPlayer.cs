@@ -2,9 +2,15 @@
 {
     public class LobbyPlayer
     {
-        public long ClientId { get; set; }
-        public string Login { get; set; }
+        public int ClientId { get; }
+        public string Login { get; }
         public bool IsReady { get; set; } = false;
+
+        public LobbyPlayer(int cliendId, string login)
+        {
+            ClientId = cliendId;
+            Login = login;
+        }
 
         public override bool Equals(object obj)
         {

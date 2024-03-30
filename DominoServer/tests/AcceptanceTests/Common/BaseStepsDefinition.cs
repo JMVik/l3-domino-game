@@ -1,8 +1,10 @@
 ﻿using Application.Common;
 using Application.Interfaces;
+
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -41,7 +43,13 @@ public class BaseStepsDefinition
     [Given("Un client d'id (.*) connecté au serveur")]
     public void GivenUnClientDidConnecteAuServeur(int clientId)
     {
-        ClientMock client = new(clientId);
+        ClientMock client = new(clientId)
+        {
+            User = new User
+            {
+                Login = $"ClientTest{clientId}"
+            }
+        };
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
     }

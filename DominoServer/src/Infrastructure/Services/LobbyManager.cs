@@ -1,7 +1,6 @@
 ﻿using Application.Interfaces;
 
 using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Infrastructure.Services;
 
@@ -9,92 +8,82 @@ public class LobbyManager : ILobbyManager
 {
     private const int OneMinute = 60;
     private int lobbyIdCounter = 1;
-    private readonly List<Lobby> lobbyList = [];
+    private readonly List<Lobby> lobbies = [];
 
-    public void CreateLobby(LobbyPlayer creator, int maxNumberOfPlayer)
+    public void CreateLobby(IClient creator, int maxNumberOfPlayer)
     {
-        lobbyList.Add(new Lobby
+        LobbyPlayer lobbyCreator = new(creator.Id, creator.User!.Login);
+        lobbies.Add(new Lobby
         {
             Id = lobbyIdCounter++,
-            Creator = creator,
+            Creator = lobbyCreator,
             MaxNumberOfPlayer = maxNumberOfPlayer,
-            PlayersInLobby = [creator]
+            PlayersInLobby = [lobbyCreator]
         });
     }
 
-    public void AddPlayerToLobby(LobbyPlayer player, int lobbyId)
+    public void AddPlayerToLobby(IClient player, int lobbyId)
     {
-        lobbyList.First(l => l.Id == lobbyId).PlayersInLobby.Add(player);
+        Lobby lobby = lobbies.First(l => l.Id == lobbyId);
+        lobby.PlayersInLobby.Add(new LobbyPlayer(player.Id, player.User!.Login));
     }
 
-    public void RemovePlayerFromLobby(LobbyPlayer player, int lobbyId)
+    public void RemovePlayerFromLobby(IClient player, int lobbyId)
     {
-        Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
-        lobby.PlayersInLobby.Remove(player);
-        if (lobby.PlayersInLobby.Count == 0)
+        Lobby lobby = lobbies.First(l => l.Id == lobbyId);
+        lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.ClientId == player.Id));
+        if (lobby.IsEmpty())
         {
-            lobbyList.Remove(lobby);
+            lobbies.Remove(lobby);
         }
     }
 
-    public void ReadyPlayerStateChange(LobbyPlayer player, int lobbyId)
+    public void ReadyPlayerStateChange(IClient player, int lobbyId)
     {
-        Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
-        LobbyPlayer lobbyPlayer = lobby.PlayersInLobby.First(p => p.Equals(player));
+        Lobby lobby = lobbies.First(l => l.Id == lobbyId);
+        LobbyPlayer lobbyPlayer = lobby.PlayersInLobby.First(p => p.ClientId == player.Id);
         lobbyPlayer.IsReady = !lobbyPlayer.IsReady;
-        if (NumberOfPlayerReady(lobby) > 0)
-        {
-            lobby.Timer = OneMinute;
-        }
-        else
-        {
-            lobby.Timer = -1;
-        }
+        lobby.Timer = lobby.PlayersInLobby.Any(p => p.IsReady) ? OneMinute : -1;
     }
 
     public Lobby? GetLobbyForClient(IClient client)
     {
-        return lobbyList.FirstOrDefault(l => l.Creator.ClientId.Equals(client.Id));
+        return lobbies.FirstOrDefault(l => l.Creator.ClientId == client.Id);
     }
 
     public Lobby? GetLobbyById(int lobbyId)
     {
-        return lobbyList.FirstOrDefault(l => l.Id.Equals(lobbyId));
+        return lobbies.FirstOrDefault(l => l.Id.Equals(lobbyId));
     }
 
     public List<Lobby> GetAllLobbies()
     {
-        return new List<Lobby>(lobbyList);
+        return [..lobbies];
     }
 
-    public bool PlayerHasAlreadyALobby(LobbyPlayer player)
+    public bool PlayerHasAlreadyALobby(IClient player)
     {
-        return lobbyList.Any(l => l.Creator.Equals(player));
+        return lobbies.Any(l => l.Creator.ClientId == player.Id);
     }
 
-    public bool PlayerIsAlreadyInALobby(LobbyPlayer joiningPlayer)
+    public bool PlayerIsAlreadyInALobby(IClient player)
     {
-        return lobbyList.Any(l => l.PlayersInLobby.Contains(joiningPlayer));
+        return lobbies.Any(l => l.PlayersInLobby.Any(p => p.ClientId == player.Id));
+    }
+
+    public bool PlayerIsInLobby(IClient player, int lobbyId)
+    {
+        return lobbies.First(l => l.Id == lobbyId).PlayersInLobby.Any(p => p.ClientId == player.Id);
     }
 
     public bool MaxNumberOfPlayerReached(int lobbyId)
     {
-        Lobby lobby = lobbyList.First(l => l.Id == lobbyId);
+        Lobby lobby = lobbies.First(l => l.Id == lobbyId);
         return lobby.PlayersInLobby.Count == lobby.MaxNumberOfPlayer;
-    }
-
-    public int NumberOfPlayerReady(Lobby lobby)
-    {
-        return lobby.PlayersInLobby.Count(l => l.IsReady);
     }
 
     public int GetTimerOfLobby(int lobbyId)
     {
-        return lobbyList.First(l => l.Id == lobbyId).Timer;
-    }
-
-    public List<IClient> GetAllClientForLobby(int lobbyId)
-    {
-        throw new NotImplementedException();
+        return lobbies.First(l => l.Id == lobbyId).Timer;
     }
 }

@@ -9,5 +9,10 @@ namespace DominoCommon.com.domino.common.Scripts
         public int MaxNumberOfPlayer { get; set; }
         public List<LobbyPlayer> PlayersInLobby { get; set; }
         public int Timer { get; set; } = -1;
+
+        public bool IsEmpty()
+        {
+            return PlayersInLobby.Count == 0;
+        }
     }
 }

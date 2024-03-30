@@ -26,7 +26,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeClientADejaUnLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(PlayerForClient(client), 4);
+        GetService<ILobbyManager>().CreateLobby(client, 4);
         lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(lobby).IsNotNull();
     }
@@ -41,7 +41,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeClientARejointLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().AddPlayerToLobby(PlayerForClient(client), lobby!.Id);
+        GetService<ILobbyManager>().AddPlayerToLobby(client, lobby!.Id);
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby")]
@@ -50,7 +50,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         CreateLobbyDto dto = new()
         {
-            Creator = PlayerForClient(client)
+            MaxNumberOfPlayer = 4
         };
 
         await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, client.Id, new Guid(), dto.ToJson()), client);
@@ -62,7 +62,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         JoinLobbyDto dto = new()
         {
-            JoiningPlayer = PlayerForClient(client),
             LobbyIdToJoin = lobby!.Id,
         };
 
@@ -75,7 +74,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         LeaveLobbyDto dto = new()
         {
-            LeavingPlayer = PlayerForClient(client),
             LobbyIdToLeave = lobby!.Id,
         };
 
@@ -88,7 +86,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         LeaveLobbyDto dto = new()
         {
-            LeavingPlayer = PlayerForClient(client),
             LobbyIdToLeave = lobbyId,
         };
 
@@ -108,7 +105,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         ReadyStateChangeDto dto = new()
         {
-            ReadyStateChangePlayer = PlayerForClient(client),
             LobbyId = lobby!.Id,
         };
 
@@ -119,7 +115,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenLeClientRejointLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(PlayerForClient(client))).IsTrue();
+        Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(client)).IsTrue();
     }
 
     [Then("Un nouveau lobby pour le client (.*) est créé")]
@@ -158,20 +154,14 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(dto.Object.Lobbies.Count).IsEqualTo(0);
     }
 
-    [Then(@"Un timer est envoyé aux clients")]
+    [Then("Un timer est envoyé aux clients")]
     public void ThenUnTimerEstEnvoyeAuxClients()
     {
         Check.That(lobby!.Timer).Equals(OneMinute);
-        /*foreach (ClientMock client in Clients)
+        foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
             Check.That(dto.Object).IsEqualTo(OneMinute);
-        }*/
+        }
     }
-
-    private static LobbyPlayer PlayerForClient(IClient client) => new()
-    {
-        ClientId = client.Id,
-        Login = "NiceClient"
-    };
 }

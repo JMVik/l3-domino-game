@@ -2,15 +2,13 @@
 using Application.Exceptions;
 using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts;
-
 using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
 public class CreateLobbyCommand : ICommand
 {
-    public required LobbyPlayer Creator { get; set; }
+    public required IClient Creator { get; set; }
     public required int MaxNumberOfPlayer { get; set; }
 }
 
@@ -20,7 +18,7 @@ public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHan
     {
         if (lobbyManager.PlayerHasAlreadyALobby(request.Creator))
         {
-            throw new UserAlreadyCreatedALobbyException("User already created a lobby");
+            throw new PlayerAlreadyCreatedALobbyException("Player already created a lobby");
         }
 
         lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer);

@@ -1,7 +1,6 @@
 ﻿using System.Net;
 using System.Net.Sockets;
 
-using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -124,11 +123,6 @@ public static class ChoiceLogic
     {
         CreateLobbyDto dto = new()
         {
-            Creator = new LobbyPlayer
-            {
-                ClientId = client.ClientId,
-                Login = "test"
-            },
             MaxNumberOfPlayer = 4
         };
         client.Send(new MessageFrame(FrameCommandType.CreationLobby, dto.ToJson()));

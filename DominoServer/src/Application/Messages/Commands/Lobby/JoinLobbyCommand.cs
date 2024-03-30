@@ -6,11 +6,9 @@ using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
-using DominoCommon.com.domino.common.Scripts;
-
 public class JoinLobbyCommand : ICommand
 {
-    public required LobbyPlayer JoiningPlayer { get; set; }
+    public required IClient JoiningPlayer { get; set; }
     public required int LobbyIdToJoin { get; set; }
 }
 

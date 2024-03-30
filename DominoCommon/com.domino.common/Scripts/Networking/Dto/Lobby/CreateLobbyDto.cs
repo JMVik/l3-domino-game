@@ -2,7 +2,6 @@
 {
     public class CreateLobbyDto
     {
-        public LobbyPlayer Creator { get; set; }
         public int MaxNumberOfPlayer { get; set; }
     }
 }
