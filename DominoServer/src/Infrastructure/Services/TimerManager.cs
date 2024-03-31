@@ -1,4 +1,3 @@
-using System.Net;
 using Application.Interfaces;
 
 using DominoCommon.com.domino.common.Scripts;
@@ -7,24 +6,20 @@ namespace Infrastructure.Services;
 
 public class TimerManager : ITimerManager
 {
-    private const int OneMinute = 60;
-    private const int TenSeconds = 10;
-    
-    public static void SetTimerInLobby(Lobby lobby, int numberOfPlayerReady)
+    public void UpdateTimerInLobby(Lobby lobby)
     {
-        int timer = -1;
-        switch (numberOfPlayerReady)
+        int numberOfPlayerReady = lobby.PlayersInLobby.Count(p => p.IsReady);
+        if (numberOfPlayerReady >= 1 && numberOfPlayerReady < lobby.MaxNumberOfPlayer)
         {
-            case 1:
-                timer = OneMinute;
-                break;
-            case 4:
-                timer = TenSeconds;
-                break;
-            default:
-                timer = lobby.Timer;
-                break;
+            lobby.Timer = ITimerManager.LobbyTimerAtLeastOneReady;
         }
-        lobby.Timer = timer;
+        else if (numberOfPlayerReady == lobby.MaxNumberOfPlayer)
+        {
+            lobby.Timer = ITimerManager.LobbyTimerAllReady;
+        }
+        else
+        {
+            lobby.Timer = ITimerManager.LobbyTimerCanceled;
+        }
     }
 }

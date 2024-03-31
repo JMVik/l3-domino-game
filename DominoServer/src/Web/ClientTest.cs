@@ -34,7 +34,7 @@ public class ClientTest
 
         MessageFrame frame = Receive();
         Console.WriteLine($"> {frame}");
-        TokenAndIdDto tokenAndId = frame.Message.FromJsonToObject<TokenAndIdDto>();
+        TokenAndIdDto tokenAndId = frame.GetObjectFromMessage<TokenAndIdDto>();
         ClientId = tokenAndId.Id;
         ClientToken = new Guid(tokenAndId.Token);
         Console.WriteLine($"> [Id, Token] : [{tokenAndId.Id}, {tokenAndId.Token}]");
@@ -139,7 +139,7 @@ public static class ChoiceLogic
     {
         MessageFrame frame = client.Receive();
         Console.WriteLine($"> {frame}");
-        ResponseDto response = frame.Message.FromJsonToObject<ResponseDto>();
+        ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
         Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
         if (showMessage)
         {

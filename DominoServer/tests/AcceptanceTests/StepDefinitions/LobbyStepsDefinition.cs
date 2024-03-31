@@ -8,13 +8,14 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 
+using Infrastructure.Services;
+
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
 [Scope(Feature = "Lobby")]
 public class LobbyStepsDefinition : BaseStepsDefinition
 {
-    private const int OneMinute = 60;
     private Lobby? lobby;
 
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
@@ -27,6 +28,15 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         GetService<ILobbyManager>().CreateLobby(client, 4);
+        lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(lobby).IsNotNull();
+    }
+
+    [Given("Le client (.*) a déjà un lobby avec (.*) places")]
+    public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers);
         lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(lobby).IsNotNull();
     }
@@ -106,15 +116,14 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         await SendRequest(new MessageFrame(FrameCommandType.GetAllLobbies, client.Id, new Guid(), string.Empty), client);
     }
 
-    [When(@"Le client (.*) envoie une requête pour se mettre prêt")]
-    public async Task WhenLeClientEnvoieUneRequetePourSeMettrePret(int clientId)
+    [When("Le client (.*) envoie une requête pour changer son état de préparation")]
+    public async Task WhenLeClientEnvoieUneRequetePourChangerSonEtatDePreparation(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
         ReadyStateChangeDto dto = new()
         {
             LobbyId = lobby!.Id,
         };
-
         await SendRequest(new MessageFrame(FrameCommandType.ReadyStateChange, client.Id, new Guid(), dto.ToJson()), client);
     }
 
@@ -164,22 +173,42 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Un timer est envoyé aux clients")]
     public void ThenUnTimerEstEnvoyeAuxClients()
     {
-        Check.That(lobby!.Timer).Equals(OneMinute);
+        Check.That(lobby!.Timer).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
         foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(OneMinute);
+            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
     
     [Then("Le timer envoyé aux clients est inchangé")]
     public void ThenLeTimerEnvoyeAuxClientsEstInchange()
     {
-        Check.That(lobby!.Timer).Equals(OneMinute);
+        Check.That(lobby!.Timer).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
         foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(OneMinute);
+            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
+        }
+    }
+
+    [Then("Le timer le plus court est envoyé aux clients")]
+    public void ThenLeTimerLePlusCourtEstEnvoyeAuxClients()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
+            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAllReady);
+        }
+    }
+
+    [Then("Le timer annulé est envoyé aux clients")]
+    public void ThenLeTimerAnnuleEstEnvoyeAuxClients()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
+            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Text;
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking
 {
@@ -44,6 +45,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
             int frameSize = idCmdBytes.Length + idClientBytes.Length + tokenClientBytes.Length + messageBytes.Length + NumberOfByteForFrameSize;
 
             return frameSize;
+        }
+
+        public T GetObjectFromMessage<T>()
+        {
+            return Message.FromJsonToObject<T>();
         }
 
         public override string ToString()

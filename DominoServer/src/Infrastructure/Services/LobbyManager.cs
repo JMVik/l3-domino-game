@@ -4,9 +4,8 @@ using DominoCommon.com.domino.common.Scripts;
 
 namespace Infrastructure.Services;
 
-public class LobbyManager : ILobbyManager
+public class LobbyManager(ITimerManager timerManager) : ILobbyManager
 {
-    private const int OneMinute = 60;
     private int lobbyIdCounter = 1;
     private readonly List<Lobby> lobbies = [];
 
@@ -43,8 +42,7 @@ public class LobbyManager : ILobbyManager
         Lobby lobby = lobbies.First(l => l.Id == lobbyId);
         LobbyPlayer lobbyPlayer = lobby.PlayersInLobby.First(p => p.ClientId == player.Id);
         lobbyPlayer.IsReady = !lobbyPlayer.IsReady;
-        int numberOfPlayerReady = lobby.PlayersInLobby.Count(p => p.IsReady);
-        TimerManager.SetTimerInLobby(lobby, numberOfPlayerReady);
+        timerManager.UpdateTimerInLobby(lobby);
     }
 
     public Lobby? GetLobbyForClient(IClient client)

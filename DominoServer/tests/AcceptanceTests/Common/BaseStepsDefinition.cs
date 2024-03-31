@@ -78,14 +78,14 @@ public class BaseStepsDefinition
 
     protected static void VerifyBadResultForClient(ClientMock client, ErrorTypes error)
     {
-        ResponseDto dto = client.FrameSended!.Message.FromJsonToObject<ResponseDto>();
+        ResponseDto dto = client.FrameSended!.GetObjectFromMessage<ResponseDto>();
         Check.That(dto.OkResult).IsFalse();
         Check.That(dto.ErrorType).IsEqualTo(error);
     }
 
     protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto
     {
-        T obj = client.FrameSended!.Message.FromJsonToObject<T>();
+        T obj = client.FrameSended!.GetObjectFromMessage<T>();
         Check.That(obj.OkResult).IsTrue();
         return obj;
     }

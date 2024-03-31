@@ -29,7 +29,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
     {
-        RegistrationDto? dto = frame.Message.FromJsonToObject<RegistrationDto>();
+        RegistrationDto? dto = frame.GetObjectFromMessage<RegistrationDto>();
         await dispatcher.Dispatch(new CreateUserCommand
         {
             Login = dto.Login,
@@ -41,7 +41,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
-        LoggingDto dto = frame.Message.FromJsonToObject<LoggingDto>();
+        LoggingDto dto = frame.GetObjectFromMessage<LoggingDto>();
         await dispatcher.Dispatch(new LoginUserCommand
         {
             Login = dto.Login,
@@ -62,7 +62,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
     {
-        CreateLobbyDto dto = frame.Message.FromJsonToObject<CreateLobbyDto>();
+        CreateLobbyDto dto = frame.GetObjectFromMessage<CreateLobbyDto>();
         await dispatcher.Dispatch(new CreateLobbyCommand
         {
             Creator = client,
@@ -73,7 +73,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
     {
-        JoinLobbyDto dto = frame.Message.FromJsonToObject<JoinLobbyDto>();
+        JoinLobbyDto dto = frame.GetObjectFromMessage<JoinLobbyDto>();
         await dispatcher.Dispatch(new JoinLobbyCommand
         {
             JoiningPlayer = client,
@@ -84,7 +84,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task LeaveLobbyCallback(MessageFrame frame, IClient client)
     {
-        LeaveLobbyDto dto = frame.Message.FromJsonToObject<LeaveLobbyDto>();
+        LeaveLobbyDto dto = frame.GetObjectFromMessage<LeaveLobbyDto>();
         await dispatcher.Dispatch(new LeaveLobbyCommand
         {
             LeavingPlayer = client,
@@ -106,7 +106,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task ReadyStateChangeCallback(MessageFrame frame, IClient client)
     {
-        ReadyStateChangeDto dto = frame.Message.FromJsonToObject<ReadyStateChangeDto>();
+        ReadyStateChangeDto dto = frame.GetObjectFromMessage<ReadyStateChangeDto>();
         await dispatcher.Dispatch(new ReadyStateChangeCommand
         {
             ReadyStateChangePlayer = client,

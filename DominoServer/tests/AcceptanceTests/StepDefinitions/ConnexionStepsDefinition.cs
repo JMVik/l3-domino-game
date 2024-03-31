@@ -86,7 +86,7 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     {
         await WaitOneCycle();
         Check.That(Clients[0].FrameSended!.CommandType).IsEqualTo(FrameCommandType.TokenAndIdSharing);
-        TokenAndIdDto dto = Clients[0].FrameSended!.Message.FromJsonToObject<TokenAndIdDto>();
+        TokenAndIdDto dto = Clients[0].FrameSended!.GetObjectFromMessage<TokenAndIdDto>();
         Check.That(dto.Token).IsNotEqualTo("");
     }
 
