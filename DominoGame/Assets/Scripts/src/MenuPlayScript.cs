@@ -10,14 +10,16 @@ using DominoCommon.com.domino.common;
 using System.Net;
 using System.Net.Sockets;
 using System.IO;
-
 public class MenuPlayScript : MonoBehaviour
 {
     public TMP_Dropdown Resolution;
-    public TMP_Dropdown Fenetre;
-    public TMP_Dropdown Pays;
-    private int ResolutionLastAplliedValue = 0;
-    private int FenetreLastAplliedValue = 0;
+    public TMP_Dropdown Window;
+    public TMP_Dropdown Country;
+    public TMP_InputField PseudoInput;
+    public string AppliedNationality;
+    public string AppliedPseudo;
+    public int ResolutionLastAplliedValue = 0;
+    public int FenetreLastAplliedValue = 0;
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
     private float ScrollSpeed = 50.0f;
@@ -26,10 +28,20 @@ public class MenuPlayScript : MonoBehaviour
     {
         // Valeur de la vitesse de défilement
         Resolution.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
-        Pays.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
+        Country.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
 
         // Remplir les options de la combobox
-        Pays.AddOptions(new List<string>(File.ReadAllLines(Path.Combine(Application.streamingAssetsPath, "countries.txt"))));
+        Country.AddOptions(new List<string>(File.ReadAllLines(Path.Combine(Application.streamingAssetsPath, "countries.txt"))));
+        
+        // TODO : Récupérer les informations d'utilisateur utilisé dans la BDD
+        AppliedPseudo = "Pseudo";
+        AppliedNationality = "Non spécifiée";
+    }
+
+    public void AppliquerProfil()
+    {
+        AppliedNationality = Country.options[Country.value].text;
+        AppliedPseudo = PseudoInput.text;
     }
 
     public void AppliquerParametres()
@@ -55,7 +67,7 @@ public class MenuPlayScript : MonoBehaviour
                 Screen.SetResolution(1024, 768, true);
                 break;
         }
-        switch (Fenetre.value)
+        switch (Window.value)
         {
             case 0:
                 Screen.fullScreen = true;
@@ -65,28 +77,28 @@ public class MenuPlayScript : MonoBehaviour
                 Screen.fullScreen = false;
                 break;
         }
-        if (ResolutionPreviousAppliedValue != ResolutionLastAplliedValue)
+        if ((ResolutionPreviousAppliedValue != ResolutionLastAplliedValue) && (ResolutionLastAplliedValue != Resolution.value))
         {
             ResolutionPreviousAppliedValue = ResolutionLastAplliedValue;
         }
-        if (FenetrePreviousAppliedValue != FenetreLastAplliedValue)
+        if ((FenetrePreviousAppliedValue != FenetreLastAplliedValue) && (FenetreLastAplliedValue != Window.value))
         {
             FenetrePreviousAppliedValue = FenetreLastAplliedValue;
         }
         ResolutionLastAplliedValue = Resolution.value;
-        FenetreLastAplliedValue = Fenetre.value;
+        FenetreLastAplliedValue = Window.value;
     }
 
     public void DefaultParametres()
     {
         Resolution.value = 0;
-        Fenetre.value = 0;
+        Window.value = 0;
     }
 
     public void UndoParametres()
     {
         Resolution.value = ResolutionPreviousAppliedValue;
-        Fenetre.value = FenetrePreviousAppliedValue;
+        Window.value = FenetrePreviousAppliedValue;
     }
 
     public void Deconnexion()
