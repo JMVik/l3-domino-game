@@ -596,7 +596,7 @@ public class GameTest
 
         for (int i = 0; i < 7; i++)
         {
-            game1.Gameboard.AddDominoToGameBoard(domino1,0); //TODO : Check position
+            game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
             player1.Hand.RemoveDominoFromHand(domino1);
             player1.Hand.AddDominoToHand(domino2);
         }
@@ -691,7 +691,41 @@ public class GameTest
         
     }
     
+    [Fact]
+    public void ValidPlacement_Test()
+    {
+        // Two Cases: Blocked game and not blocked game
+        // public int winner
+        //Ranked game with two player 
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 1);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(5, 5);
 
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.StartGame();
+        
+        game1.DominoPlayed(domino1, PlacementSide.Left);
+        // Only valid placements are 1, 1
+        
+        // verify for exceptions
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino2, PlacementSide.Right));
+        
+        Game.RegisteredLogins.Clear();
+    }
 
 }
 
