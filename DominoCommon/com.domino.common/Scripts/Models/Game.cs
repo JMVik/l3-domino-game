@@ -256,11 +256,26 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         /// <param name="dominoPlayed">The domino that was played.</param>
         /// <param name="position">The position on the game board where the domino was played.</param>
-        public void DominoPlayed(Domino dominoPlayed, int position)
+        public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
         {
-            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
-            Gameboard.AddDominoToGameBoard(dominoPlayed, position); // TODO : Allow the player to choose left or right by themselves
-            SetCurrentPlayer(); // Switch to the next player after each move
+            if (position == PlacementSide.Right && RightSideValidPlacement(dominoPlayed))
+            {
+                ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+                Gameboard.AddDominoToGameBoard(dominoPlayed, position);
+                SetCurrentPlayer(); // Switch to the next player after each move
+            }
+
+            else if (position == PlacementSide.Left && LeftSideValidPlacement(dominoPlayed))
+            {
+                ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+                Gameboard.AddDominoToGameBoard(dominoPlayed, position);
+                SetCurrentPlayer(); // Switch to the next player after each move
+            }
+            else
+            {
+                // Exception
+                throw new InvalidPieceException("Piece not valid");
+            }
         }
 
         /// <summary>

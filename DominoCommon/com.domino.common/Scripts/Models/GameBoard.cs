@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 
 namespace DominoCommon.com.domino.common.Scripts.Models
@@ -83,9 +84,18 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         /// <param name="playedDomino">The domino that was played.</param>
         /// <param name="position">The position where the domino was played.</param>
-        public void AddDominoToGameBoard(Domino playedDomino, int position)
+        public void AddDominoToGameBoard(Domino playedDomino, PlacementSide position)
         {
-            ListOfPlayedDomino.Add(playedDomino);
+            // Manage left or right placements
+            // If placed on the right
+            if (position == PlacementSide.Right)
+            {
+                ListOfPlayedDomino.Add(playedDomino);
+            }
+            else if (position == PlacementSide.Left)
+            {
+                ListOfPlayedDomino.Insert(0, playedDomino);
+            }
         }
 
         /// <summary>
