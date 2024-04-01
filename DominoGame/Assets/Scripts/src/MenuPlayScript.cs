@@ -36,6 +36,11 @@ public class MenuPlayScript : MonoBehaviour
         // TODO : Récupérer les informations d'utilisateur utilisé dans la BDD
         AppliedPseudo = "Pseudo";
         AppliedNationality = "Non spécifiée";
+        
+        // Initier la résolution à la résolution native de l'écran puis l'ajouter au réglages
+        Resolution NativeResolution = Screen.currentResolution;
+        Screen.SetResolution(NativeResolution.width, NativeResolution.height, true);
+        Resolution.options.Insert(0, new TMP_Dropdown.OptionData("Native : " + NativeResolution.width.ToString() + "x" + NativeResolution.height));
     }
 
     public void AppliquerProfil()
@@ -52,18 +57,21 @@ public class MenuPlayScript : MonoBehaviour
                 Screen.SetResolution(1920, 1080, true);
                 break;
             case 1:
-                Screen.SetResolution(1600, 900, true);
+                Screen.SetResolution(1920, 1080, true);
                 break;
             case 2:
-                Screen.SetResolution(1366, 768, true);
+                Screen.SetResolution(1600, 900, true);
                 break;
             case 3:
-                Screen.SetResolution(1280, 800, true);
+                Screen.SetResolution(1366, 768, true);
                 break;
             case 4:
-                Screen.SetResolution(1024, 720, true);
+                Screen.SetResolution(1280, 800, true);
                 break;
             case 5:
+                Screen.SetResolution(1024, 720, true);
+                break;
+            case 6:
                 Screen.SetResolution(1024, 768, true);
                 break;
         }
