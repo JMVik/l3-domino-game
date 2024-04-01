@@ -23,6 +23,7 @@ public class MenuPlayScript : MonoBehaviour
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
     private float ScrollSpeed = 50.0f;
+    private Resolution NativeResolution;
 
     public void Start()
     {
@@ -38,9 +39,9 @@ public class MenuPlayScript : MonoBehaviour
         AppliedNationality = "Non spécifiée";
         
         // Initier la résolution à la résolution native de l'écran puis l'ajouter au réglages
-        Resolution NativeResolution = Screen.currentResolution;
+        NativeResolution = Screen.currentResolution;
         Screen.SetResolution(NativeResolution.width, NativeResolution.height, true);
-        Resolution.options.Insert(0, new TMP_Dropdown.OptionData("Native : " + NativeResolution.width.ToString() + "x" + NativeResolution.height));
+        Resolution.options.Insert(0, new TMP_Dropdown.OptionData("Native : " + NativeResolution.width + "x" + NativeResolution.height));
     }
 
     public void AppliquerProfil()
@@ -54,7 +55,7 @@ public class MenuPlayScript : MonoBehaviour
         switch (Resolution.value)
         {
             case 0:
-                Screen.SetResolution(1920, 1080, true);
+                Screen.SetResolution(NativeResolution.width, NativeResolution.height, true);
                 break;
             case 1:
                 Screen.SetResolution(1920, 1080, true);
