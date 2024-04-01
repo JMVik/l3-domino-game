@@ -1,4 +1,4 @@
-﻿Feature: Connexion
+﻿Feature: Connection
 
 Cette page de test est pour la connexion au sens "réseau" des clients i.e. TCP
 Si vous voulez voir pour la connexion au sens d'identifiant et de mot de passe => voir le fichier Logging.feature

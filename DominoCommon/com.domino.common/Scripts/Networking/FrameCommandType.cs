@@ -6,8 +6,8 @@
 
         // Account Command Type
         Registration,
-        Connexion,
-        Deconnexion,
+        Connection,
+        Disconnection,
         InfoProfile,
         UpdateProfile,
 
@@ -31,7 +31,6 @@
         Report,
 
         // Other
-        TokenAndIdSharing, // Only server -> client
         Response // Good or bad result
     }
 }

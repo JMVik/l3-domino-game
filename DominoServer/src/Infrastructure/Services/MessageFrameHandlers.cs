@@ -18,8 +18,8 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     public void RegisterHandlers()
     {
         handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback);
-        handler.RegisterHandler(FrameCommandType.Connexion, ConnexionCallback);
-        handler.RegisterHandler(FrameCommandType.Deconnexion, DeconnexionCallback);
+        handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback);
+        handler.RegisterHandler(FrameCommandType.Disconnection, DeconnexionCallback);
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
@@ -50,14 +50,9 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         });
         ResponseObjectDto<TokenAndIdDto> response = new()
         {
-            OkResult = true,
-            Object = new TokenAndIdDto()
-            {
-                Token = tokenAndId.Item2.ToString(),
-                UserId = tokenAndId.Item1
-            }
+            Object = new TokenAndIdDto(tokenAndId.Item2, tokenAndId.Item1)
         };
-        await client.SendAsync(new MessageFrame(FrameCommandType.Response, response.ToJson()));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
@@ -91,13 +86,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await SendOkToClient(client);
     }
 
-    private async Task LeaveLobbyCallback(MessageFrame frame, IClient client)
+    private async Task LeaveLobbyCallback(MessageFrame _, IClient client)
     {
-        LeaveLobbyDto dto = frame.GetObjectFromMessage<LeaveLobbyDto>();
         await dispatcher.Dispatch(new LeaveLobbyCommand
         {
-            LeavingPlayer = client,
-            LobbyIdToLeave = dto.LobbyIdToLeave
+            LeavingPlayer = client
         });
         await SendOkToClient(client);
     }
@@ -107,41 +100,42 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
         ResponseObjectDto<LobbiesDto> response = new()
         {
-            OkResult = true,
             Object = new LobbiesDto(lobbies)
         };
-        await client.SendAsync(new MessageFrame(FrameCommandType.GetAllLobbies, response.ToJson()));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
     }
 
     private async Task ReadyStateChangeCallback(MessageFrame frame, IClient client)
     {
-        ReadyStateChangeDto dto = frame.GetObjectFromMessage<ReadyStateChangeDto>();
-        await dispatcher.Dispatch(new ReadyStateChangeCommand
+        int lobbyId = await dispatcher.Dispatch(new ReadyStateChangeCommand
         {
-            ReadyStateChangePlayer = client,
-            LobbyId = dto.LobbyId
+            ReadyStateChangePlayer = client
         });
         int timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
         {
-            LobbyId = dto.LobbyId
+            LobbyId = lobbyId
         });
         ResponseObjectDto<int> response = new()
         {
-            OkResult = true,
             Object = timer
         };
+        await SendToAllClientsInLobby(lobbyId, response);
+    }
+
+    private async Task SendToAllClientsInLobby(int lobbyId, ResponseDto response)
+    {
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
         {
-            LobbyId = dto.LobbyId
+            LobbyId = lobbyId
         });
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(new MessageFrame(FrameCommandType.ReadyStateChange, response.ToJson()));
+            await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
         }
     }
 
     private static async Task SendOkToClient(IClient client)
     {
-        await client.SendAsync(new MessageFrame(FrameCommandType.Response, ResponseDto.Ok().ToJson()));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(ResponseDto.Ok()));
     }
 }

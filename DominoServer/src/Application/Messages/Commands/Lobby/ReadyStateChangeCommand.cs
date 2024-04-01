@@ -2,34 +2,25 @@
 using Application.Exceptions;
 using Application.Interfaces;
 
-using MediatR;
-
 namespace Application.Messages.Commands.Lobby;
 
-public class ReadyStateChangeCommand : ICommand
+using DominoCommon.com.domino.common.Scripts;
+
+public class ReadyStateChangeCommand : ICommand<int>
 {
     public required IClient ReadyStateChangePlayer { get; set; }
-    public required int LobbyId { get; set; }
 }
 
-public class ReadyStateChangeCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<ReadyStateChangeCommand, Unit>
+public class ReadyStateChangeCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<ReadyStateChangeCommand, int>
 {
-    public async Task<Unit> Handle(ReadyStateChangeCommand request, CancellationToken cancellationToken)
+    public async Task<int> Handle(ReadyStateChangeCommand request, CancellationToken cancellationToken)
     {
-        if (lobbyManager.GetLobbyById(request.LobbyId) is null)
-        {
-            throw new LobbyNotExistingException("Lobby do not exist");
-        }
-
-        if (!lobbyManager.PlayerIsInLobby(request.ReadyStateChangePlayer, request.LobbyId))
-        {
-            throw new PlayerNotInTheLobbyException("Player is not in this lobby");
-        }
-
-        lobbyManager.ReadyPlayerStateChange(request.ReadyStateChangePlayer, request.LobbyId);
-
         await Task.CompletedTask;
 
-        return Unit.Value;
+        Lobby lobby = lobbyManager.GetLobbyForClient(request.ReadyStateChangePlayer) ?? throw new PlayerNotInTheLobbyException("Player is not in this lobby");
+
+        lobbyManager.ReadyPlayerStateChange(request.ReadyStateChangePlayer, lobby.Id);
+        
+        return lobby.Id;
     }
 }

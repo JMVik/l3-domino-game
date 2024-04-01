@@ -59,12 +59,6 @@ Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
 	When Le client 9 envoie une requête pour quitter le lobby
 	Then Le client 9 reçoit une erreur de type "PlayerNotInALobby"
 
-Scenario: Un client souhaite quitter un lobby mais ce lobby n'existe pas
-	Given Un client d'id 1 connecté au serveur et logged in
-	And Le client 1 a déjà un lobby
-	When Le client 1 envoie une requête pour quitter le lobby 60
-	Then Le client 1 reçoit une erreur de type "LobbyNotFound"
-
 Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un lobby
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 9 connecté au serveur et logged in

@@ -69,7 +69,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             MaxNumberOfPlayer = 4
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.CreationLobby, client.Id, new Guid(), dto.ToJson()), client);
+        await SendRequest(MessageFrameHelper.CreateLobbyFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour rejoindre le lobby")]
@@ -81,49 +81,28 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             LobbyIdToJoin = lobby!.Id,
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.JoinLobby, client.Id, new Guid(), dto.ToJson()), client);
+        await SendRequest(MessageFrameHelper.JoinLobbyFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour quitter le lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        LeaveLobbyDto dto = new()
-        {
-            LobbyIdToLeave = lobby!.Id,
-        };
-
-        await SendRequest(new MessageFrame(FrameCommandType.LeaveLobby, client.Id, new Guid(), dto.ToJson()), client);
-    }
-
-    [When("Le client (.*) envoie une requête pour quitter le lobby (.*)")]
-    public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId, int lobbyId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        LeaveLobbyDto dto = new()
-        {
-            LobbyIdToLeave = lobbyId,
-        };
-
-        await SendRequest(new MessageFrame(FrameCommandType.LeaveLobby, client.Id, new Guid(), dto.ToJson()), client);
+        await SendRequest(MessageFrameHelper.LeaveLobbyFrame(), client);
     }
 
     [When("Le client (.*) envoie une requête pour obtenir la liste des lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        await SendRequest(new MessageFrame(FrameCommandType.GetAllLobbies, client.Id, new Guid(), string.Empty), client);
+        await SendRequest(MessageFrameHelper.GetAllLobbyFrame(), client);
     }
 
     [When("Le client (.*) envoie une requête pour changer son état de préparation")]
     public async Task WhenLeClientEnvoieUneRequetePourChangerSonEtatDePreparation(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        ReadyStateChangeDto dto = new()
-        {
-            LobbyId = lobby!.Id,
-        };
-        await SendRequest(new MessageFrame(FrameCommandType.ReadyStateChange, client.Id, new Guid(), dto.ToJson()), client);
+        await SendRequest(MessageFrameHelper.ReadyLobbyFrame(), client);
     }
 
     [Then("Le client (.*) rejoint le lobby")]

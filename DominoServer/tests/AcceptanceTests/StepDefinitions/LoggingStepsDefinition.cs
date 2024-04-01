@@ -61,7 +61,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se connecter avec un login inconnu")]
@@ -73,7 +73,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se connecter avec un mauvais mot de passe")]
@@ -85,13 +85,13 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = string.Empty
         };
 
-        await SendRequest(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se déconnecter")]
     public async Task WhenLeClientDemandeASeDeconnecter(int cliendId)
     {
-        await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameHelper.DisconnectionFrame(), GetClientWithId(cliendId));
     }
 
     [Then("Le client (.*) reçoit son token et son id")]

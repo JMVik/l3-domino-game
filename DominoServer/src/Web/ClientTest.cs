@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using System.Net.Sockets;
+using System.Threading;
 
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
@@ -14,15 +14,25 @@ public class ClientTest
     public TcpClient TcpClient { get; } = new();
     public long UserId { get; set; }
     public Guid ClientToken { get; set; }
+    public string ClientLogin { get; } = $"Client{new Random().Next()}";
+    public string ClientPassword { get; } = $"password{new Random().Next()}";
+    private readonly Mutex mutex = new();
+
     private NetworkStream? stream;
+    private static bool running = true;
+    private static int idChoice;
 
     private readonly List<Choice> choices =
     [
-        new Choice(1, "Registration", ChoiceLogic.Registration),
-        new Choice(2, "Connexion", ChoiceLogic.Connexion),
-        new Choice(3, "Deconnexion", ChoiceLogic.Deconnexion),
-        new Choice(4, "Create Lobby", ChoiceLogic.CreateLobby),
-        new Choice(5, "Get all lobbies", ChoiceLogic.GetAllLobbies),
+        new Choice(idChoice++, "Exit", _ => running = false),
+        new Choice(idChoice++, "Registration", ChoiceLogic.Registration),
+        new Choice(idChoice++, "Connection", ChoiceLogic.Connexion),
+        new Choice(idChoice++, "Disconnection", ChoiceLogic.Deconnexion),
+        new Choice(idChoice++, "Create Lobby", ChoiceLogic.CreateLobby),
+        new Choice(idChoice++, "Get all lobbies", ChoiceLogic.GetAllLobbies),
+        new Choice(idChoice++, "Join Lobby", ChoiceLogic.JoinLobby),
+        new Choice(idChoice++, "Leave Lobby", ChoiceLogic.LeaveLobby),
+        new Choice(idChoice++, "Ready Lobby", ChoiceLogic.ReadyLobby),
     ];
 
     public async Task ConnectAsync(string host, int port)
@@ -32,7 +42,10 @@ public class ClientTest
         await TcpClient.ConnectAsync(endpoint);
         stream = TcpClient.GetStream();
 
-        while (true)
+        Thread thread = new(ThreadListenMessage);
+        thread.Start();
+
+        while (running)
         {
             int choiceId = GetChoiceOfUser();
             Choice? choice = choices.FirstOrDefault(c => c.Id == choiceId);
@@ -41,8 +54,31 @@ public class ClientTest
                 Console.WriteLine($"ERROR : There is no choice for id {choiceId}");
                 continue;
             }
-
             choice.Handler(this);
+        }
+        thread.Interrupt();
+    }
+
+    private void ThreadListenMessage()
+    {
+        while (true)
+        {
+            Thread.Sleep(250);
+            MessageFrame frame = Receive();
+            mutex.WaitOne();
+            Console.WriteLine($"> {frame}");
+            ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
+            Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
+            Console.WriteLine($"Message : {frame.Message}");
+            Console.WriteLine("");
+            mutex.ReleaseMutex();
+
+            if (frame.Message.Contains("Token:"))
+            {
+                ResponseObjectDto<TokenAndIdDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
+                UserId = dto.Object.UserId;
+                ClientToken = new Guid(dto.Object.Token);
+            }
         }
     }
 
@@ -61,15 +97,16 @@ public class ClientTest
 
     private int GetChoiceOfUser()
     {
+        mutex.WaitOne();
         Console.WriteLine("");
         Console.WriteLine("####################");
         foreach (Choice choice in choices)
         {
             Console.WriteLine($"{choice.Id} : {choice.Name}");
         }
-        Console.Write("Choice ? ");
+        Console.WriteLine("####################");
+        mutex.ReleaseMutex();
         int choiceId = int.Parse(Console.ReadLine()!);
-        Console.WriteLine("");
         return choiceId;
     }
 }
@@ -87,32 +124,26 @@ public static class ChoiceLogic
     {
         RegistrationDto dto = new()
         {
-            Email = "test@test.com",
-            Login = "test",
-            Password = "test"
+            Email = $"{client.ClientLogin}@test.com",
+            Login = client.ClientLogin,
+            Password = client.ClientPassword
         };
-        client.Send(new MessageFrame(FrameCommandType.Registration, dto.ToJson()));
-        ShowResponse(client);
+        client.Send(MessageFrameHelper.RegistrationFrame(dto));
     }
 
     public static void Connexion(ClientTest client)
     {
         LoggingDto dto = new()
         {
-            Login = "test",
-            Password = "test"
+            Login = client.ClientLogin,
+            Password = client.ClientPassword
         };
-        client.Send(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()));
-        MessageFrame frame = ShowResponse(client, true);
-        ResponseObjectDto<TokenAndIdDto> response = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
-        client.ClientToken = new Guid(response.Object.Token);
-        client.UserId = response.Object.UserId;
+        client.Send(MessageFrameHelper.ConnectionFrame(dto));
     }
 
     public static void Deconnexion(ClientTest client)
     {
-        client.Send(new MessageFrame(FrameCommandType.Deconnexion, string.Empty));
-        ShowResponse(client);
+        client.Send(MessageFrameHelper.DisconnectionFrame());
     }
 
     public static void CreateLobby(ClientTest client)
@@ -121,26 +152,32 @@ public static class ChoiceLogic
         {
             MaxNumberOfPlayer = 4
         };
-        client.Send(new MessageFrame(FrameCommandType.CreationLobby, dto.ToJson()));
-        ShowResponse(client);
+        client.Send(MessageFrameHelper.CreateLobbyFrame(dto));
     }
 
     public static void GetAllLobbies(ClientTest client)
     {
-        client.Send(new MessageFrame(FrameCommandType.GetAllLobbies, string.Empty));
-        ShowResponse(client, true);
+        client.Send(MessageFrameHelper.GetAllLobbyFrame());
     }
 
-    private static MessageFrame ShowResponse(ClientTest client, bool showMessage = false)
+    public static void JoinLobby(ClientTest client)
     {
-        MessageFrame frame = client.Receive();
-        Console.WriteLine($"> {frame}");
-        ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
-        Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
-        if (showMessage)
+        Console.WriteLine("Lobby id ?");
+        int lobby = int.Parse(Console.ReadLine()!);
+        JoinLobbyDto dto = new()
         {
-            Console.WriteLine($"Message : {frame.Message}");
-        }
-        return frame;
+            LobbyIdToJoin = lobby
+        };
+        client.Send(MessageFrameHelper.JoinLobbyFrame(dto));
+    }
+
+    public static void LeaveLobby(ClientTest client)
+    {
+        client.Send(MessageFrameHelper.LeaveLobbyFrame());
+    }
+
+    public static void ReadyLobby(ClientTest client)
+    {
+        client.Send(MessageFrameHelper.ReadyLobbyFrame());
     }
 }

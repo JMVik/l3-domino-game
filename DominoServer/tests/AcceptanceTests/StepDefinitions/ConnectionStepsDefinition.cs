@@ -1,19 +1,18 @@
 ﻿using Application.Interfaces;
 
 using CommonTests.Fixtures;
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
-[Scope(Feature = "Connexion")]
-public class ConnexionStepsDefinition : BaseStepsDefinition
+[Scope(Feature = "Connection")]
+public class ConnectionStepsDefinition : BaseStepsDefinition
 {
     private readonly TcpServerMock tcpServerMock;
     
-    public ConnexionStepsDefinition(ScenarioContext context) : base(context)
+    public ConnectionStepsDefinition(ScenarioContext context) : base(context)
     {
         context.Set(true, ServiceCollectionBuilder.MockIMessageHandler);
         context.Set(true, ServiceCollectionBuilder.DontMockIClientManager);
@@ -63,7 +62,7 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
     [When("Le client envoie une requête au serveur")]
     public async Task WhenLeClientEnvoieUneRequeteAuServeur()
     {
-        Clients[0].ReceiveAsyncReturns = new MessageFrame(FrameCommandType.Connexion, 1, Guid.NewGuid(), "Tqt");
+        Clients[0].ReceiveAsyncReturns = new MessageFrame(FrameCommandType.Connection, 1, Guid.NewGuid(), "Tqt");
         await WaitOneCycle();
     }
 
@@ -94,6 +93,6 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
         await WaitOneCycle(); // Magic but needed
         MessageFrameHandlerMock mock = (GetService<IMessageFrameHandler>() as MessageFrameHandlerMock)!;
-        Check.That(mock.CommandTypeWasCalled(FrameCommandType.Connexion)).IsTrue();
+        Check.That(mock.CommandTypeWasCalled(FrameCommandType.Connection)).IsTrue();
     }
 }

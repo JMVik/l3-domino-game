@@ -21,7 +21,7 @@ public static class DependencyInjection
         services.AddSingleton<ITokenManager, TokenManager>();
         services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
 
-        services.AddScoped<MessageFrameHandlers>();
+        services.AddScoped<MessageFrameHandlers>(); // Scoped necessary because it consume scoped service
         services.AddScoped<IUserRepository, UserRepository>();
 
         services.AddSingleton<ILobbyManager, LobbyManager>();

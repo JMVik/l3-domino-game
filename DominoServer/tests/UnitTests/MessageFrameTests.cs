@@ -9,7 +9,7 @@ public class MessageFrameTests
     [Fact]
     public void ValidateConnexionEncodeDecode()
     {
-        MessageFrame connexionFrame = new(FrameCommandType.Connexion, "identifiant et mot de passe");
+        MessageFrame connexionFrame = new(FrameCommandType.Connection, "identifiant et mot de passe");
 
         byte[] frameData = MessageFrameProcess.Encode(connexionFrame);
         MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);

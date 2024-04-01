@@ -2,11 +2,12 @@
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class ClientManager(ILogger<ClientManager> logger, IMessageFrameHandler messageFrameHandler) : IClientManager
+public class ClientManager(IServiceProvider serviceProvider) : IClientManager
 {
     public int MaxClients { get; private set; }
     private readonly List<IClient> clients = [];
@@ -34,6 +35,10 @@ public class ClientManager(ILogger<ClientManager> logger, IMessageFrameHandler m
 
     private async Task HandleClientAsync(IClient client)
     {
+        using IServiceScope scope = serviceProvider.CreateScope();
+        ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
+        IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
         while (client.IsConnected())
@@ -42,8 +47,9 @@ public class ClientManager(ILogger<ClientManager> logger, IMessageFrameHandler m
             {
                 MessageFrame frame = await client.ReceiveAsync();
                 logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
+
                 await messageFrameHandler.HandleAsync(frame, client);
-                if (frame.CommandType == FrameCommandType.Deconnexion)
+                if (frame.CommandType == FrameCommandType.Disconnection)
                 {
                     client.CloseConnection();
                     break;
@@ -51,7 +57,7 @@ public class ClientManager(ILogger<ClientManager> logger, IMessageFrameHandler m
             }
             catch (Exception ex)
             {
-                // IOException => Connexion forcibly closed by the remote
+                // IOException => Connection forcibly closed by the remote
                 logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
                 break;
             } 

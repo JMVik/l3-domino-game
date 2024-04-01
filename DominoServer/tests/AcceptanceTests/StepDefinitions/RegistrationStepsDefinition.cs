@@ -41,7 +41,7 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
             Login = login,
             Password = password
         };
-        await SendRequest(new MessageFrame(FrameCommandType.Registration, dto.ToJson()), GetClientWithId(clientId));
+        await SendRequest(MessageFrameHelper.RegistrationFrame(dto), GetClientWithId(clientId));
     }
 
     [Then("Le client est inscrit")]

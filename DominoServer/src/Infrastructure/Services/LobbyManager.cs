@@ -47,7 +47,7 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
 
     public Lobby? GetLobbyForClient(IClient client)
     {
-        return lobbies.FirstOrDefault(l => l.Creator.ClientId == client.Id);
+        return lobbies.FirstOrDefault(l => l.PlayersInLobby.Any(p => p.ClientId == client.Id));
     }
 
     public Lobby? GetLobbyById(int lobbyId)
