@@ -73,21 +73,12 @@ public class ConnexionStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
         Check.That(GetService<IClientManager>().HasEnoughSpaceForAnotherClient()).IsTrue();
     }
-    
+
     [Then("Le serveur accepte sa connexion")]
     public void ThenLeServeurAccepteSaConnexion()
     {
         Check.That(tcpServerMock.RejectConnectionAsyncCalled).IsFalse();
         Check.That(tcpServerMock.AcceptTcpClientAsyncCalled).IsTrue();
-    }
-
-    [Then("Le client reçoit son token")]
-    public async Task ThenLeClientRecoitSonToken()
-    {
-        await WaitOneCycle();
-        Check.That(Clients[0].FrameSended!.CommandType).IsEqualTo(FrameCommandType.TokenAndIdSharing);
-        TokenAndIdDto dto = Clients[0].FrameSended!.GetObjectFromMessage<TokenAndIdDto>();
-        Check.That(dto.Token).IsNotEqualTo("");
     }
 
     [Then("Le serveur refuse sa connexion")]

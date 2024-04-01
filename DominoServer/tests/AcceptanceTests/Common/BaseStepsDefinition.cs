@@ -8,7 +8,7 @@ using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using Infrastructure.Database;
 using Infrastructure.Services;
 
@@ -43,11 +43,22 @@ public class BaseStepsDefinition
     [Given("Un client d'id (.*) connecté au serveur")]
     public void GivenUnClientDidConnecteAuServeur(int clientId)
     {
+        ClientMock client = new(clientId);
+        Clients.Add(client);
+        GetService<IClientManager>().HandleNewClient(client);
+    }
+
+    [Given("Un client d'id (.*) connecté au serveur et logged in")]
+    public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
+    {
         ClientMock client = new(clientId)
         {
+            IsLoggedIn = true,
             User = new User
             {
-                Login = $"ClientTest{clientId}"
+                Id = clientId,
+                Login = $"Client{clientId}",
+                Email = $"client{clientId}@user.com"
             }
         };
         Clients.Add(client);

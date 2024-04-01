@@ -2,8 +2,8 @@
 {
     public enum FrameFields
     {
-        IdCmd,
-        IdClient,
+        CommandId,
+        UserId,
         FrameSize,
         TokenClient,
         Message

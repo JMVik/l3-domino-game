@@ -3,22 +3,20 @@ using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.Repositories;
 
-using MediatR;
-
 namespace Application.Messages.Commands.User;
 
 using DominoCommon.com.domino.common.Scripts;
 
-public class LoginUserCommand : ICommand
+public class LoginUserCommand : ICommand<Tuple<long, Guid>>
 {
     public required string Login { get; set; }
     public required string Password { get; set; }
     public required IClient Client { get; set; }
 }
 
-public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager) : ICommandHandler<LoginUserCommand, Unit>
+public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager, ITokenManager tokenManager) : ICommandHandler<LoginUserCommand, Tuple<long, Guid>>
 {
-    public async Task<Unit> Handle(LoginUserCommand request, CancellationToken cancellationToken)
+    public async Task<Tuple<long, Guid>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
         if (request.Client.IsLoggedIn)
         {
@@ -41,10 +39,11 @@ public class LoginUserCommandHandler(IUserRepository userRepository, IClientMana
             throw new WrongPasswordException("The password for the user is not correct");
         }
 
+        Guid guid = tokenManager.GenerateTokenForClient(request.Client);
         request.Client.User = user;
         request.Client.IsLoggedIn = true;
 
-        return Unit.Value;
+        return new Tuple<long, Guid>(user.Id, guid);
     }
 
     private bool AnotherClientIsLoggedInWithTheSameIdentifiers(LoginUserCommand request)

@@ -1,9 +1,10 @@
 ﻿using Application.Interfaces;
+
 using Infrastructure.Exceptions;
 
 namespace Infrastructure.Services;
 
-public class TokenManager
+public class TokenManager : ITokenManager
 {
     private readonly Dictionary<IClient, Guid> tokens = [];
 

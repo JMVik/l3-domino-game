@@ -12,8 +12,8 @@ namespace Web;
 public class ClientTest
 {
     public TcpClient TcpClient { get; } = new();
-    public int ClientId { get; private set; }
-    public Guid ClientToken { get; private set; }
+    public long UserId { get; set; }
+    public Guid ClientToken { get; set; }
     private NetworkStream? stream;
 
     private readonly List<Choice> choices =
@@ -31,13 +31,6 @@ public class ClientTest
         Console.WriteLine($"ClientTest trying to connect to {host}:{port}");
         await TcpClient.ConnectAsync(endpoint);
         stream = TcpClient.GetStream();
-
-        MessageFrame frame = Receive();
-        Console.WriteLine($"> {frame}");
-        TokenAndIdDto tokenAndId = frame.GetObjectFromMessage<TokenAndIdDto>();
-        ClientId = tokenAndId.Id;
-        ClientToken = new Guid(tokenAndId.Token);
-        Console.WriteLine($"> [Id, Token] : [{tokenAndId.Id}, {tokenAndId.Token}]");
 
         while (true)
         {
@@ -110,7 +103,10 @@ public static class ChoiceLogic
             Password = "test"
         };
         client.Send(new MessageFrame(FrameCommandType.Connexion, dto.ToJson()));
-        ShowResponse(client);
+        MessageFrame frame = ShowResponse(client, true);
+        ResponseObjectDto<TokenAndIdDto> response = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
+        client.ClientToken = new Guid(response.Object.Token);
+        client.UserId = response.Object.UserId;
     }
 
     public static void Deconnexion(ClientTest client)
@@ -135,7 +131,7 @@ public static class ChoiceLogic
         ShowResponse(client, true);
     }
 
-    private static void ShowResponse(ClientTest client, bool showMessage = false)
+    private static MessageFrame ShowResponse(ClientTest client, bool showMessage = false)
     {
         MessageFrame frame = client.Receive();
         Console.WriteLine($"> {frame}");
@@ -145,5 +141,6 @@ public static class ChoiceLogic
         {
             Console.WriteLine($"Message : {frame.Message}");
         }
+        return frame;
     }
 }

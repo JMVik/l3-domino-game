@@ -1,12 +1,10 @@
 ﻿using DominoCommon.com.domino.common.Scripts.Networking;
-using Infrastructure.Exceptions;
-using Infrastructure.Services;
 
 namespace UnitTests;
 
 public class MessageFrameTests
 {
-    private const int MinimalFrameSize = 29;
+    private const int MinimalFrameSize = 33;
 
     [Fact]
     public void ValidateConnexionEncodeDecode()
@@ -31,7 +29,7 @@ public class MessageFrameTests
         MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
 
         Check.That(originalFrame.CommandType).IsEqualTo(decodedFrame.CommandType);
-        Check.That(originalFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
+        Check.That(originalFrame.UserId).IsEqualTo(decodedFrame.UserId);
         Check.That(originalFrame.FrameSize).IsEqualTo(decodedFrame.FrameSize);
         Check.That(originalFrame.TokenClient).IsEqualTo(decodedFrame.TokenClient);
         Check.That(originalFrame.Message).IsEqualTo(decodedFrame.Message);
@@ -41,10 +39,14 @@ public class MessageFrameTests
     [Fact]
     public void InvalidEncodeDecode()
     {
-        byte[] invalidFrameData = new byte[10];
+        byte[] invalidFrameData = new byte[28];
 
         Check.ThatCode(() => MessageFrameProcess.Decode(invalidFrameData))
             .Throws<FrameFormatException>()
             .WithMessage($"Size of the frame must be higher than {MinimalFrameSize} bytes");
+
+        byte[] validFrameData = new byte[33];
+        Check.ThatCode(() => MessageFrameProcess.Decode(validFrameData))
+            .DoesNotThrow();
     }
 }

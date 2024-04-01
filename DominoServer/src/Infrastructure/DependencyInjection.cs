@@ -18,7 +18,7 @@ public static class DependencyInjection
         
         services.AddSingleton<ITcpServer, TcpServer>();
         services.AddSingleton<IClientManager, ClientManager>();
-        services.AddSingleton<TokenManager>();
+        services.AddSingleton<ITokenManager, TokenManager>();
         services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
 
         services.AddScoped<MessageFrameHandlers>();

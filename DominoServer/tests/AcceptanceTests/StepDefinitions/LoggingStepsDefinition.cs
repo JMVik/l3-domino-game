@@ -1,6 +1,7 @@
 ﻿using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Database.Entities;
@@ -91,6 +92,14 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     public async Task WhenLeClientDemandeASeDeconnecter(int cliendId)
     {
         await SendRequest(new MessageFrame(FrameCommandType.Deconnexion, string.Empty), GetClientWithId(cliendId));
+    }
+
+    [Then("Le client (.*) reçoit son token et son id")]
+    public void ThenLeClientRecoitSonTokenEtSonId(int clientId)
+    {
+        ResponseObjectDto<TokenAndIdDto> dto = VerifyOkResultForClient<ResponseObjectDto<TokenAndIdDto>>(GetClientWithId(clientId));
+        Check.That(dto.Object.Token).IsNotEmpty();
+        Check.That(dto.Object.UserId).IsNotEqualTo(DbContext.Users.First(u => u.Login.Equals(login)).Id);
     }
 
     [Then("Le client (.*) est connecté")]

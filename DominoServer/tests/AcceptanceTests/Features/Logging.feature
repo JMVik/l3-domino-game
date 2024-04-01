@@ -5,7 +5,7 @@ Scenario: Un client se connecte avec les bons identifiants
 	And Un client inscrit avec l'email "test@test.com", le login "test" et le mdp "password"
 	When Le client 1 demande à se connecter avec les bons identifiants
 	Then Le client 1 est connecté
-	And Le client 1 reçoit une confirmation
+	And Le client 1 reçoit son token et son id
 
 Scenario: Un client se connecte avec un login inconnu
 	Given Un client d'id 1 connecté au serveur

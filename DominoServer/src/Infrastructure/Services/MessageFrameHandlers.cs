@@ -42,13 +42,22 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
         LoggingDto dto = frame.GetObjectFromMessage<LoggingDto>();
-        await dispatcher.Dispatch(new LoginUserCommand
+        Tuple<long, Guid> tokenAndId = await dispatcher.Dispatch(new LoginUserCommand
         {
             Login = dto.Login,
             Password = dto.Password,
             Client = client
         });
-        await SendOkToClient(client);
+        ResponseObjectDto<TokenAndIdDto> response = new()
+        {
+            OkResult = true,
+            Object = new TokenAndIdDto()
+            {
+                Token = tokenAndId.Item2.ToString(),
+                UserId = tokenAndId.Item1
+            }
+        };
+        await client.SendAsync(new MessageFrame(FrameCommandType.Response, response.ToJson()));
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)

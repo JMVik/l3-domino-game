@@ -11,7 +11,7 @@ public class LogoutUserCommand : ICommand
     public required IClient Client { get; set; }
 }
 
-public class LogoutUserCommandHandler : ICommandHandler<LogoutUserCommand, Unit>
+public class LogoutUserCommandHandler(ITokenManager tokenManager) : ICommandHandler<LogoutUserCommand, Unit>
 {
     public async Task<Unit> Handle(LogoutUserCommand request, CancellationToken cancellationToken)
     {
@@ -20,6 +20,7 @@ public class LogoutUserCommandHandler : ICommandHandler<LogoutUserCommand, Unit>
             throw new ClientAlreadyLogoutException("Client isn't logged in");
         }
 
+        tokenManager.RemoveTokenForClient(request.Client);
         request.Client.IsLoggedIn = false;
         request.Client.User = null;
 

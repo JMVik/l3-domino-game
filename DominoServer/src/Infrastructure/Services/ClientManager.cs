@@ -1,14 +1,12 @@
 ﻿using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenManager, IMessageFrameHandler messageFrameHandler) : IClientManager
+public class ClientManager(ILogger<ClientManager> logger, IMessageFrameHandler messageFrameHandler) : IClientManager
 {
     public int MaxClients { get; private set; }
     private readonly List<IClient> clients = [];
@@ -38,8 +36,6 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
     {
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
-        await SendTokenToClient(client);
-
         while (client.IsConnected())
         {
             try
@@ -47,6 +43,11 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
                 MessageFrame frame = await client.ReceiveAsync();
                 logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
                 await messageFrameHandler.HandleAsync(frame, client);
+                if (frame.CommandType == FrameCommandType.Deconnexion)
+                {
+                    client.CloseConnection();
+                    break;
+                }
             }
             catch (Exception ex)
             {
@@ -58,17 +59,5 @@ public class ClientManager(ILogger<ClientManager> logger, TokenManager tokenMana
 
         clients.Remove(client);
         logger.LogInformation("Client {id} removed from clients", client.Id);
-    }
-
-    private async Task SendTokenToClient(IClient client)
-    {
-        Guid guid = tokenManager.GenerateTokenForClient(client);
-        TokenAndIdDto dto = new()
-        {
-            Id = client.Id,
-            Token = guid.ToString()
-        };
-        MessageFrame frame = new(FrameCommandType.TokenAndIdSharing, dto.ToJson());
-        await client.SendAsync(frame);
     }
 }

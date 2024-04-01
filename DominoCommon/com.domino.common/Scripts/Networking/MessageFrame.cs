@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Text;
+
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking
@@ -13,7 +14,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
         private const int NumberOfByteOfGuid = 16;
 
         public FrameCommandType CommandType { get; }
-        public int IdClient { get; }
+        public long UserId { get; }
         public int FrameSize { get; private set; }
         public Guid TokenClient { get; }
         public string Message { get; }
@@ -26,10 +27,10 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
             FrameSize = CalculateFrameSize();
         }
 
-        public MessageFrame(FrameCommandType commandType, int idClient, Guid tokenClient, string message)
+        public MessageFrame(FrameCommandType commandType, long userId, Guid tokenClient, string message)
         {
             CommandType = commandType;
-            IdClient = idClient;
+            UserId = userId;
             TokenClient = tokenClient;
             Message = message;
             FrameSize = CalculateFrameSize();
@@ -38,7 +39,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
         public int CalculateFrameSize()
         {
             byte[] idCmdBytes = BitConverter.GetBytes((int)CommandType);
-            byte[] idClientBytes = BitConverter.GetBytes(IdClient);
+            byte[] idClientBytes = BitConverter.GetBytes(UserId);
             byte[] tokenClientBytes = TokenClient.ToByteArray();
             byte[] messageBytes = Encoding.UTF8.GetBytes(Message);
 
@@ -60,30 +61,31 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
     public static class MessageFrameExtensionMethods
     {
+        /// <summary>
+        /// Get the portion of the frame which concerns <param name="field">the field</param>
+        /// 0th  - 3th  bytes (4 bytes size) => Command Id
+        /// 4th  - 11th bytes (8 bytes size) => User id 
+        /// 12th - 15th bytes (4 bytes size) => Message size
+        /// 16th - 31th bytes (16 bytes size) => Token
+        /// 32th - xxth bytes (XX bytes size) => Message
+        /// </summary>
         public static byte[] GetFrameByte(this byte[] frameData, FrameFields field)
         {
-            byte[] resultArray;
             switch (field)
             {
-                case FrameFields.IdCmd:
-                    resultArray = frameData.Skip(0).Take(4).ToArray();
-                    break;
-                case FrameFields.IdClient:
-                    resultArray = frameData.Skip(4).Take(4).ToArray();
-                    break;
+                case FrameFields.CommandId:
+                    return frameData.Skip(0).Take(sizeof(int)).ToArray();
+                case FrameFields.UserId:
+                    return frameData.Skip(4).Take(sizeof(long)).ToArray();
                 case FrameFields.FrameSize:
-                    resultArray = frameData.Skip(8).Take(4).ToArray();
-                    break;
+                    return frameData.Skip(12).Take(sizeof(int)).ToArray();
                 case FrameFields.TokenClient:
-                    resultArray = frameData.Skip(12).Take(16).ToArray();
-                    break;
+                    return frameData.Skip(16).Take(16).ToArray();
                 case FrameFields.Message:
-                    resultArray = frameData.Skip(28).ToArray();
-                    break;
+                    return frameData.Skip(32).ToArray();
                 default:
                     throw new ArgumentException("Unknown frame field");
             }
-            return resultArray;
         }
 
         public static Guid GuidWithOnlyZero(this byte[] bytes)

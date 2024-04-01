@@ -26,6 +26,11 @@ public class ClientMock : IClient, IDisposable
         timer.Start();
     }
 
+    public void CloseConnection()
+    {
+        
+    }
+
     public async Task<MessageFrame> ReceiveAsync()
     {
         await Task.Delay(ThreadSleepTime);

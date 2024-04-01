@@ -22,6 +22,11 @@ public class Client(TcpClient tcpClient, int id) : IClient
         return tcpClient.IsConnected();
     }
 
+    public void CloseConnection()
+    {
+        tcpClient.Close();
+    }
+
     public async Task<MessageFrame> ReceiveAsync()
     {
         var buffer = new byte[MessageFrame.BufferSize];

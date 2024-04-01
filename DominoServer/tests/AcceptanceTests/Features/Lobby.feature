@@ -1,44 +1,44 @@
 ﻿Feature: Lobby
 
 Scenario: Un client crée un lobby
-	Given Un client d'id 1 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 envoie une requête pour créer un lobby
 	Then Un nouveau lobby pour le client 1 est créé 
 	And Le client 1 reçoit une confirmation
 
 Scenario: Un client crée un lobby alors qu'il est dans un lobby
-	Given Un client d'id 1 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	When Le client 1 envoie une requête pour créer un lobby
 	Then Le client 1 reçoit une erreur de type "CreationLobbyFailed"
 
 Scenario: Un client rejoint un lobby créé par un autre client
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 rejoint le lobby
 	And Le client 9 reçoit une confirmation
 
 Scenario: Un client essaye de rejoindre un lobby complet
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	And Le lobby est complet
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 reçoit une erreur de type "LobbyFull"
 
 Scenario: Un client essaye de rejoindre un lobby alors qu'il est dans un lobby
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	And Le client 9 a rejoint le lobby
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 reçoit une erreur de type "AlreadyInALobby"
 
 Scenario: Un client quitte un lobby et il y a au moins un autre client
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	And Le client 9 a rejoint le lobby
 	When Le client 9 envoie une requête pour quitter le lobby
@@ -46,48 +46,48 @@ Scenario: Un client quitte un lobby et il y a au moins un autre client
 	And Le client 9 reçoit une confirmation
 
 Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
-	Given Un client d'id 1 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	When Le client 1 envoie une requête pour quitter le lobby
 	Then Le lobby est supprimé
 	And Le client 1 reçoit une confirmation
 
 Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	When Le client 9 envoie une requête pour quitter le lobby
 	Then Le client 9 reçoit une erreur de type "PlayerNotInALobby"
 
 Scenario: Un client souhaite quitter un lobby mais ce lobby n'existe pas
-	Given Un client d'id 1 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	When Le client 1 envoie une requête pour quitter le lobby 60
 	Then Le client 1 reçoit une erreur de type "LobbyNotFound"
 
 Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un lobby
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 9 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
 	And Le client 9 a déjà un lobby
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste des lobby est retourné au client 1
 
 Scenario: Un client souhaite obtenir la liste des lobby et il n'existe aucun lobby
-	Given Un client d'id 1 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste vide des lobby est retourné au client 1
 
 Scenario: Un client dans un lobby se met prêt pour démarrer la partie
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 2 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	And Le client 2 a rejoint le lobby
 	When Le client 1 envoie une requête pour changer son état de préparation 
 	Then Un timer est envoyé aux clients
 
 Scenario: Un client se met prêt et il y a déjà un client de prêt
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 2 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby avec 4 places
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
@@ -95,8 +95,8 @@ Scenario: Un client se met prêt et il y a déjà un client de prêt
 	Then Le timer envoyé aux clients est inchangé
 
 Scenario: Un client se met prêt et tous les autres clients le sont déjà
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 2 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby avec 2 places
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
@@ -104,8 +104,8 @@ Scenario: Un client se met prêt et tous les autres clients le sont déjà
 	Then Le timer le plus court est envoyé aux clients
 
 Scenario: Un client ne se met plus prêt
-	Given Un client d'id 1 connecté au serveur
-	And Un client d'id 2 connecté au serveur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
