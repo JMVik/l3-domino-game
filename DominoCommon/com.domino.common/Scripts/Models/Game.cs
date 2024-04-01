@@ -121,10 +121,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         /// <summary>
-        /// Initiates the start of the game by distributing dominoes to players.
+        /// Initiates the start of the game by distributing dominoes to players. Verifies that there are at
+        /// least 2 players.
         /// </summary>
         public void StartGame()
         {
+            if (ListOfPlayer.Count < 2)
+            {
+                throw new InvalidNumberOfPlayerException("There must be at least 2 players!");
+            }
             isRunning = true;
             DominoDistribution();
             // While a player has all 7 pieces, we shuffle and redistribute.
@@ -139,10 +144,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Concludes the game by calculating its total duration and updating scores.
         /// </summary>
-        public void EndGame() // TODO: ref ?
+        public void EndGame()
         {
+            isRunning = false;
             GameTotalDuration();
             Bet.UpdateScore(this);
+            ListOfPlayer.Clear();
+            Gameboard = null;
         }
 
         /// <summary>

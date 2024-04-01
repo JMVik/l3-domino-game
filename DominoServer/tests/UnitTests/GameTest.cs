@@ -654,6 +654,42 @@ public class GameTest
         
         Game.RegisteredLogins.Clear();
     }
+
+    [Fact]
+    public void EndGame_Test()
+    {
+        Game game = new Game(GameMode.UnRanked);
+        
+        // Add some players to the game
+        Player player1 = new Player("Benoit", PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt", PlayerAvatar.Avatar1, 21);
+        game.AddPlayerToGame(player1);
+        game.AddPlayerToGame(player2);
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(3, 4);
+
+        for (int i = 0; i < 7; i++)
+        {
+            player1.Hand.AddDominoToHand(domino1);
+            player2.Hand.AddDominoToHand(domino2);
+        }
+
+        player1.PlayerRanking = 1;
+        player2.PlayerRanking = 1;
+
+        // Act
+        game.EndGame();
+
+        // Assert
+        Assert.False(game.isRunning); // Check if the game is no longer running
+        Assert.Empty(game.ListOfPlayer); // Check if the list of players is empty
+        Assert.Null(game.Gameboard); // Check if the Gameboard attribute is null
+        
+        Game.RegisteredLogins.Clear();
+        
+    }
     
 
 
