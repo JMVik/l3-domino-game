@@ -498,12 +498,20 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
             // Remove the drawn domino from the stack
             Gameboard.RemoveDominoInStackByIndex(Gameboard.DominoStack.Count - 1);
-
+            
             // Verify if the piece is playable
-            if (LeftSideValidPlacement(drawedPiece) || RightSideValidPlacement(drawedPiece))
+            if (LeftSideValidPlacement(drawedPiece))
             {
-                // Valid placement, ask the player where they want to play the domino
-                int position = 0; // TODO: Implement player choice for position
+                // Valid left placement, ask the player where they want to play the domino
+                PlacementSide position = PlacementSide.Left;
+                DominoPlayed(drawedPiece, position);
+            }
+
+            
+            if (RightSideValidPlacement(drawedPiece))
+            {
+                // Valid right placement, ask the player where they want to play the domino
+                PlacementSide position = PlacementSide.Right;
                 DominoPlayed(drawedPiece, position);
             }
             else
