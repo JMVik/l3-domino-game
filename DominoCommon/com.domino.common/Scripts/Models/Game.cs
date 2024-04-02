@@ -12,6 +12,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     /// </summary>
     public class Game
     {
+
+        public int indexBiggestDomino { get; set; }
         /// <summary>
         /// The maximum number of players allowed in the game.
         /// </summary>
@@ -20,7 +22,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// The maximum number of dominoes per player.
         /// </summary>
-        private const int MaxNumberOfDominoesPerPlayer = 7;
+        public int MaxNumberOfDominoesPerPlayer {get;set;}=7;
 
         /// <summary>
         /// The identifier used when no valid ID is present.
@@ -120,6 +122,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             EndTime = DateTime.Now;
             GameDuration = EndTime - StartTime;
         }
+
 
         /// <summary>
         /// Initiates the start of the game by distributing dominoes to players. Verifies that there are at
@@ -337,6 +340,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
+                            indexBiggestDomino=player.Hand.PlayerHand.IndexOf(domino);
                             biggestDouble = temp;
                             inGameIdPlayerWithBiggestDouble = player.InGameId;
                         }
@@ -361,6 +365,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     int temp = domino.SumOfGivenDomino();
                     if (temp > biggestDomino)
                     {
+                        indexBiggestDomino = player.Hand.PlayerHand.IndexOf(domino);
                         biggestDomino = domino.SumOfGivenDomino();
                         inGameIdPlayerWithBiggestDomino = player.InGameId;
                     }

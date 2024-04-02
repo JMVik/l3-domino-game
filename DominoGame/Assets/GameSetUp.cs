@@ -5,6 +5,8 @@ using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 using UnityEngine.UI;
+using TMPro;
+using System.Runtime.CompilerServices;
 
 
 public class GameSetUp : MonoBehaviour
@@ -23,39 +25,92 @@ public class GameSetUp : MonoBehaviour
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
         game.StartGame();
-        position = new Vector3(-500, 0, 0);
-
+        position = new Vector3(-300, 0, 0);
+        int indexOfStartPlayer = game.CurrentPlayer;
+        int indexOfBiggestDomino = game.indexBiggestDomino;
         List<Domino> currentPlayerHand = game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand;
-        for (int i=0;i<currentPlayerHand.Count;i++) {
-            GameObject instance = Instantiate(DominoPrefab, position, Quaternion.identity);
-            instance.transform.SetParent(ParentElement);
+        for (int n = 0; n < game.NumberOfPlayers; n++)
+        {
+            if (n == 1)
+            {
+                GameObject obj = GameObject.Find("ZonePocheO1");
+                ParentElement = obj.transform;
+            }
+            for (int i = 0; i < game.MaxNumberOfDominoesPerPlayer; i++)
+            {
+                DominoV = game.ListOfPlayer[n].Hand.PlayerHand[i];
+                if (n == indexOfStartPlayer)
+                {
+                    
+                    if (i != indexOfBiggestDomino)
+                    {
+                        DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i,new Vector3(0,0,0));
+                        position += new Vector3(100, 0, 0);
+                    }
+                    else
+                    {
+                        GameObject obj = GameObject.Find("ZoneDeJeu");
+                        Transform ParentElement2 = obj.transform;
+                        Vector3 position2 = new Vector3(0, -100, 0);
+                        DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
+                   
+                        //indexOfBiggestDomino = 99;
+                        //i--;
+                    }
+                }
+                else
+                {
+                    DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
+                    position += new Vector3(100, 0, 0);
+                }
+            }
+            position=new Vector3(-300, 0, 0);
 
-            // Optionally, you can also reset the local position and rotation of the prefab
-            instance.transform.localPosition = position;
-            instance.transform.localRotation = Quaternion.identity;
-            instance.name = "Domino"+i;
-            DominoV = game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[i];
-            instance.GetComponent<DominoUI>().DominoV = DominoV;
-
-            string number1SpritePath = "Images/Dots/Dots" + DominoV.Side1;
-            string number2SpritePath = "Images/Dots/Dots" + DominoV.Side2;
-            Sprite number1Sprite = Resources.Load<Sprite>(number1SpritePath);
-            Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);            
-            Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
-            Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
-            number1Image.sprite = number1Sprite;
-            number2Image.sprite = number2Sprite;
-
-            position += new Vector3(100, 0, 0);
         }
+        game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
+        GameObject zoneDeJeu = GameObject.Find("ZoneDeJeu");
+
+        
+        
+
+        GameObject dominoesLeft;
+        for (int i = 1; i < game.NumberOfPlayers; i++)
+        {
+
+            dominoesLeft = GameObject.Find("DominoesRestO" + i);
+            TextMeshProUGUI textMeshProComponent = dominoesLeft.GetComponent<TextMeshProUGUI>();
+            textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
+        }
+        game.SetCurrentPlayer();
+        GameObject signalTurn = GameObject.Find("SignalTurn"+game.CurrentPlayer);
+        Color newColor = signalTurn.GetComponent<Image>().color;
+        newColor.a = 255;
+        signalTurn.GetComponent<Image>().color = newColor;
     }
 
     // Update is called once per frame
     void Update()
     {
+       
         
     }
-
+    public void DisplayDomino(Domino DominoV, Vector3 position,Transform ParentElement,string nameOfDomino,Vector3 rotation)
+    {
+        GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
+        instance.transform.SetParent(ParentElement);
+        instance.transform.localPosition = position;
+        instance.transform.localRotation = Quaternion.Euler(rotation);
+        instance.name = nameOfDomino;
+        instance.GetComponent<DominoUI>().DominoV = DominoV;
+        string number1SpritePath = "Images/Dots/Dots" + DominoV.Side1;
+        string number2SpritePath = "Images/Dots/Dots" + DominoV.Side2;
+        Sprite number1Sprite = Resources.Load<Sprite>(number1SpritePath);
+        Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);
+        Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
+        Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
+        number1Image.sprite = number1Sprite;
+        number2Image.sprite = number2Sprite;
+    }
     private Domino FirstDomino()
     {
        return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
