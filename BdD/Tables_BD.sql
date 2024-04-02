@@ -153,7 +153,8 @@ ALTER TABLE
 ALTER TABLE
     `Bans` ADD CONSTRAINT `bans_user_id_foreign` FOREIGN KEY(`user_id`) REFERENCES `Users`(`user_id`);
  
-ALTER TABLE `Pieces` ADD INDEX `idx_player_id` (`player_id`); 
+ALTER TABLE `Pieces` ADD INDEX `idx_player_id`(`player_id`); 
+ALTER TABLE `Players` ADD INDEX `idx_player_id`(`player_id`);
 
   
 ALTER TABLE
@@ -162,20 +163,23 @@ ALTER TABLE
 ALTER TABLE 
     `Pieces` ADD CONSTRAINT `pieces_player_id` FOREIGN KEY (`player_id`) REFERENCES `Players`(`player_id`);
 
-
     
 ALTER TABLE
     `Moves` ADD CONSTRAINT `moves_game_id_foreign` FOREIGN KEY(`game_id`) REFERENCES `Games`(`game_id`);
+
+ALTER TABLE
+    `Moves` ADD CONSTRAINT `moves_player_id_foreign` FOREIGN KEY(`player_id`) REFERENCES `Players`(`player_id`);
+
     
 ALTER TABLE
-    `Tourn_inscription` ADD CONSTRAINT `tourn_inscription_user_id_foreign` FOREIGN KEY(`user_id`) REFERENCES `Users`(`user_id`);
+    `Tourney_signup` ADD CONSTRAINT `tourney_signup_user_id_foreign` FOREIGN KEY(`user_id`) REFERENCES `Users`(`user_id`);
  
 ALTER TABLE
     `Score` ADD CONSTRAINT `score_rank_id_foreign` FOREIGN KEY(`rank_id`) REFERENCES `Ranks`(`rank_id`);
     
     
 ALTER TABLE
-    `Tourn_inscription` ADD CONSTRAINT `tourn_inscription_tourney_id_foreign` FOREIGN KEY(`tourney_id`) REFERENCES `Tourneys`(`tourney_id`);
+    `Tourney_signup` ADD CONSTRAINT `tourney_signup_tourney_id_foreign` FOREIGN KEY(`tourney_id`) REFERENCES `Tourneys`(`tourney_id`);
 
 ALTER TABLE
     `Pieces` ADD CONSTRAINT `pieces_dom_id_foreign` FOREIGN KEY(`dom_id`) REFERENCES `Dominos`(`dom_id`);
@@ -210,3 +214,4 @@ ALTER TABLE
 
 ALTER TABLE
     `Friendship` ADD CONSTRAINT `friendship_friend_id_foreing` FOREIGN KEY (`friend_id`) REFERENCES `Users`(`user_id`);
+

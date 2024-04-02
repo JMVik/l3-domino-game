@@ -7,7 +7,7 @@ public class CreatePlayersTable : Migration
     {
         Create.Table("Players")
             .WithColumn("game_id").AsInt32().NotNullable()
-            .WithColumn("player_id").AsInt32().NotNullable()
+            .WithColumn("player_id").AsInt32().NotNullable().Indexed()
             .WithColumn("user_id").AsInt32().NotNullable()
             .WithColumn("end_time").AsDateTime().NotNullable()
             .WithColumn("status").AsInt32().NotNullable()
