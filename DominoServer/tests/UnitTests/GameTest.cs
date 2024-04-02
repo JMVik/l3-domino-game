@@ -554,7 +554,7 @@ public class GameTest
 
         //We add a domino to the gameboard to block the game 
         //we empty the stack
-        game1.DominoPlayed(domino3, 0);
+        game1.DominoPlayed(domino1, PlacementSide.Left);
         game1.Gameboard.DominoStack = new List<Domino>();
         Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is suppose to win
         
@@ -761,6 +761,43 @@ public class GameTest
         Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino2, PlacementSide.Left));
         
         Game.RegisteredLogins.Clear();
+    }
+    
+    // Tests for compare domino
+    [Fact]
+    public void CompareDomino_Test1()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 1);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(5, 5);
+        Domino domino4 = new Domino(1, 1);
+        
+        Assert.False(Game.CompareDomino(domino1, domino2));
+        Assert.True(Game.CompareDomino(domino1, domino1));
+        Assert.False(domino1 == domino4);
+        Game.RegisteredLogins.Clear();
+        
+    }
+    
+    // Test for the minimum players in a game (Start Game)
+    // InvalidNumberOfPlayerException
+    [Fact]
+    public void InvalidNumberofPlayers_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        
+        game1.StartGame();
+        
+        Assert.Throws<InvalidNumberOfPlayerException>(() => game1.StartGame());
     }
 
 }

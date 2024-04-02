@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 
@@ -250,6 +251,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                    (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1);
         }
 
+        /// <summary>
+        /// Checks if a domino is equal to other domino
+        /// </summary>
+        /// <param name="domino1">The domino to check.</param>
+        /// /// <param name="domino2">The domino to check.</param>
+        /// <returns>True if the dominoes are the same, false otherwise</returns>
+        public static bool CompareDomino(Domino domino1, Domino domino2)
+        {
+            return domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+        }
 
         /// <summary>
         /// Processes a played domino and updates the game state accordingly.
@@ -258,6 +269,21 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="position">The position on the game board where the domino was played.</param>
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
         {
+            // If the domino is not on the players hand, Exception
+            bool valid = false;
+
+            foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
+            {
+                // If true, there is at least one domino in the hand that corresponds to the 
+                // domino that the player wants to play
+                if (CompareDomino(domino, dominoPlayed)) valid = true; 
+            }
+
+            if (!valid)
+            {
+                throw new InvalidPieceException("Piece not available in hand");
+            }
+            
             if (position == PlacementSide.Right && RightSideValidPlacement(dominoPlayed))
             {
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
