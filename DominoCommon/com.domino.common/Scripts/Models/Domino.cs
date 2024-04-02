@@ -1,4 +1,6 @@
-﻿namespace DominoCommon.com.domino.common.Scripts.Models
+﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
+
+namespace DominoCommon.com.domino.common.Scripts.Models
 {
     /// <summary>
     /// Represents a domino tile.
@@ -22,6 +24,10 @@
         /// <param name="side2">The value of the second side of the domino.</param>
         public Domino(int side1, int side2)
         {
+            if (side1 < 0 || side1 > 6 || side2 < 0 || side2 > 6)
+            {
+                throw new InvalidPieceException("The values given as parameters are not valid.");
+            }
             Side1 = side1;
             Side2 = side2;
         }

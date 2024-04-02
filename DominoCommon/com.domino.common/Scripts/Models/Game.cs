@@ -13,6 +13,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     public class Game
     {
 
+        public int indexBiggestDomino { get; set; }
+
         private int pointTeteListe { get;set; }
         private int pointQueueListe { get; set; }
 
@@ -25,7 +27,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// The maximum number of dominoes per player.
         /// </summary>
-        private const int MaxNumberOfDominoesPerPlayer = 7;
+        public int MaxNumberOfDominoesPerPlayer {get;set;}=7;
 
         /// <summary>
         /// The identifier used when no valid ID is present.
@@ -126,6 +128,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             GameDuration = EndTime - StartTime;
         }
 
+
         /// <summary>
         /// Initiates the start of the game by distributing dominoes to players. Verifies that there are at
         /// least 2 players.
@@ -148,7 +151,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         /// <summary>
-        /// Concludes the game by calculating its total duration and updating scores.
+        /// Concludes the game by calculating its total duration and updating scores. Call when all but one player has an empty hand.
         /// </summary>
         public void EndGame()
         {
@@ -290,6 +293,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
+                            indexBiggestDomino=player.Hand.PlayerHand.IndexOf(domino);
                             biggestDouble = temp;
                             inGameIdPlayerWithBiggestDouble = player.InGameId;
                         }
@@ -310,6 +314,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     int temp = domino.SumOfGivenDomino();
                     if (temp > biggestDomino)
                     {
+                        indexBiggestDomino = player.Hand.PlayerHand.IndexOf(domino);
                         biggestDomino = domino.SumOfGivenDomino();
                         inGameIdPlayerWithBiggestDomino = player.InGameId;
                     }
@@ -414,6 +419,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
         {
+            if (Gameboard.ListOfPlayedDominoIsEmpty()) return false;
+            
             bool isBlocked = true;
 
             // Get number of players
