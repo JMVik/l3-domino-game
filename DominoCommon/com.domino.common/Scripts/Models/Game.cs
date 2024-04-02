@@ -495,6 +495,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>True if the game is blocked, otherwise false.</returns>
         public bool IsBlocked()
         {
+            if (Gameboard.ListOfPlayedDominoIsEmpty()) return false;
+            
             bool isBlocked = true;
 
             foreach (Player player in ListOfPlayer)
