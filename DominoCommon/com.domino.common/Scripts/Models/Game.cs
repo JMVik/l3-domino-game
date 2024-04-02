@@ -483,10 +483,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 return PlayerWithEmptyHand();
             }
-            else
-            {
-                return PlayerWithLowestTotalPointInHand()[0];
-            }
+            return PlayerWithLowestTotalPointInHand()[0];
+            
         }
 
         /// <summary>
