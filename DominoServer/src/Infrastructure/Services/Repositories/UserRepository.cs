@@ -46,4 +46,9 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         // A changer dans le futur, quand on saura de quelle manière est protégé le mot de passe
         return user.Password.Equals(password);
     }
+
+    public async Task<User> GetById(long id)
+    {
+        return (await dbContext.Users.FirstAsync(u => u.Id==id)).ToDomainEntity();
+    }
 }

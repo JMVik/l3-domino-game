@@ -10,6 +10,7 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using MediatR;
 
 namespace Infrastructure.Services;
 
@@ -135,16 +136,21 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         }
     }
 
-    private async Task InfoProfileCallback(MessageFrame frame, IClient client)
+    private async Task InfoProfileCallback(MessageFrame _, IClient client)
     {
-        InfoProfileDto dto = frame.GetObjectFromMessage<InfoProfileDto>();
-        await dispatcher.Dispatch(new InfoProfileCommand
+        User user = await dispatcher.Dispatch(new GetUserInfoQuery
         {
-            Pseudo = dto.Pseudo,
-            Email = dto.Email,
             Client = client
         });
-        await SendOkToClient(client);
+        ResponseObjectDto<InfoProfileDto> response = new()
+        {
+            Object = new InfoProfileDto
+            {
+                Pseudo = user.Login,
+                Email = user.Email,
+            }
+        };
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
     }
 
     private static async Task SendOkToClient(IClient client)

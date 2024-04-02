@@ -8,4 +8,6 @@ public interface IUserRepository
     Task<bool> ExistsByEmail(string email);
     Task<bool> ExistsByLogin(string email);
     Task<User?> Login(string login, string password);
+
+    Task<User> GetById(long  id);
 }
