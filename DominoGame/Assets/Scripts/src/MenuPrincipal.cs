@@ -8,41 +8,30 @@ using TMPro;
 using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common.Scripts;
 using UnityEngine.EventSystems;
+using static PasswordInfo;
 
 public class MenuPrincipal : MonoBehaviour
 {
-    public TMP_InputField EmailInputInscription;
-    public TMP_InputField PasswordInputInscription;
     public TMP_InputField PseudoInput;
+    public TMP_InputField EmailInputInscription;
     public TMP_InputField DateDeNaissanceInput;
-    public TMP_InputField EmailInputConnexion;
-    public TMP_InputField PasswordInputConnexion;
+    public TMP_InputField LoginInputConnexion;
     public TMP_Text ErrorMessage;
     public Button SInscrire;
     public Button SeConnecter;
-    public Button toggleShowPasswordInscription;
-    public Button toggleShowPasswordConnexion;
-    public Sprite SpriteShowPassword;
-    public Sprite SpriteHidePassword;
     private string previousValue = "";
-    private bool ShowPasswordConnexion;
-    private bool ShowPasswordInscription;
-    private Image ShowPasswordSpriteInscription;
-    private Image ShowPasswordSpriteConnexion;
     private User UserI;
     EventSystem system;
+    public PasswordInfo PasswordConnexion;
+    public PasswordInfo PasswordInscription;
+    public PasswordInfo PasswordRepeatInscription;
 
     // Start is called before the first frame update
     void Start()
     {
-        SInscrire.enabled= false;
-        SeConnecter.enabled= false;
-        ShowPasswordInscription = false;
-        toggleShowPasswordInscription.onClick.AddListener(TogglePasswordVisibilityInscription);
-        ShowPasswordSpriteInscription = toggleShowPasswordInscription.GetComponent<Image>();
-        ShowPasswordConnexion = false;
-        toggleShowPasswordConnexion.onClick.AddListener(TogglePasswordVisibilityConnexion);
-        ShowPasswordSpriteConnexion = toggleShowPasswordConnexion.GetComponent<Image>();
+        Screen.fullScreen = true;
+        SeConnecter.enabled = false;
+        SInscrire.enabled = false;
         system = EventSystem.current;
     }
 
@@ -57,8 +46,8 @@ public class MenuPrincipal : MonoBehaviour
     private void ConnexionValide()
     {
         //Bouton connexion check valide
-        if (!String.IsNullOrWhiteSpace(EmailInputConnexion.text) &&
-           !String.IsNullOrWhiteSpace(PasswordInputConnexion.text)
+        if (!String.IsNullOrWhiteSpace(LoginInputConnexion.text) &&
+           !String.IsNullOrWhiteSpace(PasswordConnexion.InputPassword.text)
            )
         {
             SeConnecter.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
@@ -75,18 +64,24 @@ public class MenuPrincipal : MonoBehaviour
     {
         //Bouton inscription check valide
         if (!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
-           !String.IsNullOrWhiteSpace(PasswordInputInscription.text) &&
+           !String.IsNullOrWhiteSpace(PasswordInscription.InputPassword.text) &&
+           !String.IsNullOrWhiteSpace(PasswordRepeatInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
-           !String.IsNullOrWhiteSpace(DateDeNaissanceInput.text)
+           (DateDeNaissanceInput.text.Length == 10)
            )
         {
-            SInscrire.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
-            SInscrire.enabled = true;
-        }
-        else
-        {
-            SInscrire.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
-            SInscrire.enabled = false;
+            //si les mots de passes sont identiques et l'email est valide
+            if ((PasswordInscription.InputPassword.text == PasswordRepeatInscription.InputPassword.text) && (Regex.IsMatch(EmailInputInscription.text, @"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")))
+            {
+                SInscrire.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
+                SInscrire.enabled = true;
+            }
+
+            else
+            {
+                SInscrire.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
+                SInscrire.enabled = false;
+            }
         }
     }
 
@@ -101,11 +96,11 @@ public class MenuPrincipal : MonoBehaviour
                 Selectable New = CurrentGameObject.GetComponent<Selectable>();
                 if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
                 {
-                    New = New.FindSelectableOnUp(); 
+                    New = New.FindSelectableOnUp();
                 }
                 else
                 {
-                    New = New.FindSelectableOnDown(); 
+                    New = New.FindSelectableOnDown();
                 }
                 if (New != null)
                 {
@@ -123,16 +118,22 @@ public class MenuPrincipal : MonoBehaviour
     {
         SceneManager.LoadScene(1);
     }
-    
-    public void Inscripiton()
+
+    public void Inscription()
     {
         ClearInscription();
     }
 
+    public void Quitter()
+    {
+        Application.Quit();
+    }
+
     private void ClearInscription()
     {
-        EmailInputInscription.text="";
-        PasswordInputInscription.text="";
+        EmailInputInscription.text = "";
+        PasswordInscription.InputPassword.text = "";
+        PasswordRepeatInscription.InputPassword.text = "";
         PseudoInput.text = "";
         DateDeNaissanceInput.text = "";
     }
@@ -142,45 +143,22 @@ public class MenuPrincipal : MonoBehaviour
         string input = DateDeNaissanceInput.text;
         if (!String.IsNullOrEmpty(input))
         {
-            if ((input.Length == 2 || input.Length == 5) && previousValue.Length < input.Length)
+            if (input.Length == 2 || input.Length == 5)
             {
-                input += "/";
-                DateDeNaissanceInput.text = input;
-                DateDeNaissanceInput.stringPosition = input.Length;
+                if (previousValue.Length < input.Length)
+                {
+                    input += "/";
+                    DateDeNaissanceInput.text = input;
+                    DateDeNaissanceInput.stringPosition = input.Length;
+                }
+                else
+                {
+                    input = input.Remove(input.Length - 1);
+                    DateDeNaissanceInput.text = input;
+                    DateDeNaissanceInput.stringPosition = input.Length;
+                }
             }
         }
         previousValue = input;
-    }
-
-    public void TogglePasswordVisibilityInscription()
-    {
-        ShowPasswordInscription = !ShowPasswordInscription;
-        if (ShowPasswordInscription)
-        {
-            PasswordInputInscription.contentType = TMP_InputField.ContentType.Standard;
-            ShowPasswordSpriteInscription.sprite = SpriteShowPassword;
-        }
-        else
-        {
-            PasswordInputInscription.contentType = TMP_InputField.ContentType.Password;
-            ShowPasswordSpriteInscription.sprite = SpriteHidePassword;
-        }
-        PasswordInputInscription.ForceLabelUpdate();
-    }
-
-    public void TogglePasswordVisibilityConnexion()
-    {
-        ShowPasswordConnexion = !ShowPasswordConnexion;
-        if (ShowPasswordConnexion)
-        {
-            PasswordInputConnexion.contentType = TMP_InputField.ContentType.Standard;
-            ShowPasswordSpriteConnexion.sprite = SpriteShowPassword;
-        }
-        else
-        {
-            PasswordInputConnexion.contentType = TMP_InputField.ContentType.Password;
-            ShowPasswordSpriteConnexion.sprite = SpriteHidePassword;
-        }
-        PasswordInputConnexion.ForceLabelUpdate();
     }
 }
