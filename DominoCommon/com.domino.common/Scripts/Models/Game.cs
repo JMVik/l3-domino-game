@@ -146,7 +146,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         /// <summary>
-        /// Concludes the game by calculating its total duration and updating scores.
+        /// Concludes the game by calculating its total duration and updating scores. Call when all but one player has an empty hand.
         /// </summary>
         public void EndGame()
         {
@@ -236,9 +236,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int leftExtremity = 0;
-            return Gameboard.ListOfPlayedDominoIsEmpty() ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+            bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
+            if (Empty) return true;
+            if (!Empty)
+            {
+                bool flipCondition = (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+                if(flipCondition) domino.Flip();
+            }
+            return (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1); 
         }
 
         /// <summary>
@@ -249,9 +254,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
-            return Gameboard.ListOfPlayedDominoIsEmpty() ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1);
+            bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
+            if (Empty) return true;
+            if (!Empty)
+            {
+                bool flipCondition = (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
+                if(flipCondition) domino.Flip();
+            }
+            
+            return  (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
         }
 
         /// <summary>
@@ -262,7 +273,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>True if the dominoes are the same, false otherwise</returns>
         public static bool CompareDomino(Domino domino1, Domino domino2)
         {
-            return domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+            bool OneSide = domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+            bool OtherSide = domino1.Side2 == domino2.Side1 && domino1.Side1 == domino2.Side2;
+            return OneSide || OtherSide;
         }
 
         /// <summary>
@@ -273,13 +286,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
         {
             // If the domino is not on the players hand, Exception
+            
             bool valid = false;
 
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
             {
                 // If true, there is at least one domino in the hand that corresponds to the 
                 // domino that the player wants to play
-                if (CompareDomino(domino, dominoPlayed)) valid = true; 
+                
+                if (CompareDomino(domino, dominoPlayed)) valid = true;
+
             }
 
             if (!valid)
@@ -472,10 +488,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 return PlayerWithEmptyHand();
             }
-            else
-            {
-                return PlayerWithLowestTotalPointInHand()[0];
-            }
+            return PlayerWithLowestTotalPointInHand()[0];
+
         }
 
         /// <summary>
@@ -484,6 +498,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>True if the game is blocked, otherwise false.</returns>
         public bool IsBlocked()
         {
+            if (Gameboard.ListOfPlayedDominoIsEmpty()) return false;
+            
             bool isBlocked = true;
 
             foreach (Player player in ListOfPlayer)
@@ -513,7 +529,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 // We need to stop the game because it's blocked
                 int winner = PlayerWithLowestTotalPointInHand()[0];
-                EndGame();
+                // EndGame();
                 // Trouver le moyen de completement arreter la partie
                 //return;
             }

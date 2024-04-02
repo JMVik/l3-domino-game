@@ -551,11 +551,14 @@ public class GameTest
         
         player2.Hand.AddDominoToHand(domino2);
         player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino1);
 
         //We add a domino to the gameboard to block the game 
         //we empty the stack
         game1.DominoPlayed(domino1, PlacementSide.Left);
-        game1.Gameboard.DominoStack = new List<Domino>();
+        game1.DominoPlayed(domino1, PlacementSide.Left);
+        game1.DominoPlayed(domino1, PlacementSide.Right);
+        // game1.Gameboard.DominoStack = new List<Domino>();
         Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is suppose to win
         
         // Further Elaborate
@@ -704,8 +707,8 @@ public class GameTest
         game1.AddPlayerToGame(player2); 
         
         //Domino list
-        Domino domino1 = new Domino(1, 1);
-        Domino domino2 = new Domino(6, 6);
+        Domino domino1 = new Domino(1, 0);
+        Domino domino2 = new Domino(6, 4);
         Domino domino3 = new Domino(5, 5);
 
         player1.Hand.AddDominoToHand(domino1);
@@ -765,7 +768,7 @@ public class GameTest
     
     // Tests for compare domino
     [Fact]
-    public void CompareDomino_Test1()
+    public void CompareDomino_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
         Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
@@ -776,14 +779,15 @@ public class GameTest
         //Domino list
         Domino domino1 = new Domino(1, 1);
         Domino domino2 = new Domino(6, 6);
-        Domino domino3 = new Domino(5, 5);
+        Domino domino3 = new Domino(3, 2);
         Domino domino4 = new Domino(1, 1);
+        Domino domino5 = new Domino(2, 3);
         
         Assert.False(Game.CompareDomino(domino1, domino2));
         Assert.True(Game.CompareDomino(domino1, domino1));
+        Assert.True(Game.CompareDomino(domino3, domino5));
         Assert.False(domino1 == domino4);
         Game.RegisteredLogins.Clear();
-        
     }
     
     // Test for the minimum players in a game (Start Game)
@@ -795,9 +799,26 @@ public class GameTest
         Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
         game1.AddPlayerToGame(player1); 
         
-        game1.StartGame();
-        
         Assert.Throws<InvalidNumberOfPlayerException>(() => game1.StartGame());
+        Game.RegisteredLogins.Clear();
+    }
+
+    [Fact]
+    public void Flip_Test()
+    {
+        Domino domino1 = new Domino(2, 3);
+        Domino domino2 = new Domino(3, 2);
+        
+        domino1.Flip();
+        
+        Assert.True(domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2);
+        
+    }
+    
+    // Test for forbidden values in Domino
+    public void ForbiddenValues_Test()
+    {
+        Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));
     }
 
 }
