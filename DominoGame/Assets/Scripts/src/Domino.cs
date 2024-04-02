@@ -51,8 +51,6 @@ public class Domino : MonoBehaviour
 
         // Vérifie si les bords du domino sont entièrement contenus à l'intérieur des bords du plateau de jeu
         return GameBoardBounds.Contains(new Vector3(dominoBounds.min.x, dominoBounds.min.y, 0)) &&
-               GameBoardBounds.Contains(new Vector3(dominoBounds.max.x, dominoBounds.min.y, 0)) &&
-               GameBoardBounds.Contains(new Vector3(dominoBounds.min.x, dominoBounds.max.y, 0)) &&
                GameBoardBounds.Contains(new Vector3(dominoBounds.max.x, dominoBounds.max.y, 0));
     }
 }
