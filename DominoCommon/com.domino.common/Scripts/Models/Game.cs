@@ -234,11 +234,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             int leftExtremity = 0;
             bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
-            bool flipCondition = (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
-            if(flipCondition) domino.Flip();
-            return Empty ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1); //||
-            //(domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+            if (Empty) return true;
+            if (!Empty)
+            {
+                bool flipCondition = (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+                if(flipCondition) domino.Flip();
+            }
+            return (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1); 
         }
 
         /// <summary>
@@ -250,13 +252,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
             bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
+            if (Empty) return true;
+            if (!Empty)
+            {
+                bool flipCondition = (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
+                if(flipCondition) domino.Flip();
+            }
             
-            bool flipCondition = (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
-            if(flipCondition) domino.Flip();
-            
-            return Empty ||
-                   // (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
+            return  (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
         }
 
         /// <summary>
@@ -280,6 +283,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
         {
             // If the domino is not on the players hand, Exception
+            
             bool valid = false;
 
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)

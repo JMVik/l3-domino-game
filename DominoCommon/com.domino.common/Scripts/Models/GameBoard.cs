@@ -88,7 +88,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // Manage left or right placements
             // If placed on the right
-            if (position == PlacementSide.Right)
+            if (position == PlacementSide.Right || ListOfPlayedDominoIsEmpty())
             {
                 ListOfPlayedDomino.Add(playedDomino);
             }
