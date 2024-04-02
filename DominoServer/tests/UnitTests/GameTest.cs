@@ -803,5 +803,23 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
 
+    [Fact]
+    public void Flip_Test()
+    {
+        Domino domino1 = new Domino(2, 3);
+        Domino domino2 = new Domino(3, 2);
+        
+        domino1.Flip();
+        
+        Assert.True(domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2);
+        
+    }
+    
+    // Test for forbidden values in Domino
+    public void ForbiddenValues_Test()
+    {
+        Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));
+    }
+
 }
 
