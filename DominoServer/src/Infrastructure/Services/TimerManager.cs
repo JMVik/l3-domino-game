@@ -9,17 +9,25 @@ public class TimerManager : ITimerManager
     public void UpdateTimerInLobby(Lobby lobby)
     {
         int numberOfPlayerReady = lobby.PlayersInLobby.Count(p => p.IsReady);
-        if (numberOfPlayerReady >= 1 && numberOfPlayerReady < lobby.MaxNumberOfPlayer)
+        if (lobby.Timer.HasStarted)
         {
-            lobby.Timer = ITimerManager.LobbyTimerAtLeastOneReady;
-        }
-        else if (numberOfPlayerReady == lobby.MaxNumberOfPlayer)
-        {
-            lobby.Timer = ITimerManager.LobbyTimerAllReady;
+            if (numberOfPlayerReady == lobby.MaxNumberOfPlayer && lobby.Timer.Duration > ITimerManager.LobbyTimerAllReady)
+            {
+                lobby.Timer.Duration = ITimerManager.LobbyTimerAllReady;
+            }
+            else if (numberOfPlayerReady == 0)
+            {
+                lobby.Timer.Duration = ITimerManager.LobbyTimerCanceled;
+                lobby.Timer.HasStarted = false;
+            }
         }
         else
         {
-            lobby.Timer = ITimerManager.LobbyTimerCanceled;
+            if (numberOfPlayerReady >= 1 && numberOfPlayerReady < lobby.MaxNumberOfPlayer)
+            {
+                lobby.Timer.Duration = ITimerManager.LobbyTimerAtLeastOneReady;
+                lobby.Timer.HasStarted = true;
+            }
         }
     }
 }

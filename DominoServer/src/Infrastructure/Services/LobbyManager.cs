@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 
 using DominoCommon.com.domino.common.Scripts;
+using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace Infrastructure.Services;
 
@@ -60,6 +61,11 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         return [..lobbies];
     }
 
+    public List<Lobby> GetLobbiesWithTimerStarted()
+    {
+        return lobbies.Where(l => l.Timer.HasStarted).ToList();
+    }
+
     public bool PlayerHasAlreadyALobby(IClient player)
     {
         return lobbies.Any(l => l.Creator.ClientId == player.Id);
@@ -81,8 +87,13 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         return lobby.PlayersInLobby.Count == lobby.MaxNumberOfPlayer;
     }
 
-    public int GetTimerOfLobby(int lobbyId)
+    public Timer GetTimerOfLobby(int lobbyId)
     {
         return lobbies.First(l => l.Id == lobbyId).Timer;
+    }
+
+    public void UpdateTimerInLobby(long lobbyId, int newDuration)
+    {
+        lobbies.First(l => l.Id == lobbyId).Timer.Duration = newDuration;
     }
 }

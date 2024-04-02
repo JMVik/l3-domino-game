@@ -8,6 +8,7 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -151,22 +152,24 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Un timer est envoyé aux clients")]
     public void ThenUnTimerEstEnvoyeAuxClients()
     {
-        Check.That(lobby!.Timer).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
+            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
+            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
     
     [Then("Le timer envoyé aux clients est inchangé")]
     public void ThenLeTimerEnvoyeAuxClientsEstInchange()
     {
-        Check.That(lobby!.Timer).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
+            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
+            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
 
@@ -175,18 +178,19 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerAllReady);
+            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
+            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAllReady);
         }
     }
 
     [Then("Le timer annulé est envoyé aux clients")]
     public void ThenLeTimerAnnuleEstEnvoyeAuxClients()
     {
+        Check.That(lobby!.Timer.HasStarted).IsFalse();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<int> dto = VerifyOkResultForClient<ResponseObjectDto<int>>(client);
-            Check.That(dto.Object).IsEqualTo(ITimerManager.LobbyTimerCanceled);
+            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
+            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
     }
 }

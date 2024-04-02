@@ -5,12 +5,11 @@ using Application.Messages.Commands.User;
 using Application.Messages.Queries;
 
 using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-using MediatR;
+using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace Infrastructure.Services;
 
@@ -86,6 +85,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             LobbyIdToJoin = dto.LobbyIdToJoin
         });
         await SendOkToClient(client);
+        // TODO: envoyer info aux clients
     }
 
     private async Task LeaveLobbyCallback(MessageFrame _, IClient client)
@@ -95,6 +95,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             LeavingPlayer = client
         });
         await SendOkToClient(client);
+        // TODO: envoyer info aux clients
     }
 
     private async Task GetAllLobbiesCallback(MessageFrame _, IClient client)
@@ -113,11 +114,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             ReadyStateChangePlayer = client
         });
-        int timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
+        Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
         {
             LobbyId = lobbyId
         });
-        ResponseObjectDto<int> response = new()
+        ResponseObjectDto<Timer> response = new()
         {
             Object = timer
         };

@@ -1,4 +1,5 @@
 ﻿using DominoCommon.com.domino.common.Scripts;
+using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace Application.Interfaces;
 
@@ -11,9 +12,11 @@ public interface ILobbyManager
     Lobby? GetLobbyForClient(IClient client);
     Lobby? GetLobbyById(int lobbyId);
     List<Lobby> GetAllLobbies();
+    List<Lobby> GetLobbiesWithTimerStarted();
     bool PlayerHasAlreadyALobby(IClient player);
     bool PlayerIsAlreadyInALobby(IClient player);
     bool PlayerIsInLobby(IClient player, int lobbyId);
     bool MaxNumberOfPlayerReached(int lobbyId);
-    int GetTimerOfLobby(int lobbyId);
+    Timer GetTimerOfLobby(int lobbyId);
+    void UpdateTimerInLobby(long lobbyId, int newDuration);
 }
