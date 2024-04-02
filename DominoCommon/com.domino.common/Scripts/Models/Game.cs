@@ -143,7 +143,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         /// <summary>
-        /// Concludes the game by calculating its total duration and updating scores.
+        /// Concludes the game by calculating its total duration and updating scores. Call when all but one player has an empty hand.
         /// </summary>
         public void EndGame()
         {
@@ -524,7 +524,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 // We need to stop the game because it's blocked
                 int winner = PlayerWithLowestTotalPointInHand()[0];
-                EndGame();
+                // EndGame();
                 // Trouver le moyen de completement arreter la partie
                 //return;
             }
