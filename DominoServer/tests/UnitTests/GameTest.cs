@@ -800,6 +800,7 @@ public class GameTest
         game1.AddPlayerToGame(player1); 
         
         Assert.Throws<InvalidNumberOfPlayerException>(() => game1.StartGame());
+        Game.RegisteredLogins.Clear();
     }
 
 }
