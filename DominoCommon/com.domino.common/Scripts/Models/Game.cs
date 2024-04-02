@@ -233,9 +233,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int leftExtremity = 0;
-            return Gameboard.ListOfPlayedDominoIsEmpty() ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+            bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
+            bool flipCondition = (domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
+            if(flipCondition) domino.Flip();
+            return Empty ||
+                   (domino.Side2 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1); //||
+            //(domino.Side1 == Gameboard.ListOfPlayedDomino[leftExtremity].Side1);
         }
 
         /// <summary>
@@ -246,9 +249,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public bool RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int rightExtremity = Gameboard.ListOfPlayedDomino.Count - 1;
-            return Gameboard.ListOfPlayedDominoIsEmpty() ||
-                   (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1) ||
-                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side1);
+            bool Empty = Gameboard.ListOfPlayedDominoIsEmpty();
+            
+            bool flipCondition = (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
+            if(flipCondition) domino.Flip();
+            
+            return Empty ||
+                   // (domino.Side2 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2) ||
+                   (domino.Side1 == Gameboard.ListOfPlayedDomino[rightExtremity].Side2);
         }
 
         /// <summary>
@@ -259,7 +267,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>True if the dominoes are the same, false otherwise</returns>
         public static bool CompareDomino(Domino domino1, Domino domino2)
         {
-            return domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+            bool OneSide = domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+            bool OtherSide = domino1.Side2 == domino2.Side1 && domino1.Side1 == domino2.Side2;
+            return OneSide || OtherSide;
         }
 
         /// <summary>
@@ -276,7 +286,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 // If true, there is at least one domino in the hand that corresponds to the 
                 // domino that the player wants to play
-                if (CompareDomino(domino, dominoPlayed)) valid = true; 
+                
+                if (CompareDomino(domino, dominoPlayed)) valid = true;
+
             }
 
             if (!valid)
