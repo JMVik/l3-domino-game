@@ -25,6 +25,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
         handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
+        handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -132,6 +133,18 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
         }
+    }
+
+    private async Task InfoProfileCallback(MessageFrame frame, IClient client)
+    {
+        InfoProfileDto dto = frame.GetObjectFromMessage<InfoProfileDto>();
+        await dispatcher.Dispatch(new InfoProfileCommand
+        {
+            Pseudo = dto.Pseudo,
+            Email = dto.Email,
+            Client = client
+        });
+        await SendOkToClient(client);
     }
 
     private static async Task SendOkToClient(IClient client)
