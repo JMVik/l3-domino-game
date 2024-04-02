@@ -520,14 +520,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 SetCurrentPlayer();
                 return;
             }
-            else
-            {
-                // We need to stop the game because it's blocked
-                int winner = PlayerWithLowestTotalPointInHand()[0];
-                // EndGame();
-                // Trouver le moyen de completement arreter la partie
-                //return;
-            }
+            // We need to stop the game because it's blocked
+            int winner = PlayerWithLowestTotalPointInHand()[0];
+            // EndGame();
+            // Trouver le moyen de completement arreter la partie
+            //return;
+
         }
 
         /// <summary>
