@@ -34,6 +34,15 @@
         {
             return Side1 + Side2;
         }
+        
+        /// <summary>
+        /// Flip the values of the domino, to be called when the Domino is Still in a hand
+        /// </summary>
+        /// <returns>The sum of the values on both sides.</returns>
+        public void Flip()
+        {
+            (Side1, Side2) = (Side2, Side1);
+        }
 
         /// <summary>
         /// Returns a string representation of the domino in the format [Side1|Side2].
