@@ -11,6 +11,6 @@ public class AddColumnToUsersTable : Migration
 
     public override void Down()
     {
-        Delete.Column("new_column").FromTable("Users");
+        Delete.Column("Nationality").FromTable("Users");
     }
 }
