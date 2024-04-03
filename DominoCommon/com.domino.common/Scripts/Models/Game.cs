@@ -195,7 +195,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 throw new InvalidNumberOfPlayerException("The given rank is invalid");
             }
         }
-
+        
         public void DominoDistribution()
         {
             for (int i = 0; i < MaxNumberOfDominoesPerPlayer; i++)
@@ -221,6 +221,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //TODO correct this
         public List<int> LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
+            // The number inside the list represents the valid side of the domino for the left side of the list
             List<int> result = new List<int>();
             if ((domino.Side2 == pointTeteListe))
             {
@@ -235,6 +236,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         public List<int> RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
+            // The number inside the list represents the valid side of the domino for the right side of the list
             List<int> result = new List<int>();
             if((domino.Side2 == pointQueueListe))
             {
@@ -362,24 +364,24 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
-        // Return: The InGameId of the Player with the lowest points
-        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
+        // Return: List of GameIDs based on their score, from small to big (the 0th players is the player with the lowest 
+        // total points on their hand
+        
+        public List<int> PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
-            // Ajouter Exception
-            int idPlayerLowestScore = ImpossibleId;
-            int minScore = int.MaxValue; // search for a min value
-            int totalPointPlayer;
-            foreach (Player player in ListOfPlayer)
+            List<int> playerIdsOrderedbyPoints = new List<int>();
+            
+            // Perform ordering and selection
+            var orderedPlayers = 
+                ListOfPlayer.OrderBy(player => player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino()));
+            
+            // Extract player IDs
+            foreach (Player player in orderedPlayers)
             {
-                totalPointPlayer = player.Hand.PlayerHand.Sum(d => d.SumOfGivenDomino());
-
-                if (totalPointPlayer < minScore)
-                {
-                    minScore = totalPointPlayer;
-                    idPlayerLowestScore = player.InGameId;
-                }
+                playerIdsOrderedbyPoints.Add(player.InGameId);
             }
-            return idPlayerLowestScore;
+
+            return playerIdsOrderedbyPoints;
         }
 
         private int PlayerWithEmptyHand()
@@ -410,7 +412,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                return PlayerWithLowestTotalPointInHand();
+                return PlayerWithLowestTotalPointInHand()[0];
             }
         }
 
@@ -449,7 +451,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             //else we need to stop the game because its blocked
             //int winner = PlayerWithLowestTotalPointInHand();
             //EndGame();
-            return;
+            //return;
         }
 
 

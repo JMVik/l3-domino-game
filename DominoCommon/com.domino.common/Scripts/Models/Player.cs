@@ -101,6 +101,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             IdPlayer = PlayerGeneralId++;
             // TODO: Implement login uniqueness checking
             Login = login;
+            if (!ValidLogin())
+            {
+                throw new InvalidLoginException("Login can not be empty or null");
+            }
             PlayerAvatar = avatar;
             PlayerRole = playerRole;
             Hand = new Hand();
@@ -122,6 +126,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public void RegisterDeletionDate()
         {
             DeletionDate = DateTime.Now;
+        }
+        
+        /// <summary>
+        /// Verifies the validity of a player's data
+        /// </summary>
+        /// <param name="player">The player to verify.</param>
+        /// <returns>true if data is valid, false otherwise</returns>
+        private bool ValidLogin()
+        {
+            return !string.IsNullOrEmpty(Login) || Login.Length != 0;
         }
 
         /// <summary>

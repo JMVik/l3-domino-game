@@ -599,7 +599,8 @@ public class GameTest
 
         for (int i = 0; i < 7; i++)
         {
-            game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
+            // game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
+            game1.Gameboard.AddDominoToGameBoard(domino1,0);
             player1.Hand.RemoveDominoFromHand(domino1);
             player1.Hand.AddDominoToHand(domino2);
         }
@@ -816,6 +817,7 @@ public class GameTest
     }
     
     // Test for forbidden values in Domino
+    [Fact]
     public void ForbiddenValues_Test()
     {
         Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));

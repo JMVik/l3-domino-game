@@ -31,4 +31,10 @@ public class PlayerTest
 
         Assert.Null(exception);
     }
+
+    [Fact]
+    public void InvalidLogin_Test()
+    {
+        Assert.Throws<InvalidLoginException>(() => new Player("", PlayerAvatar.Avatar1, 22));
+    }
 }

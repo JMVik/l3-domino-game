@@ -79,7 +79,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             DominoStack.RemoveAt(index);
         }
 
-        /// <summary>
+        /// <summary>AddDominoToGameBoard
         /// Adds a played domino to the list of played dominoes.
         /// </summary>
         /// <param name="playedDomino">The domino that was played.</param>
