@@ -13,8 +13,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     public class Game
     {
 
+
         public int indexBiggestDomino { get; set; }
 
+        //TODO : change it when a domino is added to the gameboard
         private int pointTeteListe { get;set; }
         private int pointQueueListe { get; set; }
 
@@ -221,6 +223,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //TODO correct this
         public List<int> LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
+            pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
             // The number inside the list represents the valid side of the domino for the left side of the list
             List<int> result = new List<int>();
             if ((domino.Side2 == pointTeteListe))
@@ -236,6 +239,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         public List<int> RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
+            //TODO : need to change the way we affect value to the queue
+            pointQueueListe = Gameboard.ListOfPlayedDomino[0].Side2;
             // The number inside the list represents the valid side of the domino for the right side of the list
             List<int> result = new List<int>();
             if((domino.Side2 == pointQueueListe))

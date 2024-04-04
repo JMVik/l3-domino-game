@@ -17,6 +17,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         public int Side2 { get; set; }
 
+        //used to take the name of the component in unity
+        public string ComponentName { get; set; }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Domino"/> class with the specified side values.
         /// </summary>
@@ -58,5 +61,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             return $"[{Side1}|{Side2}]";
         }
-    }
+        }
+    
 }

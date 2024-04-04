@@ -41,10 +41,10 @@ public class GameSetUp : MonoBehaviour
                 DominoV = game.ListOfPlayer[n].Hand.PlayerHand[i];
                 if (n == indexOfStartPlayer)
                 {
-                    
+
                     if (i != indexOfBiggestDomino)
                     {
-                        DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i,new Vector3(0,0,0));
+                        DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
                         position += new Vector3(100, 0, 0);
                     }
                     else
@@ -53,25 +53,32 @@ public class GameSetUp : MonoBehaviour
                         Transform ParentElement2 = obj.transform;
                         Vector3 position2 = new Vector3(0, -100, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
-                   
+
                         //indexOfBiggestDomino = 99;
                         //i--;
                     }
+                    
                 }
                 else
                 {
                     DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
                     position += new Vector3(100, 0, 0);
                 }
+                game.ListOfPlayer[n].Hand.PlayerHand[i].ComponentName = "Domino" + n + i;
             }
-            position=new Vector3(-300, 0, 0);
+            position = new Vector3(-300, 0, 0);
 
         }
+        //TODO method
+        //the first domino can be put wherever we want
+        game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
         game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
+        
+
         GameObject zoneDeJeu = GameObject.Find("ZoneDeJeu");
 
-        
-        
+
+
 
         GameObject dominoesLeft;
         for (int i = 1; i < game.NumberOfPlayers; i++)
@@ -82,19 +89,22 @@ public class GameSetUp : MonoBehaviour
             textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
         }
         game.SetCurrentPlayer();
-        GameObject signalTurn = GameObject.Find("SignalTurn"+game.CurrentPlayer);
+        GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
         Color newColor = signalTurn.GetComponent<Image>().color;
         newColor.a = 255;
         signalTurn.GetComponent<Image>().color = newColor;
+
+        //disable opponent dominoes for the current player
+        SetInteractable();
     }
 
     // Update is called once per frame
     void Update()
     {
-       
-        
+
+
     }
-    public void DisplayDomino(Domino DominoV, Vector3 position,Transform ParentElement,string nameOfDomino,Vector3 rotation)
+    public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
         instance.transform.SetParent(ParentElement);
@@ -113,6 +123,30 @@ public class GameSetUp : MonoBehaviour
     }
     private Domino FirstDomino()
     {
-       return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
+        return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
+    }
+
+    public void SetInteractable()
+    {
+        foreach (Player player in game.ListOfPlayer)
+        {
+            foreach (Domino domino in player.Hand.PlayerHand)
+            {
+
+                if (player.InGameId == game.CurrentPlayer)
+                {
+                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
+                }
+                else
+                {
+                    GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
+                }
+            }
+        }
+        foreach (Domino domino in game.Gameboard.ListOfPlayedDomino)
+        {
+            //TODO : Add it in a method AddDominoToGameboard
+            GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
+        }
     }
 }
