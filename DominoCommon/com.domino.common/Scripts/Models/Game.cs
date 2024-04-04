@@ -223,13 +223,18 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // The number inside the list represents the valid side of the domino for the left side of the list
             List<int> result = new List<int>();
-            if ((domino.Side2 == pointTeteListe))
+            if (domino.Side2 == pointTeteListe)
             {
                 result.Add(2);
             }
             if (domino.Side1 == pointTeteListe)
             {
                 result.Add(1);
+            }
+            if (Gameboard.ListOfPlayedDomino.Count == 0)
+            {
+                result.Add(1);
+                result.Add(2);
             }
             return result;
         }
@@ -238,13 +243,19 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // The number inside the list represents the valid side of the domino for the right side of the list
             List<int> result = new List<int>();
-            if((domino.Side2 == pointQueueListe))
+            if(domino.Side2 == pointQueueListe)
             {
                 result.Add(2);
             }
             if(domino.Side1 == pointQueueListe)
             {
                 result.Add(1);
+            }
+
+            if (Gameboard.ListOfPlayedDomino.Count == 0)
+            {
+                result.Add(1);
+                result.Add(2);
             }
             return result;
         }
@@ -257,27 +268,48 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>True if the dominoes are the same, false otherwise</returns>
         public static bool CompareDomino(Domino domino1, Domino domino2)
         {
-            bool OneSide = domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
-            bool OtherSide = domino1.Side2 == domino2.Side1 && domino1.Side1 == domino2.Side2;
-            return OneSide || OtherSide;
+            bool oneSide = domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
+            bool otherSide = domino1.Side2 == domino2.Side1 && domino1.Side1 == domino2.Side2;
+            return oneSide || otherSide;
         }
 
 
         //This function is use to check a move and if its legal to process it
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
         {
-            if (LeftSideValidPlacement(dominoPlayed).Count!=0)
+            // What if the piece is valid for both left and right ? If the player
+            // wants to add his/her piece on the right, he won't be able to...
+            // Hence, we use position.
+            if (Gameboard.ListOfPlayedDomino.Count != 0)
             {
-                //he wanna play left
+                pointQueueListe = Gameboard.ListOfPlayedDomino[Gameboard.ListOfPlayedDomino.Count - 1].Side2;
+                pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
+            }
+            
+            if (LeftSideValidPlacement(dominoPlayed).Count!=0 && position == PlacementSide.Left)
+            {
+                //he wants to play left
+                // Careful, if there is a valid left side placement and the function returns 1, then we have
+                // to turn the domino in order to have it correctly placed.
+                if(LeftSideValidPlacement(dominoPlayed).Contains(1)) dominoPlayed.Flip();
+                
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
 
             }
-            if(RightSideValidPlacement(dominoPlayed).Count != 0)
+            if(RightSideValidPlacement(dominoPlayed).Count != 0 && position == PlacementSide.Right)
             {
-                //he wanna play right
+                //he wants to play right
+                // Careful, if there is a valid right side placement and the function returns 2, then we have
+                // to turn the domino in order to have it correctly placed.
+                if(RightSideValidPlacement(dominoPlayed).Contains(2)) dominoPlayed.Flip();
+                
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
+            }
+            else
+            {
+                throw new InvalidPieceException("Piece not valid");
             }
             //TODO : may be add a return value
         }
