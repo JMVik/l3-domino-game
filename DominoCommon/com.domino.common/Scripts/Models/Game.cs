@@ -245,7 +245,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         public List<int> RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             //TODO : need to change the way we affect value to the queue
-            pointQueueListe = Gameboard.ListOfPlayedDomino[0].Side2;
+            // Since the ListOfPlayedDomino is never empty, we can do this
+            int taille = Gameboard.ListOfPlayedDomino.Count;
+            if (taille == 0)
+            {
+                throw new EmptyListOfPlayedDominoException("Empty list of played domino");
+            }
+            pointQueueListe = Gameboard.ListOfPlayedDomino[taille-1].Side2;
+            
             // The number inside the list represents the valid side of the domino for the right side of the list
             List<int> result = new List<int>();
             if(domino.Side2 == pointQueueListe)
@@ -256,12 +263,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 result.Add(1);
             }
-
-            if (Gameboard.ListOfPlayedDomino.Count == 0)
-            {
-                result.Add(1);
-                result.Add(2);
-            }
+            
             return result;
         }
 
