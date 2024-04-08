@@ -533,31 +533,42 @@ public class GameTest
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         
-        //Domino list
-        Domino domino1 = new Domino(1, 1);
+        //Domino list for player 1
+        Domino domino1 = new Domino(5, 6);
         Domino domino2 = new Domino(6, 6);
-        Domino domino3 = new Domino(5, 5);
+        Domino domino3 = new Domino(1, 1);
+        Domino domino4 = new Domino(3, 2);
+        Domino domino5 = new Domino(1, 5);
+        
+        // Domino list for player 2
+
+        Domino domino6 = new Domino(6, 1);
+        Domino domino7 = new Domino(3, 1);
+        Domino domino8 = new Domino(2, 1);
+        Domino domino9 = new Domino(5, 4);
 
         player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino4);
+        player1.Hand.AddDominoToHand(domino5);
         
-        // Player 2's hand is empty, we will pretend we do not have a blocked game
-        // Player 2 ought to be the winner then
+        player2.Hand.AddDominoToHand(domino6);
+        player2.Hand.AddDominoToHand(domino7);
+        player2.Hand.AddDominoToHand(domino8);
+        player2.Hand.AddDominoToHand(domino9);
         
-        Assert.Equal(player2.InGameId, game1.FindWinner());
-        
-        // We then add cards to the hand of player2, he has got a lower amount of points, so, if the game
-        // is blocked, he should win
-        
-        player2.Hand.AddDominoToHand(domino2);
-        player2.Hand.AddDominoToHand(domino2);
-        player2.Hand.AddDominoToHand(domino1);
 
         //We add a domino to the gameboard to block the game 
-        //we empty the stack
-        game1.DominoPlayed(domino1, PlacementSide.Left);
-        game1.DominoPlayed(domino1, PlacementSide.Left);
-        game1.DominoPlayed(domino1, PlacementSide.Right);
+        game1.FirstDomino(domino2, PlacementSide.Left); // player 1
+        game1.DominoPlayed(domino6, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino3, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino7, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino4, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino8, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino5, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino9, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino1, PlacementSide.Left); // player 1
 
         Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is supposed to win
         

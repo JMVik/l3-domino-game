@@ -19,6 +19,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //TODO : change it when a domino is added to the gameboard
         private int pointTeteListe { get;set; }
         private int pointQueueListe { get; set; }
+        
+        private bool isFirstMove { get; set; }
 
 
         /// <summary>
@@ -279,6 +281,22 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return oneSide || otherSide;
         }
 
+        public void FirstDomino(Domino dominoPlayed, PlacementSide position)
+        {
+            isFirstMove = false;
+            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+            if (position == PlacementSide.Left)
+            {
+                Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
+            }
+
+            else if (position == PlacementSide.Right)
+            {
+                Gameboard.AddDominoToGameBoard(dominoPlayed, Gameboard.ListOfPlayedDomino.Count - 1);
+            }
+            
+        }
+
 
         //This function is use to check a move and if its legal to process it
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
@@ -287,7 +305,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // wants to add his/her piece on the right, he won't be able to...
             // Hence, we use position.
             int taille = Gameboard.ListOfPlayedDomino.Count;
-            if (taille == 0)
+            // make sure this is not the first time the player plays
+            
+            if (taille  == 0 && !isFirstMove)
             {
                 throw new EmptyListOfPlayedDominoException("Empty list of played domino");
             }
