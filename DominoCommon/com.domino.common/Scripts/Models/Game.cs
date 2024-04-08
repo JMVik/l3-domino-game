@@ -223,6 +223,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //TODO correct this
         public List<int> LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
+            if (Gameboard.ListOfPlayedDomino.Count == 0)
+            {
+                throw new EmptyListOfPlayedDominoException("Empty list of played domino");
+            }
             pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
             // The number inside the list represents the valid side of the domino for the left side of the list
             List<int> result = new List<int>();
@@ -233,11 +237,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             if (domino.Side1 == pointTeteListe)
             {
                 result.Add(1);
-            }
-            if (Gameboard.ListOfPlayedDomino.Count == 0)
-            {
-                result.Add(1);
-                result.Add(2);
             }
             return result;
         }
@@ -287,11 +286,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // What if the piece is valid for both left and right ? If the player
             // wants to add his/her piece on the right, he won't be able to...
             // Hence, we use position.
-            if (Gameboard.ListOfPlayedDomino.Count != 0)
+            int taille = Gameboard.ListOfPlayedDomino.Count;
+            if (taille == 0)
             {
-                pointQueueListe = Gameboard.ListOfPlayedDomino[Gameboard.ListOfPlayedDomino.Count - 1].Side2;
-                pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
+                throw new EmptyListOfPlayedDominoException("Empty list of played domino");
             }
+            
+            pointQueueListe = Gameboard.ListOfPlayedDomino[taille - 1].Side2;
+            pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
+            
             
             if (LeftSideValidPlacement(dominoPlayed).Count!=0 && position == PlacementSide.Left)
             {
