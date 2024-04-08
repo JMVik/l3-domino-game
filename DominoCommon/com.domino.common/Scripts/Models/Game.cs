@@ -281,20 +281,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return oneSide || otherSide;
         }
 
-        public void FirstDomino(Domino dominoPlayed, PlacementSide position)
+        public void FirstDomino(Domino dominoPlayed)
         {
             isFirstMove = false;
             ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
-            if (position == PlacementSide.Left)
-            {
-                Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
-            }
-
-            else if (position == PlacementSide.Right)
-            {
-                Gameboard.AddDominoToGameBoard(dominoPlayed, Gameboard.ListOfPlayedDomino.Count - 1);
-            }
-            
+            Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
+            SetCurrentPlayer();
         }
 
 
@@ -316,7 +308,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
             
             
-            if (LeftSideValidPlacement(dominoPlayed).Count!=0 && position == PlacementSide.Left)
+            if (LeftSideValidPlacement(dominoPlayed).Count!= 0 && position == PlacementSide.Left)
             {
                 //he wants to play left
                 // Careful, if there is a valid left side placement and the function returns 1, then we have
@@ -325,6 +317,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
+                SetCurrentPlayer();
 
             }
             if(RightSideValidPlacement(dominoPlayed).Count != 0 && position == PlacementSide.Right)
@@ -336,6 +329,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
+                SetCurrentPlayer();
             }
             else
             {
