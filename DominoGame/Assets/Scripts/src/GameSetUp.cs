@@ -55,8 +55,8 @@ public class GameSetUp : MonoBehaviour
                         Transform ParentElement2 = ZoneDeJeu.transform;
                         Vector3 position2 = new Vector3(0, -50, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
-                        DominoPlacment.positionLeft = new Vector3(-170, -100, 0);
-                        DominoPlacment.positionRight = new Vector3(170, -100, 0);
+                        DominoPlacment.positionLeft = new Vector3(-154, -50, 0);
+                        DominoPlacment.positionRight = new Vector3(154, -50, 0);
 
                         //indexOfBiggestDomino = 99;
                         //i--;
