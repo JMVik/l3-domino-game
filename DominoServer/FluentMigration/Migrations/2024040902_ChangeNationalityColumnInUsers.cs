@@ -5,7 +5,7 @@ public class ChangeNationalityColumnInUsersTable : Migration
 {
     public override void Up()
     {
-        Rename.Column("nationality").OnTable("Users").To("nationality_id");
+        Rename.Column("Nationality").OnTable("Users").To("nationality_id");
         Alter.Column("nationality_id").OnTable("Users").AsInt32().Nullable();
 
         Create.ForeignKey("FK_Users_Nationality_Id_Nationality_Id")
@@ -18,6 +18,6 @@ public class ChangeNationalityColumnInUsersTable : Migration
         Delete.ForeignKey("FK_Users_Nationality_Id_Nationality_Id");
 
         Alter.Column("nationality_Id").OnTable("Users").AsString().Nullable();
-        Rename.Column("nationality_Id").OnTable("Users").To("nationality");
+        Rename.Column("nationality_Id").OnTable("Users").To("Nationality");
     }
 }
