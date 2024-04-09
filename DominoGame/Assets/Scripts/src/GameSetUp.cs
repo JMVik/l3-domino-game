@@ -9,6 +9,10 @@ using TMPro;
 using System.Runtime.CompilerServices;
 using static UnityEditor.FilePathAttribute;
 using Unity.VisualScripting;
+using System.Threading;
+using NFluent.Helpers;
+using UnityEditor.VersionControl;
+
 
 
 public class GameSetUp : MonoBehaviour
@@ -17,6 +21,7 @@ public class GameSetUp : MonoBehaviour
     public GameObject DominoPrefab;
     public Transform ParentElement;
     public static GameObject ZoneDeJeu;
+    public static GameObject DisplayMessage;
     private Domino DominoV;
     private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
     private Player player2 = new Player("elias", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -24,6 +29,7 @@ public class GameSetUp : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        DisplayMessage = GameObject.Find("Message");
         ZoneDeJeu = GameObject.Find("ZoneDeJeu");
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
@@ -83,12 +89,28 @@ public class GameSetUp : MonoBehaviour
 
         UpdateDominoesLeft();
         game.SetCurrentPlayer();
+        if (game.FindWinner() !=-1)
+        {
+            StartCoroutine(ShowMessageForDuration("Player "+game.FindWinner()+" won!"));
+            game.CurrentPlayer = -1;
+            SetInteractable();
+        }
+        else if (GameSetUp.game.PlayerBlocked())
+        {
+            StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
+            GameSetUp.game.SetCurrentPlayer();
+            GameSetUp.SetInteractable();
+        }
+
 
 
         //disable opponent dominoes for the current player
         SetInteractable();
-    }
 
+        
+
+    }
+    
     // Update is called once per frame
     void Update()
     {
@@ -125,7 +147,7 @@ public class GameSetUp : MonoBehaviour
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
         }
     }
-
+  
     public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
@@ -183,6 +205,7 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         SetInteractable();
         UpdateDominoesLeft();
+
     }
 
     public static void SetInteractable()
@@ -232,5 +255,17 @@ public class GameSetUp : MonoBehaviour
                 signalTurn.GetComponent<Image>().color = newColor;
             }
         }
+    }
+    IEnumerator ShowMessageForDuration(string text)
+    {
+        Color newColor = GameSetUp.DisplayMessage.GetComponent<Image>().color;
+        newColor.a = 255;
+        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
+        TextMeshProUGUI textMeshProComponent = GameSetUp.DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
+        textMeshProComponent.text = text;
+        yield return new WaitForSeconds(2f);
+        textMeshProComponent.text = "";// Hide the text after the duration
+        newColor.a = 0;
+        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
     }
 }
