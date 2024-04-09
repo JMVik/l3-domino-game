@@ -245,14 +245,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         public List<int> RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
-            //TODO : need to change the way we affect value to the queue
-            // Since the ListOfPlayedDomino is never empty, we can do this
-            int taille = Gameboard.ListOfPlayedDomino.Count;
-            if (taille == 0)
-            {
-                throw new EmptyListOfPlayedDominoException("Empty list of played domino");
-            }
-            pointQueueListe = Gameboard.ListOfPlayedDomino[taille - 1].Side2;
+            int size = Gameboard.ListOfPlayedDomino.Count;
+            pointQueueListe = Gameboard.ListOfPlayedDomino[size - 1].Side2;
 
             // The number inside the list represents the valid side of the domino for the right side of the list
             List<int> result = new List<int>();
@@ -296,15 +290,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // What if the piece is valid for both left and right ? If the player
             // wants to add his/her piece on the right, he won't be able to...
             // Hence, we use position.
-            int taille = Gameboard.ListOfPlayedDomino.Count;
-            // make sure this is not the first time the player plays
-
-            if (taille == 0 && !isFirstMove)
-            {
-                throw new EmptyListOfPlayedDominoException("Empty list of played domino");
-            }
-
-            pointQueueListe = Gameboard.ListOfPlayedDomino[taille - 1].Side2;
+            int size = Gameboard.ListOfPlayedDomino.Count;
+            
+            pointQueueListe = Gameboard.ListOfPlayedDomino[size - 1].Side2;
             pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
 
 
@@ -331,13 +319,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
                 SetCurrentPlayer();
-                return;
             }
             else
             {
                 throw new InvalidPieceException("Piece not valid");
             }
-            //TODO : may be add a return value
         }
 
         private int PlayerWithBiggestDouble()
@@ -482,7 +468,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
         {
-            if (Gameboard.ListOfPlayedDominoIsEmpty()) return false;
+            int size = Gameboard.ListOfPlayedDomino.Count;
+            
+            if (size == 0) return false;
 
             bool isBlocked = true;
 
@@ -520,7 +508,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             if (!IsBlocked())
             {
                 SetCurrentPlayer();
-                return;
             }
             //else we need to stop the game because its blocked
             //int winner = PlayerWithLowestTotalPointInHand();
@@ -532,7 +519,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private void FullStackDraw()
         {
             //The stack is not empty
-            Domino drawedPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
+            Domino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
 
             //Remove the drawed domino from stack
             Gameboard.RemoveDominoInStackByIndex(Gameboard.DominoStack.Count - 1);
@@ -540,15 +527,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Verify if whether the piece is playable or not
             // If playable, we add it and then move on to the next player
             // If not playable, we move on to the next player
-            if (LeftSideValidPlacement(drawedPiece).Count != 1 || RightSideValidPlacement(drawedPiece).Count != 1)
+            if (LeftSideValidPlacement(drawnPiece).Count != 1 || RightSideValidPlacement(drawnPiece).Count != 1)
             {
                 // Valid Placement, we ask the player where he wanna play the domino
-                DominoPlayed(drawedPiece, PlacementSide.Left); //need to find a better way to set the position based on player choice
+                DominoPlayed(drawnPiece, PlacementSide.Left); //need to find a better way to set the position based on player choice
             }
             else
             {
                 //if the player can't play the domino he had it to his hand
-                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawedPiece);
+                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawnPiece);
                 SetCurrentPlayer();
             }
 

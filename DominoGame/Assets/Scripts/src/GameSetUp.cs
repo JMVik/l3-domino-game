@@ -67,7 +67,7 @@ public class GameSetUp : MonoBehaviour
                         //indexOfBiggestDomino = 99;
                         //i--;
                     }
-                    
+
                 }
                 else
                 {
@@ -84,11 +84,6 @@ public class GameSetUp : MonoBehaviour
         //game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
         //game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
         game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
-        
-
-        GameObject zoneDeJeu = GameObject.Find("ZoneDeJeu");
-
-
 
 
         UpdateDominoesLeft();
@@ -158,6 +153,8 @@ public class GameSetUp : MonoBehaviour
     public static void RefreshDomino(Domino dominoVar)
     {
         GameObject instance = GameObject.Find(dominoVar.ComponentName);
+        Vector3 JeuScale = ZoneDeJeu.transform.localScale;
+        instance.transform.localScale = new Vector3(JeuScale[0], JeuScale[1], JeuScale[2]);
         string number1SpritePath = "Images/Dots/Dots" + dominoVar.Side1;
         string number2SpritePath = "Images/Dots/Dots" + dominoVar.Side2;
         Sprite number1Sprite = Resources.Load<Sprite>(number1SpritePath);
@@ -186,8 +183,7 @@ public class GameSetUp : MonoBehaviour
     public static void Turn(Vector3 positionD,Vector3 rotationD ,string ComponentName)
     {
         GameObject domObject = GameObject.Find(ComponentName);
-        GameObject parentObject = GameObject.Find("ZoneDeJeu");
-        domObject.transform.SetParent(parentObject.transform);
+        domObject.transform.SetParent(ZoneDeJeu.transform);
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         SetInteractable();
@@ -204,7 +200,7 @@ public class GameSetUp : MonoBehaviour
 
                 if (player.InGameId == game.CurrentPlayer)
                 {
-                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
+                    GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
                 }
                 else
                 {

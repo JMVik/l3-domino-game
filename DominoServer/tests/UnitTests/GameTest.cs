@@ -613,7 +613,7 @@ public class GameTest
         for (int i = 0; i < 7; i++)
         {
             // game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
-            game1.Gameboard.AddDominoToGameBoard(domino1,0);
+            game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left);
             player1.Hand.RemoveDominoFromHand(domino1);
             player1.Hand.AddDominoToHand(domino2);
         }
@@ -638,7 +638,7 @@ public class GameTest
         Domino domino1 = new Domino(1, 2);
         Domino domino2 = new Domino(3, 4);
         
-        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
         player1.Hand.AddDominoToHand(domino1);
         player1.Hand.AddDominoToHand(domino1);
         player1.Hand.AddDominoToHand(domino1);
@@ -649,7 +649,7 @@ public class GameTest
         game1.Gameboard.DominoStack.Clear();
         
         player2.Hand.AddDominoToHand(domino1);
-        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino2);
         player2.Hand.AddDominoToHand(domino1);
         player2.Hand.AddDominoToHand(domino1);
         player2.Hand.AddDominoToHand(domino1);
@@ -869,16 +869,22 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino3);
         
         game1.StartGame();
-        game1.FirstDomino(domino1);
+        //game1.FirstDomino(domino1);
         
-        //game1.DominoPlayed(domino1, PlacementSide.Left);
+        game1.DominoPlayed(domino1, PlacementSide.Left);
         game1.DominoPlayed(domino2, PlacementSide.Right);
         // Only valid placements are 1, 1
         
         // verify for exceptions
-        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino3, PlacementSide.Right));
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino1, PlacementSide.Right));
         
         Game.RegisteredLogins.Clear();
+    }
+
+    [Fact]
+    public void IHM_AddDominoTest()
+    {
+        
     }
 
 }

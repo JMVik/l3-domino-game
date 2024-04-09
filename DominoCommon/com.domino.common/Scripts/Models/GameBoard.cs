@@ -106,14 +106,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             return DominoStack.Count == 0;
         }
-
-        /// <summary>
-        /// Checks if the list of played dominoes is empty.
-        /// </summary>
-        /// <returns>True if the list is empty, otherwise false.</returns>
-        public bool ListOfPlayedDominoIsEmpty()
-        {
-            return ListOfPlayedDomino.Count == 0;
-        }
+        
     }
 }
