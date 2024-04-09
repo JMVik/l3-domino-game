@@ -3,7 +3,7 @@ using FluentMigrator;
 [Migration(2024040901)]
 public class CreateNationalityTable : Migration
 {
-    public override void Uo()
+    public override void Up()
     {
         Create.Table("Nationality")
             .WithColumn("nationality_id").AsInt32().NotNullable().PrimaryKey().Identity()
