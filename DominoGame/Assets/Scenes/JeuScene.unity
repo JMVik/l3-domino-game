@@ -1091,8 +1091,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.2336, y: 75}
-  m_SizeDelta: {x: 1600, y: 700}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &125071456
 CanvasRenderer:
@@ -6517,9 +6517,9 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
-  orthographic: 1
-  orthographic size: 5
+  field of view: 33
+  orthographic: 0
+  orthographic size: 290
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -6544,7 +6544,7 @@ Transform:
   m_GameObject: {fileID: 599713785}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 517.75, y: 291, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7300,7 +7300,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1105558191}
   m_HandleRect: {fileID: 1105558190}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -12222,7 +12222,7 @@ Transform:
   m_GameObject: {fileID: 1216377034}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 960, y: 540, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12243,6 +12243,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DominoPrefab: {fileID: 2992423028284007235, guid: 46c73f3c04bd7aa45b4b491734219405, type: 3}
   ParentElement: {fileID: 957103250}
+  ZoneDeJeu: {fileID: 125071454}
+  camera: {fileID: 599713787}
 --- !u!1 &1217895702
 GameObject:
   m_ObjectHideFlags: 0

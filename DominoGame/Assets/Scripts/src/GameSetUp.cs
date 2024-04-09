@@ -14,6 +14,7 @@ public class GameSetUp : MonoBehaviour
     public static Game game;
     public GameObject DominoPrefab;
     public Transform ParentElement;
+    public GameObject ZoneDeJeu;
     private Domino DominoV;
     private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
     private Player player2 = new Player("elias", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -49,9 +50,8 @@ public class GameSetUp : MonoBehaviour
                     }
                     else
                     {
-                        GameObject obj = GameObject.Find("ZoneDeJeu");
-                        Transform ParentElement2 = obj.transform;
-                        Vector3 position2 = new Vector3(0, -100, 0);
+                        Transform ParentElement2 = ZoneDeJeu.transform;
+                        Vector3 position2 = new Vector3(0, -50, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
 
                         //indexOfBiggestDomino = 99;
@@ -73,11 +73,6 @@ public class GameSetUp : MonoBehaviour
         //the first domino can be put wherever we want
         game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
         game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
-        
-
-        GameObject zoneDeJeu = GameObject.Find("ZoneDeJeu");
-
-
 
 
         GameObject dominoesLeft;
@@ -101,15 +96,31 @@ public class GameSetUp : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float Scroll = Input.mouseScrollDelta.y;
 
+        if (Scroll != 0)
+        {
+            Vector3 MouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            // Calculer le changement d'échelle en fonction de la vitesse de zoom
+            float ScaleFactor = 1 + Scroll*0.1f;
+            ZoneDeJeu.transform.localScale *= ScaleFactor;
 
+            // Limiter l'échelle minimale et maximale
+            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.5f);
+            ZoneDeJeu.transform.localScale = Vector3.Min(ZoneDeJeu.transform.localScale, Vector3.one * 2f);
+
+            // Déplacer la zone de jeu centrer le zoom/dézoom dessus
+            //ZoneDeJeu.transform.position +=  MouseWorldPos*0.01f;
+        }
     }
+
     public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
         instance.transform.SetParent(ParentElement);
         instance.transform.localPosition = position;
         instance.transform.localRotation = Quaternion.Euler(rotation);
+        instance.transform.localScale = new Vector3(1f, 1f, 1f);
         instance.name = nameOfDomino;
         instance.GetComponent<DominoUI>().DominoV = DominoV;
         string number1SpritePath = "Images/Dots/Dots" + DominoV.Side1;
