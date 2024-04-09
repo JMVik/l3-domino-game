@@ -84,8 +84,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         /// <param name="playedDomino">The domino that was played.</param>
         /// <param name="position">The position where the domino was played.</param>
-        public void AddDominoToGameBoard(Domino playedDomino, int position)
+        
+        
+        //to do refactoring
+        public void AddDominoToGameBoard(Domino playedDomino, PlacementSide side)
         {
+            int position = 0;
+            if(side == PlacementSide.Right) {
+                position = ListOfPlayedDomino.Count ;
+            }
+
             ListOfPlayedDomino.Insert(position,playedDomino);
         }
 

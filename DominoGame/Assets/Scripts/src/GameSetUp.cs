@@ -7,6 +7,8 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 using UnityEngine.UI;
 using TMPro;
 using System.Runtime.CompilerServices;
+using static UnityEditor.FilePathAttribute;
+using Unity.VisualScripting;
 
 
 public class GameSetUp : MonoBehaviour
@@ -53,6 +55,8 @@ public class GameSetUp : MonoBehaviour
                         Transform ParentElement2 = obj.transform;
                         Vector3 position2 = new Vector3(0, -100, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
+                        DominoPlacment.positionLeft = new Vector3(-170, -100, 0);
+                        DominoPlacment.positionRight = new Vector3(170, -100, 0);
 
                         //indexOfBiggestDomino = 99;
                         //i--;
@@ -71,8 +75,9 @@ public class GameSetUp : MonoBehaviour
         }
         //TODO method
         //the first domino can be put wherever we want
-        game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
-        game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
+        //game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
+        //game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
+        game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
         
 
         GameObject zoneDeJeu = GameObject.Find("ZoneDeJeu");
@@ -89,10 +94,7 @@ public class GameSetUp : MonoBehaviour
             textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
         }
         game.SetCurrentPlayer();
-        GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
-        Color newColor = signalTurn.GetComponent<Image>().color;
-        newColor.a = 255;
-        signalTurn.GetComponent<Image>().color = newColor;
+        
 
         //disable opponent dominoes for the current player
         SetInteractable();
@@ -121,12 +123,34 @@ public class GameSetUp : MonoBehaviour
         number1Image.sprite = number1Sprite;
         number2Image.sprite = number2Sprite;
     }
+    //refresh domino after flip
+    public static void RefreshDomino(Domino dominoVar)
+    {
+        GameObject instance = GameObject.Find(dominoVar.ComponentName);
+        string number1SpritePath = "Images/Dots/Dots" + dominoVar.Side1;
+        string number2SpritePath = "Images/Dots/Dots" + dominoVar.Side2;
+        Sprite number1Sprite = Resources.Load<Sprite>(number1SpritePath);
+        Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);
+        Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
+        Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
+        number1Image.sprite = number1Sprite;
+        number2Image.sprite = number2Sprite;
+    }
     private Domino FirstDomino()
     {
         return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
     }
+    public static void Turn(Vector3 positionD,Vector3 rotationD ,string ComponentName)
+    {
+        GameObject domObject = GameObject.Find(ComponentName);
+        GameObject parentObject = GameObject.Find("ZoneDeJeu");
+        domObject.transform.SetParent(parentObject.transform);
+        domObject.transform.localPosition = positionD;
+        domObject.transform.localRotation = Quaternion.Euler(rotationD);
+        SetInteractable();
+    }
 
-    public void SetInteractable()
+    public static void SetInteractable()
     {
         foreach (Player player in game.ListOfPlayer)
         {
@@ -147,6 +171,31 @@ public class GameSetUp : MonoBehaviour
         {
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
+        }
+        ChangePlayerSignal();
+        GameObject.Find("Right").GetComponent<Button>().interactable = false;
+        GameObject.Find("Left").GetComponent<Button>().interactable = false;
+
+    }
+
+    public static void ChangePlayerSignal()
+    {
+        foreach (Player p in game.ListOfPlayer)
+        {
+            if (p.InGameId == game.CurrentPlayer)
+            {
+                GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
+                Color newColor = signalTurn.GetComponent<Image>().color;
+                newColor.a = 255;
+                signalTurn.GetComponent<Image>().color = newColor;
+            }
+            else
+            {
+                GameObject signalTurn = GameObject.Find("SignalTurn" + p.InGameId);
+                Color newColor = signalTurn.GetComponent<Image>().color;
+                newColor.a = 0;
+                signalTurn.GetComponent<Image>().color = newColor;
+            }
         }
     }
 }
