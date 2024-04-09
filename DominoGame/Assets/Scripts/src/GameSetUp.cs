@@ -85,14 +85,7 @@ public class GameSetUp : MonoBehaviour
 
 
 
-        GameObject dominoesLeft;
-        for (int i = 1; i < game.NumberOfPlayers; i++)
-        {
-
-            dominoesLeft = GameObject.Find("DominoesRestO" + i);
-            TextMeshProUGUI textMeshProComponent = dominoesLeft.GetComponent<TextMeshProUGUI>();
-            textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
-        }
+        UpdateDominoesLeft();
         game.SetCurrentPlayer();
         
 
@@ -156,6 +149,18 @@ public class GameSetUp : MonoBehaviour
     {
         return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
     }
+
+    public static void UpdateDominoesLeft()
+    {
+        GameObject dominoesLeft;
+        for (int i = 1; i < game.NumberOfPlayers; i++)
+        {
+
+            dominoesLeft = GameObject.Find("DominoesRestO" + i);
+            TextMeshProUGUI textMeshProComponent = dominoesLeft.GetComponent<TextMeshProUGUI>();
+            textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
+        }
+    }
     public static void Turn(Vector3 positionD,Vector3 rotationD ,string ComponentName)
     {
         GameObject domObject = GameObject.Find(ComponentName);
@@ -164,6 +169,7 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         SetInteractable();
+        UpdateDominoesLeft();
     }
 
     public static void SetInteractable()
