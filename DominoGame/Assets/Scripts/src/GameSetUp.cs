@@ -20,7 +20,7 @@ public class GameSetUp : MonoBehaviour
     public static Game game;
     public GameObject DominoPrefab;
     public Transform ParentElement;
-    public GameObject ZoneDeJeu;
+    public static GameObject ZoneDeJeu;
     public static GameObject DisplayMessage;
     private Domino DominoV;
     private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -30,6 +30,7 @@ public class GameSetUp : MonoBehaviour
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
+        ZoneDeJeu = GameObject.Find("ZoneDeJeu");
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
