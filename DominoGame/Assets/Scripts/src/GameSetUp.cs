@@ -96,17 +96,33 @@ public class GameSetUp : MonoBehaviour
 
         if (Scroll != 0)
         {
-            Vector3 MouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
-            float ScaleFactor = 1 + Scroll*0.1f;
+            float ScaleFactor = 1 + Scroll * 0.1f;
             ZoneDeJeu.transform.localScale *= ScaleFactor;
 
             // Limiter l'échelle minimale et maximale
-            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.5f);
+            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.3f);
             ZoneDeJeu.transform.localScale = Vector3.Min(ZoneDeJeu.transform.localScale, Vector3.one * 2f);
+            
+            //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
+        }
 
-            // Déplacer la zone de jeu centrer le zoom/dézoom dessus
-            //ZoneDeJeu.transform.position +=  MouseWorldPos*0.01f;
+        //Déplacements de la ZoneDeJeu avec les flèches du clavier
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+        }
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+        }
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+        }
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
         }
     }
 
