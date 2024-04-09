@@ -23,7 +23,7 @@ public class DominoPlacment : MonoBehaviour
         GameSetUp.game.DominoPlayed(dominoPress,PlacementSide.Left);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionLeft,new Vector3(0,0,90), dominoPress.ComponentName);
-        positionLeft += new Vector3(-170,0,0);
+        positionLeft += new Vector3(-154,0,0);
 
     }
 
@@ -31,7 +31,7 @@ public class DominoPlacment : MonoBehaviour
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Right);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionRight,new Vector3(0,0,90), dominoPress.ComponentName);
-        positionRight += new Vector3(170, 0, 0);
+        positionRight += new Vector3(154, 0, 0);
     }
 
     // Update is called once per frame
