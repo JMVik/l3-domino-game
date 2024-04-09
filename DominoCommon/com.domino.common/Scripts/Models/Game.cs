@@ -463,7 +463,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
         {
-            if (Gameboard.ListOfPlayedDominoIsEmpty()) return false;
+            int size = Gameboard.ListOfPlayedDomino.Count;
+            
+            if (size == 0) return false;
 
             bool isBlocked = true;
 
