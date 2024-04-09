@@ -425,21 +425,24 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // Return: List of GameIDs based on their score, from small to big (the 0th players is the player with the lowest 
         // total points on their hand
 
-        public List<int> PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
+        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
-            List<int> playerIdsOrderedbyPoints = new List<int>();
-
-            // Perform ordering and selection
-            var orderedPlayers =
-                ListOfPlayer.OrderBy(player => player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino()));
-
-            // Extract player IDs
-            foreach (Player player in orderedPlayers)
+            // Ajouter Exception
+            int idPlayerLowestScore = -1;
+            int minScore = int.MaxValue; // search for a min value
+            int totalPointPlayer;
+            foreach (Player player in ListOfPlayer)
             {
-                playerIdsOrderedbyPoints.Add(player.InGameId);
-            }
+                List<Domino> playerHand = player.Hand.PlayerHand;
+                totalPointPlayer = playerHand.Sum(d => d.SumOfGivenDomino());
 
-            return playerIdsOrderedbyPoints;
+                if (totalPointPlayer < minScore)
+                {
+                    minScore = totalPointPlayer;
+                    idPlayerLowestScore = player.InGameId;
+                }
+            }
+            return idPlayerLowestScore;
         }
 
         private int PlayerWithEmptyHand()
@@ -470,7 +473,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                return PlayerWithLowestTotalPointInHand()[0];
+                return PlayerWithLowestTotalPointInHand();
             }
         }
 
@@ -489,26 +492,27 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 foreach (Domino domino in player.Hand.PlayerHand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
-                    if (LeftSideValidPlacement(domino).Count != 1 || RightSideValidPlacement(domino).Count != 1) //TODO:  extract method ValidPlacment?
+                    if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
                     {
                         isBlocked = false;
                     }
                 }
             }
-            return isBlocked && Gameboard.StackIsEmpty();
+            return isBlocked; //&& Gameboard.StackIsEmpty(); TODO put it back
         }
 
         public bool PlayerBlocked()
         {
+            bool k = true;
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
             {
                 // Iterate through all the elements of the player hand, if none are 
-                if (LeftSideValidPlacement(domino).Count != 1 || RightSideValidPlacement(domino).Count != 1) //TODO:  extract method ValidPlacment?
+                if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
                 {
-                    return true;
+                    k=false;
                 }
             }
-            return false;
+            return k;
         }
         private void EmptyStackDraw()
         {
