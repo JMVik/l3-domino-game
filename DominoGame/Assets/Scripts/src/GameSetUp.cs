@@ -7,11 +7,10 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 using UnityEngine.UI;
 using TMPro;
 using System.Runtime.CompilerServices;
-using static UnityEditor.FilePathAttribute;
 using Unity.VisualScripting;
 using System.Threading;
 using NFluent.Helpers;
-using UnityEditor.VersionControl;
+using UnityEngine.SceneManagement;
 
 
 
@@ -20,7 +19,7 @@ public class GameSetUp : MonoBehaviour
     public static Game game;
     public GameObject DominoPrefab;
     public Transform ParentElement;
-    public GameObject ZoneDeJeu;
+    public static GameObject ZoneDeJeu;
     public static GameObject DisplayMessage;
     private Domino DominoV;
     private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -30,6 +29,7 @@ public class GameSetUp : MonoBehaviour
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
+        ZoneDeJeu = GameObject.Find("ZoneDeJeu");
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
@@ -117,17 +117,33 @@ public class GameSetUp : MonoBehaviour
 
         if (Scroll != 0)
         {
-            Vector3 MouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
-            float ScaleFactor = 1 + Scroll*0.1f;
+            float ScaleFactor = 1 + Scroll * 0.1f;
             ZoneDeJeu.transform.localScale *= ScaleFactor;
 
             // Limiter l'échelle minimale et maximale
-            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.5f);
+            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.3f);
             ZoneDeJeu.transform.localScale = Vector3.Min(ZoneDeJeu.transform.localScale, Vector3.one * 2f);
+            
+            //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
+        }
 
-            // Déplacer la zone de jeu centrer le zoom/dézoom dessus
-            //ZoneDeJeu.transform.position +=  MouseWorldPos*0.01f;
+        //Déplacements de la ZoneDeJeu avec les flèches du clavier
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+        }
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+        }
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+        }
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
         }
     }
   
@@ -238,6 +254,10 @@ public class GameSetUp : MonoBehaviour
                 signalTurn.GetComponent<Image>().color = newColor;
             }
         }
+    }
+    public void QuitterJeu()
+    {
+        SceneManager.LoadScene(1);
     }
     IEnumerator ShowMessageForDuration(string text)
     {
