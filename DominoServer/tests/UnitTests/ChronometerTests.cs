@@ -12,7 +12,7 @@ public class ChronometerTests
         Thread.Sleep(250);
         chronometer.EndFrame();
         TimeSpan timeElapsed = chronometer.GetTimedElapsed();
-        Check.That(timeElapsed.Milliseconds).IsStrictlyGreaterThan(250);
+        Check.That(timeElapsed.TotalMilliseconds).IsStrictlyGreaterThan(250);
     }
 
     [Fact]
@@ -25,8 +25,8 @@ public class ChronometerTests
             Thread.Sleep(100);
             chronometer.EndFrame();
             TimeSpan timeElapsed = chronometer.GetTimedElapsed();
-            Check.That(timeElapsed.Milliseconds).IsStrictlyGreaterThan(100);
-            Check.That(timeElapsed.Milliseconds).IsStrictlyLessThan(200);
+            Check.That(timeElapsed.TotalMilliseconds).IsStrictlyGreaterThan(100);
+            Check.That(timeElapsed.TotalMilliseconds).IsStrictlyLessThan(200);
         }
     }
 }
