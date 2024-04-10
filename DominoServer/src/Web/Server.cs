@@ -50,23 +50,22 @@ public class Server
             chronometer.EndFrame();
             TimeSpan time = chronometer.GetTimedElapsed();
             timeElapsed += time;
-            Console.WriteLine("Coucou");
         }
     }
 
     private async Task UpdateAsync()
     {
-        if (timeElapsed.Seconds < 1)
+        if (timeElapsed.TotalSeconds < 1)
         {
             return;
         }
-        
-        timeElapsed = TimeSpan.Zero;
 
         List<int> lobbiesWithTimerExpired = await dispatcher.Dispatch(new UpdateTimerCommand
         {
-            TimeElapsed = timeElapsed.Seconds
+            TimeElapsed = (int)timeElapsed.TotalSeconds
         });
+
+        timeElapsed = TimeSpan.Zero;
 
         foreach (int lobbyId in lobbiesWithTimerExpired)
         {
@@ -75,9 +74,9 @@ public class Server
                 LobbyId = lobbyId
             });
             // A refactorer
-            ResponseObjectDto<bool> response = new()
+            ResponseObjectDto<string> response = new()
             {
-                Object = true
+                Object = "Game starts"
             };
             foreach (IClient clientInLobby in clients)
             {
