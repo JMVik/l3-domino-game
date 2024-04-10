@@ -18,6 +18,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         //TODO : change it when a domino is added to the gameboard
         private int pointTeteListe { get; set; }
+        
+        private bool tie { get; set; }
         private int pointQueueListe { get; set; }
 
         private bool isFirstMove { get; set; }
@@ -406,12 +408,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return false;
         }
 
-        // Function that calculates the score of all players, stores them in an array that is subsequently sorted
-        // in order to find the smallest value, which is the winner if the game is blocked.
-        // Return: List of GameIDs based on their score, from small to big (the 0th players is the player with the lowest 
-        // total points on their hand
+        
 
-        public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
+        /*public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
         {
             // Ajouter Exception
             int idPlayerLowestScore = -1;
@@ -429,7 +428,46 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 }
             }
             return idPlayerLowestScore;
+        }*/
+        // Function that calculates the score of all players, stores them in an array that is subsequently sorted
+        // in order to find the smallest value, which is the winner if the game is blocked.
+        // Return: List of GameIDs based on their score, from small to big (the 0th players is the player with the lowest 
+        // total points on their hand
+        public List<int> PlayerWithLowestTotalPointInHand()
+        {
+            List<int> playerIds = new List<int>();
+
+            // Perform ordering and selection
+            var orderedPlayers = ListOfPlayer.OrderBy(player => player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino()));
+
+            // Get the minimum points
+            int minPoints = orderedPlayers.First().Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino());
+
+            // Extract player IDs with minimum points
+            foreach (Player player in orderedPlayers)
+            {
+                int playerPoints = player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino());
+                if (playerPoints == minPoints)
+                {
+                    playerIds.Add(player.InGameId);
+                }
+                else
+                {
+                    break; // If we reach players with more points, we can stop since we have the minimum.
+                }
+            }
+            
+            // We only return the list with the minimum Ids, this will take into account ties
+            int size = playerIds.Count;
+            if (size > 1)
+            {
+                tie = true;
+            }
+            
+            return playerIds;
         }
+
+
 
         private int PlayerWithEmptyHand()
         {
@@ -452,6 +490,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // see SetCurrentPlayer for exemple
         public int FindWinner() //generate error but its normal well need to discuss
         {
+            // What to do if there is a tie ? 
             // Change later once a way to determine whether the game is blocked or not
             if (!IsBlocked())
             {
@@ -459,7 +498,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
             else
             {
-                return PlayerWithLowestTotalPointInHand();
+                //if (PlayerWithLowestTotalPointInHand()[0] == ImpossibleId)
+                //{
+                //    return ImpossibleId;
+                //}
+                
+                // We turned this into a comment because, if they are the same, 
+                // it is redudant to check it.
+                
+                return PlayerWithLowestTotalPointInHand()[0];
             }
         }
 
