@@ -2,12 +2,10 @@
 
 using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
 using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -16,8 +14,6 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "Lobby")]
 public class LobbyStepsDefinition : BaseStepsDefinition
 {
-    private Lobby? lobby;
-
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
@@ -28,37 +24,14 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         GetService<ILobbyManager>().CreateLobby(client, 4);
-        lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
-        Check.That(lobby).IsNotNull();
-    }
-
-    [Given("Le client (.*) a déjà un lobby avec (.*) places")]
-    public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers);
-        lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
-        Check.That(lobby).IsNotNull();
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
     }
 
     [Given("Le lobby est complet")]
     public void GivenLeLobbyEstComplet()
     {
-        lobby!.MaxNumberOfPlayer = 1;
-    }
-
-    [Given("Le client (.*) a rejoint le lobby")]
-    public void GivenLeClientARejointLeLobby(int clientId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().AddPlayerToLobby(client, lobby!.Id);
-    }
-    
-    [Given("Le client (.*) est déjà prêt")]
-    public void GivenLeClientEstDejaPret(int clientId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().ReadyPlayerStateChange(client, lobby!.Id);
+        Lobby!.MaxNumberOfPlayer = 1;
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby")]
@@ -79,7 +52,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         JoinLobbyDto dto = new()
         {
-            LobbyIdToJoin = lobby!.Id,
+            LobbyIdToJoin = Lobby!.Id,
         };
 
         await SendRequest(MessageFrameHelper.JoinLobbyFrame(dto), client);
@@ -130,7 +103,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Le lobby est supprimé")]
     public void ThenLeLobbyEstSupprime()
     {
-        Check.That(GetService<ILobbyManager>().GetLobbyById(lobby!.Id)).IsNull();
+        Check.That(GetService<ILobbyManager>().GetLobbyById(Lobby!.Id)).IsNull();
     }
 
     [Then("La liste des lobby est retourné au client (.*)")]
@@ -152,8 +125,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Un timer est envoyé aux clients")]
     public void ThenUnTimerEstEnvoyeAuxClients()
     {
-        Check.That(lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
-        Check.That(lobby!.Timer.HasStarted).IsTrue();
+        Check.That(Lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
@@ -164,8 +137,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Le timer envoyé aux clients est inchangé")]
     public void ThenLeTimerEnvoyeAuxClientsEstInchange()
     {
-        Check.That(lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
-        Check.That(lobby!.Timer.HasStarted).IsTrue();
+        Check.That(Lobby!.Timer.Duration).Equals(ITimerManager.LobbyTimerAtLeastOneReady);
+        Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
@@ -186,7 +159,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Then("Le timer annulé est envoyé aux clients")]
     public void ThenLeTimerAnnuleEstEnvoyeAuxClients()
     {
-        Check.That(lobby!.Timer.HasStarted).IsFalse();
+        Check.That(Lobby!.Timer.HasStarted).IsFalse();
         foreach (ClientMock client in Clients)
         {
             ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);

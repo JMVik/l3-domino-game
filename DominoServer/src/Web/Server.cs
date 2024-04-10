@@ -2,13 +2,14 @@
 using Application.Interfaces;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Queries;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+
 using Infrastructure.Services;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System.Diagnostics;
 
 namespace Web;
 
@@ -19,7 +20,8 @@ public class Server
     private readonly ITcpServer tcpServer;
     private readonly IClientManager clientManager;
     private readonly IMessageDispatcher dispatcher;
-    private TimeSpan timeElapsed = new();
+    private readonly IChronometer chronometer;
+    private TimeSpan timeElapsed;
 
     public Server(IServiceProvider provider, int port, int maxClients)
     {
@@ -28,6 +30,7 @@ public class Server
         logger = provider.GetRequiredService<ILogger<Server>>();
         clientManager = provider.GetRequiredService<IClientManager>();
         dispatcher = provider.GetRequiredService<IMessageDispatcher>();
+        chronometer = provider.GetRequiredService<IChronometer>();
         clientManager.ConfigureMaxClients(maxClients);
         provider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
     }
@@ -36,45 +39,50 @@ public class Server
     {
         tcpServer.StartListening(port);
         logger.LogInformation("Server listening on {port}", port);
-        Stopwatch sw = new();
 
         while (tcpServer.Running(token))
         {
-            sw.Start();
+            chronometer.StartFrame();
+
             await CheckForNewClientsAsync();
             await UpdateAsync();
-            sw.Stop();
-            timeElapsed += sw.Elapsed;
+
+            chronometer.EndFrame();
+            TimeSpan time = chronometer.GetTimedElapsed();
+            timeElapsed += time;
+            Console.WriteLine("Coucou");
         }
     }
 
     private async Task UpdateAsync()
     {
-        if (timeElapsed.Seconds >= 1)
+        if (timeElapsed.Seconds < 1)
         {
-            List<int> lobbiesWithTimerExpired = await dispatcher.Dispatch(new UpdateTimerCommand
-            {
-                TimeElapsed = timeElapsed.Seconds
-            });
-            timeElapsed = TimeSpan.Zero;
+            return;
+        }
+        
+        timeElapsed = TimeSpan.Zero;
 
-            foreach (int lobbyId in lobbiesWithTimerExpired)
+        List<int> lobbiesWithTimerExpired = await dispatcher.Dispatch(new UpdateTimerCommand
+        {
+            TimeElapsed = timeElapsed.Seconds
+        });
+
+        foreach (int lobbyId in lobbiesWithTimerExpired)
+        {
+            List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
             {
-                List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
-                {
-                    LobbyId = lobbyId
-                });
-                // A refactorer
-                ResponseObjectDto<bool> response = new()
-                {
-                    Object = true
-                };
-                foreach (IClient clientInLobby in clients)
-                {
-                    await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
-                }
+                LobbyId = lobbyId
+            });
+            // A refactorer
+            ResponseObjectDto<bool> response = new()
+            {
+                Object = true
+            };
+            foreach (IClient clientInLobby in clients)
+            {
+                await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
             }
-            
         }
     }
 

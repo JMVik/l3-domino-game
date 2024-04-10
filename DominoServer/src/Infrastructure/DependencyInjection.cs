@@ -21,11 +21,12 @@ public static class DependencyInjection
         services.AddSingleton<ITokenManager, TokenManager>();
         services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
 
-        services.AddScoped<MessageFrameHandlers>(); // Scoped necessary because it consume scoped service
+        services.AddScoped<MessageFrameHandlers>(); // Scoped necessary because it consumes scoped service
         services.AddScoped<IUserRepository, UserRepository>();
 
         services.AddSingleton<ILobbyManager, LobbyManager>();
         services.AddSingleton<ITimerManager, TimerManager>();
+        services.AddSingleton<IChronometer, Chronometer>();
 
         return services;
     }

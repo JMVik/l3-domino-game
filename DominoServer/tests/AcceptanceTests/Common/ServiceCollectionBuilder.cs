@@ -42,6 +42,7 @@ public static class ServiceCollectionBuilder
     private static IServiceCollection SubstituteServices(this IServiceCollection services, ScenarioContext context)
     {
         services.ReplaceService<ITcpServer, TcpServerMock>();
+        services.ReplaceService<IChronometer, ChronometerMock>();
 
         if (context.ContainsKey(MockIMessageHandler))
         {

@@ -17,7 +17,7 @@ public class ConnectionStepsDefinition : BaseStepsDefinition
         context.Set(true, ServiceCollectionBuilder.MockIMessageHandler);
         context.Set(true, ServiceCollectionBuilder.DontMockIClientManager);
         ReplaceTestEnvironment();
-        tcpServerMock = (GetService<ITcpServer>() as TcpServerMock)!;
+        tcpServerMock = GetService<ITcpServer, TcpServerMock>();
     }
 
     [Given("Le serveur a encore de la place pour (.*) personne")]
@@ -48,7 +48,7 @@ public class ConnectionStepsDefinition : BaseStepsDefinition
         ClientMock client = new();
         Clients.Add(client);
         tcpServerMock.SetNewClient(client);
-        tcpServerMock.SetClientWantsToConnectReturns([true, false]);
+        tcpServerMock.ClientWantsToConnectReturns([true, false]);
         await WaitOneCycle();
     }
 
@@ -92,7 +92,7 @@ public class ConnectionStepsDefinition : BaseStepsDefinition
     {
         await WaitOneCycle();
         await WaitOneCycle(); // Magic but needed
-        MessageFrameHandlerMock mock = (GetService<IMessageFrameHandler>() as MessageFrameHandlerMock)!;
+        MessageFrameHandlerMock mock = GetService<IMessageFrameHandler, MessageFrameHandlerMock>();
         Check.That(mock.CommandTypeWasCalled(FrameCommandType.Connection)).IsTrue();
     }
 }
