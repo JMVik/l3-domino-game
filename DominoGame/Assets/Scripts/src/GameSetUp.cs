@@ -7,11 +7,10 @@ using DominoCommon.com.domino.common.Scripts.Exceptions;
 using UnityEngine.UI;
 using TMPro;
 using System.Runtime.CompilerServices;
-using static UnityEditor.FilePathAttribute;
 using Unity.VisualScripting;
 using System.Threading;
 using NFluent.Helpers;
-using UnityEditor.VersionControl;
+using UnityEngine.SceneManagement;
 
 
 
@@ -255,6 +254,10 @@ public class GameSetUp : MonoBehaviour
                 signalTurn.GetComponent<Image>().color = newColor;
             }
         }
+    }
+    public void QuitterJeu()
+    {
+        SceneManager.LoadScene(1);
     }
     IEnumerator ShowMessageForDuration(string text)
     {

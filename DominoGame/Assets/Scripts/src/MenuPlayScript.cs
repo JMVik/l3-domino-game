@@ -49,10 +49,6 @@ public class MenuPlayScript : MonoBehaviour
         SceneManager.LoadScene(2);
     }
 
-    public void QuitterJeu()
-    {
-        SceneManager.LoadScene(1);
-    }
     public void Quitter()
     {
         Application.Quit();
