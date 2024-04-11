@@ -32,8 +32,7 @@ public class DominoUI : MonoBehaviour
             GameObject.Find("Left").GetComponent<Button>().interactable = false;
         }
 
-        //used in DominoPlacment 
-        DominoPlacment.dominoPress = DominoV;
-
+        //used in DominoPlacement 
+        DominoPlacement.dominoPress = DominoV;
     }
 }

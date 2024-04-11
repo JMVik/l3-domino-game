@@ -2,32 +2,55 @@ using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Models;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameSetUp : MonoBehaviour
 {
-    public static Game game;
     public GameObject DominoPrefab;
-    public Transform ParentElement;
     public static GameObject ZoneDeJeu;
     public static GameObject DisplayMessage;
+
+    public static Game game;
     private Domino DominoV;
-    private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
-    private Player player2 = new Player("elias", PlayerAvatar.Avatar1, 30, Role.Player);
+
+    // Players information
+    private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
+    private readonly Player player2 = new Player("Elias", PlayerAvatar.Avatar1, 30, Role.Player);
+    public List<TMP_Text> PlayerName;
+
+    public Transform ParentElement;
     private Vector3 position;
+
+    // Default position
+    private Vector3 defaultPosition;
+    private Vector3 defaultScale;
+
+    // List of GameObject where it is not allowed to move the game board
+    public List<GameObject> NoMouvementGameObject;
 
     // Start is called before the first frame update
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
         ZoneDeJeu = GameObject.Find("ZoneDeJeu");
+        defaultPosition = ZoneDeJeu.transform.position;
+        defaultScale = ZoneDeJeu.transform.localScale;
+
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
+        int index = 0;
+        foreach (Player player in game.ListOfPlayer)
+        {
+            PlayerName[index++].text = player.Login;
+        }
         game.StartGame();
+
         position = new Vector3(-300, 0, 0);
         int indexOfStartPlayer = game.CurrentPlayer;
         int indexOfBiggestDomino = game.indexBiggestDomino;
@@ -55,8 +78,8 @@ public class GameSetUp : MonoBehaviour
                         Transform ParentElement2 = ZoneDeJeu.transform;
                         Vector3 position2 = new Vector3(0, -50, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
-                        DominoPlacment.positionLeft = new Vector3(-154, -50, 0);
-                        DominoPlacment.positionRight = new Vector3(154, -50, 0);
+                        DominoPlacement.positionLeft = new Vector3(-154, -50, 0);
+                        DominoPlacement.positionRight = new Vector3(154, -50, 0);
 
                         //indexOfBiggestDomino = 99;
                         //i--;
@@ -100,6 +123,17 @@ public class GameSetUp : MonoBehaviour
     void Update()
     {
         float Scroll = Input.mouseScrollDelta.y;
+
+        if (NoMouvementGameObject.Any(g => g.activeInHierarchy))
+        {
+            return;
+        }
+
+        if (Input.GetKey(KeyCode.F))
+        {
+            ZoneDeJeu.transform.position = defaultPosition;
+            ZoneDeJeu.transform.localScale = defaultScale;
+        }
 
         if (Scroll != 0)
         {

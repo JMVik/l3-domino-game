@@ -4,18 +4,13 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public class DominoPlacment : MonoBehaviour
-{
 
+public class DominoPlacement : MonoBehaviour
+{
     public static Domino dominoPress;
     public static Vector3 positionLeft;
     public static Vector3 positionRight;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
     public void PlaceLeft()
     {
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Left);
