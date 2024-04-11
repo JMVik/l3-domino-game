@@ -165,6 +165,7 @@ _TeamCity*
 # NCrunch
 *.ncrunch*
 .*crunch*.local.xml
+*.ncrunchproject.user
 
 # Installshield output folder
 [Ee]xpress/

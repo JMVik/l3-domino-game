@@ -1,39 +1,56 @@
+using DominoCommon.com.domino.common.Scripts.Enums;
+using DominoCommon.com.domino.common.Scripts.Models;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using DominoCommon.com.domino.common.Scripts.Models;
-using DominoCommon.com.domino.common.Scripts.Enums;
-using DominoCommon.com.domino.common.Scripts.Exceptions;
-using UnityEngine.UI;
+using System.Linq;
 using TMPro;
-using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
-using System.Threading;
-using NFluent.Helpers;
+using UnityEngine;
 using UnityEngine.SceneManagement;
-
-
+using UnityEngine.UI;
 
 public class GameSetUp : MonoBehaviour
 {
-    public static Game game;
     public GameObject DominoPrefab;
-    public Transform ParentElement;
     public static GameObject ZoneDeJeu;
     public static GameObject DisplayMessage;
+
+    public static Game game;
     private Domino DominoV;
-    private Player player1 = new Player("joan", PlayerAvatar.Avatar1, 30, Role.Player);
-    private Player player2 = new Player("elias", PlayerAvatar.Avatar1, 30, Role.Player);
+
+    // Players information
+    private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
+    private readonly Player player2 = new Player("Elias", PlayerAvatar.Avatar1, 30, Role.Player);
+    public List<TMP_Text> PlayerName;
+
+    public Transform ParentElement;
     private Vector3 position;
+
+    // Default position
+    private Vector3 defaultPosition;
+    private Vector3 defaultScale;
+
+    // List of GameObject where it is not allowed to move the game board
+    public List<GameObject> NoMouvementGameObject;
+
     // Start is called before the first frame update
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
         ZoneDeJeu = GameObject.Find("ZoneDeJeu");
+        defaultPosition = ZoneDeJeu.transform.position;
+        defaultScale = ZoneDeJeu.transform.localScale;
+
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
+        int index = 0;
+        foreach (Player player in game.ListOfPlayer)
+        {
+            PlayerName[index++].text = player.Login;
+        }
         game.StartGame();
+
         position = new Vector3(-300, 0, 0);
         int indexOfStartPlayer = game.CurrentPlayer;
         int indexOfBiggestDomino = game.indexBiggestDomino;
@@ -61,13 +78,12 @@ public class GameSetUp : MonoBehaviour
                         Transform ParentElement2 = ZoneDeJeu.transform;
                         Vector3 position2 = new Vector3(0, -50, 0);
                         DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
-                        DominoPlacment.positionLeft = new Vector3(-154, -50, 0);
-                        DominoPlacment.positionRight = new Vector3(154, -50, 0);
+                        DominoPlacement.positionLeft = new Vector3(-154, -50, 0);
+                        DominoPlacement.positionRight = new Vector3(154, -50, 0);
 
                         //indexOfBiggestDomino = 99;
                         //i--;
                     }
-
                 }
                 else
                 {
@@ -77,7 +93,6 @@ public class GameSetUp : MonoBehaviour
                 game.ListOfPlayer[n].Hand.PlayerHand[i].ComponentName = "Domino" + n + i;
             }
             position = new Vector3(-300, 0, 0);
-
         }
         //TODO method
         //the first domino can be put wherever we want
@@ -85,12 +100,11 @@ public class GameSetUp : MonoBehaviour
         //game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
         game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
 
-
         UpdateDominoesLeft();
         game.SetCurrentPlayer();
-        if (game.FindWinner() !=-1)
+        if (game.FindWinner() != -1)
         {
-            StartCoroutine(ShowMessageForDuration("Player "+game.FindWinner()+" won!"));
+            StartCoroutine(ShowMessageForDuration("Player " + game.FindWinner() + " won!"));
             game.CurrentPlayer = -1;
             SetInteractable();
         }
@@ -101,19 +115,25 @@ public class GameSetUp : MonoBehaviour
             GameSetUp.SetInteractable();
         }
 
-
-
         //disable opponent dominoes for the current player
         SetInteractable();
-
-        
-
     }
-    
+
     // Update is called once per frame
     void Update()
     {
         float Scroll = Input.mouseScrollDelta.y;
+
+        if (NoMouvementGameObject.Any(g => g.activeInHierarchy))
+        {
+            return;
+        }
+
+        if (Input.GetKey(KeyCode.F))
+        {
+            ZoneDeJeu.transform.position = defaultPosition;
+            ZoneDeJeu.transform.localScale = defaultScale;
+        }
 
         if (Scroll != 0)
         {
@@ -124,7 +144,7 @@ public class GameSetUp : MonoBehaviour
             // Limiter l'échelle minimale et maximale
             ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.3f);
             ZoneDeJeu.transform.localScale = Vector3.Min(ZoneDeJeu.transform.localScale, Vector3.one * 2f);
-            
+
             //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
         }
 
@@ -146,7 +166,7 @@ public class GameSetUp : MonoBehaviour
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
         }
     }
-  
+
     public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
@@ -165,6 +185,7 @@ public class GameSetUp : MonoBehaviour
         number1Image.sprite = number1Sprite;
         number2Image.sprite = number2Sprite;
     }
+
     //refresh domino after flip
     public static void RefreshDomino(Domino dominoVar)
     {
@@ -180,6 +201,7 @@ public class GameSetUp : MonoBehaviour
         number1Image.sprite = number1Sprite;
         number2Image.sprite = number2Sprite;
     }
+
     private Domino FirstDomino()
     {
         return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
@@ -196,7 +218,8 @@ public class GameSetUp : MonoBehaviour
             textMeshProComponent.text = game.ListOfPlayer[i].Hand.PlayerHand.Count.ToString();
         }
     }
-    public static void Turn(Vector3 positionD,Vector3 rotationD ,string ComponentName)
+
+    public static void Turn(Vector3 positionD, Vector3 rotationD, string ComponentName)
     {
         GameObject domObject = GameObject.Find(ComponentName);
         domObject.transform.SetParent(ZoneDeJeu.transform);
@@ -255,10 +278,12 @@ public class GameSetUp : MonoBehaviour
             }
         }
     }
+
     public void QuitterJeu()
     {
         SceneManager.LoadScene(1);
     }
+
     IEnumerator ShowMessageForDuration(string text)
     {
         Color newColor = GameSetUp.DisplayMessage.GetComponent<Image>().color;

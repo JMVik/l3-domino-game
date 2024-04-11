@@ -1,14 +1,11 @@
+using DominoCommon.com.domino.common.Scripts;
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using TMPro;
-using System.Text.RegularExpressions;
-using DominoCommon.com.domino.common.Scripts;
-using UnityEngine.EventSystems;
-using static PasswordInfo;
 
 public class MenuPrincipal : MonoBehaviour
 {
