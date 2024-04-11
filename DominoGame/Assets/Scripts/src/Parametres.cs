@@ -1,15 +1,6 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using TMPro;
-using System.Text.RegularExpressions;
-using DominoCommon.com.domino.common;
-using System.Net;
-using System.Net.Sockets;
-using System.IO;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class Parametres : MonoBehaviour
 {
