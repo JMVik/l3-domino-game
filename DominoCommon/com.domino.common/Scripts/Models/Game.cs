@@ -496,18 +496,17 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 return PlayerWithEmptyHand();
             }
-            else
-            {
-                //if (PlayerWithLowestTotalPointInHand()[0] == ImpossibleId)
-                //{
-                //    return ImpossibleId;
-                //}
+            
+            //if (PlayerWithLowestTotalPointInHand()[0] == ImpossibleId)
+            //{
+            //    return ImpossibleId;
+            //}
                 
-                // We turned this into a comment because, if they are the same, 
-                // it is redudant to check it.
+            // We turned this into a comment because, if they are the same, 
+            // it is redudant to check it.
                 
-                return PlayerWithLowestTotalPointInHand()[0];
-            }
+            return PlayerWithLowestTotalPointInHand()[0];
+            
         }
 
         // Function that determines whether a Game is blocked or not.
@@ -515,29 +514,40 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
         {
-            int size = Gameboard.ListOfPlayedDomino.Count;
+            //int size = Gameboard.ListOfPlayedDomino.Count;
             
-            if (size == 0) return false;
+            //if (size == 0) return false;
+            
+            // On l'a mis en tant que commentaire car rédondant
 
             bool isBlocked = true;
 
             // Get number of players
-            foreach (Player player in ListOfPlayer) //TODO:  foreach
+            foreach (Player player in ListOfPlayer)
             {
-                foreach (Domino domino in player.Hand.PlayerHand)
+                /*foreach (Domino domino in player.Hand.PlayerHand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
                     if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
                     {
+                        // As soon as there is a single player with a valid piece, the game is not blocked
                         isBlocked = false;
                     }
+                }*/
+                if (PlayerBlocked() == false)
+                {
+                    isBlocked = false;
+                    break;
                 }
             }
-            return isBlocked; //&& Gameboard.StackIsEmpty(); TODO put it back
+            // TODO: Tester fonction avec nouvelle structure
+            return isBlocked && Gameboard.StackIsEmpty(); // TODO put it back
+            
         }
 
         public bool PlayerBlocked()
         {
+            // TODO: Tester la fonction
             bool k = true;
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
             {
