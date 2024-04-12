@@ -153,7 +153,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <exception cref="InvalidAgeException">Thrown when the age is less than or equal to 0.</exception>
         public void SetAge(int age)
         {
-            if (age < minimumAge)
+            if (age <= minimumAge)
             {
                 throw new InvalidAgeException("The age must be greater than 0");
             }
