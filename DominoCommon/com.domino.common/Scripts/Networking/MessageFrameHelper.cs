@@ -2,6 +2,7 @@
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
@@ -39,6 +40,12 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
         public static MessageFrame JoinGlobalChatFrame()
             => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
 
+        public static MessageFrame SendMessageFrame(SendChatMessageDto dto)
+            => new MessageFrame(FrameCommandType.SendChatMessage, dto.ToJson());
+
+        public static MessageFrame ReceiveMessageFrame(ReceiveChatMessageDto dto)
+            => new MessageFrame(FrameCommandType.ReceiveChatMessage, dto.ToJson());
+        
         public static MessageFrame InfoProfileFrame(InfoProfileDto dto)
         {
             throw new NotImplementedException();

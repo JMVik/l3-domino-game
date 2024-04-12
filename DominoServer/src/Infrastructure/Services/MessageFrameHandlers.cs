@@ -8,6 +8,7 @@ using Application.Messages.Queries;
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
@@ -29,6 +30,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
         handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
+        handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -127,7 +129,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         };
         await SendToAllClientsInLobby(lobbyId, response);
     }
-
+    
     private async Task SendToAllClientsInLobby(int lobbyId, ResponseDto response)
     {
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
@@ -164,6 +166,26 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Client = client
         });
         await SendOkToClient(client);
+    }
+
+    private async Task SendChatMessageCallback(MessageFrame frame, IClient client)
+    {
+        SendChatMessageDto dto = frame.GetObjectFromMessage<SendChatMessageDto>();
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForChatQuery
+        {
+            ChatId = dto.ChatId
+        });
+        ReceiveChatMessageDto dtoToSend = new()
+        {
+            ChatId = dto.ChatId,
+            Message = dto.Message,
+            Sender = client.User!.Login
+        };
+        foreach (IClient clientToSend in clients)
+        {
+            if (clientToSend.Id == client.Id) continue;
+            await clientToSend.SendAsync(MessageFrameHelper.ReceiveMessageFrame(dtoToSend));
+        }
     }
 
     private static async Task SendOkToClient(IClient client)

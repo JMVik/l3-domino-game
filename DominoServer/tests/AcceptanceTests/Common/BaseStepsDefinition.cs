@@ -62,6 +62,14 @@ public class BaseStepsDefinition
         GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
         GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
     }
+    
+    [Given(@"Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
+    public void GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
+    {
+        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
+        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
+        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId3);
+    }
 
     [Given("Le client (.*) a rejoint le lobby")]
     public void GivenLeClientARejointLeLobby(int clientId)

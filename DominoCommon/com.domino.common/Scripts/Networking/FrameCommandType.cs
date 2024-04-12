@@ -27,6 +27,7 @@
         JoinGlobalChat,
         JoinChat,
         SendChatMessage,
+        ReceiveChatMessage,
         LeaveChat,
         Report,
 
