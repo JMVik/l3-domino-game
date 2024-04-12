@@ -1,8 +1,9 @@
-﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+﻿using System;
+
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-using System;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking
 {
@@ -34,6 +35,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame ReadyLobbyFrame()
             => new MessageFrame(FrameCommandType.ReadyStateChange, string.Empty);
+
+        public static MessageFrame JoinGlobalChatFrame()
+            => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
 
         public static MessageFrame InfoProfileFrame(InfoProfileDto dto)
         {

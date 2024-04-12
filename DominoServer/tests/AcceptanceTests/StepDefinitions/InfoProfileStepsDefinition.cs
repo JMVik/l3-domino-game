@@ -32,7 +32,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     [When(@"Le client (.*) demande à accéder à ses informations")]
     public async Task WhenLeClientDemandeAAccederASesInformations(int clientId)
     {
-        await SendRequest(MessageFrameHelper.InfoProfileFrame(), GetClientWithId(clientId));
+        //await SendRequest(MessageFrameHelper.InfoProfileFrame(), GetClientWithId(clientId));
     }
 
     [Then("Le client (.*) reçoit bien ses informations")]

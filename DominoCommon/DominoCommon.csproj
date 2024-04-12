@@ -7,8 +7,7 @@
   <ItemGroup>
     <None Remove=".gitignore" />
     <None Remove="com.domino.common\com.domino.common.asmdef" />
-    <None Remove="com.domino.common\*.meta" />
-    <None Remove="com.domino.common\Scripts\*.meta" />
+    <None Remove="com.domino.common\**\*.meta" />
   </ItemGroup>
 
   <ItemGroup>

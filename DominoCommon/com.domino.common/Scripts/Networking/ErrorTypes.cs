@@ -7,6 +7,7 @@
         WrongLoggingOrPassword,
         UserAlreadyLoggedIn,
         UserAlreadyLoggedOut,
+        UserNotLoggedIn,
 
         // Lobby
         CreationLobbyFailed,
@@ -14,6 +15,9 @@
         AlreadyInALobby,
         PlayerNotInALobby,
         LobbyNotFound,
+
+        // Chat
+        UserAlreadyConnectedToChat,
 
         Unknown
     }

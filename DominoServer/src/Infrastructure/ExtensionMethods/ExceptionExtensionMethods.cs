@@ -1,4 +1,7 @@
 ﻿using Application.Exceptions;
+using Application.Exceptions.Connection;
+using Application.Exceptions.Lobby;
+using Application.Exceptions.Player;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 
@@ -18,6 +21,8 @@ public static class ExceptionExtensionMethods
         { typeof(WrongPasswordException), ErrorTypes.WrongLoggingOrPassword },
         { typeof(ClientAlreadyLoggedInException), ErrorTypes.UserAlreadyLoggedIn },
         { typeof(ClientAlreadyLogoutException), ErrorTypes.UserAlreadyLoggedOut },
+        { typeof(ClientNotLoggedInException), ErrorTypes.UserNotLoggedIn },
+        { typeof(ClientAlreadyInChatException), ErrorTypes.UserAlreadyConnectedToChat }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

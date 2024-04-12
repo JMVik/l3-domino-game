@@ -27,6 +27,7 @@ public static class DependencyInjection
         services.AddSingleton<ILobbyManager, LobbyManager>();
         services.AddSingleton<ITimerManager, TimerManager>();
         services.AddSingleton<IChronometer, Chronometer>();
+        services.AddSingleton<IChatManager, ChatManager>();
 
         return services;
     }

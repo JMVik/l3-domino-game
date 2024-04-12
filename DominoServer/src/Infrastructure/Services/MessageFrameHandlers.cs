@@ -1,5 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces;
+using Application.Messages.Commands;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
 using Application.Messages.Queries;
@@ -27,6 +28,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
         handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
         handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
+        handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -153,6 +155,15 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             }
         };
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
+    }
+
+    private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)
+    {
+        await dispatcher.Dispatch(new JoinGlobalChatCommand
+        {
+            Client = client
+        });
+        await SendOkToClient(client);
     }
 
     private static async Task SendOkToClient(IClient client)

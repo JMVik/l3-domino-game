@@ -1,0 +1,28 @@
+﻿using Application.Interfaces;
+
+namespace Infrastructure.Services;
+
+using DominoCommon.com.domino.common.Scripts;
+
+public class ChatManager : IChatManager
+{
+    public int GlobalChatId => 0;
+    private readonly List<Chat> chats;
+
+    public ChatManager()
+    {
+        chats = [new Chat(GlobalChatId)];
+    }
+
+    public bool ClientIsInChat(IClient client, int chatId)
+    {
+        Chat chat = chats.First(c => c.Id == chatId);
+        return chat.Users.Any(u => u.Id == client.User!.Id);
+    }
+
+    public void ClientJoinChat(IClient client, int chatId)
+    {
+        Chat chat = chats.First(c => c.Id == chatId);
+        chat.Users.Add(client.User);
+    }
+}

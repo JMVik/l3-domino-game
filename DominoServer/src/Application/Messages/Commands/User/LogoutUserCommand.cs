@@ -1,5 +1,5 @@
 ﻿using Application.Common;
-using Application.Exceptions;
+using Application.Exceptions.Connection;
 using Application.Interfaces;
 
 using MediatR;

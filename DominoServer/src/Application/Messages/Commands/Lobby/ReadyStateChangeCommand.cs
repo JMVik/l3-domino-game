@@ -1,5 +1,5 @@
 ﻿using Application.Common;
-using Application.Exceptions;
+using Application.Exceptions.Player;
 using Application.Interfaces;
 
 namespace Application.Messages.Commands.Lobby;

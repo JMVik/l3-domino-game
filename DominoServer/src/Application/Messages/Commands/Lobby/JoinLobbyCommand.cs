@@ -1,5 +1,6 @@
 ﻿using Application.Common;
-using Application.Exceptions;
+using Application.Exceptions.Lobby;
+using Application.Exceptions.Player;
 using Application.Interfaces;
 
 using MediatR;
