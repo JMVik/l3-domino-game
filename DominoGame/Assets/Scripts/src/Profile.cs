@@ -7,7 +7,7 @@ namespace Assets.Scripts.src
     {
         public TMP_Text Pseudo;
         private readonly string startPlayerPseudo = "Bob";
-        public TMP_Text NewPseudo;
+        public TMP_InputField NewPseudo;
 
         public TMP_Text Email;
         private readonly string startPlayerEmail = "bobob@gmail.com";
@@ -17,6 +17,8 @@ namespace Assets.Scripts.src
 
         public TMP_Text Nationality;
         private readonly string startPlayerNationality = "France";
+
+        public TMP_Dropdown NationalityDropdown;
 
         public void Start()
         {
@@ -28,7 +30,11 @@ namespace Assets.Scripts.src
 
         public void UpdateProfile()
         {
-            Pseudo.text = NewPseudo.text;
+            if (!string.IsNullOrWhiteSpace(NewPseudo.text)) 
+            {
+                Pseudo.text = NewPseudo.text;
+            }
+            Nationality.text = NationalityDropdown.captionText.text;
         }
     }
 }

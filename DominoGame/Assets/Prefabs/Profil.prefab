@@ -3694,8 +3694,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.5}
-  m_SizeDelta: {x: -100, y: -13}
+  m_AnchoredPosition: {x: -21.051208, y: -0.5}
+  m_SizeDelta: {x: -57.8975, y: -13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7083704140221904210
 MonoBehaviour:
@@ -4585,8 +4585,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: pseudo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6611,11 +6611,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Pseudo: {fileID: 6021407420022636633}
-  NewPseudo: {fileID: 3051178067543535934}
+  NewPseudo: {fileID: 6176077831593667612}
   Email: {fileID: 8864148397458890683}
   InscriptionDate: {fileID: 4625404779241429430}
   Nationality: {fileID: 4773974293101720772}
-  NationalityDropdown: {fileID: 4914427191419096915}
+  NationalityDropdown: {fileID: 1847447318214941325}
 --- !u!1 &7885633605468936665
 GameObject:
   m_ObjectHideFlags: 0
