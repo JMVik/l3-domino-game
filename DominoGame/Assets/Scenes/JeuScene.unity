@@ -6486,7 +6486,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DominoPrefab: {fileID: 2992423028284007235, guid: 46c73f3c04bd7aa45b4b491734219405, type: 3}
-  PlayerName: []
+  PlayerName:
+  - {fileID: 91636211}
+  - {fileID: 37475823}
   ParentElement: {fileID: 957103250}
   NoMouvementGameObject:
   - {fileID: 310613736}

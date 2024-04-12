@@ -16927,6 +16927,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Profil
       objectReference: {fileID: 0}
+    - target: {fileID: 7621481423709665904, guid: e1feef6a383b2ee42a42bbc762c8ab5c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
