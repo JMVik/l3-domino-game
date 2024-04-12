@@ -2,16 +2,20 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Parametres : MonoBehaviour
+public class Parameters : MonoBehaviour
 {
     public TMP_Dropdown Resolution;
     public TMP_Dropdown Window;
+    public GameObject SliderSons;
+    public GameObject SliderMusiques;
+
     public int ResolutionLastAplliedValue = 0;
     public int FenetreLastAplliedValue = 0;
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
-    private float ScrollSpeed = 50.0f;
     private Resolution NativeResolution;
+    private const int MaxSliderValue = 100;
+    private readonly float ScrollSpeed = 50.0f;
 
     public void Start()
     {
@@ -76,6 +80,8 @@ public class Parametres : MonoBehaviour
     {
         Resolution.value = 0;
         Window.value = 0;
+        SliderSons.GetComponent<Slider>().value = MaxSliderValue;
+        SliderMusiques.GetComponent<Slider>().value = 100;
     }
 
     public void UndoParametres()

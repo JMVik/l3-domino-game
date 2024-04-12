@@ -746,6 +746,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Resolution: {fileID: 9089039394751093818}
   Window: {fileID: 6906137420104119192}
+  SliderSons: {fileID: 165689375616572113}
+  SliderMusiques: {fileID: 7222015170571366552}
   ResolutionLastAplliedValue: 0
   FenetreLastAplliedValue: 0
 --- !u!1 &974887351000575965
@@ -3162,8 +3164,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8347156029820829337}
   m_HandleRect: {fileID: 5878028509491092006}
   m_Direction: 2
-  m_Value: 0
-  m_Size: 0.2
+  m_Value: 1
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4904,7 +4906,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -18, y: 0}
+  m_SizeDelta: {x: -17, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &7190737708526976588
 MonoBehaviour:
@@ -5281,13 +5283,13 @@ MonoBehaviour:
   m_text: Option A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4281479730
   m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5300,7 +5302,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -6883,7 +6885,7 @@ RectTransform:
   m_Father: {fileID: 4257358055001557679}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.2}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7046,7 +7048,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7261005019804266057}
   m_HandleRect: {fileID: 6166757835552409673}
   m_Direction: 2
-  m_Value: 1.0000001
+  m_Value: 1
   m_Size: 0.52845526
   m_NumberOfSteps: 0
   m_OnValueChanged:

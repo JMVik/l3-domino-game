@@ -11,7 +11,6 @@ public class MenuPlayScript : MonoBehaviour
     public TMP_InputField PseudoInput;
     public string AppliedNationality;
     public string AppliedPseudo;
-    public Parametres parametres;
     private float ScrollSpeed = 50.0f;
 
     public void Start()
