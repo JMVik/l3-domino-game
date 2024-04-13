@@ -733,11 +733,9 @@ public class GameTest
         player1.Hand.AddDominoToHand(domino2);
         player1.Hand.AddDominoToHand(domino1);
         
-        game1.StartGame();
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
         
-        game1.FirstDomino(domino1);
-        
-        // game1.DominoPlayed(domino1, PlacementSide.Left);
         // Only valid placements are 1, 1
         
         // verify for exceptions
@@ -746,7 +744,7 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
     
-    [Fact(Skip = "Need fix")]
+    [Fact]
     public void ValidPlacementLeft_Test()
     {
         // Two Cases: Blocked game and not blocked game
@@ -771,9 +769,9 @@ public class GameTest
         player1.Hand.AddDominoToHand(domino2);
         player1.Hand.AddDominoToHand(domino1);
         
-        game1.StartGame();
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
         
-        game1.DominoPlayed(domino1, PlacementSide.Left);
         // Only valid placements are 1, 1
         
         // verify for exceptions
@@ -838,7 +836,7 @@ public class GameTest
         Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));
     }
 
-    [Fact(Skip = "Need fix")]
+    [Fact]
     public void DominoPlayed_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
@@ -868,15 +866,16 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino3);
         player2.Hand.AddDominoToHand(domino3);
         
-        game1.StartGame();
-        //game1.FirstDomino(domino1);
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
         
-        game1.DominoPlayed(domino1, PlacementSide.Left);
+        
+
         game1.DominoPlayed(domino2, PlacementSide.Right);
         // Only valid placements are 1, 1
         
         // verify for exceptions
-        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino1, PlacementSide.Right));
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino3, PlacementSide.Right));
         
         Game.RegisteredLogins.Clear();
     }
@@ -888,4 +887,3 @@ public class GameTest
     }
 
 }
-
