@@ -20,8 +20,8 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 {
     public void RegisterHandlers()
     {
-        handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback);
-        handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback);
+        handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback, needToBeLoggedIn:false);
+        handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Disconnection, DeconnexionCallback);
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);

@@ -1,11 +1,14 @@
 ﻿using Application.Exceptions;
+using Application.Exceptions.Connection;
 using Application.Interfaces;
+
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Exceptions;
 using Infrastructure.ExtensionMethods;
+
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
@@ -13,11 +16,12 @@ namespace Infrastructure.Services;
 public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessageFrameHandler
 {
     private readonly Dictionary<FrameCommandType, Func<MessageFrame, IClient, Task>> handlers = [];
+    private readonly Dictionary<FrameCommandType, bool> commandTypesNeedToBeLoggedIn = [];
 
     // TODO: ajouter ici la possibilité de config si oui ou non la command type doit être logged in
-    public void RegisterHandler(FrameCommandType commandType, Func<MessageFrame, IClient, Task> handler)
+    public void RegisterHandler(FrameCommandType commandType, Func<MessageFrame, IClient, Task> handler, bool needToBeLoggedIn = true)
     {
-        if (!handlers.TryAdd(commandType, handler))
+        if (!handlers.TryAdd(commandType, handler) || !commandTypesNeedToBeLoggedIn.TryAdd(commandType, needToBeLoggedIn))
         {
             throw new CommandTypeAlreadyHandleException($"The command type {commandType} has already an handler");
         }
@@ -33,6 +37,10 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
 
         try
         {
+            if (commandTypesNeedToBeLoggedIn[frame.CommandType] && !client.IsLoggedIn)
+            {
+                throw new ClientNotLoggedInException($"Client is not logged in for the command type {frame.CommandType}");
+            }
             await handler(frame, client);
         }
         catch (BaseApplicationException exception)

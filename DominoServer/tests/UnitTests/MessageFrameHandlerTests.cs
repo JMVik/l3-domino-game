@@ -20,7 +20,7 @@ public class MessageFrameHandlerTests
         {
             handleMethodCalled = true;
             return Task.CompletedTask;
-        });
+        }, false);
 
         await handler.HandleAsync(new MessageFrame(FrameCommandType.Default, string.Empty), new ClientMock());
         Check.That(handleMethodCalled).IsTrue();

@@ -16,7 +16,7 @@ public class MessageFrameHandlerMock : IMessageFrameHandler
         }
     }
 
-    public void RegisterHandler(FrameCommandType commandType, Func<MessageFrame, IClient, Task> handler)
+    public void RegisterHandler(FrameCommandType commandType, Func<MessageFrame, IClient, Task> handler, bool needToBeLoggedIn = true)
     {
         
     }

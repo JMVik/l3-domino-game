@@ -16,11 +16,6 @@ public class JoinGlobalChatCommandHandler(IChatManager chatManager) : ICommandHa
 {
     public Task<Unit> Handle(JoinGlobalChatCommand request, CancellationToken cancellationToken)
     {
-        if (!request.Client.IsLoggedIn)
-        {
-            throw new ClientNotLoggedInException("Client is not logged in");
-        }
-
         if (chatManager.ClientIsInChat(request.Client, chatManager.GlobalChatId))
         {
             throw new ClientAlreadyInChatException("Client is already in global chat");

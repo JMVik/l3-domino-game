@@ -46,4 +46,4 @@ Scenario: Un client se déconnecte sans être logged in
 	Given Un client d'id 1 connecté au serveur
 	And Le client 1 n'est pas logged in
 	When Le client 1 demande à se déconnecter
-	Then Le client 1 reçoit une erreur de type "UserAlreadyLoggedOut"
+	Then Le client 1 reçoit une erreur de type "UserNotLoggedIn"
