@@ -622,11 +622,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 283023771}
+  m_Father: {fileID: 1230649139}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 12.999878, y: 372}
+  m_AnchoredPosition: {x: 12.999878, y: -0.000030517578}
   m_SizeDelta: {x: 1000, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &138815675
@@ -1101,7 +1101,6 @@ RectTransform:
   - {fileID: 166569460}
   - {fileID: 1366469032}
   - {fileID: 1230649139}
-  - {fileID: 138815674}
   - {fileID: 1714884789}
   - {fileID: 1482393394}
   - {fileID: 1671099485}
@@ -2252,7 +2251,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.97, y: 5.28, z: -10}
+  m_LocalPosition: {x: 12, y: 11, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4090,6 +4089,7 @@ RectTransform:
   m_Children:
   - {fileID: 1274800480}
   - {fileID: 406116764}
+  - {fileID: 138815674}
   m_Father: {fileID: 283023771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -5162,7 +5162,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1366469032
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5483,7 +5483,7 @@ Animator:
   m_GameObject: {fileID: 1398628547}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 71d0eed651c31c14ea9f10a77d5512cb, type: 2}
+  m_Controller: {fileID: 9100000, guid: 6f3bbad588f98394ea10d9d8344cf6a9, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -6693,6 +6693,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1398628553}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: ResetTrigger
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Normal
           m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1665250735
