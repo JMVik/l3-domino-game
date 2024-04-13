@@ -1,5 +1,6 @@
-﻿using Application.Commands;
-using Application.Exceptions;
+﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using Infrastructure.Database.Entities;
 
@@ -12,16 +13,10 @@ namespace AcceptanceTests.StepDefinitions;
 public class RegistrationStepsDefinition : BaseStepsDefinition
 {
     private string? userEmail;
-    private Exception? exception;
 
     public RegistrationStepsDefinition(ScenarioContext context) : base(context)
     {
-    }
-
-    [Given("Un client qui veut s'inscrire")]
-    public void GivenUnClientQuiVeutSinscrire()
-    {
-        // Nothing
+        RegisterHandlers();
     }
 
     [Given(@"Un client déjà inscrit avec l'email ""([^""]*)""")]
@@ -36,36 +31,22 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         await DbContext.SaveChangesAsync();
     }
 
-    [When(@"Le client demande à s inscrire avec l email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
-    public async Task WhenLeClientDemandeAsInscrireAvecLEmailLeLoginEtLeMdp(string email, string login, string password)
+    [When(@"Le client (.*) demande à s inscrire avec l email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAsInscrireAvecLEmailLeLoginEtLeMdp(int clientId, string email, string login, string password)
     {
         userEmail = email;
-        CreateUserCommand command = new()
+        RegistrationDto dto = new()
         {
             Email = email,
             Login = login,
             Password = password
         };
-        try
-        {
-            await Dispatcher.Dispatch(command);
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
+        await SendRequest(MessageFrameHelper.RegistrationFrame(dto), GetClientWithId(clientId));
     }
 
     [Then("Le client est inscrit")]
     public async Task ThenLeClientEstInscrit()
     {
         Check.That(await DbContext.Users.AnyAsync(u => u.Email.Equals(userEmail))).IsTrue();
-    }
-
-    [Then(@"Le client n'est pas inscrit")]
-    public void ThenLeClientNestPasInscrit()
-    {
-        Check.That(exception).IsNotNull();
-        Check.That(exception).IsInstanceOf<UserAlreadyExistException>();
     }
 }

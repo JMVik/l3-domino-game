@@ -1,22 +1,20 @@
-﻿using Application.Enums;
-using Infrastructure.Exceptions;
-using Infrastructure.Services;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace UnitTests;
 
 public class MessageFrameTests
 {
-    private const int MinimalFrameSize = 29;
+    private const int MinimalFrameSize = 33;
 
     [Fact]
     public void ValidateConnexionEncodeDecode()
     {
-        MessageFrame connexionFrame = new(FrameCommandType.Connexion, "identifiant et mot de passe");
+        MessageFrame connexionFrame = new(FrameCommandType.Connection, "identifiant et mot de passe");
 
         byte[] frameData = MessageFrameProcess.Encode(connexionFrame);
         MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
 
-        Check.That(connexionFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
+        Check.That(connexionFrame.CommandType).IsEqualTo(decodedFrame.CommandType);
         Check.That(connexionFrame.Message).IsEqualTo(decodedFrame.Message);
         Check.That(connexionFrame.FrameSize).IsEqualTo(decodedFrame.FrameSize);
         Check.That(decodedFrame.FrameSize).IsGreaterOrEqualThan(MinimalFrameSize);
@@ -30,8 +28,8 @@ public class MessageFrameTests
         byte[] frameData = MessageFrameProcess.Encode(originalFrame);
         MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
 
-        Check.That(originalFrame.IdCmd).IsEqualTo(decodedFrame.IdCmd);
-        Check.That(originalFrame.IdClient).IsEqualTo(decodedFrame.IdClient);
+        Check.That(originalFrame.CommandType).IsEqualTo(decodedFrame.CommandType);
+        Check.That(originalFrame.UserId).IsEqualTo(decodedFrame.UserId);
         Check.That(originalFrame.FrameSize).IsEqualTo(decodedFrame.FrameSize);
         Check.That(originalFrame.TokenClient).IsEqualTo(decodedFrame.TokenClient);
         Check.That(originalFrame.Message).IsEqualTo(decodedFrame.Message);
@@ -41,10 +39,14 @@ public class MessageFrameTests
     [Fact]
     public void InvalidEncodeDecode()
     {
-        byte[] invalidFrameData = new byte[10];
+        byte[] invalidFrameData = new byte[28];
 
         Check.ThatCode(() => MessageFrameProcess.Decode(invalidFrameData))
             .Throws<FrameFormatException>()
             .WithMessage($"Size of the frame must be higher than {MinimalFrameSize} bytes");
+
+        byte[] validFrameData = new byte[33];
+        Check.ThatCode(() => MessageFrameProcess.Decode(validFrameData))
+            .DoesNotThrow();
     }
 }

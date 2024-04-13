@@ -15,7 +15,7 @@ public class ScenarioBuilder
     public void Init()
     {
         CleanEnvironment();
-        environment = TestEnvironment.BuildScope(ServiceCollectionBuilder.BuildServices());
+        environment = TestEnvironment.BuildScope(ServiceCollectionBuilder.BuildServices(context));
         context.Set(environment);
     }
 

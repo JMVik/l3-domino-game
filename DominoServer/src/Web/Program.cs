@@ -24,17 +24,17 @@ public class Program
         switch (args[0])
         {
             case "server":
-                {
-                    int maxClients = int.Parse(args[2]);
-                    await StartServerAsync(ConfigureServices().BuildServiceProvider(), port, maxClients, CancellationToken.None);
-                    break;
-                }
+            {
+                int maxClients = int.Parse(args[2]);
+                await StartServerAsync(ConfigureServices().BuildServiceProvider(), port, maxClients, CancellationToken.None);
+                break;
+            }
             case "client":
-                {
-                    ClientTest clientTest = new();
-                    await clientTest.ConnectAsync(args[2], port);
-                    break;
-                }
+            {
+                ClientTest clientTest = new();
+                await clientTest.ConnectAsync(args[2], port);
+                break;
+            }
         }
     }
 

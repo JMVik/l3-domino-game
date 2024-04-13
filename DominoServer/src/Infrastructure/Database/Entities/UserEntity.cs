@@ -1,4 +1,5 @@
 ﻿using DominoCommon.com.domino.common.Scripts;
+
 using Infrastructure.Database.Entities.JoinEntities;
 
 namespace Infrastructure.Database.Entities;

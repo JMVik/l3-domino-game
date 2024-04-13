@@ -6,4 +6,8 @@ public interface IUserRepository
 {
     Task<User> Create(User user, string password);
     Task<bool> ExistsByEmail(string email);
+    Task<bool> ExistsByLogin(string email);
+    Task<User?> Login(string login, string password);
+
+    Task<User> GetById(long  id);
 }
