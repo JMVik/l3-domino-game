@@ -8,8 +8,8 @@ namespace DominoCommon.com.domino.common.Scripts.Enums
     //message de Olivier du 24/02/2024 à 16:07 dans base-de-donnee sur discord
     public enum GameMode
     {
-        Ranked,    //partie normale
-        UnRanked, //partie test
-        Tourney  //tournoi
+        Ranked,    //Normal Game
+        UnRanked, //Test Game
+        Tourney  //Tournament
     }
 }
