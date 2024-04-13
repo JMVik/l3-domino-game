@@ -333,7 +333,7 @@ public class GameTest
         
         Game.RegisteredLogins.Clear();
     }
-   */
+
     [Fact]
     public void InGameDoubleFirstPlayer_Test()
     {
