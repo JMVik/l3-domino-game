@@ -4,7 +4,7 @@ using System.Text;
 
 namespace DominoCommon.com.domino.common.Scripts.Enums
 {
-    public enum Avatar
+    public enum PlayerAvatar
     {
         Avatar1,
         Avatar2,

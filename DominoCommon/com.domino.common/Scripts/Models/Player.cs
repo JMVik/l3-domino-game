@@ -37,7 +37,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets the avatar of the player.
         /// </summary>
-        public Avatar PlayerAvatar { get; private set; }
+        public PlayerAvatar PlayerAvatar { get; private set; }
 
         /// <summary>
         /// Gets the role of the player.
@@ -96,11 +96,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="avatar">The avatar of the player.</param>
         /// <param name="age">The age of the player.</param>
         /// <param name="playerRole">The role of the player (default is Player).</param>
-        public Player(string login, Avatar avatar, int age, Role playerRole = Role.Player)
+        public Player(string login, PlayerAvatar avatar, int age, Role playerRole = Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
             // TODO: Implement login uniqueness checking
             Login = login;
+            if (!ValidLogin())
+            {
+                throw new InvalidLoginException("Login can not be empty or null");
+            }
             PlayerAvatar = avatar;
             PlayerRole = playerRole;
             Hand = new Hand();
@@ -123,6 +127,16 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             DeletionDate = DateTime.Now;
         }
+        
+        /// <summary>
+        /// Verifies the validity of a player's data
+        /// </summary>
+        /// <param name="player">The player to verify.</param>
+        /// <returns>true if data is valid, false otherwise</returns>
+        private bool ValidLogin()
+        {
+            return !string.IsNullOrEmpty(Login) || Login.Length != 0;
+        }
 
         /// <summary>
         /// Registers the inscription date of the player.
@@ -143,10 +157,8 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 throw new InvalidAgeException("The age must be greater than 0");
             }
-            else
-            {
-                this.age = age;
-            }
+            this.age = age;
+            
         }
     }
 }

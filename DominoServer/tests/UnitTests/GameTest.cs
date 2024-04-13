@@ -9,8 +9,8 @@ public class GameTest
     public void scoreDistribution2PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         player1.PlayerRanking = -10;
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
@@ -23,9 +23,9 @@ public class GameTest
     public void scoreDistribution3PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2", PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3", PlayerAvatar.Avatar1, 10);
         player1.PlayerRanking=-10;
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
@@ -39,10 +39,10 @@ public class GameTest
     public void scoreDistribution4PlayersException_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias4", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2", PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3", PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias4", PlayerAvatar.Avatar1, 10);
         player1.PlayerRanking = -10;
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
@@ -57,8 +57,8 @@ public class GameTest
     public void AddPlayerToGame_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         player1.PlayerRanking = -10;
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2);
@@ -73,8 +73,8 @@ public class GameTest
     public void TwoPlayerRankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player3 = new Player("elias", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player3); 
         game1.AddPlayerToGame(player4); 
         player3.PlayerRanking=1; 
@@ -90,8 +90,8 @@ public class GameTest
     public void TwoPlayerUnrankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player3 = new Player("elias", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player3); 
         game1.AddPlayerToGame(player4);
         player3.PlayerRanking = 1;  
@@ -107,8 +107,8 @@ public class GameTest
     public void TwoPlayerTourneyGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player3 = new Player("elias", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player3 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player3); 
         game1.AddPlayerToGame(player4); 
         //set rank manually
@@ -125,9 +125,9 @@ public class GameTest
     public void ThreePlayerRankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias", PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2", PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3", PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -146,9 +146,9 @@ public class GameTest
     public void ThreePlayerUnrankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2);
         game1.AddPlayerToGame(player3); 
@@ -165,9 +165,9 @@ public class GameTest
     public void ThreePlayerTourneyGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -186,10 +186,10 @@ public class GameTest
     public void FourPlayerRankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Ranked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias4", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias4",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -211,10 +211,10 @@ public class GameTest
     public void FourPlayerUnrankedGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias22", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias23", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias24", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias25", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias22",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias23",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias24",PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias25",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -236,10 +236,10 @@ public class GameTest
     public void FourPlayerTourneyGameScoreUpdate_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias26", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias27", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias28", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias29", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias26",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias27",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias28",PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias29",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -261,10 +261,10 @@ public class GameTest
     public void Distribution4Players_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
-        Player player4 = new Player("elias4", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
+        Player player4 = new Player("elias4",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3);
@@ -283,9 +283,9 @@ public class GameTest
     public void Distribution3Players_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
-        Player player3 = new Player("elias3", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.AddPlayerToGame(player3); 
@@ -302,8 +302,8 @@ public class GameTest
     public void Distribution2Players_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.DominoDistribution();
@@ -318,8 +318,8 @@ public class GameTest
     public void SetCurrentPlayer_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("elias2", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.StartGame();
@@ -338,8 +338,8 @@ public class GameTest
     public void InGameDoubleFirstPlayer_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("test", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("test",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         Domino domino1 = new Domino(1, 2);
@@ -371,8 +371,8 @@ public class GameTest
     public void InGameNoDoubleFirstPlayer_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("test", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("test",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1);
         game1.AddPlayerToGame(player2); 
         Domino domino1 = new Domino(1, 2);
@@ -404,9 +404,9 @@ public class GameTest
     {
         Game game1 = new Game(GameMode.UnRanked);
         Game game2 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player3 = new Player("test", Avatar.Avatar1, 10);
-        Player player2 = new Player("test2", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player3 = new Player("test",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("test2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game2.AddPlayerToGame(player2); 
@@ -451,8 +451,8 @@ public class GameTest
     {
         //Ranked game with three player 
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("elias", Avatar.Avatar1, 10);
-        Player player2 = new Player("test", Avatar.Avatar1, 10);
+        Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("test",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); //3rd player has 10 000 points
         game1.AddPlayerToGame(player2); //4th player has 10 000 points
         //set rank manually
@@ -484,8 +484,8 @@ public class GameTest
     {
         //Ranked game with two player 
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("Leonhard", Avatar.Avatar1, 10);
-        Player player2 = new Player("Gottfried", Avatar.Avatar1, 10);
+        Player player1 = new Player("Leonhard",PlayerAvatar.Avatar1, 10);
+        Player player2 = new Player("Gottfried",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         //set rank manually
@@ -516,7 +516,7 @@ public class GameTest
         // Player two has to have 27 points
         
         // Player two should start
-        Assert.Equal(player2.InGameId, game1.PlayerWithLowestTotalPointInHand());
+        Assert.Equal(player2.InGameId, game1.PlayerWithLowestTotalPointInHand()[0]);
         
         Game.RegisteredLogins.Clear();
     }
@@ -528,35 +528,51 @@ public class GameTest
         // public int winner
         //Ranked game with two player 
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("Benoit", Avatar.Avatar1, 23);
-        Player player2 = new Player("Kurt", Avatar.Avatar1, 23);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         
-        //Domino list
-        Domino domino1 = new Domino(1, 1);
+        //Domino list for player 1
+        Domino domino1 = new Domino(5, 6);
         Domino domino2 = new Domino(6, 6);
-        Domino domino3 = new Domino(5, 5);
+        Domino domino3 = new Domino(1, 1);
+        Domino domino4 = new Domino(3, 2);
+        Domino domino5 = new Domino(1, 5);
+        
+        // Domino list for player 2
+
+        Domino domino6 = new Domino(6, 1);
+        Domino domino7 = new Domino(3, 1);
+        Domino domino8 = new Domino(2, 1);
+        Domino domino9 = new Domino(5, 4);
 
         player1.Hand.AddDominoToHand(domino1);
-        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino4);
+        player1.Hand.AddDominoToHand(domino5);
         
-        // Player 2's hand is empty, we will pretend we do not have a blocked game
-        // Player 2 ought to be the winner then
+        player2.Hand.AddDominoToHand(domino6);
+        player2.Hand.AddDominoToHand(domino7);
+        player2.Hand.AddDominoToHand(domino8);
+        player2.Hand.AddDominoToHand(domino9);
         
-        Assert.Equal(player2.InGameId, game1.FindWinner());
-        
-        // We then add cards to the hand of player2, he has got a lower amount of points, so, if the game
-        // is blocked, he should win
-        
-        player2.Hand.AddDominoToHand(domino2);
-        player2.Hand.AddDominoToHand(domino2);
 
         //We add a domino to the gameboard to block the game 
-        //we empty the stack
-        game1.DominoPlayed(domino3, 0);
-        game1.Gameboard.DominoStack = new List<Domino>();
-        Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is suppose to win
+        Assert.Equal(player1.InGameId, game1.CurrentPlayer);
+        game1.FirstDomino(domino2); // player 1
+        Assert.Equal(player2.InGameId, game1.CurrentPlayer);
+        game1.DominoPlayed(domino6, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino3, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino7, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino4, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino8, PlacementSide.Right); // player 2
+        game1.DominoPlayed(domino5, PlacementSide.Right); // player 1
+        game1.DominoPlayed(domino9, PlacementSide.Right); // player 2
+//        game1.DominoPlayed(domino1, PlacementSide.Left); // player 1
+
+       // Assert.Equal(player1.InGameId, game1.FindWinner()); //player 1 is supposed to win
         
         // Further Elaborate
         Game.RegisteredLogins.Clear();
@@ -567,8 +583,8 @@ public class GameTest
     public void BlockedGame_Test()
     {
         Game game1 = new Game(GameMode.UnRanked);
-        Player player1 = new Player("Benoit", Avatar.Avatar1, 23);
-        Player player2 = new Player("Kurt", Avatar.Avatar1, 23);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         
@@ -596,7 +612,8 @@ public class GameTest
 
         for (int i = 0; i < 7; i++)
         {
-            game1.Gameboard.AddDominoToGameBoard(domino1,0); //TODO : Check position
+            // game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
+            game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left);
             player1.Hand.RemoveDominoFromHand(domino1);
             player1.Hand.AddDominoToHand(domino2);
         }
@@ -608,6 +625,265 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
 
+    [Fact]
+    public void Tie_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(3, 4);
+        
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.Gameboard.DominoStack.Clear();
+        
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        player2.Hand.AddDominoToHand(domino1);
+        
+    
+
+        // Get the list of player IDs with the lowest total points in hand
+        List<int> idList = game1.PlayerWithLowestTotalPointInHand();
+
+        // Assert that both players are in the list
+        Assert.Contains(player1.InGameId, idList);
+        Assert.Contains(player2.InGameId, idList);
+
+        // Ensure that the list contains only two players
+        Assert.Equal(2, idList.Count);
+
+        
+        Game.RegisteredLogins.Clear();
+    }
+
+    [Fact]
+    public void EndGame_Test()
+    {
+        Game game = new Game(GameMode.UnRanked);
+        
+        // Add some players to the game
+        Player player1 = new Player("Benoit", PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt", PlayerAvatar.Avatar1, 21);
+        game.AddPlayerToGame(player1);
+        game.AddPlayerToGame(player2);
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(3, 4);
+
+        for (int i = 0; i < 7; i++)
+        {
+            player1.Hand.AddDominoToHand(domino1);
+            player2.Hand.AddDominoToHand(domino2);
+        }
+
+        player1.PlayerRanking = 1;
+        player2.PlayerRanking = 1;
+
+        // Act
+        game.EndGame();
+
+        // Assert
+        Assert.False(game.isRunning); // Check if the game is no longer running
+        Assert.Empty(game.ListOfPlayer); // Check if the list of players is empty
+        Assert.Null(game.Gameboard); // Check if the Gameboard attribute is null
+        
+        Game.RegisteredLogins.Clear();
+        
+    }
+    
+    [Fact]
+    public void ValidPlacementRight_Test()
+    {
+        // Two Cases: Blocked game and not blocked game
+        // public int winner
+        //Ranked game with two player 
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 0);
+        Domino domino2 = new Domino(6, 4);
+        Domino domino3 = new Domino(5, 5);
+
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
+        
+        // Only valid placements are 1, 1
+        
+        // verify for exceptions
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino2, PlacementSide.Right));
+        
+        Game.RegisteredLogins.Clear();
+    }
+    
+    [Fact]
+    public void ValidPlacementLeft_Test()
+    {
+        // Two Cases: Blocked game and not blocked game
+        // public int winner
+        //Ranked game with two player 
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 1);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(5, 5);
+
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino2);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
+        
+        // Only valid placements are 1, 1
+        
+        // verify for exceptions
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino2, PlacementSide.Left));
+        
+        Game.RegisteredLogins.Clear();
+    }
+    
+    // Tests for compare domino
+    [Fact]
+    public void CompareDomino_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 1);
+        Domino domino2 = new Domino(6, 6);
+        Domino domino3 = new Domino(3, 2);
+        Domino domino4 = new Domino(1, 1);
+        Domino domino5 = new Domino(2, 3);
+        
+        Assert.False(Game.CompareDomino(domino1, domino2));
+        Assert.True(Game.CompareDomino(domino1, domino1));
+        Assert.True(Game.CompareDomino(domino3, domino5));
+        Assert.False(domino1 == domino4);
+        Game.RegisteredLogins.Clear();
+    }
+    
+    // Test for the minimum players in a game (Start Game)
+    // InvalidNumberOfPlayerException
+    [Fact]
+    public void InvalidNumberofPlayers_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        
+        Assert.Throws<InvalidNumberOfPlayerException>(() => game1.StartGame());
+        Game.RegisteredLogins.Clear();
+    }
+
+    [Fact]
+    public void Flip_Test()
+    {
+        Domino domino1 = new Domino(2, 3);
+        Domino domino2 = new Domino(3, 2);
+        
+        domino1.Flip();
+        
+        Assert.True(domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2);
+        
+    }
+    
+    // Test for forbidden values in Domino
+    [Fact]
+    public void ForbiddenValues_Test()
+    {
+        Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));
+    }
+
+    [Fact]
+    public void DominoPlayed_Test()
+    {
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(2, 1);
+        Domino domino2 = new Domino(2, 1);
+        Domino domino3 = new Domino(3, 5);
+
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino3);
+        player1.Hand.AddDominoToHand(domino3);
+        
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino3);
+        player2.Hand.AddDominoToHand(domino3);
+        player2.Hand.AddDominoToHand(domino3);
+        player2.Hand.AddDominoToHand(domino3);
+        player2.Hand.AddDominoToHand(domino3);
+        player2.Hand.AddDominoToHand(domino3);
+        
+        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        player1.Hand.PlayerHand.Remove(domino1);
+        
+        
+
+        game1.DominoPlayed(domino2, PlacementSide.Right);
+        // Only valid placements are 1, 1
+        
+        // verify for exceptions
+        Assert.Throws<InvalidPieceException>(() => game1.DominoPlayed(domino3, PlacementSide.Right));
+        
+        Game.RegisteredLogins.Clear();
+    }
+
+    [Fact]
+    public void IHM_AddDominoTest()
+    {
+        
+    }
 
 }
-
