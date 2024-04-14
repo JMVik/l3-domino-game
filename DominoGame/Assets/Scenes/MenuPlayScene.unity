@@ -7069,6 +7069,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054332089}
   m_CullTransparentMesh: 1
+--- !u!1 &1064747084 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8325898055111630696, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
+  m_PrefabInstance: {fileID: 3331386713128837819}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1089292881
 GameObject:
   m_ObjectHideFlags: 0
@@ -11588,7 +11593,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6714096641842657152, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
   m_PrefabInstance: {fileID: 3331386713128837819}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1064747084}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e72f22c941a344429ca46931c5406c8, type: 3}
@@ -15608,7 +15613,8 @@ MonoBehaviour:
   PseudoInput: {fileID: 973561605}
   AppliedNationality: 
   AppliedPseudo: 
-  loadScene: {fileID: 1527844412}
+  LoadingScreenPanel: {fileID: 1064747084}
+  LoadScene: {fileID: 1527844412}
 --- !u!1 &2030835318
 GameObject:
   m_ObjectHideFlags: 0
@@ -17010,7 +17016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8325898055111630696, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8959578992576264482, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
       propertyPath: m_Pivot.x

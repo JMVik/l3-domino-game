@@ -16,6 +16,5 @@ public class LoadingScreen : MonoBehaviour
         transition.SetTrigger("Start");
         yield return new WaitForSeconds(13);
         SceneManager.LoadScene(2);
-
     }
 }
