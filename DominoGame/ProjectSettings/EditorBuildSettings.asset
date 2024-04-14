@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/JeuScene.unity
     guid: f94befd1db197d545b06ecc7c49841e9
+  - enabled: 1
+    path: Assets/Scenes/Empty.unity
+    guid: e42c5f567eabc2c4baa9025e26132116
   m_configObjects: {}

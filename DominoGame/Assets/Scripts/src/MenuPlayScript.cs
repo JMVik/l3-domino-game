@@ -12,7 +12,7 @@ public class MenuPlayScript : MonoBehaviour
     public string AppliedNationality;
     public string AppliedPseudo;
     private float ScrollSpeed = 50.0f;
-
+    public LoadingScreen loadScene;
     public void Start()
     {
         // Valeur de la vitesse de défilement
@@ -39,7 +39,7 @@ public class MenuPlayScript : MonoBehaviour
 
     public void Jouer()
     {
-        SceneManager.LoadScene(2);
+        loadScene.LoadingScreenFunction();   
     }
 
     public void Quitter()
