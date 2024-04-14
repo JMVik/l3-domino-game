@@ -6726,8 +6726,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Code: 123456'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
-  m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6751,8 +6751,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7485,7 +7485,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1247286706
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7501,13 +7501,13 @@ RectTransform:
   - {fileID: 799435382}
   - {fileID: 663760634}
   - {fileID: 175189280}
+  - {fileID: 1147549534}
   - {fileID: 1805378253}
   - {fileID: 627034574}
   - {fileID: 571988828}
   - {fileID: 1171470803}
   - {fileID: 1745969827}
   - {fileID: 734735118}
-  - {fileID: 1147549534}
   m_Father: {fileID: 1179380486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
