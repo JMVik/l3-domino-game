@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Assets.Scripts.src;
 
 public class MenuPlayScript : MonoBehaviour
 {
@@ -15,9 +16,15 @@ public class MenuPlayScript : MonoBehaviour
 
     public GameObject LoadingScreenPanel;
     public LoadingScreen LoadScene;
+    public PopupManager PopupManager;
 
     public void Start()
     {
+        if (MenuPrincipal.ConnexionWithInscription)
+        {
+            PopupManager.ShowMessage("Inscription réussie", Color.green);
+        }
+        
         // Valeur de la vitesse de défilement
         Country.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
 
