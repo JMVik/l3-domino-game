@@ -14,7 +14,7 @@ public class LoadingScreen : MonoBehaviour
     IEnumerator LoadingScreenToGame()
     {
         transition.SetTrigger("Start");
-        yield return new WaitForSeconds(13);
+        yield return new WaitForSeconds(12.9f);
         SceneManager.LoadScene(2);
     }
 }

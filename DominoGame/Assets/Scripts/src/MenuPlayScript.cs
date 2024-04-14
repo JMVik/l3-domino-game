@@ -52,7 +52,7 @@ public class MenuPlayScript : MonoBehaviour
     public void Jouer()
     {
         LoadingScreenPanel.SetActive(true);
-        LoadScene.LoadingScreenFunction(); 
+        LoadScene.LoadingScreenFunction();
     }
 
     public void Quitter()
