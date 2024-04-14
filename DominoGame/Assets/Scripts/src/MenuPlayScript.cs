@@ -16,13 +16,15 @@ public class MenuPlayScript : MonoBehaviour
 
     public GameObject LoadingScreenPanel;
     public LoadingScreen LoadScene;
-    public PopupManager PopupManager;
+    public PopupManager Popup;
 
     public void Start()
     {
-        if (MenuPrincipal.ConnexionWithInscription)
+        if (MenuPrincipal.ConnexionSuccess)
         {
-            PopupManager.ShowMessage("Inscription réussie", Color.green);
+            Debug.Log("test");
+            Popup.ShowMessage("Connexion réussie", Color.green);
+            MenuPrincipal.ConnexionSuccess = false;
         }
         
         // Valeur de la vitesse de défilement

@@ -12596,7 +12596,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -961.742
+      value: -1458.4622
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.y
@@ -12632,23 +12632,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 8.663879
+      value: -723.1006
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 211.62167
+      value: 370.24298
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -15760,7 +15760,7 @@ MonoBehaviour:
   AppliedPseudo: 
   LoadingScreenPanel: {fileID: 1064747084}
   LoadScene: {fileID: 1527844412}
-  PopupManager: {fileID: 1693593460}
+  Popup: {fileID: 1693593460}
 --- !u!1 &2030835318
 GameObject:
   m_ObjectHideFlags: 0

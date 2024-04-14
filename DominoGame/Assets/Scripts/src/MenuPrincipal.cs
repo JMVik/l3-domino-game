@@ -26,7 +26,10 @@ public class MenuPrincipal : MonoBehaviour
     public PasswordInfo PasswordConnexion;
     public PasswordInfo PasswordInscription;
     public PasswordInfo PasswordRepeatInscription;
-    public static bool ConnexionWithInscription = false;
+
+    public PopupManager Popup;
+
+    public static bool ConnexionSuccess;
 
     // Start is called before the first frame update
     void Start()
@@ -114,13 +117,16 @@ public class MenuPrincipal : MonoBehaviour
     public void ConnexionTransition()
     {
         // TODO : Ajouter les vérifications des informations
+        ConnexionSuccess = true;
         SceneManager.LoadScene(1);
     }
 
     public void InscriptionTransition()
     {
-        ConnexionWithInscription = true;
-        SceneManager.LoadScene(1); // Peut-être faire ConnexionTransition(); à la place si besoin de check d'infos même pour l'inscription
+        Main.SetActive(false);
+        Inscription.SetActive(false);
+        Connexion.SetActive(true);
+        Popup.ShowMessage("Inscription réussie", Color.green);
         ClearInscription();
     }
 
