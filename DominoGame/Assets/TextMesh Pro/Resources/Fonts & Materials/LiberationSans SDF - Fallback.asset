@@ -296,6 +296,10 @@ MonoBehaviour:
   - m_X: 110
     m_Y: 0
     m_Width: 401
+    m_Height: 264
+  - m_X: 121
+    m_Y: 0
+    m_Width: 390
     m_Height: 511
   - m_X: 0
     m_Y: 106
