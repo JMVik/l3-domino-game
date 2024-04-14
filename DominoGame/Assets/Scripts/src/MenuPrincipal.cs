@@ -1,6 +1,8 @@
 using DominoCommon.com.domino.common.Scripts;
 using System;
 using System.Text.RegularExpressions;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -119,6 +121,13 @@ public class MenuPrincipal : MonoBehaviour
     public void Inscription()
     {
         ClearInscription();
+        MessageFrame frame = MessageFrameHelper.RegistrationFrame(new RegistrationDto
+        {
+            Email = EmailInputInscription.text,
+            Login = PseudoInput.text,
+            Password = PasswordInscription.InputPassword.text
+        });
+        Client.Instance.AddToSendQueue(frame);
     }
 
     public void Quitter()
