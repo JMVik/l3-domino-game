@@ -2,15 +2,8 @@
 
 namespace Application.Common;
 
-public class MessageDispatcher : IMessageDispatcher
+public class MessageDispatcher(IMediator mediator) : IMessageDispatcher
 {
-    private readonly IMediator mediator;
-
-    public MessageDispatcher(IMediator mediator)
-    {
-        this.mediator = mediator;
-    }
-
     public Task<TResponse> Dispatch<TResponse>(ICommand<TResponse> command)
     {
         return mediator.Send(command);

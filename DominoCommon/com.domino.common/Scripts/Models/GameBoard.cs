@@ -63,8 +63,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 for (int j = i; j < MaxNumberOfDominoPerPlayer; j++)
                 {
-                    Domino newDomino = new Domino(i, j);
-                    DominoStack.Add(newDomino);
+                    // Before refactoring 
+                    //Domino newDomino = new Domino(i, j);
+                    //DominoStack.Add(newDomino);
+                    // After Refactoring (same time, fewer lines)
+                    DominoStack.Add(new Domino(i, j));
                 }
             }
             DominoShuffle();
@@ -89,12 +92,18 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         //to do refactoring
         public void AddDominoToGameBoard(Domino playedDomino, PlacementSide side)
         {
+            // Before Refactoring
+            /*
             int position = 0;
             if(side == PlacementSide.Right) {
                 position = ListOfPlayedDomino.Count ;
             }
 
             ListOfPlayedDomino.Insert(position,playedDomino);
+            */
+            // After Refactoring
+            int position = (side == PlacementSide.Right) ? ListOfPlayedDomino.Count : 0;
+            ListOfPlayedDomino.Insert(position, playedDomino);
         }
 
 

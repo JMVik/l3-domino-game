@@ -1,0 +1,20 @@
+﻿namespace DominoCommon.com.domino.common.Scripts
+{
+    public class LobbyPlayer
+    {
+        public int ClientId { get; }
+        public string Login { get; }
+        public bool IsReady { get; set; } = false;
+
+        public LobbyPlayer(int cliendId, string login)
+        {
+            ClientId = cliendId;
+            Login = login;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is LobbyPlayer lb && lb.ClientId == ClientId;
+        }
+    }
+}

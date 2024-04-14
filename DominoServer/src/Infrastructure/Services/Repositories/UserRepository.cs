@@ -28,4 +28,27 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     {
         return await dbContext.Users.AnyAsync(u => u.Email.Equals(email));
     }
+
+    public async Task<bool> ExistsByLogin(string login)
+    {
+        return await dbContext.Users.AnyAsync(u => u.Login.Equals(login));
+    }
+
+    public async Task<User?> Login(string login, string password)
+    {
+        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(login));
+        if (user is null || !VerifyPassword(user, password)) return null;
+        return user.ToDomainEntity();
+    }
+
+    public static bool VerifyPassword(UserEntity user, string password)
+    {
+        // A changer dans le futur, quand on saura de quelle manière est protégé le mot de passe
+        return user.Password.Equals(password);
+    }
+
+    public async Task<User> GetById(long id)
+    {
+        return (await dbContext.Users.FirstAsync(u => u.Id==id)).ToDomainEntity();
+    }
 }

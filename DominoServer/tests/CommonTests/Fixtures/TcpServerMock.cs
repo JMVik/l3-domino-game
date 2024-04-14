@@ -6,17 +6,14 @@ public class TcpServerMock : ITcpServer
 {
     public const int ThreadSleepTime = 250;
 
-    private bool[] returnsClientWantsToConnect = { false };
+    private bool[] returnsClientWantsToConnect = [false];
     private int returnsClientWantsToConnectCount;
+    private ClientMock newClient = new();
 
+    public bool ThreadSleepActive { get; set; } = true;
     public bool StartListeningCalled { get; private set; }
     public bool RejectConnectionAsyncCalled { get; private set; }
     public bool AcceptTcpClientAsyncCalled { get; private set; }
-
-    public void SetClientWantsToConnectReturns(bool[] bools)
-    {
-        returnsClientWantsToConnect = bools;
-    }
 
     public void StartListening(int port)
     {
@@ -25,7 +22,10 @@ public class TcpServerMock : ITcpServer
 
     public bool Running(CancellationToken token)
     {
-        Thread.Sleep(ThreadSleepTime);
+        if (ThreadSleepActive)
+        {
+            Thread.Sleep(ThreadSleepTime);
+        }
         return !token.IsCancellationRequested;
     }
 
@@ -33,7 +33,7 @@ public class TcpServerMock : ITcpServer
     {
         AcceptTcpClientAsyncCalled = true;
         await Task.CompletedTask;
-        return new ClientMock();
+        return newClient;
     }
 
     public bool ClientWantsToConnect()
@@ -47,5 +47,15 @@ public class TcpServerMock : ITcpServer
     {
         RejectConnectionAsyncCalled = true;
         return Task.CompletedTask;
+    }
+
+    public void ClientWantsToConnectReturns(bool[] bools)
+    {
+        returnsClientWantsToConnect = bools;
+    }
+
+    public void SetNewClient(ClientMock client)
+    {
+        newClient = client;
     }
 }

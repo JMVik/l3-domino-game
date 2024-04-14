@@ -1,21 +1,16 @@
-﻿using System.Text;
+﻿using Application.Interfaces;
 
-using Application.Interfaces;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class ClientManager : IClientManager
+public class ClientManager(IServiceProvider serviceProvider) : IClientManager
 {
     public int MaxClients { get; private set; }
-    private readonly List<IClient> clients = new();
-    private readonly ILogger<ClientManager> logger;
-
-    public ClientManager(ILogger<ClientManager> logger)
-    {
-        this.logger = logger;
-    }
+    private readonly List<IClient> clients = [];
 
     public void ConfigureMaxClients(int maxClients)
     {
@@ -30,23 +25,45 @@ public class ClientManager : IClientManager
     public void HandleNewClient(IClient newClient)
     {
         clients.Add(newClient);
-        Thread thread = new(ThreadHandleClient);
-        thread.Start(newClient);
+        Task.Factory.StartNew(async() => await HandleClientAsync(newClient), TaskCreationOptions.LongRunning);
     }
 
-    private void ThreadHandleClient(object? obj)
+    public List<IClient> GetAllClients()
     {
-        if (obj is not IClient client) return;
-        logger.LogInformation("Thread created for new client");
-        var buffer = new byte[1024];
+        return clients;
+    }
+
+    private async Task HandleClientAsync(IClient client)
+    {
+        using IServiceScope scope = serviceProvider.CreateScope();
+        ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
+        IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+
+        logger.LogInformation("Thread created for new client {id}", client.Id);
 
         while (client.IsConnected())
         {
-            int readTotal = client.Read(buffer, 0, 1024);
-            string message = Encoding.UTF8.GetString(buffer, 0, readTotal);
-            logger.LogInformation("Message from client {client} : {message}", client, message);
+            try
+            {
+                MessageFrame frame = await client.ReceiveAsync();
+                logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
+
+                await messageFrameHandler.HandleAsync(frame, client);
+                if (frame.CommandType == FrameCommandType.Disconnection)
+                {
+                    client.CloseConnection();
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                // IOException => Connection forcibly closed by the remote
+                logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
+                break;
+            } 
         }
 
         clients.Remove(client);
+        logger.LogInformation("Client {id} removed from clients", client.Id);
     }
 }
