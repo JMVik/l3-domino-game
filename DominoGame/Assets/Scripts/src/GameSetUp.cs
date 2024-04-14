@@ -17,6 +17,7 @@ public class GameSetUp : MonoBehaviour
 
     public static Game game;
     private Domino DominoV;
+    public static float[] BordsZoneDeJeu = new float[4] {0f, 0f, 0f, 0f};
 
     // Players information
     private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -122,8 +123,6 @@ public class GameSetUp : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float Scroll = Input.mouseScrollDelta.y;
-
         if (NoMouvementGameObject.Any(g => g.activeInHierarchy))
         {
             return;
@@ -135,6 +134,14 @@ public class GameSetUp : MonoBehaviour
             ZoneDeJeu.transform.localScale = defaultScale;
         }
 
+        ScrollManagement();
+
+        DeplacementZoneDeJeu();
+    }
+
+    public void ScrollManagement()
+    {
+        float Scroll = Input.mouseScrollDelta.y;
         if (Scroll != 0)
         {
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
@@ -147,23 +154,49 @@ public class GameSetUp : MonoBehaviour
 
             //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
         }
+    }
 
-        //Déplacements de la ZoneDeJeu avec les flèches du clavier
-        if (Input.GetKey(KeyCode.LeftArrow))
+    public void DeplacementZoneDeJeu()
+    {
+        for (int i = 0; i < 4; i++)
         {
-            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+            Debug.Log(BordsZoneDeJeu[i]);
         }
         if (Input.GetKey(KeyCode.RightArrow))
         {
-            ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+            if (BordsZoneDeJeu[0] > -740)
+            {
+                ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+                BordsZoneDeJeu[0] -= 200f * Time.deltaTime;
+                BordsZoneDeJeu[2] -= 200f * Time.deltaTime;
+            }
         }
         if (Input.GetKey(KeyCode.UpArrow))
         {
-            ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+            if (BordsZoneDeJeu[1] > -378)
+            {
+                ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+                BordsZoneDeJeu[1] -= 200f * Time.deltaTime;
+                BordsZoneDeJeu[3] -= 200f * Time.deltaTime;
+            }
+        }
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            if (BordsZoneDeJeu[2] < 740)
+            {
+                ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+                BordsZoneDeJeu[0] += 200f * Time.deltaTime;
+                BordsZoneDeJeu[2] += 200f * Time.deltaTime;
+            }
         }
         if (Input.GetKey(KeyCode.DownArrow))
         {
-            ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
+            if (BordsZoneDeJeu[3] < 453)
+            {
+                ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
+                BordsZoneDeJeu[1] += 200f * Time.deltaTime;
+                BordsZoneDeJeu[3] += 200f * Time.deltaTime;
+            }
         }
     }
 

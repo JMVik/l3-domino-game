@@ -29,6 +29,7 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.SetInteractable();
         }
         positionLeft += new Vector3(-154, 0, 0);
+        GameSetUp.BordsZoneDeJeu[2] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
     }
 
     public void PlaceRight()
@@ -49,6 +50,7 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.SetInteractable();
         }
         positionRight += new Vector3(154, 0, 0);
+        GameSetUp.BordsZoneDeJeu[0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
     }
 
     IEnumerator ShowMessageForDuration(string text)

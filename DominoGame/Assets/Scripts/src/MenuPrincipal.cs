@@ -113,7 +113,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void ConnexionTransition()
     {
-        // TODO : Ajouter les vérifications des informations ()
+        // TODO : Ajouter les vérifications des informations
         SceneManager.LoadScene(1);
     }
 
