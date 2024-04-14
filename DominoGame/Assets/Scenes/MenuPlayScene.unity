@@ -6646,7 +6646,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1037247795}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: 
+        m_MethodName: SetActive
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -17191,6 +17191,10 @@ PrefabInstance:
     - target: {fileID: 8325898055111630696, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
       propertyPath: m_Name
       value: LoadingScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8325898055111630696, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8959578992576264482, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
       propertyPath: m_Pivot.x
