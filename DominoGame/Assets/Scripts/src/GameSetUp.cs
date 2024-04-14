@@ -132,6 +132,7 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
+            BordsZoneDeJeu = new float[4] {DominoPlacement.positionRight[0]-154, 0f, DominoPlacement.positionLeft[0]+154, 0f};
         }
 
         ScrollManagement();
@@ -158,45 +159,29 @@ public class GameSetUp : MonoBehaviour
 
     public void DeplacementZoneDeJeu()
     {
-        for (int i = 0; i < 4; i++)
+        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0] > -740)
         {
-            Debug.Log(BordsZoneDeJeu[i]);
+            ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+            BordsZoneDeJeu[0] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[2] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1] > -378)
         {
-            if (BordsZoneDeJeu[0] > -740)
-            {
-                ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
-                BordsZoneDeJeu[0] -= 200f * Time.deltaTime;
-                BordsZoneDeJeu[2] -= 200f * Time.deltaTime;
-            }
+            ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+            BordsZoneDeJeu[1] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[3] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2] < 740)
         {
-            if (BordsZoneDeJeu[1] > -378)
-            {
-                ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
-                BordsZoneDeJeu[1] -= 200f * Time.deltaTime;
-                BordsZoneDeJeu[3] -= 200f * Time.deltaTime;
-            }
+            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+            BordsZoneDeJeu[0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[2] += 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3] < 453)
         {
-            if (BordsZoneDeJeu[2] < 740)
-            {
-                ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
-                BordsZoneDeJeu[0] += 200f * Time.deltaTime;
-                BordsZoneDeJeu[2] += 200f * Time.deltaTime;
-            }
-        }
-        if (Input.GetKey(KeyCode.DownArrow))
-        {
-            if (BordsZoneDeJeu[3] < 453)
-            {
-                ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
-                BordsZoneDeJeu[1] += 200f * Time.deltaTime;
-                BordsZoneDeJeu[3] += 200f * Time.deltaTime;
-            }
+            ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
+            BordsZoneDeJeu[1] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[3] += 200f * Time.deltaTime;
         }
     }
 
