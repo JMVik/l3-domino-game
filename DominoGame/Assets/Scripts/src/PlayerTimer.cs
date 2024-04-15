@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class PlayerTimer : MonoBehaviour
 {
-    private float TimeLeft = 60f;
+    private const float TimerPerTurn = 60f;
     private bool TimerOn = false;
 
     public Image PlayerTimerIndicator;
@@ -14,7 +14,7 @@ public class PlayerTimer : MonoBehaviour
     public void StartTimer()
     {
         TimerOn = true;
-        autoClose = StartCoroutine(AutoClosePopup(60f));
+        autoClose = StartCoroutine(AutoClosePopup(TimerPerTurn));
         PlayerTimerIndicator.fillAmount = 1f;
     }
 
@@ -57,7 +57,7 @@ public class PlayerTimer : MonoBehaviour
         {
             if (autoClose != null && PlayerTimerIndicator.enabled)
             {
-                PlayerTimerIndicator.fillAmount -= (Time.deltaTime / 60f);
+                PlayerTimerIndicator.fillAmount -= (Time.deltaTime / TimerPerTurn);
             }
         }
     }

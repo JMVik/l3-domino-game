@@ -4,7 +4,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,11 +12,11 @@ public class GameSetUp : MonoBehaviour
 {
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
+    public static float[] BordsZoneDeJeu = new float[4] { 0f, 0f, 0f, 0f };
     public static GameObject DisplayMessage;
 
     public static Game game;
     private Domino DominoV;
-    public static float[] BordsZoneDeJeu = new float[4] {0f, 0f, 0f, 0f};
 
     // Players information
     private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -38,6 +37,8 @@ public class GameSetUp : MonoBehaviour
     public static int lastPlayer;
 
     public GameTimer gameTimer;
+
+    public List<PlayerTimer> playerTimers;
 
     void Start()
     {
@@ -113,11 +114,11 @@ public class GameSetUp : MonoBehaviour
             game.CurrentPlayer = -1;
             SetInteractable();
         }
-        else if (GameSetUp.game.PlayerBlocked())
+        else if (game.PlayerBlocked())
         {
             StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
-            GameSetUp.game.SetCurrentPlayer();
-            GameSetUp.SetInteractable();
+            game.SetCurrentPlayer();
+            SetInteractable();
         }
 
         //disable opponent dominoes for the current player
@@ -136,7 +137,7 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
-            BordsZoneDeJeu = new float[4] {DominoPlacement.positionRight[0]-154, 0f, DominoPlacement.positionLeft[0]+154, 0f};
+            BordsZoneDeJeu = new float[4] { DominoPlacement.positionRight[0] - 154, 0f, DominoPlacement.positionLeft[0] + 154, 0f };
         }
 
         ScrollManagement();
@@ -277,7 +278,6 @@ public class GameSetUp : MonoBehaviour
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
-
     }
 
     public static void ChangePlayerSignal()
