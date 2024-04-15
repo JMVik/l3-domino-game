@@ -3,6 +3,7 @@
     public enum FrameFields
     {
         CommandId,
+        SubCommandId,
         UserId,
         FrameSize,
         TokenClient,

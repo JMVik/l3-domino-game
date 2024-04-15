@@ -12,28 +12,59 @@ using UnityEngine;
 
 public class Client
 {
-    private TcpClient tcpClient = new();
+    public static Client Instance { get; private set; }
+
+    private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
     private readonly string host;
     private readonly int port;
     private readonly Queue<MessageFrame> queue = new();
     private bool running = true;
+    private Task sendingLoopTask;
+    private Task receivingLoopTask;
 
-    private Client(int port, string host)
+    public static void Setup(string host, int port)
     {
-        this.port = port;
-        this.host = host;
+        if (Instance != null)
+        {
+            return;
+        }
+        Instance = new Client(port, host);
     }
 
-    public async Task StartAsync()
+    public void Start()
     {
         Debug.Log($"Client trying to connect to {host}:{port}");
+        tcpClient.Connect(IPAddress.Parse(host), port);
+        Debug.Log("Client connected!");
+        stream = tcpClient.GetStream();
+        sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync());
+        receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync());
+    }
+
+    private async Task StartReceivingLoopAsync()
+    {
+        await Task.CompletedTask;
         try
         {
-            await tcpClient.ConnectAsync(IPAddress.Parse(host), port);
-            stream = tcpClient.GetStream();
-            Debug.Log("Client connected!");
+            while (running)
+            {
+                Thread.Sleep(1000);
+                if (tcpClient.Client.Available == 0) continue; // Il n'y a rien à lire
+                MessageFrame frame = await ReceiveAsync();
+                Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error inside receiving loop : {ex}");
+        }
+    }
 
+    private async Task StartSendingLoopAsync()
+    {
+        try
+        {
             while (running)
             {
                 Thread.Sleep(1000);
@@ -42,17 +73,12 @@ public class Client
                 Debug.Log($"Need to send {frame.CommandType}");
                 await SendAsync(frame);
             }
-
-            stream.Close();
-            tcpClient.Close();
-            Debug.Log("Client disconnected!");
         }
         catch (Exception ex)
         {
-            Debug.Log($"Exception {ex}");
+            Debug.LogError($"Error inside sending loop : {ex}");
         }
     }
-
 
     public void AddToSendQueue(MessageFrame frame)
     {
@@ -62,6 +88,11 @@ public class Client
     public void Stop()
     {
         running = false;
+        sendingLoopTask.Wait();
+        receivingLoopTask.Wait();
+        stream.Close();
+        tcpClient.Close();
+        Debug.Log("Client disconnected!");
     }
 
     private async Task SendAsync(MessageFrame frame)
@@ -70,16 +101,16 @@ public class Client
         await stream.WriteAsync(buffer, 0, buffer.Length);
     }
 
-    public static void Setup(string host, int port)
+    private async Task<MessageFrame> ReceiveAsync()
     {
-        if (hasBeenSetup)
-        {
-            throw new ClientAlreadySetupException("Client is already setup");
-        }
-        Instance = new Client(port, host);
-        hasBeenSetup = true;
+        var buffer = new byte[MessageFrame.BufferSize];
+        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
+        return MessageFrameProcess.Decode(buffer);
     }
 
-    public static Client Instance { get; private set; }
-    private static bool hasBeenSetup;
+    private Client(int port, string host)
+    {
+        this.port = port;
+        this.host = host;
+    }
 }

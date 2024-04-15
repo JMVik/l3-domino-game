@@ -129,8 +129,9 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
-            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
     
@@ -141,8 +142,9 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
-            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
 
@@ -151,8 +153,9 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
-            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerAllReady);
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAllReady);
         }
     }
 
@@ -162,8 +165,9 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsFalse();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<Timer> dto = VerifyOkResultForClient<ResponseObjectDto<Timer>>(client);
-            Check.That(dto.Object.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
     }
 }

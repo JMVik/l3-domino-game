@@ -6,28 +6,32 @@ public class Networking : MonoBehaviour
     [SerializeField] private int port = 10000;
     [SerializeField] private string host = "127.0.0.1";
 
-    private bool endClient;
-    private Task clientTask;
+    private bool isActive = true;
 
-    void Start()
+    private void Awake()
     {
-        Client.Setup(host, port);
-        clientTask = Task.Factory.StartNew(async () => await Client.Instance.StartAsync());
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.F) && !endClient)
+        GameObject[] objs = GameObject.FindGameObjectsWithTag("Networking");
+        if (objs.Length > 1)
         {
-            Client.Instance.Stop();
-            clientTask.Wait();
-            Debug.Log("Client ended");
+            isActive = false;
+            Destroy(gameObject);
+            return;
         }
+        DontDestroyOnLoad(gameObject);
+        Client.Setup(host, port);
+        Client.Instance.Start();
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
+        if (!isActive) return;
+        Debug.Log("Networking object OnDisable");
         Client.Instance.Stop();
-        clientTask.Wait();
+    }
+
+    private void OnDestroy()
+    {
+        if(!isActive) return;
+        Debug.Log("Networking object OnDestroy");
     }
 }

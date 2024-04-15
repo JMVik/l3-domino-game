@@ -8,7 +8,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
     {
         public List<LobbyDto> Lobbies { get; } = new List<LobbyDto>();
 
-        // Default constructor because of deserializer
+        // None constructor because of deserializer
         public LobbiesDto()
         {
             
