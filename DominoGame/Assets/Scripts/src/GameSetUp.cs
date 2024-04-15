@@ -1,5 +1,6 @@
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Models;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -108,6 +109,9 @@ public class GameSetUp : MonoBehaviour
 
         UpdateDominoesLeft();
         game.SetCurrentPlayer();
+
+        StartPlayerTimerEvent += StartPlayerTimer;
+
         if (game.FindWinner() != -1)
         {
             StartCoroutine(ShowMessageForDuration("Player " + game.FindWinner() + " won!"));
@@ -287,9 +291,11 @@ public class GameSetUp : MonoBehaviour
             if (p.InGameId == game.CurrentPlayer)
             {
                 GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
+                Debug.Log(game.CurrentPlayer);
                 Color newColor = signalTurn.GetComponent<Image>().color;
                 newColor.a = 255;
                 signalTurn.GetComponent<Image>().color = newColor;
+                StartPlayerTimerEvent.Invoke();
             }
             else
             {
@@ -299,6 +305,18 @@ public class GameSetUp : MonoBehaviour
                 signalTurn.GetComponent<Image>().color = newColor;
             }
         }
+    }
+
+    public static event Action StartPlayerTimerEvent;
+
+    public void StartPlayerTimer()
+    {
+        playerTimers[game.CurrentPlayer].StartTimer();
+    }
+
+    void UnDisable()
+    {
+        StartPlayerTimerEvent -= StartPlayerTimer;
     }
 
     public void QuitterJeu()
