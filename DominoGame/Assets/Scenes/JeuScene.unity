@@ -2788,7 +2788,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1:00
+  m_text: 10:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
   m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
@@ -7714,6 +7714,7 @@ MonoBehaviour:
   - {fileID: 310613736}
   - {fileID: 647373814}
   - {fileID: 1456007012}
+  gameTimer: {fileID: 0}
 --- !u!1 &1222141458
 GameObject:
   m_ObjectHideFlags: 0
@@ -10743,6 +10744,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b51896f149ac85c4d96dfe5071eab837, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  TimeLeft: 0
+  TimerOn: 0
+  TimerText: {fileID: 0}
   timerPlayers: []
 --- !u!1 &1734135053
 GameObject:

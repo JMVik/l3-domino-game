@@ -36,7 +36,9 @@ public class GameSetUp : MonoBehaviour
 
     //Last player to play
     public static int lastPlayer;
-    // Start is called before the first frame update
+
+    public GameTimer gameTimer;
+
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
