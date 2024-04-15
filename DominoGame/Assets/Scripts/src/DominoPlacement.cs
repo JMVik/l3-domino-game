@@ -13,6 +13,7 @@ public class DominoPlacement : MonoBehaviour
 
     public void PlaceLeft()
     {
+        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Left);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionLeft, new Vector3(0, 0, 90), dominoPress.ComponentName);
@@ -34,6 +35,7 @@ public class DominoPlacement : MonoBehaviour
 
     public void PlaceRight()
     {
+        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Right);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionRight, new Vector3(0, 0, 90), dominoPress.ComponentName);

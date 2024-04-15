@@ -34,6 +34,8 @@ public class GameSetUp : MonoBehaviour
     // List of GameObject where it is not allowed to move the game board
     public List<GameObject> NoMouvementGameObject;
 
+    //Last player to play
+    public static int lastPlayer;
     // Start is called before the first frame update
     void Start()
     {
@@ -286,8 +288,8 @@ public class GameSetUp : MonoBehaviour
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
         }
         ChangePlayerSignal();
-        GameObject.Find("Right").GetComponent<Button>().interactable = false;
-        GameObject.Find("Left").GetComponent<Button>().interactable = false;
+        GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
+        GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
 
     }
 
