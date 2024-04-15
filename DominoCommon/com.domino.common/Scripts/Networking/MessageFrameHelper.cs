@@ -10,8 +10,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 {
     public static class MessageFrameHelper
     {
-        public static MessageFrame ResponseFrame(ResponseDto response)
-            => new MessageFrame(FrameCommandType.Response, response.ToJson());
+        public static MessageFrame ResponseFrame(ResponseDto response, FrameCommandType subCommandtype)
+            => new MessageFrame(FrameCommandType.Response, subCommandtype, response.ToJson());
 
         public static MessageFrame ConnectionFrame(LoggingDto dto)
             => new MessageFrame(FrameCommandType.Connection, dto.ToJson());
@@ -45,7 +45,10 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame ReceiveMessageFrame(ReceiveChatMessageDto dto)
             => new MessageFrame(FrameCommandType.ReceiveChatMessage, dto.ToJson());
-        
+
+        public static MessageFrame LobbyTimerUpdatedFrame(TimerDto dto)
+            => new MessageFrame(FrameCommandType.LobbyTimerUpdated, dto.ToJson());
+
         public static MessageFrame InfoProfileFrame(InfoProfileDto dto)
         {
             throw new NotImplementedException();

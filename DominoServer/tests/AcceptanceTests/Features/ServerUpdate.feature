@@ -1,6 +1,6 @@
 ﻿Feature: ServerUpdate
 
-Scenario: Les clients reçoivent l'experiation du timer du lobby
+Scenario: Les clients reçoivent l'expiration du timer du lobby
 	Given Le serveur est en écoute sur le port 12000
 	And Deux clients d'id 1 et 9 sont connectés et logged in
 	And Le client 1 a déjà un lobby avec 2 places

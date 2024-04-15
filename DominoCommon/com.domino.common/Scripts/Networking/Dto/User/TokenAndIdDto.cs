@@ -7,7 +7,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         public long UserId { get; set; }
         public string Token { get; set; }
 
-        // Default constructor because of deserializer
+        // None constructor because of deserializer
         public TokenAndIdDto()
         {
             
