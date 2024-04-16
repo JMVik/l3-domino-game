@@ -9,6 +9,7 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Database;
+using Infrastructure.Database.Entities;
 using Infrastructure.Services;
 
 using Web;
@@ -52,6 +53,13 @@ public class BaseStepsDefinition
     public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
+        DbContext.Users.Add(new UserEntity
+        {
+            Email = client.User!.Email,
+            Login = client.User!.Login,
+            Password = "GoodPassword!"
+        });
+        DbContext.SaveChanges();
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
     }

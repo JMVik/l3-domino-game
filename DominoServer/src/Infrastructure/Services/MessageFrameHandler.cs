@@ -18,7 +18,6 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
     private readonly Dictionary<FrameCommandType, Func<MessageFrame, IClient, Task>> handlers = [];
     private readonly Dictionary<FrameCommandType, bool> commandTypesNeedToBeLoggedIn = [];
 
-    // TODO: ajouter ici la possibilité de config si oui ou non la command type doit être logged in
     public void RegisterHandler(FrameCommandType commandType, Func<MessageFrame, IClient, Task> handler, bool needToBeLoggedIn = true)
     {
         if (!handlers.TryAdd(commandType, handler) || !commandTypesNeedToBeLoggedIn.TryAdd(commandType, needToBeLoggedIn))

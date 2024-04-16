@@ -8,4 +8,4 @@ Scenario: Un client veut accéder à ses informations et est logged in
 Scenario: Un client veut accéder à ses informations mais n'est pas logged in 
 	Given Un client d'id 9 connecté au serveur 
 	When Le client 9 demande à accéder à ses informations
-	Then Le client 9 reçoit une erreur de type "ClientNotLoggedInYet"
+	Then Le client 9 reçoit une erreur de type "UserNotLoggedIn"

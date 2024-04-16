@@ -2,7 +2,7 @@
 {
     public class InfoProfileDto
     {
-        public string Pseudo { get; set; }
+        public string Login { get; set; }
         public string Email { get; set; }
     }
 }

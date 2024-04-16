@@ -1,6 +1,4 @@
-﻿using System;
-
-using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
@@ -49,9 +47,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
         public static MessageFrame LobbyTimerUpdatedFrame(TimerDto dto)
             => new MessageFrame(FrameCommandType.LobbyTimerUpdated, dto.ToJson());
 
-        public static MessageFrame InfoProfileFrame(InfoProfileDto dto)
-        {
-            throw new NotImplementedException();
-        }
+        public static MessageFrame InfoProfileFrame()
+            => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
     }
 }

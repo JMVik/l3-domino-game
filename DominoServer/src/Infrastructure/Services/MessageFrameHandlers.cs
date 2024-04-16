@@ -28,9 +28,9 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
         handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
-        handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
         handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
+        handler.RegisterHandler(FrameCommandType.GetInfoProfile, GetInfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.UpdateProfile, UpdateProfileCallback);
     }
 
@@ -140,7 +140,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         }
     }
     
-    private async Task InfoProfileCallback(MessageFrame _, IClient client)
+    private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
     {
         User user = await dispatcher.Dispatch(new GetUserInfoQuery
         {
@@ -150,11 +150,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Object = new InfoProfileDto
             {
-                Pseudo = user.Login,
+                Login = user.Login,
                 Email = user.Email,
             }
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.InfoProfile));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetInfoProfile));
     }
 
     private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)

@@ -8,7 +8,7 @@
         Registration,
         Connection,
         Disconnection,
-        InfoProfile,
+        GetInfoProfile,
         UpdateProfile,
 
         // Game Creation Command Type
