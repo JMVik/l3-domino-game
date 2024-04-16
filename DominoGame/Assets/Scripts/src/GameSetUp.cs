@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,6 +16,7 @@ public class GameSetUp : MonoBehaviour
     public static GameObject ZoneDeJeu;
     public static float[] BordsZoneDeJeu = new float[4] { 0f, 0f, 0f, 0f };
     public static GameObject DisplayMessage;
+    public GameObject EndGame;
 
     public static Game game;
     private Domino DominoV;
@@ -23,6 +25,7 @@ public class GameSetUp : MonoBehaviour
     private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
     private readonly Player player2 = new Player("Elias", PlayerAvatar.Avatar1, 30, Role.Player);
     public List<TMP_Text> PlayerName;
+    public List<TMP_Text> PlayerNameEndGame;
 
     public Transform ParentElement;
     private Vector3 position;
@@ -111,15 +114,32 @@ public class GameSetUp : MonoBehaviour
         game.SetCurrentPlayer();
 
         StartPlayerTimerEvent += StartPlayerTimer;
+        CheckEndGameBlockedEvent += CheckEndGameBlocked;
+        CheckEndGameWinnerEvent += CheckEndGameWinner;
 
         if (game.FindWinner() != -1)
         {
+            index = 0;
+            foreach (Player player in game.ListOfPlayer)
+            {
+                PlayerNameEndGame[index++].text = player.Login;
+            }
+            EndGame.SetActive(true);
             StartCoroutine(ShowMessageForDuration("Player " + game.FindWinner() + " won!"));
             game.CurrentPlayer = -1;
             SetInteractable();
         }
         else if (game.PlayerBlocked())
         {
+            if (game.IsBlocked())
+            {
+                index = 0;
+                foreach (Player player in game.ListOfPlayer)
+                {
+                    PlayerNameEndGame[index++].text = player.Login;
+                }
+                EndGame.SetActive(true);
+            }
             StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
             game.SetCurrentPlayer();
             SetInteractable();
@@ -279,6 +299,8 @@ public class GameSetUp : MonoBehaviour
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
         }
+        CheckEndGameWinnerEvent.Invoke();
+        CheckEndGameBlockedEvent.Invoke();
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
@@ -291,7 +313,6 @@ public class GameSetUp : MonoBehaviour
             if (p.InGameId == game.CurrentPlayer)
             {
                 GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
-                Debug.Log(game.CurrentPlayer);
                 Color newColor = signalTurn.GetComponent<Image>().color;
                 newColor.a = 255;
                 signalTurn.GetComponent<Image>().color = newColor;
@@ -308,15 +329,45 @@ public class GameSetUp : MonoBehaviour
     }
 
     public static event Action StartPlayerTimerEvent;
+    public static event Action CheckEndGameBlockedEvent;
+    public static event Action CheckEndGameWinnerEvent;
 
     public void StartPlayerTimer()
     {
         playerTimers[game.CurrentPlayer].StartTimer();
     }
 
+    public void CheckEndGameBlocked()
+    {
+        if (game.IsBlocked())
+        {
+            int index = 0;
+            foreach (Player player in game.ListOfPlayer)
+            {
+                PlayerNameEndGame[index++].text = player.Login;
+            }
+            EndGame.SetActive(true);
+        }
+    }
+    
+    public void CheckEndGameWinner()
+    {
+        if (game.FindWinner() != -1)
+        {
+            int index = 0;
+            foreach (Player player in game.ListOfPlayer)
+            {
+                PlayerNameEndGame[index++].text = player.Login;
+            }
+            EndGame.SetActive(true);
+        }
+    }
+
     void UnDisable()
     {
         StartPlayerTimerEvent -= StartPlayerTimer;
+        CheckEndGameBlockedEvent -= CheckEndGameBlocked;
+        CheckEndGameWinnerEvent -= CheckEndGameWinner;
     }
 
     public void QuitterJeu()
