@@ -352,7 +352,6 @@ public class GameSetUp : MonoBehaviour
     
     public void CheckEndGameWinner()
     {
-        Debug.Log(game.FindWinner());
         if (game.FindWinner() != -1)
         {
             int index = 0;

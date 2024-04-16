@@ -16,14 +16,15 @@ public class MenuPlayScript : MonoBehaviour
 
     public GameObject LoadingScreenPanel;
     public LoadingScreen LoadScene;
-    public PopupManager Popup;
+    public PopupManager PopupMenu;
+    public PopupManager PopupListLobby;
+    public PopupManager PopupLobby;
 
     public void Start()
     {
         if (MenuPrincipal.ConnexionSuccess)
         {
-            Debug.Log("test");
-            Popup.ShowMessage("Connexion réussie", Color.green);
+            PopupMenu.ShowMessage("Connexion réussie", Color.green);
             MenuPrincipal.ConnexionSuccess = false;
         }
         
@@ -42,6 +43,21 @@ public class MenuPlayScript : MonoBehaviour
     {
         AppliedNationality = Country.options[Country.value].text;
         AppliedPseudo = PseudoInput.text;
+    }
+
+    public void CreateLobbyPopup()
+    {
+        PopupLobby.ShowMessage("Salon créé !", Color.green);
+    }
+
+    public void JoinLobbyPopup()
+    {
+        PopupLobby.ShowMessage("Salon rejoint !", Color.green);
+    }
+
+    public void QuitLobbyPopup()
+    {
+        PopupListLobby.ShowMessage("Salon quitté !", Color.green);
     }
 
     public void Deconnexion()
