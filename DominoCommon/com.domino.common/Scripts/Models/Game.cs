@@ -585,10 +585,21 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Verify if whether the piece is playable or not
             // If playable, we add it and then move on to the next player
             // If not playable, we move on to the next player
-            if (LeftSideValidPlacement(drawnPiece).Count != 1 || RightSideValidPlacement(drawnPiece).Count != 1)
+            if (LeftSideValidPlacement(drawnPiece).Count == 1)
             {
                 // Valid Placement, we ask the player where he wanna play the domino
-                DominoPlayed(drawnPiece, PlacementSide.Left); //need to find a better way to set the position based on player choice
+                DominoPlayed(drawnPiece,
+                    PlacementSide.Left); //need to find a better way to set the position based on player choice
+                SetCurrentPlayer();
+                return;
+            }
+
+            if (RightSideValidPlacement(drawnPiece).Count == 1)
+            {
+                DominoPlayed(drawnPiece,
+                    PlacementSide.Right); //need to find a better way to set the position based on player choice
+                SetCurrentPlayer();
+                return;
             }
             else
             {
@@ -597,6 +608,37 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 SetCurrentPlayer();
             }
 
+        }
+
+        private void FullStackDrawAlternative()
+        {
+            // Alternative version, here, the player takes pieces from the stack until he/she finds a playable piece
+            //The stack is not empty
+            Domino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
+            
+            if (LeftSideValidPlacement(drawnPiece).Count != 1)
+            {
+                // Valid Placement, we ask the player where he wanna play the domino
+                DominoPlayed(drawnPiece,
+                    PlacementSide.Left); //need to find a better way to set the position based on player choice
+                SetCurrentPlayer();
+                return;
+            }
+
+            if (RightSideValidPlacement(drawnPiece).Count != 1)
+            {
+                DominoPlayed(drawnPiece,
+                    PlacementSide.Right); //need to find a better way to set the position based on player choice
+                SetCurrentPlayer();
+                return;
+            }
+            else
+            {
+                //if the player can't play the domino he had it to his hand
+                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawnPiece);
+                // Recursive Call
+                FullStackDrawAlternative();
+            }
         }
 
         // Function that takes n pieces off of the stack of dominoes until we find something playable
