@@ -3156,11 +3156,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1176.7437
+      value: -1420
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -791.1166
+      value: -898.447
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3192,11 +3192,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -671.1
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 282.66516
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6093,18 +6093,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 2023976806}
-        m_TargetAssemblyTypeName: MenuPlayScript, Assembly-CSharp
-        m_MethodName: JoinLobbyPopup
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &1052403161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6588,6 +6576,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2023976806}
+        m_TargetAssemblyTypeName: MenuPlayScript, Assembly-CSharp
+        m_MethodName: JoinLobbyPopup
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7140,11 +7140,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1176.7437
+      value: -1420
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -791.1166
+      value: -863.5645
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7176,11 +7176,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 655
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 420.92398
       objectReference: {fileID: 0}
     - target: {fileID: 6165447613928934713, guid: cb30088dbfb406845ac90859d39e0ed5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -9179,6 +9179,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 2023976806}
+        m_TargetAssemblyTypeName: MenuPlayScript, Assembly-CSharp
+        m_MethodName: CreateLobbyPopup
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1447828473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10698,18 +10710,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 2023976806}
-        m_TargetAssemblyTypeName: MenuPlayScript, Assembly-CSharp
-        m_MethodName: CreateLobbyPopup
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &1657556890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11659,6 +11659,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 400347202}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 1922910086}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -11670,18 +11682,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1948282692}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 2023976806}
         m_TargetAssemblyTypeName: MenuPlayScript, Assembly-CSharp
