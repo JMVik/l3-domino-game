@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using DominoCommon.com.domino.common.Scripts.Enums;
@@ -534,14 +535,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                         isBlocked = false;
                     }
                 }*/
-                if (PlayerBlocked() == false)
+                if (!PlayerBlocked())
                 {
                     isBlocked = false;
                     break;
                 }
             }
             // TODO: Tester fonction avec nouvelle structure
-            return isBlocked && Gameboard.StackIsEmpty(); // TODO put it back
+            return isBlocked; // && Gameboard.StackIsEmpty(); // TODO put it back
             
         }
 
