@@ -552,6 +552,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             bool k = true;
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
             {
+                // TODO: Fix bug found while playing
                 // Iterate through all the elements of the player hand, if none are 
                 if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
                 {
