@@ -526,7 +526,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Get number of players
             foreach (Player player in ListOfPlayer)
             {
-                /*foreach (Domino domino in player.Hand.PlayerHand)
+                foreach (Domino domino in player.Hand.PlayerHand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
                     if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
@@ -534,15 +534,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                         // As soon as there is a single player with a valid piece, the game is not blocked
                         isBlocked = false;
                     }
-                }*/
-                if (!PlayerBlocked())
-                {
-                    isBlocked = false;
-                    break;
                 }
             }
             // TODO: Tester fonction avec nouvelle structure
-            return isBlocked; // && Gameboard.StackIsEmpty(); // TODO put it back
+            return isBlocked;//&& Gameboard.StackIsEmpty(); // TODO put it back
             
         }
 
