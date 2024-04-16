@@ -6317,6 +6317,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 658417970926200670, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 658417970926200670, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 99.99994
+      objectReference: {fileID: 0}
+    - target: {fileID: 658417970926200670, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 325
+      objectReference: {fileID: 0}
     - target: {fileID: 925880101500148952, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       propertyPath: m_SizeDelta.y
       value: 48
@@ -6425,12 +6437,21 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7222248262467604335, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 7222248262467604335, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -100
+      objectReference: {fileID: 0}
     - target: {fileID: 7868728779941346514, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       propertyPath: m_Name
       value: Chat
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1865195104728168962, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2035711248452920984, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       insertIndex: -1
