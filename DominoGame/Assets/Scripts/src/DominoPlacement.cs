@@ -25,6 +25,7 @@ public class DominoPlacement : MonoBehaviour
         }
         else if (GameSetUp.game.PlayerBlocked())
         {
+
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
             GameSetUp.game.SetCurrentPlayer();
             GameSetUp.SetInteractable();
