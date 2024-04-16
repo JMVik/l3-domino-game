@@ -1,4 +1,6 @@
-﻿using DominoCommon.com.domino.common.Scripts;
+﻿using Application.Messages.Commands.User;
+using DominoCommon.com.domino.common.Scripts;
+using MediatR;
 
 namespace Application.Interfaces.Repositories;
 
@@ -10,4 +12,6 @@ public interface IUserRepository
     Task<User?> Login(string login, string password);
 
     Task<User> GetById(long  id);
+
+    Task<Unit> UpdateProfile(UpdateUserInfoCommand command);
 }

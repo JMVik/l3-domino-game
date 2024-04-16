@@ -31,6 +31,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
         handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
+        handler.RegisterHandler(FrameCommandType.UpdateProfile, UpdateProfileCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -183,6 +184,18 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             if (clientToSend.Id == client.Id) continue;
             await clientToSend.SendAsync(MessageFrameHelper.ReceiveMessageFrame(dtoToSend));
         }
+    }
+
+    private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
+    {
+        UpdateProfileDto dto = frame.GetObjectFromMessage<UpdateProfileDto>();
+        await dispatcher.Dispatch(new UpdateUserInfoCommand
+        {
+            Pseudo = dto.Pseudo,
+            Email = dto.Email,
+            Client = client
+        });
+        await SendOkToClient(client, FrameCommandType.UpdateProfile);
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)

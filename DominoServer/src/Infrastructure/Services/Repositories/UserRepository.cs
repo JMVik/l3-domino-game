@@ -1,10 +1,10 @@
 ﻿using Application.Interfaces.Repositories;
-
+using Application.Messages.Commands.User;
 using DominoCommon.com.domino.common.Scripts;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
-
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Services.Repositories;
@@ -50,5 +50,13 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     public async Task<User> GetById(long id)
     {
         return (await dbContext.Users.FirstAsync(u => u.Id==id)).ToDomainEntity();
+    }
+
+    public async Task<Unit> UpdateProfile(UpdateUserInfoCommand command)
+    {
+        Unit unit;
+        long id = command.Client.User!.Id;
+        //await... pour ecrire les modifs dans la bdd ssi le champ n'est pas null
+        return unit;
     }
 }
