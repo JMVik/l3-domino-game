@@ -114,7 +114,6 @@ public class GameSetUp : MonoBehaviour
         game.SetCurrentPlayer();
 
         StartPlayerTimerEvent += StartPlayerTimer;
-        CheckEndGameBlockedEvent += CheckEndGameBlocked;
         CheckEndGameWinnerEvent += CheckEndGameWinner;
 
         if (game.FindWinner() != -1)
@@ -299,8 +298,7 @@ public class GameSetUp : MonoBehaviour
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
         }
-        CheckEndGameWinnerEvent.Invoke();
-        CheckEndGameBlockedEvent.Invoke();
+        CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
@@ -329,25 +327,11 @@ public class GameSetUp : MonoBehaviour
     }
 
     public static event Action StartPlayerTimerEvent;
-    public static event Action CheckEndGameBlockedEvent;
     public static event Action CheckEndGameWinnerEvent;
 
     public void StartPlayerTimer()
     {
         playerTimers[game.CurrentPlayer].StartTimer();
-    }
-
-    public void CheckEndGameBlocked()
-    {
-        if (game.IsBlocked())
-        {
-            int index = 0;
-            foreach (Player player in game.ListOfPlayer)
-            {
-                PlayerNameEndGame[index++].text = player.Login;
-            }
-            EndGame.SetActive(true);
-        }
     }
     
     public void CheckEndGameWinner()
@@ -366,7 +350,6 @@ public class GameSetUp : MonoBehaviour
     void UnDisable()
     {
         StartPlayerTimerEvent -= StartPlayerTimer;
-        CheckEndGameBlockedEvent -= CheckEndGameBlocked;
         CheckEndGameWinnerEvent -= CheckEndGameWinner;
     }
 
