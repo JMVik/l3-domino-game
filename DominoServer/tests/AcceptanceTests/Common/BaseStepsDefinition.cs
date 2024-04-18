@@ -53,13 +53,15 @@ public class BaseStepsDefinition
     public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
-        DbContext.Users.Add(new UserEntity
+        UserEntity entity = new()
         {
             Email = client.User!.Email,
             Login = client.User!.Login,
             Password = "GoodPassword!"
-        });
+        };
+        DbContext.Users.Add(entity);
         DbContext.SaveChanges();
+        client.User!.Id = entity.Id;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
     }
@@ -174,7 +176,6 @@ public class BaseStepsDefinition
             IsLoggedIn = true,
             User = new User
             {
-                Id = clientId,
                 Login = $"Client{clientId}",
                 Email = $"client{clientId}@user.com"
             }
