@@ -13,6 +13,7 @@ public class DominoPlacement : MonoBehaviour
 
     public void PlaceLeft()
     {
+        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Left);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionLeft, new Vector3(0, 0, 90), dominoPress.ComponentName);
@@ -24,15 +25,18 @@ public class DominoPlacement : MonoBehaviour
         }
         else if (GameSetUp.game.PlayerBlocked())
         {
+
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
             GameSetUp.game.SetCurrentPlayer();
             GameSetUp.SetInteractable();
         }
         positionLeft += new Vector3(-154, 0, 0);
+        GameSetUp.BordsZoneDeJeu[2] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
     }
 
     public void PlaceRight()
     {
+        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Right);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn(positionRight, new Vector3(0, 0, 90), dominoPress.ComponentName);
@@ -49,6 +53,7 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.SetInteractable();
         }
         positionRight += new Vector3(154, 0, 0);
+        GameSetUp.BordsZoneDeJeu[0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
     }
 
     IEnumerator ShowMessageForDuration(string text)

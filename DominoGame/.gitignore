@@ -117,6 +117,10 @@ x64/
 !*.asset.meta
 !*.ttf.meta
 !*.cs.meta
+!*.anim
+!*.anim.meta
+!*.controller
+!*.controller.meta
 *.obj
 *.pch
 *.pdb
