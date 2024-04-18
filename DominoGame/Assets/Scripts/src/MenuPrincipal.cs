@@ -2,6 +2,7 @@ using DominoCommon.com.domino.common.Scripts;
 using System;
 using System.Text.RegularExpressions;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using TMPro;
 using UnityEngine;
@@ -25,17 +26,34 @@ public class MenuPrincipal : MonoBehaviour
     public PasswordInfo PasswordInscription;
     public PasswordInfo PasswordRepeatInscription;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         Screen.fullScreen = true;
         SeConnecter.enabled = false;
         SInscrire.enabled = false;
         system = EventSystem.current;
+        Client.EventHandler.RegistrationResponseEvent += RegistrationFeedBack;
+    }
+
+    private void RegistrationFeedBack(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            Debug.Log("Registration successful !");
+        }
+        else
+        {
+            Debug.LogError($"Registration failed :( because of {dto.ErrorType}");
+        }
+    }
+
+    private void OnDisable()
+    {
+        Client.EventHandler.RegistrationResponseEvent -= RegistrationFeedBack;
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         InscriptionValide();
         ConnexionValide();
@@ -120,7 +138,6 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Inscription()
     {
-        ClearInscription();
         MessageFrame frame = MessageFrameHelper.RegistrationFrame(new RegistrationDto
         {
             Email = EmailInputInscription.text,
@@ -128,6 +145,7 @@ public class MenuPrincipal : MonoBehaviour
             Password = PasswordInscription.InputPassword.text
         });
         Client.Instance.AddToSendQueue(frame);
+        ClearInscription();
     }
 
     public void Quitter()

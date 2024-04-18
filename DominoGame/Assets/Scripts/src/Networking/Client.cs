@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
-using System.Threading;
 using System.Threading.Tasks;
 
+using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 using UnityEngine;
@@ -13,6 +13,7 @@ using UnityEngine;
 public class Client
 {
     public static Client Instance { get; private set; }
+    public static MessageFrameEventHandler EventHandler { get; } = new();
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
@@ -49,10 +50,11 @@ public class Client
         {
             while (running)
             {
-                Thread.Sleep(1000);
-                if (tcpClient.Client.Available == 0) continue; // Il n'y a rien à lire
+                //Thread.Sleep(1000);
+                if (!tcpClient.IsThereSomethingToRead()) continue;
                 MessageFrame frame = await ReceiveAsync();
                 Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+                EventHandler.MessageFrameReceive(frame);
             }
         }
         catch (Exception ex)
@@ -67,9 +69,13 @@ public class Client
         {
             while (running)
             {
-                Thread.Sleep(1000);
-                if (!queue.Any()) continue;
-                MessageFrame frame = queue.Dequeue();
+                //Thread.Sleep(1000);
+                MessageFrame frame;
+                lock (queue)
+                {
+                    if (!queue.Any()) continue;
+                    frame = queue.Dequeue();
+                }
                 Debug.Log($"Need to send {frame.CommandType}");
                 await SendAsync(frame);
             }
@@ -82,7 +88,10 @@ public class Client
 
     public void AddToSendQueue(MessageFrame frame)
     {
-        queue.Enqueue(frame);
+        lock (queue)
+        {
+            queue.Enqueue(frame);
+        }
     }
 
     public void Stop()

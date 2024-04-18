@@ -48,6 +48,14 @@ public class ClientManager(IServiceProvider serviceProvider) : IClientManager
                 MessageFrame frame = await client.ReceiveAsync();
                 logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
 
+                // It is possible that when the client forcibly disconnects, it sends few bytes which are not valid for a frame.
+                // Comparing the commandtype with 0 helps us to determine whether this is the case.
+                if (frame.CommandType == 0)
+                {
+                    client.CloseConnection();
+                    break;
+                }
+
                 await messageFrameHandler.HandleAsync(frame, client);
                 if (frame.CommandType == FrameCommandType.Disconnection)
                 {
@@ -63,7 +71,10 @@ public class ClientManager(IServiceProvider serviceProvider) : IClientManager
             } 
         }
 
-        clients.Remove(client);
+        lock (clients)
+        {
+            clients.Remove(client);
+        }
         logger.LogInformation("Client {id} removed from clients", client.Id);
     }
 }
