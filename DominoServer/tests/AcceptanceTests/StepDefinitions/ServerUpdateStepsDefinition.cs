@@ -2,6 +2,7 @@
 
 using CommonTests.Fixtures;
 
+using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -28,8 +29,9 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
         foreach (ClientMock client in Clients)
         {
-            ResponseObjectDto<string> dto = VerifyOkResultForClient<ResponseObjectDto<string>>(client);
-            Check.That(dto.Object).IsEqualTo("Game starts");
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.Duration).IsEqualTo(0);
         }
     }
 }

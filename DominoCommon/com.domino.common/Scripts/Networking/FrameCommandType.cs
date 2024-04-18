@@ -2,13 +2,13 @@
 {
     public enum FrameCommandType
     {
-        Default = 1,
+        None = 1,
 
         // Account Command Type
         Registration,
         Connection,
         Disconnection,
-        InfoProfile,
+        GetInfoProfile,
         UpdateProfile,
 
         // Game Creation Command Type
@@ -17,6 +17,7 @@
         LeaveLobby,
         GetAllLobbies,
         ReadyStateChange,
+        LobbyTimerUpdated,
 
         // In Game Command Type
         PlayerPoints,

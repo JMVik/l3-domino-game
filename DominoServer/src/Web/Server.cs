@@ -74,13 +74,13 @@ public class Server
                 LobbyId = lobbyId
             });
             // A refactorer
-            ResponseObjectDto<string> response = new()
-            {
-                Object = "Game starts"
-            };
             foreach (IClient clientInLobby in clients)
             {
-                await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
+                await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto()
+                {
+                    Duration = 0,
+                    HasStarted = true
+                }));
             }
         }
     }

@@ -1,6 +1,9 @@
 using Assets.Scripts.src;
 using System;
 using System.Text.RegularExpressions;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -38,10 +41,28 @@ public class MenuPrincipal : MonoBehaviour
         SendConnexion.interactable = false;
         SendInscription.interactable = false;
         system = EventSystem.current;
+        Client.EventHandler.RegistrationResponseEvent += RegistrationFeedBack;
+    }
+
+    private void RegistrationFeedBack(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            Debug.Log("Registration successful !");
+        }
+        else
+        {
+            Debug.LogError($"Registration failed :( because of {dto.ErrorType}");
+        }
+    }
+
+    private void OnDisable()
+    {
+        Client.EventHandler.RegistrationResponseEvent -= RegistrationFeedBack;
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         InscriptionValidation();
         ConnexionValidation();
@@ -123,6 +144,13 @@ public class MenuPrincipal : MonoBehaviour
 
     public void InscriptionTransition()
     {
+        MessageFrame frame = MessageFrameHelper.RegistrationFrame(new RegistrationDto
+        {
+            Email = EmailInputInscription.text,
+            Login = PseudoInput.text,
+            Password = PasswordInscription.InputPassword.text
+        });
+        Client.Instance.AddToSendQueue(frame);
         Main.SetActive(false);
         Inscription.SetActive(false);
         Connexion.SetActive(true);

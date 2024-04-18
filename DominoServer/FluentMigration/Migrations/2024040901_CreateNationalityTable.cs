@@ -15,7 +15,3 @@ public class CreateNationalityTable : Migration
         Delete.Table("Nationality");
     }
 }
-
-
-
-
