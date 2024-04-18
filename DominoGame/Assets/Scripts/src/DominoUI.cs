@@ -17,19 +17,19 @@ public class DominoUI : MonoBehaviour
 
         if (listRight.Count > 0)
         {
-            GameObject.Find("Right").GetComponent<Button>().interactable = true;
+            GameObject.Find("Right"+GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = true;
         }
         else
         {
-            GameObject.Find("Right").GetComponent<Button>().interactable = false;
+            GameObject.Find("Right" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = false;
         }
         if (listLeft.Count > 0)
         {
-            GameObject.Find("Left").GetComponent<Button>().interactable = true;
+            GameObject.Find("Left" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = true;
         }
         else
         {
-            GameObject.Find("Left").GetComponent<Button>().interactable = false;
+            GameObject.Find("Left" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = false;
         }
 
         //used in DominoPlacement 
