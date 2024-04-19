@@ -16,13 +16,14 @@ public class RegistrationForm : MonoBehaviour
     public TMP_InputField BirthdayInput;
     public PasswordInfo PasswordInput;
     public PasswordInfo ConfirmPasswordInput;
-    public Button SendRegistrationButton;
+
+    [SerializeField] private Button registrationButton;
 
     public event Action RegisterButtonClicked;
 
     private string previousBirthdayValue = string.Empty;
 
-    private void Update()
+    public void InputsOnValueChanged()
     {
         CheckForValidRegistration();
     }
@@ -31,11 +32,11 @@ public class RegistrationForm : MonoBehaviour
     {
         if (IsThereAnyEmptyFields() || !PasswordsAreTheSame() || !EmailIsValid() || !BirthdayIsValid())
         {
-            SendRegistrationButton.interactable = false;
+            registrationButton.interactable = false;
             return;
         }
 
-        SendRegistrationButton.interactable = true;
+        registrationButton.interactable = true;
     }
 
     private bool IsThereAnyEmptyFields()
@@ -84,6 +85,7 @@ public class RegistrationForm : MonoBehaviour
             }
         }
         previousBirthdayValue = input;
+        CheckForValidRegistration();
     }
 
     public void Register()

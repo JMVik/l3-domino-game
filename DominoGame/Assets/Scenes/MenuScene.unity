@@ -242,7 +242,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671099486}
+        m_TargetAssemblyTypeName: RegistrationForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -366,38 +378,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: -8, y: -5, z: -8, w: -5}
   m_Softness: {x: 0, y: 0}
---- !u!1 &77631494
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 77631495}
-  m_Layer: 0
-  m_Name: InputLogin
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &77631495
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77631494}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -158.56512, y: -20, z: -5.768016}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 956832201}
-  m_Father: {fileID: 1482393394}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &109244008
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,7 +837,7 @@ GameObject:
   m_Component:
   - component: {fileID: 172362896}
   m_Layer: 0
-  m_Name: InputMotDePasse
+  m_Name: InputPassword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1160,7 +1140,6 @@ GameObject:
   - component: {fileID: 283023769}
   - component: {fileID: 283023768}
   - component: {fileID: 283023772}
-  - component: {fileID: 283023773}
   - component: {fileID: 283023774}
   m_Layer: 5
   m_Name: Canvas
@@ -1272,33 +1251,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
---- !u!114 &283023773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 283023767}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d891472bab5f0604aa6a8712268d0a39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RegistrationForm: {fileID: 1671099486}
-  Main: {fileID: 1714884788}
-  Connexion: {fileID: 1482393393}
-  Inscription: {fileID: 1671099484}
-  PseudoInput: {fileID: 925276543}
-  EmailInputInscription: {fileID: 38671235}
-  BirthDateInput: {fileID: 677335696}
-  LoginInputConnexion: {fileID: 956832202}
-  ErrorMessage: {fileID: 0}
-  SendInscription: {fileID: 297553835}
-  SendConnexion: {fileID: 1051795818}
-  PasswordConnexion: {fileID: 1085085436}
-  PasswordInscription: {fileID: 0}
-  PasswordRepeatInscription: {fileID: 0}
-  Popup: {fileID: 526056502}
 --- !u!114 &283023774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1312,6 +1264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   registrationForm: {fileID: 1671099486}
+  connectionForm: {fileID: 1482393395}
   connectionGameObject: {fileID: 1482393393}
   registrationGameObject: {fileID: 1671099484}
   popupManager: {fileID: 526056502}
@@ -3395,7 +3348,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671099486}
+        m_TargetAssemblyTypeName: RegistrationForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -3636,7 +3601,7 @@ GameObject:
   - component: {fileID: 956832202}
   - component: {fileID: 956832205}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputLogin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3650,16 +3615,16 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 956832200}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 5.768016}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 51400530}
-  m_Father: {fileID: 77631495}
+  m_Father: {fileID: 1482393394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 158.5625, y: 45.290405}
+  m_AnchoredPosition: {x: -0.0025787354, y: 25.290436}
   m_SizeDelta: {x: 950, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &956832202
@@ -3741,7 +3706,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1482393395}
+        m_TargetAssemblyTypeName: ConnectionForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -4034,7 +4011,7 @@ GameObject:
   - component: {fileID: 1051795818}
   - component: {fileID: 1051795822}
   m_Layer: 5
-  m_Name: SendConnexion
+  m_Name: ConnectionButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4099,14 +4076,14 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1051795819}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 283023774}
-        m_TargetAssemblyTypeName: MenuPrincipal, Assembly-CSharp
-        m_MethodName: ConnectionButtonCallback
+      - m_Target: {fileID: 1482393395}
+        m_TargetAssemblyTypeName: ConnectionForm, Assembly-CSharp
+        m_MethodName: Connect
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4182,7 +4159,7 @@ GameObject:
   - component: {fileID: 1054775895}
   - component: {fileID: 1054775894}
   m_Layer: 5
-  m_Name: PasswordLost
+  m_Name: ForgetPassword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4363,7 +4340,7 @@ GameObject:
   - component: {fileID: 1085085432}
   - component: {fileID: 1085085435}
   m_Layer: 5
-  m_Name: InputField (TMP)
+  m_Name: InputPassword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4468,7 +4445,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1482393395}
+        m_TargetAssemblyTypeName: ConnectionForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -6778,6 +6767,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1482393394}
+  - component: {fileID: 1482393395}
+  - component: {fileID: 1482393396}
   m_Layer: 5
   m_Name: Connection
   m_TagString: Untagged
@@ -6798,7 +6789,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1514999694}
-  - {fileID: 77631495}
+  - {fileID: 956832201}
   - {fileID: 172362896}
   - {fileID: 1051795817}
   - {fileID: 1665250733}
@@ -6812,6 +6803,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1482393395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1482393393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49802c65a1062e141a6e8397c33a10ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LoginInput: {fileID: 956832202}
+  PasswordInput: {fileID: 1085085436}
+  connectionButton: {fileID: 1051795818}
+--- !u!114 &1482393396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1482393393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5854adc06e4a9644598c97f0f41e1ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1495555486
 GameObject:
   m_ObjectHideFlags: 0
@@ -7034,7 +7052,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: CONNEXION
+  m_text: connexion
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: af900680a85423a4d92c8327568be81e, type: 2}
   m_sharedMaterial: {fileID: -5870116343642534587, guid: af900680a85423a4d92c8327568be81e, type: 2}
@@ -7364,7 +7382,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671099486}
+        m_TargetAssemblyTypeName: RegistrationForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -7991,18 +8021,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: ResetTrigger
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Normal
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!114 &1665250735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8116,7 +8134,7 @@ MonoBehaviour:
   BirthdayInput: {fileID: 677335696}
   PasswordInput: {fileID: 1821315451}
   ConfirmPasswordInput: {fileID: 1821315451}
-  SendRegistrationButton: {fileID: 297553835}
+  registrationButton: {fileID: 0}
 --- !u!114 &1671099487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10310,7 +10328,19 @@ MonoBehaviour:
       m_Calls: []
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671099486}
+        m_TargetAssemblyTypeName: RegistrationForm, Assembly-CSharp
+        m_MethodName: InputsOnValueChanged
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_OnTouchScreenKeyboardStatusChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -10572,10 +10602,6 @@ PrefabInstance:
     - target: {fileID: 523815173197302326, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: m_Name
       value: Networking
-      objectReference: {fileID: 0}
-    - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
-      propertyPath: mock
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: connect

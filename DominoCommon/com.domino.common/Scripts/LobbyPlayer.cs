@@ -16,5 +16,10 @@
         {
             return obj is LobbyPlayer lb && lb.ClientId == ClientId;
         }
+
+        public override int GetHashCode()
+        {
+            return ClientId ^ Login.GetHashCode();
+        }
     }
 }

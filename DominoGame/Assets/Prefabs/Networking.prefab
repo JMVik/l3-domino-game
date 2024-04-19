@@ -46,3 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   port: 10000
   host: 127.0.0.1
+  mock: 1

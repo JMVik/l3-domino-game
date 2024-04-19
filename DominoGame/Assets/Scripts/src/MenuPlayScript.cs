@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using System.IO;
+
+using Assets.Scripts.src;
+
 using TMPro;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Assets.Scripts.src;
 
 public class MenuPlayScript : MonoBehaviour
 {
@@ -20,12 +23,12 @@ public class MenuPlayScript : MonoBehaviour
     public PopupManager PopupListLobby;
     public PopupManager PopupLobby;
 
-    public void Start()
+    private void Start()
     {
-        if (MenuPrincipalOld.ConnexionSuccess)
+        if (MenuPrincipal.ConnectionSucess)
         {
             PopupMenu.ShowMessage("Connexion réussie", Color.green);
-            MenuPrincipalOld.ConnexionSuccess = false;
+            MenuPrincipal.ConnectionSucess = false;
         }
         
         // Valeur de la vitesse de défilement
