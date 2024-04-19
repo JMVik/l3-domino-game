@@ -10,8 +10,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class MenuPrincipal : MonoBehaviour
+public class MenuPrincipalOld : MonoBehaviour
 {
+    public RegistrationForm RegistrationForm;
+
     EventSystem system;
 
     public GameObject Main;
@@ -41,24 +43,6 @@ public class MenuPrincipal : MonoBehaviour
         SendConnexion.interactable = false;
         SendInscription.interactable = false;
         system = EventSystem.current;
-        Client.EventHandler.RegistrationResponseEvent += RegistrationFeedBack;
-    }
-
-    private void RegistrationFeedBack(ResponseDto dto)
-    {
-        if (dto.OkResult)
-        {
-            Debug.Log("Registration successful !");
-        }
-        else
-        {
-            Debug.LogError($"Registration failed :( because of {dto.ErrorType}");
-        }
-    }
-
-    private void OnDisable()
-    {
-        Client.EventHandler.RegistrationResponseEvent -= RegistrationFeedBack;
     }
 
     // Update is called once per frame
@@ -144,13 +128,6 @@ public class MenuPrincipal : MonoBehaviour
 
     public void InscriptionTransition()
     {
-        MessageFrame frame = MessageFrameHelper.RegistrationFrame(new RegistrationDto
-        {
-            Email = EmailInputInscription.text,
-            Login = PseudoInput.text,
-            Password = PasswordInscription.InputPassword.text
-        });
-        Client.Instance.AddToSendQueue(frame);
         Main.SetActive(false);
         Inscription.SetActive(false);
         Connexion.SetActive(true);

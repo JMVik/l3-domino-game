@@ -10,10 +10,9 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 
 using UnityEngine;
 
-public class Client
+public class Client : IClient
 {
-    public static Client Instance { get; private set; }
-    public static MessageFrameEventHandler EventHandler { get; } = new();
+    public MessageFrameEventHandler EventHandlers { get; } = new();
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
@@ -24,13 +23,10 @@ public class Client
     private Task sendingLoopTask;
     private Task receivingLoopTask;
 
-    public static void Setup(string host, int port)
+    public Client(int port, string host)
     {
-        if (Instance != null)
-        {
-            return;
-        }
-        Instance = new Client(port, host);
+        this.port = port;
+        this.host = host;
     }
 
     public void Start()
@@ -54,7 +50,7 @@ public class Client
                 if (!tcpClient.IsThereSomethingToRead()) continue;
                 MessageFrame frame = await ReceiveAsync();
                 Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
-                EventHandler.MessageFrameReceive(frame);
+                EventHandlers.MessageFrameReceive(frame);
             }
         }
         catch (Exception ex)
@@ -115,11 +111,5 @@ public class Client
         var buffer = new byte[MessageFrame.BufferSize];
         int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
         return MessageFrameProcess.Decode(buffer);
-    }
-
-    private Client(int port, string host)
-    {
-        this.port = port;
-        this.host = host;
     }
 }

@@ -2,9 +2,13 @@ using UnityEngine;
 
 public class Networking : MonoBehaviour
 {
+    public static Networking Instance { get; private set; }
+
     [SerializeField] private int port = 10000;
     [SerializeField] private string host = "127.0.0.1";
+    [SerializeField] private bool mock = false;
 
+    private IClient client;
     private bool isActive = true;
 
     private void Awake()
@@ -16,21 +20,19 @@ public class Networking : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        client = mock ? new ClientMock() : new Client(port, host);
+        Instance = this;
         DontDestroyOnLoad(gameObject);
-        Client.Setup(host, port);
-        Client.Instance.Start();
     }
 
     private void OnDisable()
     {
         if (!isActive) return;
-        Debug.Log("Networking object OnDisable");
-        Client.Instance.Stop();
+        client.Stop();
     }
-
-    private void OnDestroy()
+    
+    public IClient GetClient()
     {
-        if(!isActive) return;
-        Debug.Log("Networking object OnDestroy");
+        return client;
     }
 }

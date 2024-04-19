@@ -22,10 +22,10 @@ public class MenuPlayScript : MonoBehaviour
 
     public void Start()
     {
-        if (MenuPrincipal.ConnexionSuccess)
+        if (MenuPrincipalOld.ConnexionSuccess)
         {
             PopupMenu.ShowMessage("Connexion réussie", Color.green);
-            MenuPrincipal.ConnexionSuccess = false;
+            MenuPrincipalOld.ConnexionSuccess = false;
         }
         
         // Valeur de la vitesse de défilement
