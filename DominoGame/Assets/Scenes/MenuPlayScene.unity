@@ -6333,6 +6333,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 48
       objectReference: {fileID: 0}
+    - target: {fileID: 1532201145703444161, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2035711248452920984, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6436,6 +6440,10 @@ PrefabInstance:
     - target: {fileID: 5722758266827942494, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7090029573224871119, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7222248262467604335, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
       propertyPath: m_SizeDelta.x
@@ -13278,7 +13286,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chat
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6842482621448398009, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
+    - {fileID: 5852488297446700947, guid: 9f3cbaf0aaf508848a5cd2c65fb2195a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -25032,7 +25042,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1513508760}
   m_HandleRect: {fileID: 1513508759}
   m_Direction: 3
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
