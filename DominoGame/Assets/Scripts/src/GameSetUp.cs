@@ -14,7 +14,7 @@ public class GameSetUp : MonoBehaviour
 {
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
-    public static float[] BordsZoneDeJeu = new float[4] { 0f, 0f, 0f, 0f };
+    public static float[][] BordsZoneDeJeu = new float[][] {new float[] {0f, -812f}, new float[] {0f, -455f}, new float[] {0f, 812f }, new float[] {0f, 455f}};
     public static GameObject DisplayMessage;
     public GameObject EndGame;
 
@@ -87,9 +87,9 @@ public class GameSetUp : MonoBehaviour
                     {
                         Transform ParentElement2 = ZoneDeJeu.transform;
                         Vector3 position2 = new Vector3(0, 0, 0);
-                        DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 90));
-                        DominoPlacement.positionLeft = new Vector3(-154, 0, 0);
-                        DominoPlacement.positionRight = new Vector3(154, 0, 0);
+                        DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 0));
+                        DominoPlacement.positionLeft = new Vector3(-114, 0, 0);
+                        DominoPlacement.positionRight = new Vector3(114, 0, 0);
 
                         //indexOfBiggestDomino = 99;
                         //i--;
@@ -160,7 +160,7 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
-            BordsZoneDeJeu = new float[4] { DominoPlacement.positionRight[0] - 154, 0f, DominoPlacement.positionLeft[0] + 154, 0f };
+            BordsZoneDeJeu = new float[][] {new float[] {0f, -812f}, new float[] {0f, -455f}, new float[] {0f, 812f}, new float[] {0f, 455f}};
         }
 
         ScrollManagement();
@@ -174,12 +174,13 @@ public class GameSetUp : MonoBehaviour
         if (Scroll != 0)
         {
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
-            float ScaleFactor = 1 + Scroll * 0.1f;
-            ZoneDeJeu.transform.localScale *= ScaleFactor;
-
-            // Limiter l'échelle minimale et maximale
-            ZoneDeJeu.transform.localScale = Vector3.Max(ZoneDeJeu.transform.localScale, Vector3.one * 0.3f);
-            ZoneDeJeu.transform.localScale = Vector3.Min(ZoneDeJeu.transform.localScale, Vector3.one * 2f);
+            float ScaleFactor = Math.Min(Math.Max((1f + Scroll*0.1f)*ZoneDeJeu.transform.localScale[0], 0.3f), 2f) / ZoneDeJeu.transform.localScale[0];
+            
+            if (BordsZoneDeJeu[0][0] > BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] > BordsZoneDeJeu[1][1] 
+             || BordsZoneDeJeu[2][0] < BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] < BordsZoneDeJeu[3][1])
+            {
+                ZoneDeJeu.transform.localScale *= ScaleFactor;
+            }
 
             //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
         }
@@ -187,29 +188,29 @@ public class GameSetUp : MonoBehaviour
 
     public void DeplacementZoneDeJeu()
     {
-        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0] > -740)
+        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0][0] > BordsZoneDeJeu[0][1])
         {
             ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
-            BordsZoneDeJeu[0] -= 200f * Time.deltaTime;
-            BordsZoneDeJeu[2] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[0][0] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[2][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1] > -416)
+        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1][0] > BordsZoneDeJeu[1][1])
         {
             ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
-            BordsZoneDeJeu[1] -= 200f * Time.deltaTime;
-            BordsZoneDeJeu[3] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[1][0] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[3][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2] < 740)
+        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2][0] < BordsZoneDeJeu[2][1])
         {
             ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
-            BordsZoneDeJeu[0] += 200f * Time.deltaTime;
-            BordsZoneDeJeu[2] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[0][0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[2][0] += 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3] < 416)
+        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3][0] < BordsZoneDeJeu[3][1])
         {
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
-            BordsZoneDeJeu[1] += 200f * Time.deltaTime;
-            BordsZoneDeJeu[3] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[1][0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[3][0] += 200f * Time.deltaTime;
         }
     }
 

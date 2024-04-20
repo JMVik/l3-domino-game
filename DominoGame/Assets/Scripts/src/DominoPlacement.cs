@@ -13,10 +13,17 @@ public class DominoPlacement : MonoBehaviour
 
     public void PlaceLeft()
     {
+        bool SameNumbers = false;
+        Vector3 rotation = new Vector3(0, 0, 90);
+        if (dominoPress.Side1 == dominoPress.Side2) {
+            SameNumbers = true;
+            rotation = new Vector3(0, 0, 0);
+            positionLeft += new Vector3(40, 0, 0);
+        }
         GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Left);
         GameSetUp.RefreshDomino(dominoPress);
-        GameSetUp.Turn(positionLeft, new Vector3(0, 0, 90), dominoPress.ComponentName);
+        GameSetUp.Turn(positionLeft, rotation, dominoPress.ComponentName);
         if (GameSetUp.game.FindWinner() != -1)
         {
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
@@ -31,15 +38,27 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.SetInteractable();
         }
         positionLeft += new Vector3(-154, 0, 0);
-        GameSetUp.BordsZoneDeJeu[2] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
+        GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 95;
+        if (SameNumbers) {
+            positionLeft += new Vector3(40, 0, 0);
+            GameSetUp.BordsZoneDeJeu[2][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 20;
+        }
     }
 
     public void PlaceRight()
     {
+        bool SameNumbers = false;
+        Vector3 rotation = new Vector3(0, 0, 90);
+        if (dominoPress.Side1 == dominoPress.Side2)
+        {
+            SameNumbers = true;
+            rotation = new Vector3(0, 0, 0);
+            positionRight += new Vector3(-40, 0, 0);
+        }
         GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
         GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Right);
         GameSetUp.RefreshDomino(dominoPress);
-        GameSetUp.Turn(positionRight, new Vector3(0, 0, 90), dominoPress.ComponentName);
+        GameSetUp.Turn(positionRight, rotation, dominoPress.ComponentName);
         if (GameSetUp.game.FindWinner() != -1)
         {
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
@@ -53,7 +72,11 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.SetInteractable();
         }
         positionRight += new Vector3(154, 0, 0);
-        GameSetUp.BordsZoneDeJeu[0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 154;
+        GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 95;
+        if (SameNumbers) {
+            positionRight += new Vector3(-40, 0, 0);
+            GameSetUp.BordsZoneDeJeu[0][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 20;
+        }
     }
 
     IEnumerator ShowMessageForDuration(string text)
