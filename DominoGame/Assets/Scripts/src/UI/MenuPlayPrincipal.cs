@@ -12,10 +12,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     private void Start()
     {
         client = Networking.Instance.GetClient();
-        if (popupMainPanel.isActiveAndEnabled)
-        {
-            popupMainPanel.ShowMessage("Connexion réussie", Color.green);
-        }
+        popupMainPanel.ShowMessage("Connexion réussie", Color.green);
     }
 
     public void Disconnect()
