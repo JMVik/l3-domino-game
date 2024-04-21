@@ -25,11 +25,11 @@ public class MenuPlayScript : MonoBehaviour
 
     private void Start()
     {
-        if (MenuPrincipal.ConnectionSucess)
-        {
-            PopupMenu.ShowMessage("Connexion réussie", Color.green);
-            MenuPrincipal.ConnectionSucess = false;
-        }
+        //if (MenuPrincipal.ConnectionSucess)
+        //{
+        //    PopupMenu.ShowMessage("Connexion réussie", Color.green);
+        //    MenuPrincipal.ConnectionSucess = false;
+        //}
         
         // Valeur de la vitesse de défilement
         Country.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;

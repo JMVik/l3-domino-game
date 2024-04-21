@@ -50,7 +50,7 @@ public class Client : IClient
                 if (!tcpClient.IsThereSomethingToRead()) continue;
                 MessageFrame frame = await ReceiveAsync();
                 Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
-                EventHandlers.MessageFrameReceive(frame);
+                MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
             }
         }
         catch (Exception ex)

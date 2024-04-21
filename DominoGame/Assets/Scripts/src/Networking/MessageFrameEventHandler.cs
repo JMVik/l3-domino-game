@@ -15,6 +15,7 @@ public class MessageFrameEventHandler
 {
     public event Action<ResponseDto> RegistrationResponseEvent;
     public event Action<ResponseDto> ConnectionResponseEvent;
+    public event Action<ResponseDto> DisconnectionResponseEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -25,6 +26,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.Connection:
                 ConnectionResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.Disconnection:
+                DisconnectionResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
             default:
                 throw new NotImplementedException();

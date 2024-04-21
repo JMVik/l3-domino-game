@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.src;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+using Color = UnityEngine.Color;
 
 public class MenuPrincipal : MonoBehaviour
 {
@@ -15,26 +15,28 @@ public class MenuPrincipal : MonoBehaviour
     [SerializeField] private GameObject registrationGameObject;
     [SerializeField] private PopupManager popupManager;
 
-    public static bool ConnectionSucess;
-
     private IClient client;
 
     private void Start()
     {
-        ConnectionSucess = false;
         client = Networking.Instance.GetClient();
+        
         registrationForm.RegisterButtonClicked += RegisterButtonCallback;
-        client.EventHandlers.RegistrationResponseEvent += RegistrationResponseCallback;
         connectionForm.ConnectionButtonClicked += ConnectionButtonCallback;
+        
+        client.EventHandlers.RegistrationResponseEvent += RegistrationResponseCallback;
         client.EventHandlers.ConnectionResponseEvent += ConnectionResponseCallback;
+        client.EventHandlers.DisconnectionResponseEvent += DisconnectionResponseCallback;
     }
 
     private void OnDestroy()
     {
         registrationForm.RegisterButtonClicked -= RegisterButtonCallback;
-        client.EventHandlers.RegistrationResponseEvent -= RegistrationResponseCallback;
         connectionForm.ConnectionButtonClicked -= ConnectionButtonCallback;
+
+        client.EventHandlers.RegistrationResponseEvent -= RegistrationResponseCallback;
         client.EventHandlers.ConnectionResponseEvent -= ConnectionResponseCallback;
+        client.EventHandlers.DisconnectionResponseEvent -= DisconnectionResponseCallback;
     }
 
     private void RegisterButtonCallback()
@@ -53,13 +55,13 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("Inscription réussie", Color.green);
+            popupManager.ShowMessage("inscription réussie", Color.green);
             registrationGameObject.SetActive(false);
             connectionGameObject.SetActive(true);
         }
         else
         {
-            popupManager.ShowMessage("Erreur d'inscription", Color.red);
+            popupManager.ShowMessage($"erreur d'inscription {dto.ErrorType}", Color.red);
         }
     }
 
@@ -78,12 +80,23 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            ConnectionSucess = true;
             SceneManager.LoadScene(1);
         }
         else
         {
-            ConnectionSucess = false;
+            popupManager.ShowMessage($"erreur de connexion {dto.ErrorType}", Color.red);
+        }
+    }
+
+    private void DisconnectionResponseCallback(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            popupManager.ShowMessage("déconnexion réussie", Color.green);
+        }
+        else
+        {
+            popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
         }
     }
 
