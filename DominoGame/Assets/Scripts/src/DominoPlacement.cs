@@ -13,52 +13,66 @@ public class DominoPlacement : MonoBehaviour
 
     public void PlaceLeft()
     {
-        bool SameNumbers = false;
         Vector3 rotation = new Vector3(0, 0, 90);
         if (dominoPress.Side1 == dominoPress.Side2) {
-            SameNumbers = true;
             rotation = new Vector3(0, 0, 0);
-            positionLeft += new Vector3(40, 0, 0);
+            positionLeft += new Vector3(-110, 0, 0);
+            GameSetUp.LastDominoLeftDouble = true;
+            GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
-        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
-        GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Left);
-        GameSetUp.RefreshDomino(dominoPress);
-        GameSetUp.Turn(positionLeft, rotation, dominoPress.ComponentName);
-        if (GameSetUp.game.FindWinner() != -1)
-        {
-            StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
-            GameSetUp.game.CurrentPlayer = -1;
-            GameSetUp.SetInteractable();
+        else {
+            if (GameSetUp.LastDominoLeftDouble) {
+                positionLeft += new Vector3(-110, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
+            }
+            else {
+                positionLeft += new Vector3(-150, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
+            }
+            GameSetUp.LastDominoLeftDouble = false;
         }
-        else if (GameSetUp.game.PlayerBlocked())
-        {
+        positionLeft += new Vector3(-4, 0, 0);
+        GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
 
-            StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
-            GameSetUp.game.SetCurrentPlayer();
-            GameSetUp.SetInteractable();
-        }
-        positionLeft += new Vector3(-154, 0, 0);
-        GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 95;
-        if (SameNumbers) {
-            positionLeft += new Vector3(40, 0, 0);
-            GameSetUp.BordsZoneDeJeu[2][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 20;
-        }
+        Place(true, rotation);
     }
 
     public void PlaceRight()
     {
-        bool SameNumbers = false;
         Vector3 rotation = new Vector3(0, 0, 90);
         if (dominoPress.Side1 == dominoPress.Side2)
         {
-            SameNumbers = true;
             rotation = new Vector3(0, 0, 0);
-            positionRight += new Vector3(-40, 0, 0);
+            positionRight += new Vector3(110, 0, 0);
+            GameSetUp.LastDominoRightDouble = true;
+            GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
+        else
+        {
+            if (GameSetUp.LastDominoRightDouble)
+            {
+                positionRight += new Vector3(110, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
+            }
+            else
+            {
+                positionRight += new Vector3(150, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
+            }
+            GameSetUp.LastDominoRightDouble = false;
+        }
+        positionRight += new Vector3(4, 0, 0);
+        GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
+
+        Place(false, rotation);
+    }
+
+    public void Place(bool Left, Vector3 rotation)
+    {
         GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
-        GameSetUp.game.DominoPlayed(dominoPress, PlacementSide.Right);
+        GameSetUp.game.DominoPlayed(dominoPress, (Left ? PlacementSide.Left : PlacementSide.Right));
         GameSetUp.RefreshDomino(dominoPress);
-        GameSetUp.Turn(positionRight, rotation, dominoPress.ComponentName);
+        GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
         if (GameSetUp.game.FindWinner() != -1)
         {
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
@@ -70,12 +84,6 @@ public class DominoPlacement : MonoBehaviour
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
             GameSetUp.game.SetCurrentPlayer();
             GameSetUp.SetInteractable();
-        }
-        positionRight += new Vector3(154, 0, 0);
-        GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 95;
-        if (SameNumbers) {
-            positionRight += new Vector3(-40, 0, 0);
-            GameSetUp.BordsZoneDeJeu[0][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 20;
         }
     }
 
