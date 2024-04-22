@@ -314,7 +314,8 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
 
-    [Fact(Skip="Need fix")]
+    //[Fact(Skip="Need fix")]
+    [Fact]
     public void SetCurrentPlayer_Test()
     {
         Game game1 = new Game(GameMode.Tourney);
@@ -324,11 +325,24 @@ public class GameTest
         game1.AddPlayerToGame(player2); 
         game1.StartGame();
         int currentPlayerID = game1.FirstPlayerToPlay();
-        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
+        // game1.ListOfPlayer[game1.CurrentPlayer].InGameId) is 0 because no one has dominos yet
+        Domino six = new Domino(6, 6);
+        Domino domino1 = new Domino(1, 2);
+        
+        player1.Hand.AddDominoToHand(six);
+        for(int i = 0; i < 6; i++) player1.Hand.AddDominoToHand(domino1); 
+        
+        for(int i = 0; i < 7; i++) player2.Hand.AddDominoToHand(domino1);
+        
+        // To actually access the index of the current player, we need to substract 1 for player 1.
+        // (Because index 0 corresponds to the first player, and the value of game1.CurrentPlayer is 1
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer-1].InGameId);
         game1.SetCurrentPlayer();
-        Assert.Equal(player2.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
+        // After SetCurrentPlayer(), current player is 0, when we access the list, we access the second element (hence
+        // the plus one
+        Assert.Equal(player2.InGameId, game1.ListOfPlayer[game1.CurrentPlayer+1].InGameId);
         game1.SetCurrentPlayer();
-        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer-1].InGameId);
        
         
         Game.RegisteredLogins.Clear();
@@ -521,7 +535,8 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
 
-    [Fact(Skip="Need fix")]
+    //[Fact(Skip="Need fix")]
+    [Fact]
     public void Winner_Test()
     {
         // Two Cases: Blocked game and not blocked game
@@ -561,6 +576,7 @@ public class GameTest
 
         //We add a domino to the gameboard to block the game 
         Assert.Equal(player1.InGameId, game1.CurrentPlayer);
+//        game1.DominoPlayed(domino2, PlacementSide.Right); 
         game1.FirstDomino(domino2); // player 1
         Assert.Equal(player2.InGameId, game1.CurrentPlayer);
         game1.DominoPlayed(domino6, PlacementSide.Right); // player 2
@@ -705,6 +721,7 @@ public class GameTest
         Assert.Null(game.Gameboard); // Check if the Gameboard attribute is null
         
         Game.RegisteredLogins.Clear();
+        Assert.Empty(Game.RegisteredLogins);
         
     }
     
@@ -866,8 +883,10 @@ public class GameTest
         player2.Hand.AddDominoToHand(domino3);
         player2.Hand.AddDominoToHand(domino3);
         
-        game1.Gameboard.ListOfPlayedDomino.Add(domino1);
-        player1.Hand.PlayerHand.Remove(domino1);
+        // Replace by function
+        //game1.Gameboard.ListOfPlayedDomino.Add(domino1);
+        //player1.Hand.PlayerHand.Remove(domino1);
+        game1.FirstDomino(domino1);
         
         
 

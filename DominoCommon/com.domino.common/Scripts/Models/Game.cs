@@ -278,6 +278,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return oneSide || otherSide;
         }
 
+        
         public void FirstDomino(Domino dominoPlayed)
         {
             isFirstMove = false;
@@ -285,7 +286,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
             SetCurrentPlayer();
         }
-
+        
 
         //This function is use to check a move and if its legal to process it
         public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
@@ -294,7 +295,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // wants to add his/her piece on the right, he won't be able to...
             // Hence, we use position.
             int size = Gameboard.ListOfPlayedDomino.Count;
-            
+            // Min value of size is 1, the list of played dominoes is never empty!
             pointQueueListe = Gameboard.ListOfPlayedDomino[size - 1].Side2;
             pointTeteListe = Gameboard.ListOfPlayedDomino[0].Side1;
 
@@ -303,7 +304,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 //he wants to play left
                 // Careful, if there is a valid left side placement and the function returns 1, then we have
-                // to turn the domino in order to have it correctly placed.
+                // to turn the domino in order to have it correctly placed. This happens because, if the list
+                // of LeftSideValidPlacement(dominoPlayed) contains 1, then the valid side of the piece is the
+                // one opposite to the beginning of the played dominoes
                 if (LeftSideValidPlacement(dominoPlayed).Contains(1)) dominoPlayed.Flip();
 
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
@@ -322,6 +325,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
                 SetCurrentPlayer();
+                return;
             }
             else
             {
@@ -384,7 +388,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         // Function that calculates whether a single player has all 7 pieces of a given number (argument)
         // If true, then a X Exception is thrown InvalidCardDistributionException
-        public bool PlayerHasAll7Pieces() // TODO: bool et pas d'exception
+        public bool PlayerHasAll7Pieces()
         {
             // Parcourir toute la liste de joueurs
             foreach (Player player in ListOfPlayer)
@@ -410,26 +414,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         
-
-        /*public int PlayerWithLowestTotalPointInHand() //TODO: Changer le nom
-        {
-            // Ajouter Exception
-            int idPlayerLowestScore = -1;
-            int minScore = int.MaxValue; // search for a min value
-            int totalPointPlayer;
-            foreach (Player player in ListOfPlayer)
-            {
-                List<Domino> playerHand = player.Hand.PlayerHand;
-                totalPointPlayer = playerHand.Sum(d => d.SumOfGivenDomino());
-
-                if (totalPointPlayer < minScore)
-                {
-                    minScore = totalPointPlayer;
-                    idPlayerLowestScore = player.InGameId;
-                }
-            }
-            return idPlayerLowestScore;
-        }*/
         // Function that calculates the score of all players, stores them in an array that is subsequently sorted
         // in order to find the smallest value, which is the winner if the game is blocked.
         // Return: List of GameIDs based on their score, from small to big (the 0th players is the player with the lowest 
@@ -498,10 +482,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 return PlayerWithEmptyHand();
             }
             
-            //if (PlayerWithLowestTotalPointInHand()[0] == ImpossibleId)
-            //{
-            //    return ImpossibleId;
-            //}
                 
             // We turned this into a comment because, if they are the same, 
             // it is redudant to check it.
@@ -515,12 +495,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         // piece corresponding to either the end or the start of the played dominoes on the Board.
         public bool IsBlocked()
         {
-            //int size = Gameboard.ListOfPlayedDomino.Count;
-            
-            //if (size == 0) return false;
-            
-            // On l'a mis en tant que commentaire car rédondant
-
             bool isBlocked = true;
 
             // Get number of players
@@ -595,7 +569,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 DominoPlayed(drawnPiece,
                     PlacementSide.Right); //need to find a better way to set the position based on player choice
                 SetCurrentPlayer();
-                return;
+                //return;
             }
             else
             {
@@ -612,7 +586,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             //The stack is not empty
             Domino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
             
-            if (LeftSideValidPlacement(drawnPiece).Count != 1)
+            if (LeftSideValidPlacement(drawnPiece).Count > 0)
             {
                 // Valid Placement, we ask the player where he wanna play the domino
                 DominoPlayed(drawnPiece,
@@ -621,7 +595,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 return;
             }
 
-            if (RightSideValidPlacement(drawnPiece).Count != 1)
+            if (RightSideValidPlacement(drawnPiece).Count > 0)
             {
                 DominoPlayed(drawnPiece,
                     PlacementSide.Right); //need to find a better way to set the position based on player choice
