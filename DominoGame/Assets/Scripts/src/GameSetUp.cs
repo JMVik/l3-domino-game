@@ -14,6 +14,7 @@ public class GameSetUp : MonoBehaviour
 {
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
+    //Pour chaque tableau, la première valeur est la valeur actuelle et la deuxième est la limite
     public static float[][] BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f }, new float[] {-75f, 455f}};
     public static bool LastDominoLeftDouble = true;
     public static bool LastDominoRightDouble = true;
