@@ -334,15 +334,12 @@ public class GameTest
         
         for(int i = 0; i < 7; i++) player2.Hand.AddDominoToHand(domino1);
         
-        // To actually access the index of the current player, we need to substract 1 for player 1.
-        // (Because index 0 corresponds to the first player, and the value of game1.CurrentPlayer is 1
-        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer-1].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
         game1.SetCurrentPlayer();
-        // After SetCurrentPlayer(), current player is 0, when we access the list, we access the second element (hence
-        // the plus one
-        Assert.Equal(player2.InGameId, game1.ListOfPlayer[game1.CurrentPlayer+1].InGameId);
+  
+        Assert.Equal(player2.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
         game1.SetCurrentPlayer();
-        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer-1].InGameId);
+        Assert.Equal(player1.InGameId, game1.ListOfPlayer[game1.CurrentPlayer].InGameId);
        
         
         Game.RegisteredLogins.Clear();
