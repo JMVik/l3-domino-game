@@ -64,6 +64,46 @@ MonoBehaviour:
     m_Localized: salir
     m_Metadata:
       m_Items: []
+  - m_Id: 13657164472320
+    m_Localized: "Men\xFA Principal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15507846586368
+    m_Localized: resolucion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15905433051136
+    m_Localized: tipo de pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17020354551808
+    m_Localized: accesibilidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17287678517248
+    m_Localized: volumen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17674099744768
+    m_Localized: musica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18030871437312
+    m_Localized: anular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18241853317120
+    m_Localized: por default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18424775303168
+    m_Localized: aplicar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21945906094080
+    m_Localized: cargando juego...
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

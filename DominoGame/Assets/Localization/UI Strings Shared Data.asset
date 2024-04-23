@@ -63,6 +63,46 @@ MonoBehaviour:
     m_Key: New Entry 1
     m_Metadata:
       m_Items: []
+  - m_Id: 13657164472320
+    m_Key: Menu Principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15507846586368
+    m_Key: resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15905433051136
+    m_Key: type d affichage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17020354551808
+    m_Key: mode accessibilite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17287678517248
+    m_Key: volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17674099744768
+    m_Key: musiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18030871437312
+    m_Key: annuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18241853317120
+    m_Key: par defaut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18424775303168
+    m_Key: appliquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21945906094080
+    m_Key: charger
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -64,6 +64,46 @@ MonoBehaviour:
     m_Localized: quitter
     m_Metadata:
       m_Items: []
+  - m_Id: 13657164472320
+    m_Localized: Menu Principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15507846586368
+    m_Localized: resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15905433051136
+    m_Localized: type d affichage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17020354551808
+    m_Localized: mode accessibilite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17287678517248
+    m_Localized: volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17674099744768
+    m_Localized: musiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18030871437312
+    m_Localized: annuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18241853317120
+    m_Localized: par defaut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18424775303168
+    m_Localized: appliquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21945906094080
+    m_Localized: chargement du jeu...
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
