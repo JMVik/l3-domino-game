@@ -6,6 +6,9 @@ using UnityEngine.SceneManagement;
 public class MenuPlayPrincipal : MonoBehaviour
 {
     [SerializeField] private PopupManager popupMainPanel;
+    [SerializeField] private GameObject loadingScreenGameObject;
+
+    private LoadingScreen loadingScreen;
 
     private IClient client;
 
@@ -13,6 +16,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     {
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
+        loadingScreen = loadingScreenGameObject.GetComponent<LoadingScreen>();
     }
 
     public void Disconnect()
@@ -24,5 +28,11 @@ public class MenuPlayPrincipal : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
+    }
+
+    public void GoToRankedGame()
+    {
+        loadingScreenGameObject.SetActive(true);
+        loadingScreen.LoadingScreenFunction();
     }
 }
