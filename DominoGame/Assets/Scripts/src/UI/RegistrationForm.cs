@@ -43,7 +43,6 @@ public class RegistrationForm : MonoBehaviour
                 PasswordErrorText.text = "Les mots de passe doivent être identiques";
             else
                 PasswordErrorText.text = "";
-            Debug.Log(BirthdayIsValid());
             if (!BirthdayIsValid())
             {
                 if (BirthdayInput.text.Length != 10)
