@@ -9,20 +9,22 @@ using UnityEngine.UI;
 
 public class RegistrationForm : MonoBehaviour
 {
-    private static readonly DateTime MinimumDateOfBirth = new(1930, 1, 1);
+    private static readonly DateTime MinimumDateOfBirth = new(1900, 1, 1);
     
     public TMP_InputField LoginInput;
     public TMP_InputField EmailInput;
+    public TMP_Text EmailErrorText;
     public TMP_InputField BirthdayInput;
+    public TMP_Text BirthdayErrorText;
     public PasswordInfo PasswordInput;
     public PasswordInfo ConfirmPasswordInput;
+    public TMP_Text PasswordErrorText;
 
     [SerializeField] private Button registrationButton;
 
     public event Action RegisterButtonClicked;
 
     private string previousBirthdayValue = string.Empty;
-
     public void InputsOnValueChanged()
     {
         CheckForValidRegistration();
@@ -33,8 +35,30 @@ public class RegistrationForm : MonoBehaviour
         if (IsThereAnyEmptyFields() || !PasswordsAreTheSame() || !EmailIsValid() || !BirthdayIsValid())
         {
             registrationButton.interactable = false;
+            if (!EmailIsValid())
+                EmailErrorText.text = "Doit être au format *@*.##(#)";
+            else
+                EmailErrorText.text = "";
+            if (!PasswordsAreTheSame())
+                PasswordErrorText.text = "Les mots de passe doivent être identiques";
+            else
+                PasswordErrorText.text = "";
+            Debug.Log(BirthdayIsValid());
+            if (!BirthdayIsValid())
+            {
+                if (BirthdayInput.text.Length != 10)
+                    BirthdayErrorText.text = "La date de naissance doit être au format jj/mm/aaaa";
+                else
+                    BirthdayErrorText.text = "Il faut avoir au moins 7ans";
+            }
+            else
+                BirthdayErrorText.text = "";
             return;
         }
+
+        EmailErrorText.text = "";
+        PasswordErrorText.text = "";
+        BirthdayErrorText.text = "";
 
         registrationButton.interactable = true;
     }
