@@ -6,7 +6,7 @@ namespace NewModels
     {
         public int Side1 { get; private set; }
         public int Side2 { get; private set; }
-
+        public string ComponentName { get; set; }
         public NDomino(int side1, int side2)
         {
             if (side1 < 0 || side1 > 6 || side2 < 0 || side2 > 6)

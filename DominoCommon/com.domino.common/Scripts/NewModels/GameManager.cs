@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DominoCommon.com.domino.common.Scripts.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,11 +11,11 @@ namespace NewModels
         private readonly int numberOfDominoPerPlayer = 2;
         private const int numberOfRow = 20;
         private const int numberOfCol = 20;
-        private readonly List<NPlayer> players;
+        public readonly List<NPlayer> players;
         private readonly DominoStack stack;
         private readonly Grid grid;
-        private readonly DominoPlacer placer;
-        private int CurrentPlayerIndex = 0;
+        public DominoPlacer placer;
+        public int CurrentPlayerIndex = 0;
         private NPlayer CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -36,16 +37,16 @@ namespace NewModels
         {
             DistributeDominos();
 
-            PlaceFirstDomino();
+            //PlaceFirstDomino();
             NextTurn();
 
             bool gameRunning = true;
 
-            while (gameRunning)
+            /*while (gameRunning)
             {
                 grid.DisplayGrid();
 
-                PlayTurn(CurrentPlayer);
+                //PlayTurn(CurrentPlayer);
 
                 if (CheckWin(CurrentPlayer) || GameBlocked())
                 {
@@ -66,7 +67,7 @@ namespace NewModels
                     gameRunning = false;
 
                 NextTurn();
-            }
+            }*/
         }
 
         private void DistributeDominos()
@@ -80,20 +81,24 @@ namespace NewModels
                 }
         }
 
-        private void PlaceFirstDomino()
+        public void PlaceFirstDomino()
         {
             int playerId, dominoIndex;
             (playerId, dominoIndex) = PlayerWithBiggestDomino(true);
             CurrentPlayerIndex = playerId;
-            if (playerId != -1 && dominoIndex != -1)
+            if (playerId != -1 && dominoIndex != -1) // placer un double
                 placer.PlaceFirstDomino(CurrentPlayer, new Move(CurrentPlayer.Hand[dominoIndex], numberOfRow / 2, numberOfCol / 2, Orientation.PerpendicularVerticalFromLeft));
-            else
+            else // placer un non-double
             {
                 (playerId, dominoIndex) = PlayerWithBiggestDomino(false);
                 CurrentPlayerIndex = playerId;
                 if (playerId != -1 && dominoIndex != -1)
                     placer.PlaceFirstDomino(CurrentPlayer, new Move(CurrentPlayer.Hand[dominoIndex], numberOfRow / 2, numberOfCol / 2, Orientation.HorizontalLeft));
             }
+
+
+            //indexOfBiggestDomino = 99;
+            //i--;
         }
 
         private (int playerDoubleId, int dominoDoubleIndex) PlayerWithBiggestDomino(bool focusOnDouble)

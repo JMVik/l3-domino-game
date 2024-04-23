@@ -1,11 +1,12 @@
 using DominoCommon.com.domino.common.Scripts.Models;
+using NewModels;
 using UnityEngine;
 
 public class AjoutDominoPlateau : MonoBehaviour
 {
     public GameObject DominoPrefab;
     public Transform ParentElement;
-    private Domino DominoV;
+    private NDomino DominoV;
 
     // Start is called before the first frame update
     void Start()
@@ -17,7 +18,7 @@ public class AjoutDominoPlateau : MonoBehaviour
         instance.transform.localPosition = Vector3.zero;
         instance.transform.localRotation = Quaternion.identity;
         instance.name = "Domino2";
-        DominoV = new Domino(5, 1);
+        DominoV = new NDomino(5, 1);
         instance.GetComponent<DominoUI>().DominoV = DominoV;
     }
 }

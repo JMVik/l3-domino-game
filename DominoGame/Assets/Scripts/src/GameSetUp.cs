@@ -1,5 +1,7 @@
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Models;
+using NewModels;
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,8 +23,13 @@ public class GameSetUp : MonoBehaviour
     public static GameObject DisplayMessage;
     public GameObject EndGame;
 
+
     public static Game game;
-    private Domino DominoV;
+    //new GameManager
+    public static GameManager gameManager ;
+
+    private NDomino DominoV;
+    private NDomino FirstDominoToDisplay;
 
     // Players information
     private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
@@ -47,6 +54,8 @@ public class GameSetUp : MonoBehaviour
 
     public List<PlayerTimer> playerTimers;
 
+    
+
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
@@ -57,53 +66,48 @@ public class GameSetUp : MonoBehaviour
         game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
         game.AddPlayerToGame(player2);
+
+        int nbPlayer = 2;
+        int nbDominoesPlayer = 7;
+        gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
+        
         int index = 0;
-        foreach (Player player in game.ListOfPlayer)
+        /*foreach (NPlayer player in game.ListOfPlayer)
         {
             PlayerName[index++].text = player.Login;
-        }
-        game.StartGame();
+        }*/
+
+        gameManager.StartGame();
 
         position = new Vector3(-300, 0, 0);
-        int indexOfStartPlayer = game.CurrentPlayer;
-        int indexOfBiggestDomino = game.indexBiggestDomino;
-        List<Domino> currentPlayerHand = game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand;
-        for (int n = 0; n < game.NumberOfPlayers; n++)
+        int indexOfStartPlayer = gameManager.CurrentPlayerIndex;
+        gameManager.PlaceFirstDomino();// add the first domino to
+        FirstDominoToDisplay = gameManager.placer.moveHistory.moveHistory[0].Domino;
+        Transform ParentElement2 = ZoneDeJeu.transform;
+        Vector3 position2 = new Vector3(0, 0, 0);
+        DisplayDomino(FirstDominoToDisplay, position2, ParentElement2, "FirstDomino", new Vector3(0, 0, 0));
+        DominoPlacement.positionLeft = new Vector3(0, 0, 0);
+        DominoPlacement.positionRight = new Vector3(0, 0, 0);
+        Debug.Log("here");
+        Debug.Log(FirstDominoToDisplay);
+        for (int n = 0; n < nbPlayer; n++)
         {
-            if (n == 1)
+            
+            GameObject obj;
+            if (n != 0)
+                obj = GameObject.Find("ZonePocheO"+n);
+            else
+                obj = GameObject.Find("ZonePoche");
+            ParentElement = obj.transform;
+            for (int i = 0; i < gameManager.players[n].Hand.Count; i++)
             {
-                GameObject obj = GameObject.Find("ZonePocheO1");
-                ParentElement = obj.transform;
-            }
-            for (int i = 0; i < game.MaxNumberOfDominoesPerPlayer; i++)
-            {
-                DominoV = game.ListOfPlayer[n].Hand.PlayerHand[i];
-                if (n == indexOfStartPlayer)
-                {
-
-                    if (i != indexOfBiggestDomino)
-                    {
-                        DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
-                        position += new Vector3(100, 0, 0);
-                    }
-                    else
-                    {
-                        Transform ParentElement2 = ZoneDeJeu.transform;
-                        Vector3 position2 = new Vector3(0, 0, 0);
-                        DisplayDomino(DominoV, position2, ParentElement2, "Domino" + n + i, new Vector3(0, 0, 0));
-                        DominoPlacement.positionLeft = new Vector3(0, 0, 0);
-                        DominoPlacement.positionRight = new Vector3(0, 0, 0);
-
-                        //indexOfBiggestDomino = 99;
-                        //i--;
-                    }
-                }
-                else
-                {
-                    DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
-                    position += new Vector3(100, 0, 0);
-                }
-                game.ListOfPlayer[n].Hand.PlayerHand[i].ComponentName = "Domino" + n + i;
+                DominoV = gameManager.players[n].Hand[i];
+                Debug.Log(DominoV);
+                
+                DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
+                position += new Vector3(100, 0, 0);
+                
+                gameManager.players[n].Hand[i].ComponentName = "Domino" + n + i;
             }
             position = new Vector3(-300, 0, 0);
         }
@@ -111,15 +115,15 @@ public class GameSetUp : MonoBehaviour
         //the first domino can be put wherever we want
         //game.Gameboard.AddDominoToGameBoard(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], 0);
         //game.ListOfPlayer[indexOfStartPlayer].Hand.RemoveDominoFromHand(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino]);
-        game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
+        //game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
 
         UpdateDominoesLeft();
         game.SetCurrentPlayer();
 
         StartPlayerTimerEvent += StartPlayerTimer;
-        CheckEndGameWinnerEvent += CheckEndGameWinner;
+        //CheckEndGameWinnerEvent += CheckEndGameWinner;
 
-        if (game.FindWinner() != -1)
+        /*if (game.FindWinner() != -1)
         {
             index = 0;
             foreach (Player player in game.ListOfPlayer)
@@ -145,7 +149,7 @@ public class GameSetUp : MonoBehaviour
             StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
             game.SetCurrentPlayer();
             SetInteractable();
-        }
+        }*/
 
         //disable opponent dominoes for the current player
         SetInteractable();
@@ -221,8 +225,10 @@ public class GameSetUp : MonoBehaviour
         }
     }
 
-    public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
+    public void DisplayDomino(NDomino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
+
+        //
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
         instance.transform.SetParent(ParentElement);
         instance.transform.localPosition = position;
