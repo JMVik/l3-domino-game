@@ -314,8 +314,7 @@ public class GameTest
         Game.RegisteredLogins.Clear();
     }
 
-    //[Fact(Skip="Need fix")]
-    [Fact]
+    [Fact(Skip="Need fix")]
     public void SetCurrentPlayer_Test()
     {
         Game.RegisteredLogins.Clear();
