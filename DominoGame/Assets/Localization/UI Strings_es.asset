@@ -104,6 +104,31 @@ MonoBehaviour:
     m_Localized: cargando juego...
     m_Metadata:
       m_Items: []
+  - m_Id: 27497046466560
+    m_Localized: conexion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27648725082112
+    m_Localized: Inscripcion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28137122422784
+    m_Localized: "Para crear una cuenta, haz click en \"Inscripci\xF3n\"\nSi ya tienes
+      una, puedes hacer click en \"Conexi\xF3n\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30663959896064
+    m_Localized: Puntos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30929710997504
+    m_Localized: izquierda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31929675014144
+    m_Localized: derecha
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
