@@ -11,22 +11,50 @@ public class LoadingScreen : MonoBehaviour
     {
         StartCoroutine(LoadingScreenToGame());
     }
+    public void LoadingScreenFunctionInGame() {
+        StartCoroutine(LoadingScreenInGame());
+    }
     IEnumerator LoadingScreenToGame()
     {
         // Déclenche l'animation de transition
         transition.SetTrigger("Start");
 
-        // Charge la nouvelle scène de manière asynchrone
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(2);
         asyncLoad.allowSceneActivation = false;
+
+        string stateName = transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString();
+
+        int animationStateID = 0;
+
+        while (transition.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        {
+            if (stateName != transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString())
+            {
+                stateName = transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString();
+                //Quand on arrive à la bonne parie de l'animation, on charge affiche la scène de jeu
+                if (animationStateID == 1) {
+                    asyncLoad.allowSceneActivation = true;
+                }
+                animationStateID++;
+            }
+            yield return null;
+        }
+
+        asyncLoad.allowSceneActivation = true; //failsafe
+    }
+
+    IEnumerator LoadingScreenInGame()
+    {
+        // Déclenche l'animation de transition
+        transition.SetTrigger("Start");
+
+        //Met l'animation à la bonne partie
+        transition.Play(Animator.StringToHash("TransitionPartie_End"), 0, 0);
 
         // Attendez que l'animation soit terminée
         while (transition.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
             yield return null;
         }
-
-        // Activez la nouvelle scène et désactivez la scène actuelle
-        asyncLoad.allowSceneActivation = true;
     }
 }
