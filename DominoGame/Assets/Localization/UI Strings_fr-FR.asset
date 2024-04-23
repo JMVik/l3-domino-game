@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI Strings_fr-FR
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: fr-FR
+  m_SharedData: {fileID: 11400000, guid: 506172c9ad2184a77be2f6ea2ec81249, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 172233842688
+    m_Localized: Comment jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1607847632896
+    m_Localized: "Vous \xEAtes dans le menu principal.\nVous avez le choix entre
+      :\n\n- Rejoindre directement une partie dite \"Class\xE9e\" o\xF9 le but est
+      d'atteindre un nombre de point de score  (appel\xE9 elo) le plus \xE9lev\xE9
+      possible\n- Acc\xE9der \xE0 une liste de salon ainsi qu'en cr\xE9er et rejoindre
+      en cliquant sur \"Salons\"\n- Consulter votre Profil\n- Acc\xE9der \xE0 vos
+      param\xE8tres\n- Vous d\xE9connecter de votre compte\n- Quitter et fermer le
+      jeu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885646540800
+    m_Localized: saisir un message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214161207296
+    m_Localized: prive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3572065361920
+    m_Localized: partie classee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3729251098624
+    m_Localized: salons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3858259501056
+    m_Localized: profil
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

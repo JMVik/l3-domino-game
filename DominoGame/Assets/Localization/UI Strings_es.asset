@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI Strings_es
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 506172c9ad2184a77be2f6ea2ec81249, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 897220712689303588
+  m_TableData:
+  - m_Id: 172233842688
+    m_Localized: "C\xF3mo jugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1607847632896
+    m_Localized: "Est\xE1s en el menu principal.\nTienes las opciones de:\n\n- Unirte
+      directamente a una partida \"Clasificada\", donde el objetivo es de alcanzar
+      la mayor cantidad de puntos posible.\n- Acceder a una lista de salas, as\xED
+      c\xF3mo crear una o acceder apretando el bot\xF3n \"Salas\"\n- Consultar tu
+      perfil\n- Acceder a tus par\xE1metros \n- Desconectarte de tu cuenta\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885646540800
+    m_Localized: escribe un mensaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214161207296
+    m_Localized: privado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3572065361920
+    m_Localized: clasificada
+    m_Metadata:
+      m_Items:
+      - rid: 897220712689303588
+  - m_Id: 3729251098624
+    m_Localized: salas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3858259501056
+    m_Localized: perfil
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 897220712689303588
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00e0afaf3f030000
