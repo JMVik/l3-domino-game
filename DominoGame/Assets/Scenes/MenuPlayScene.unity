@@ -2636,6 +2636,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popupMainPanel: {fileID: 2109557144}
   loadingScreenGameObject: {fileID: 1477010139}
+  LoadingScreenPanel: {fileID: 1477010139}
 --- !u!1 &309862959
 GameObject:
   m_ObjectHideFlags: 0

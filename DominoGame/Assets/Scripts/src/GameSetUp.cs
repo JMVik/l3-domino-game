@@ -46,9 +46,14 @@ public class GameSetUp : MonoBehaviour
     public GameTimer gameTimer;
 
     public List<PlayerTimer> playerTimers;
+    public GameObject LoadingScreenPanel;
+    public LoadingScreen LoadScene;
 
     void Start()
     {
+        LoadingScreenPanel.SetActive(true);
+        LoadScene.LoadingScreenFunctionInGame();
+
         DisplayMessage = GameObject.Find("Message");
         ZoneDeJeu = GameObject.Find("ZoneDeJeu");
         defaultPosition = ZoneDeJeu.transform.position;
