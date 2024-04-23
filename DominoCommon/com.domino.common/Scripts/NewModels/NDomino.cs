@@ -1,4 +1,6 @@
-﻿namespace NewModels
+﻿using System;
+
+namespace NewModels
 {
     public class NDomino
     {

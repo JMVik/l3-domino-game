@@ -1,15 +1,13 @@
-﻿using System.Data;
-
-namespace NewModels
+﻿namespace NewModels
 {
     public class GridCell
     {
-        public int row { get; set; }
-        public int col { get; set; }
+        public int Row { get; set; }
+        public int Col { get; set; }
 
         public override string ToString()
         {
-            return $"[{row},{col}]";
+            return $"[{Row},{Col}]";
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace NewModels
+﻿using System.Collections.Generic;
+
+namespace NewModels
 {
     public class NPlayer
     {

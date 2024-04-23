@@ -1,4 +1,8 @@
-﻿namespace NewModels
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace NewModels
 {
     public class GameManager
     {
@@ -19,7 +23,7 @@
             grid = new Grid(numberOfRow, numberOfCol);
             placer = new DominoPlacer(grid);
 
-            players = [];
+            players = new List<NPlayer>();
             for (int i = 0; i < numPlayers; i++)
             {
                 players.Add(new NPlayer(i));
@@ -70,8 +74,8 @@
             foreach (NPlayer player in players)
                 for (int i = 0; i < numberOfDominoPerPlayer; i++)
                 {
-                    NDomino domino = stack.Draw()!;
-                    if (domino is not null)
+                    NDomino domino = stack.Draw();
+                    if (domino != null)
                         player.AddDominoToHand(domino);
                 }
         }
@@ -118,16 +122,16 @@
             ShowPossibleMoves(player);
             // Temp: print in the console
             Console.WriteLine("Select a domino by index or draw by typing 10:");
-            for (int i = 0; i < player.Hand.Count; i++)
+            for (int i = 0; i < player.Hand.Length; i++)
             {
                 Console.WriteLine($"{i}: {player.Hand[i].Side1}|{player.Hand[i].Side2}");
             }
 
             // Temp: draw a domino is by writing 10
-            int index = int.Parse(Console.ReadLine()!);
+            int index = int.Parse(Console.ReadLine());
             if (index == 10 && !stack.IsEmpty())
             {
-                player.AddDominoToHand(stack.Draw()!);
+                player.AddDominoToHand(stack.Draw());
                 return;
             }
 
@@ -141,7 +145,7 @@
                 Console.WriteLine($"{i}: Place at ({possiblePositions[i].Row}, {possiblePositions[i].Col}) {possiblePositions[i].Orientation}");
             }
 
-            int positionIndex = int.Parse(Console.ReadLine()!);
+            int positionIndex = int.Parse(Console.ReadLine());
             Move chosenPosition = possiblePositions[positionIndex];
             placer.PlaceDomino(CurrentPlayer, new Move(selectedDomino, chosenPosition.Row, chosenPosition.Col, chosenPosition.Orientation));
         }
@@ -182,12 +186,12 @@
 
         private static bool CheckWin(NPlayer player)
         {
-            return player.Hand.Count == 0;
+            return player.Hand.Length == 0;
         }
 
         private List<NPlayer> FindClassement()
         {
-            List<NPlayer> classement = [];
+            List<NPlayer> classement = new List<NPlayer>();
 
             // Perform ordering and selection
             var orderedPlayers = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino()));

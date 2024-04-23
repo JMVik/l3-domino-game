@@ -1,4 +1,7 @@
-﻿namespace NewModels
+﻿using System;
+using System.Collections.Generic;
+
+namespace NewModels
 {
     public class Grid
     {

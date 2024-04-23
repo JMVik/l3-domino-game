@@ -1,16 +1,19 @@
-﻿namespace NewModels
+﻿using System;
+using System.Collections.Generic;
+
+namespace NewModels
 {
     public class DominoPlacer
     {
         private Grid grid;
         private MoveValidator validator;
-        public List<GridCell> endPositions = [];
-        public MoveRecorder moveHistory = new();
+        public List<GridCell> endPositions = new List<GridCell>();
+        public MoveRecorder moveHistory = new MoveRecorder();
 
         public DominoPlacer(Grid grid)
         {
             this.grid = grid;
-            validator = new(this.grid);
+            validator = new MoveValidator(this.grid);
         }
 
         public void PlaceFirstDomino(NPlayer currentPlayer, Move move)
@@ -69,7 +72,7 @@
 
         public List<Move> GetDominoPossibleMoves(NDomino domino)
         {
-            List<Move> possibleMoves = [];
+            List<Move> possibleMoves = new List<Move>();
 
             foreach (var endPos in endPositions)
             {
@@ -77,16 +80,16 @@
                 {
                     Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
                     foreach (Orientation orientation in perpendicularOrientations)
-                        if (CanPlaceDomino(new Move(domino, endPos.row, endPos.col, orientation)))
+                        if (CanPlaceDomino(new Move(domino, endPos.Row, endPos.Col, orientation)))
                         {
-                            possibleMoves.Add(new Move(domino, endPos.row, endPos.col, orientation));
+                            possibleMoves.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
                         }
                     continue;
                 }
                 Orientation[] normalOrientations = { Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown, Orientation.VerticalUp };
                 foreach (Orientation orientation in normalOrientations)
-                    if (CanPlaceDomino(new Move(domino, endPos.row, endPos.col, orientation)))
-                        possibleMoves.Add(new Move(domino, endPos.row, endPos.col, orientation));
+                    if (CanPlaceDomino(new Move(domino, endPos.Row, endPos.Col, orientation)))
+                        possibleMoves.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
             }
 
             return possibleMoves;
@@ -94,7 +97,7 @@
 
         public List<Move> GetPlayerPossibleMoves(NPlayer player)
         {
-            List<Move> possibleMoves = [];
+            List<Move> possibleMoves = new List<Move>();
 
             foreach (NDomino domino in player.Hand)
                 foreach (Move possibleMove in GetDominoPossibleMoves(domino))
@@ -112,13 +115,13 @@
                     normalOrientation = (grid.grid[move.Row][move.Col + 1] == move.Domino.Side1) || (grid.grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.grid[move.Row + 1][move.Col] == move.Domino.Side1);
                     grid.grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                     grid.grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
-                    endPositions.Add(new GridCell { row = move.Row, col = move.Col + 1 });
+                    endPositions.Add(new GridCell { Row = move.Row, Col = move.Col + 1 });
                     break;
                 case Orientation.PerpendicularVerticalFromLeft:
                     grid.grid[move.Row - 1][move.Col] = move.Domino.Side1;
                     grid.grid[move.Row][move.Col] = move.Domino.Side1;
                     grid.grid[move.Row + 1][move.Col] = move.Domino.Side1;
-                    endPositions.Add(new GridCell { row = move.Row, col = move.Col - 1 });
+                    endPositions.Add(new GridCell { Row = move.Row, Col = move.Col - 1 });
                     break;
             }
             moveHistory.AddToHistory(move);
@@ -174,45 +177,45 @@
 
         private void UpdatePlacementPositions(int row, int col, Orientation orientation)
         {
-            List<GridCell> newEndPos = [];
+            List<GridCell> newEndPos = new List<GridCell>();
 
             foreach (GridCell cell in endPositions)
-                if (grid.grid[cell.row][cell.col] == null)
+                if (grid.grid[cell.Row][cell.Col] == null)
                     newEndPos.Add(cell);
 
             switch (orientation)
             {
                 case Orientation.HorizontalLeft:
                     if (col - 2 > 0)
-                        newEndPos.Add(new GridCell { row = row, col = col - 2 });
+                        newEndPos.Add(new GridCell { Row = row, Col = col - 2 });
                     break;
                 case Orientation.HorizontalRight:
                     if (col + 2 < grid.Row - 1)
-                        newEndPos.Add(new GridCell { row = row, col = col + 2 });
+                        newEndPos.Add(new GridCell { Row = row, Col = col + 2 });
                     break;
                 case Orientation.VerticalUp:
                     if (row - 2 > 0)
-                        newEndPos.Add(new GridCell { row = row - 2, col = col });
+                        newEndPos.Add(new GridCell { Row = row - 2, Col = col });
                     break;
                 case Orientation.VerticalDown:
                     if (row + 2 < grid.Col - 1)
-                        newEndPos.Add(new GridCell { row = row + 2, col = col });
+                        newEndPos.Add(new GridCell { Row = row + 2, Col = col });
                     break;
                 case Orientation.PerpendicularHorizontalFromBottom:
                     if (row - 1 > 0)
-                        newEndPos.Add(new GridCell { row = row - 1, col = col });
+                        newEndPos.Add(new GridCell { Row = row - 1, Col = col });
                     break;
                 case Orientation.PerpendicularHorizontalFromTop:
                     if (row + 1 < grid.Row)
-                        newEndPos.Add(new GridCell { row = row + 1, col = col });
+                        newEndPos.Add(new GridCell { Row = row + 1, Col = col });
                     break;
                 case Orientation.PerpendicularVerticalFromLeft:
                     if (col + 1 < grid.Col - 1)
-                        newEndPos.Add(new GridCell { row = row, col = col + 1 });
+                        newEndPos.Add(new GridCell { Row = row, Col = col + 1 });
                     break;
                 case Orientation.PerpendicularVerticalFromRight:
                     if (col - 1 > 0)
-                        newEndPos.Add(new GridCell { row = row, col = col - 1 });
+                        newEndPos.Add(new GridCell { Row = row, Col = col - 1 });
                     break;
             }
 

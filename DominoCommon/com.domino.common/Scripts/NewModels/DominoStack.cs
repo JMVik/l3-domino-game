@@ -1,4 +1,7 @@
-﻿namespace NewModels
+﻿using System;
+using System.Collections.Generic;
+
+namespace NewModels
 {
     public class DominoStack
     {
@@ -6,13 +9,13 @@
 
         public DominoStack(int nDomino)
         {
-            dominos = [];
+            dominos = new List<NDomino>();
             for (int i = 0; i < nDomino; i++)
                 for (int j = i; j < nDomino; j++)
                     dominos.Add(new NDomino(i, j));
         }
 
-        public NDomino? Draw()
+        public NDomino Draw()
         {
             if (dominos.Count == 0)
                 return null;
