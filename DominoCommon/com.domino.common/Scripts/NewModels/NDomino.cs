@@ -1,0 +1,28 @@
+﻿namespace NewModels
+{
+    public class NDomino
+    {
+        public int Side1 { get; private set; }
+        public int Side2 { get; private set; }
+
+        public NDomino(int side1, int side2)
+        {
+            if (side1 < 0 || side1 > 6 || side2 < 0 || side2 > 6)
+            {// Temp: need to change exception
+                throw new Exception("The values given as parameters are not valid.");
+            }
+            Side1 = side1;
+            Side2 = side2;
+        }
+
+        public int SumOfGivenDomino()
+        {
+            return Side1 + Side2;
+        }
+
+        public override string ToString() // Temp: print in the console
+        {
+            return $"[{Side1}|{Side2}]";
+        }
+    }
+}
