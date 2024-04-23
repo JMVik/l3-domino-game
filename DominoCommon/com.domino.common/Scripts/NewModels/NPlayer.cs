@@ -5,7 +5,7 @@ namespace NewModels
     public class NPlayer
     {
         public int Id { get; }
-        public List<NDomino> Hand { get; } = [];
+        public List<NDomino> Hand { get; } = new List<NDomino>();
 
         public NPlayer(int id)
         {

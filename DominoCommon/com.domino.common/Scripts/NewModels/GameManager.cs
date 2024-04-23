@@ -122,7 +122,7 @@ namespace NewModels
             ShowPossibleMoves(player);
             // Temp: print in the console
             Console.WriteLine("Select a domino by index or draw by typing 10:");
-            for (int i = 0; i < player.Hand.Length; i++)
+            for (int i = 0; i < player.Hand.Count; i++)
             {
                 Console.WriteLine($"{i}: {player.Hand[i].Side1}|{player.Hand[i].Side2}");
             }
@@ -186,7 +186,7 @@ namespace NewModels
 
         private static bool CheckWin(NPlayer player)
         {
-            return player.Hand.Length == 0;
+            return player.Hand.Count == 0;
         }
 
         private List<NPlayer> FindClassement()

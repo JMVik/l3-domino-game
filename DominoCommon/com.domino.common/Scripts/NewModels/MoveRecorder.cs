@@ -5,7 +5,7 @@ namespace NewModels
 {
     public class MoveRecorder
     {
-        public List<Move> moveHistory = [];
+        public List<Move> moveHistory = new List<Move>();
 
         public void DisplayMoveHistory() // Temp: print in the console
         {
