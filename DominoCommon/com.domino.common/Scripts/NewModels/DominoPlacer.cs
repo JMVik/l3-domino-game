@@ -50,13 +50,13 @@ namespace NewModels
             switch (move.Orientation)
             {
                 case Orientation.HorizontalLeft:
-                    return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, leftToRight: false);
+                    return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: false);
                 case Orientation.HorizontalRight:
-                    return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, leftToRight: true);
+                    return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: true);
                 case Orientation.VerticalUp:
-                    return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, topToBottom: false);
+                    return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: false);
                 case Orientation.VerticalDown:
-                    return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, topToBottom: true);
+                    return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: true);
                 case Orientation.PerpendicularHorizontalFromBottom:
                     return validator.CanPlaceDoubleHorizontal(move.Domino, move.Row, move.Col, previousDominoUp: false);
                 case Orientation.PerpendicularHorizontalFromTop:
