@@ -1,0 +1,53 @@
+﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
+namespace DominoCommon.com.domino.common.Scripts.Networking
+{
+    public static class MessageFrameHelper
+    {
+        public static MessageFrame ResponseFrame(ResponseDto response, FrameCommandType subCommandtype)
+            => new MessageFrame(FrameCommandType.Response, subCommandtype, response.ToJson());
+
+        public static MessageFrame ConnectionFrame(LoggingDto dto)
+            => new MessageFrame(FrameCommandType.Connection, dto.ToJson());
+
+        public static MessageFrame RegistrationFrame(RegistrationDto dto)
+            => new MessageFrame(FrameCommandType.Registration, dto.ToJson());
+
+        public static MessageFrame DisconnectionFrame()
+            => new MessageFrame(FrameCommandType.Disconnection, string.Empty);
+
+        public static MessageFrame CreateLobbyFrame(CreateLobbyDto dto)
+            => new MessageFrame(FrameCommandType.CreationLobby, dto.ToJson());
+
+        public static MessageFrame GetAllLobbyFrame()
+            => new MessageFrame(FrameCommandType.GetAllLobbies, string.Empty);
+
+        public static MessageFrame JoinLobbyFrame(JoinLobbyDto dto)
+            => new MessageFrame(FrameCommandType.JoinLobby, dto.ToJson());
+
+        public static MessageFrame LeaveLobbyFrame()
+            => new MessageFrame(FrameCommandType.LeaveLobby, string.Empty);
+
+        public static MessageFrame ReadyLobbyFrame()
+            => new MessageFrame(FrameCommandType.ReadyStateChange, string.Empty);
+
+        public static MessageFrame JoinGlobalChatFrame()
+            => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
+
+        public static MessageFrame SendMessageFrame(SendChatMessageDto dto)
+            => new MessageFrame(FrameCommandType.SendChatMessage, dto.ToJson());
+
+        public static MessageFrame ReceiveMessageFrame(ReceiveChatMessageDto dto)
+            => new MessageFrame(FrameCommandType.ReceiveChatMessage, dto.ToJson());
+
+        public static MessageFrame LobbyTimerUpdatedFrame(TimerDto dto)
+            => new MessageFrame(FrameCommandType.LobbyTimerUpdated, dto.ToJson());
+
+        public static MessageFrame InfoProfileFrame()
+            => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
+    }
+}
