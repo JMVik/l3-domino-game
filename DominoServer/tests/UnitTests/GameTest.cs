@@ -318,18 +318,18 @@ public class GameTest
     [Fact]
     public void SetCurrentPlayer_Test()
     {
+        Game.RegisteredLogins.Clear();
         Game game1 = new Game(GameMode.Tourney);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
         game1.AddPlayerToGame(player2); 
         game1.StartGame();
-        int currentPlayerID = game1.FirstPlayerToPlay();
-        // game1.ListOfPlayer[game1.CurrentPlayer].InGameId) is 0 because no one has dominos yet
         Domino six = new Domino(6, 6);
         Domino domino1 = new Domino(1, 2);
         
         player1.Hand.AddDominoToHand(six);
+        
         for(int i = 0; i < 6; i++) player1.Hand.AddDominoToHand(domino1); 
         
         for(int i = 0; i < 7; i++) player2.Hand.AddDominoToHand(domino1);
