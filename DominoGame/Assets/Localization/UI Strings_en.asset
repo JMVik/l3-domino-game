@@ -100,6 +100,33 @@ MonoBehaviour:
     m_Localized: loading game...
     m_Metadata:
       m_Items: []
+  - m_Id: 27497046466560
+    m_Localized: connection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27648725082112
+    m_Localized: register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28137122422784
+    m_Localized: 'To create an account, click on "Register"
+
+      If you already
+      have one, click on "Connect"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30663959896064
+    m_Localized: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30929710997504
+    m_Localized: left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31929675014144
+    m_Localized: right
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

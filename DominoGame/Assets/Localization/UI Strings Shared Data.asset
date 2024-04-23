@@ -103,6 +103,30 @@ MonoBehaviour:
     m_Key: charger
     m_Metadata:
       m_Items: []
+  - m_Id: 27497046466560
+    m_Key: CONNEXION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27648725082112
+    m_Key: Inscription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28137122422784
+    m_Key: Help Text 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30663959896064
+    m_Key: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30929710997504
+    m_Key: left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31929675014144
+    m_Key: right
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
