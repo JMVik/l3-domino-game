@@ -43,6 +43,26 @@ MonoBehaviour:
     m_Key: profil
     m_Metadata:
       m_Items: []
+  - m_Id: 5803590279168
+    m_Key: parametres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120193122304
+    m_Key: deconnexion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6293203968000
+    m_Key: quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6964028366848
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7173760344064
+    m_Key: New Entry 1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

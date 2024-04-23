@@ -52,6 +52,18 @@ MonoBehaviour:
     m_Localized: profil
     m_Metadata:
       m_Items: []
+  - m_Id: 5803590279168
+    m_Localized: parametres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120193122304
+    m_Localized: deconnexion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6293203968000
+    m_Localized: quitter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
