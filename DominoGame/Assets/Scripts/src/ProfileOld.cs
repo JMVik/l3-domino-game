@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.src
 {
-    public class Profile : MonoBehaviour
+    public class ProfileOld : MonoBehaviour
     {
         public TMP_Text Pseudo;
         private readonly string startPlayerPseudo = "Bob";
