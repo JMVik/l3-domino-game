@@ -10,15 +10,21 @@ public class GameManager : IGameManager
 
     public Game GetById(int gameId)
     {
-        return games.First(g => g.Id == gameId);
+        lock (games)
+        {
+            return games.First(g => g.Id == gameId);
+        }
     }
 
     public void CreateGameFromLobby(Lobby lobby)
     {
-        games.Add(new Game
+        lock (games)
         {
-            Id = lobby.Id,
-            Players = [.. lobby.PlayersInLobby]
-        });
+            games.Add(new Game
+            {
+                Id = lobby.Id,
+                Players = [.. lobby.PlayersInLobby]
+            });
+        }
     }
 }
