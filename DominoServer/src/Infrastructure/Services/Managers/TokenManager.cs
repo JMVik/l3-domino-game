@@ -1,8 +1,8 @@
 ﻿using Application.Interfaces;
-
+using Application.Interfaces.Managers;
 using Infrastructure.Exceptions;
 
-namespace Infrastructure.Services;
+namespace Infrastructure.Services.Managers;
 
 public class TokenManager : ITokenManager
 {

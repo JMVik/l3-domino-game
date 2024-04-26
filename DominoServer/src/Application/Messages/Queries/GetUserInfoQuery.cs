@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using Application.Interfaces.Repositories;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
 
 namespace Application.Messages.Queries;
 

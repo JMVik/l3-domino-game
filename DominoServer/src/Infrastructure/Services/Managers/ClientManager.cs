@@ -1,11 +1,11 @@
 ﻿using Application.Interfaces;
-
+using Application.Interfaces.Managers;
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Infrastructure.Services;
+namespace Infrastructure.Services.Managers;
 
 public class ClientManager(IServiceProvider serviceProvider) : IClientManager
 {

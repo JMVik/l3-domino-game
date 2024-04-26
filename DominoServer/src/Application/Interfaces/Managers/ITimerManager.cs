@@ -1,6 +1,6 @@
-using DominoCommon.com.domino.common.Scripts;
+using DominoCommon.com.domino.common.Scripts.Domain;
 
-namespace Application.Interfaces;
+namespace Application.Interfaces.Managers;
 
 public interface ITimerManager
 {

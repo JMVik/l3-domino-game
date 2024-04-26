@@ -1,9 +1,9 @@
 ﻿using Application.Interfaces;
+using Application.Interfaces.Managers;
+using DominoCommon.com.domino.common.Scripts.Domain;
+using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
 
-using DominoCommon.com.domino.common.Scripts;
-using Timer = DominoCommon.com.domino.common.Scripts.Timer;
-
-namespace Infrastructure.Services;
+namespace Infrastructure.Services.Managers;
 
 public class LobbyManager(ITimerManager timerManager) : ILobbyManager
 {

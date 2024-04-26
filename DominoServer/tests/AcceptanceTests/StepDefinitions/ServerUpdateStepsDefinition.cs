@@ -1,5 +1,5 @@
 ﻿using Application.Interfaces;
-
+using Application.Interfaces.Managers;
 using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
@@ -33,5 +33,11 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
             TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(0);
         }
+    }
+
+    [Then("Le lobby est convertit en game")]
+    public void ThenLeLobbyEstConvertitEnGame()
+    {
+        Check.ThatCode(() => GetService<IGameManager>().GetById(Lobby!.Id)).DoesNotThrow();
     }
 }

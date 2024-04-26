@@ -2,7 +2,7 @@
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 {
-    using DominoCommon.com.domino.common.Scripts;
+    using DominoCommon.com.domino.common.Scripts.Domain;
 
     public class LobbiesDto
     {

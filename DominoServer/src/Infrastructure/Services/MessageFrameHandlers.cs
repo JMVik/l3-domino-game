@@ -5,14 +5,15 @@ using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
 using Application.Messages.Queries;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
+using DominoCommon.com.domino.common.Scripts.Domain;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Timer = DominoCommon.com.domino.common.Scripts.Timer;
+using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
 
 namespace Infrastructure.Services;
 

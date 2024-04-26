@@ -1,12 +1,10 @@
-﻿using Application.Interfaces;
-
+﻿using Application.Interfaces.Managers;
 using CommonTests.Fixtures;
-
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 
-using Timer = DominoCommon.com.domino.common.Scripts.Timer;
+using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
 
 namespace AcceptanceTests.StepDefinitions;
 

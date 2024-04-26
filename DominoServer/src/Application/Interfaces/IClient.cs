@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts;
+﻿using Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Application.Interfaces;

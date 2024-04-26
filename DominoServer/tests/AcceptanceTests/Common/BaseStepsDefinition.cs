@@ -1,10 +1,11 @@
 ﻿using Application.Common;
 using Application.Interfaces;
-
+using Application.Interfaces.Managers;
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
+using DominoCommon.com.domino.common.Scripts.Domain;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 

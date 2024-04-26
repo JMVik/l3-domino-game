@@ -1,7 +1,7 @@
 ﻿using CommonTests.Fixtures;
 
 using Infrastructure.Exceptions;
-using Infrastructure.Services;
+using Infrastructure.Services.Managers;
 
 namespace UnitTests;
 

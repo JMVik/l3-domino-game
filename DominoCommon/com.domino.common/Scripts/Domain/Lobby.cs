@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace DominoCommon.com.domino.common.Scripts
+namespace DominoCommon.com.domino.common.Scripts.Domain
 {
     public class Lobby
     {

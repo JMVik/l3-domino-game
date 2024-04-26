@@ -8,3 +8,4 @@ Scenario: Les clients reçoivent l'expiration du timer du lobby
 	And Les clients 1 et 9 sont prêts
 	When Le timer d'avant partie arrive à terme
 	Then Les clients reçoivent l'information du début de partie
+	And Le lobby est convertit en game

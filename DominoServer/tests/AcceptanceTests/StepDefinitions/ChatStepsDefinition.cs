@@ -1,5 +1,4 @@
-﻿using Application.Interfaces;
-
+﻿using Application.Interfaces.Managers;
 using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.Networking;

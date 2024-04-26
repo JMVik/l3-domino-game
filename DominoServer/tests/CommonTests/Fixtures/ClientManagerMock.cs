@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Application.Interfaces.Managers;
 
 namespace CommonTests.Fixtures;
 

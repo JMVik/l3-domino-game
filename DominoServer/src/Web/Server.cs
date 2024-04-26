@@ -1,5 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces;
+using Application.Interfaces.Managers;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Queries;
 
@@ -19,9 +20,8 @@ public class Server
     private readonly ILogger<Server> logger;
     private readonly ITcpServer tcpServer;
     private readonly IClientManager clientManager;
-    private readonly IMessageDispatcher dispatcher;
     private readonly IChronometer chronometer;
-    private TimeSpan timeElapsed;
+    private readonly ServerUpdater serverUpdater;
 
     public Server(IServiceProvider provider, int port, int maxClients)
     {
@@ -29,8 +29,8 @@ public class Server
         tcpServer = provider.GetRequiredService<ITcpServer>();
         logger = provider.GetRequiredService<ILogger<Server>>();
         clientManager = provider.GetRequiredService<IClientManager>();
-        dispatcher = provider.GetRequiredService<IMessageDispatcher>();
         chronometer = provider.GetRequiredService<IChronometer>();
+        serverUpdater = provider.GetRequiredService<ServerUpdater>();
         clientManager.ConfigureMaxClients(maxClients);
         provider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
     }
@@ -42,46 +42,13 @@ public class Server
 
         while (tcpServer.Running(token))
         {
+            TimeSpan time = chronometer.GetTimedElapsed();
             chronometer.StartFrame();
 
             await CheckForNewClientsAsync();
-            await UpdateAsync();
-
+            await serverUpdater.UpdateAsync(time);
+            
             chronometer.EndFrame();
-            TimeSpan time = chronometer.GetTimedElapsed();
-            timeElapsed += time;
-        }
-    }
-
-    private async Task UpdateAsync()
-    {
-        if (timeElapsed.TotalSeconds < 1)
-        {
-            return;
-        }
-
-        List<int> lobbiesWithTimerExpired = await dispatcher.Dispatch(new UpdateTimerCommand
-        {
-            TimeElapsed = (int)timeElapsed.TotalSeconds
-        });
-
-        timeElapsed = TimeSpan.Zero;
-
-        foreach (int lobbyId in lobbiesWithTimerExpired)
-        {
-            List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
-            {
-                LobbyId = lobbyId
-            });
-            // A refactorer
-            foreach (IClient clientInLobby in clients)
-            {
-                await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto()
-                {
-                    Duration = 0,
-                    HasStarted = true
-                }));
-            }
         }
     }
 

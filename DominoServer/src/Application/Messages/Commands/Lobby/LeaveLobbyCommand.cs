@@ -6,7 +6,8 @@ using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
-using DominoCommon.com.domino.common.Scripts;
+using Application.Interfaces.Managers;
+using DominoCommon.com.domino.common.Scripts.Domain;
 
 public class LeaveLobbyCommand : ICommand
 {

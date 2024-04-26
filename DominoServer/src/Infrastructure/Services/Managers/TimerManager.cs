@@ -1,8 +1,7 @@
-using Application.Interfaces;
+using Application.Interfaces.Managers;
+using DominoCommon.com.domino.common.Scripts.Domain;
 
-using DominoCommon.com.domino.common.Scripts;
-
-namespace Infrastructure.Services;
+namespace Infrastructure.Services.Managers;
 
 public class TimerManager : ITimerManager
 {

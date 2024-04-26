@@ -1,5 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces;
+using Application.Interfaces.Managers;
 
 namespace Application.Messages.Queries;
 

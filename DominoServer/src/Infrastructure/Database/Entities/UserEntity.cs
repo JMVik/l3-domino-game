@@ -1,4 +1,4 @@
-﻿using DominoCommon.com.domino.common.Scripts;
+﻿using Domain;
 
 using Infrastructure.Database.Entities.JoinEntities;
 

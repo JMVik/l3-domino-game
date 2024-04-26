@@ -1,6 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces;
-
+using Application.Interfaces.Managers;
 using CommonTests.Fixtures;
 
 using Infrastructure.Database;

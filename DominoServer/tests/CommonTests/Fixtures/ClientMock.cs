@@ -2,7 +2,8 @@
 
 using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Timer = System.Timers.Timer;

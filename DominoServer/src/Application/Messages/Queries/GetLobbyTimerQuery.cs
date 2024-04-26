@@ -1,6 +1,6 @@
 ﻿using Application.Common;
-using Application.Interfaces;
-using Timer = DominoCommon.com.domino.common.Scripts.Timer;
+using Application.Interfaces.Managers;
+using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
 
 namespace Application.Messages.Queries;
 

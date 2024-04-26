@@ -1,7 +1,8 @@
-﻿using DominoCommon.com.domino.common.Scripts;
-using Timer = DominoCommon.com.domino.common.Scripts.Timer;
+﻿using DominoCommon.com.domino.common.Scripts.Domain;
 
-namespace Application.Interfaces;
+using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
+
+namespace Application.Interfaces.Managers;
 
 public interface ILobbyManager
 {

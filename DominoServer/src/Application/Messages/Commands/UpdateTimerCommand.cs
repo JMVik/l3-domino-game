@@ -1,11 +1,7 @@
 ﻿using Application.Common;
-using Application.Exceptions;
-using Application.Interfaces;
+using Application.Interfaces.Managers;
 
-namespace Application.Messages.Commands.Lobby;
-
-using DominoCommon.com.domino.common.Scripts;
-using MediatR;
+namespace Application.Messages.Commands;
 
 public class UpdateTimerCommand : ICommand<List<int>>
 {
@@ -14,14 +10,12 @@ public class UpdateTimerCommand : ICommand<List<int>>
 
 public class UpdateTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<UpdateTimerCommand, List<int>>
 {
-    public async Task<List<int>> Handle(UpdateTimerCommand request, CancellationToken cancellationToken)
+    public Task<List<int>> Handle(UpdateTimerCommand request, CancellationToken cancellationToken)
     {
-        await Task.CompletedTask;
+        List<int> lobbyIdWithTimerExpired = [];
+        List<DominoCommon.com.domino.common.Scripts.Domain.Lobby> lobbies = lobbyManager.GetLobbiesWithTimerStarted();
 
-        List<int> lobbyIdWithTimerExpired = new List<int>();
-        List<Lobby> lobbies = lobbyManager.GetLobbiesWithTimerStarted();
-
-        foreach (Lobby lobby in lobbies)
+        foreach (DominoCommon.com.domino.common.Scripts.Domain.Lobby lobby in lobbies)
         {
             int newTimerDuration = lobby.Timer.Duration - request.TimeElapsed;
             if (newTimerDuration <= 0)
@@ -31,6 +25,6 @@ public class UpdateTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHan
             lobbyManager.UpdateTimerInLobby(lobby.Id, Math.Max(newTimerDuration, 0));
         }
 
-        return lobbyIdWithTimerExpired;
+        return Task.FromResult(lobbyIdWithTimerExpired);
     }
 }

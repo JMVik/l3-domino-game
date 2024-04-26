@@ -1,8 +1,8 @@
 ﻿using Application.Interfaces;
+using Application.Interfaces.Managers;
+using Domain;
 
-namespace Infrastructure.Services;
-
-using DominoCommon.com.domino.common.Scripts;
+namespace Infrastructure.Services.Managers;
 
 public class ChatManager : IChatManager
 {
@@ -23,6 +23,6 @@ public class ChatManager : IChatManager
     public void ClientJoinChat(IClient client, int chatId)
     {
         Chat chat = chats.First(c => c.Id == chatId);
-        chat.Users.Add(client.User);
+        chat.Users.Add(client.User!);
     }
 }

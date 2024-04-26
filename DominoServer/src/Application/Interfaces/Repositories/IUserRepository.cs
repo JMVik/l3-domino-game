@@ -1,5 +1,7 @@
 ﻿using Application.Messages.Commands.User;
-using DominoCommon.com.domino.common.Scripts;
+
+using Domain;
+
 using MediatR;
 
 namespace Application.Interfaces.Repositories;
