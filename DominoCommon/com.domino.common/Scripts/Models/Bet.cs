@@ -1,5 +1,6 @@
 ﻿using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using NewModels;
 using System.Collections.Generic;
 
 namespace DominoCommon.com.domino.common.Scripts.Models

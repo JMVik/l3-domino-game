@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using NewModels;
 
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
@@ -209,7 +210,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 foreach (Player player in ListOfPlayer)
                 {
-                    player.Hand.AddDominoToHand(Gameboard.DominoStack[0]);
+                    player.AddDominoToHand(Gameboard.DominoStack[0]);
                     Gameboard.RemoveDominoInStackByIndex(0);
                 }
             }
@@ -226,7 +227,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         //TODO correct this
-        public List<int> LeftSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
+        public List<int> LeftSideValidPlacement(NDomino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             if (Gameboard.ListOfPlayedDomino.Count == 0)
             {
@@ -246,7 +247,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return result;
         }
 
-        public List<int> RightSideValidPlacement(Domino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
+        public List<int> RightSideValidPlacement(NDomino domino) // TODO : may be return a tuple with (true/false, id of the correct Side)
         {
             int size = Gameboard.ListOfPlayedDomino.Count;
             pointQueueListe = Gameboard.ListOfPlayedDomino[size - 1].Side2;
@@ -271,7 +272,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="domino1">The domino to check.</param>
         /// /// <param name="domino2">The domino to check.</param>
         /// <returns>True if the dominoes are the same, false otherwise</returns>
-        public static bool CompareDomino(Domino domino1, Domino domino2)
+        public static bool CompareDomino(NDomino domino1, NDomino domino2)
         {
             bool oneSide = domino1.Side1 == domino2.Side1 && domino1.Side2 == domino2.Side2;
             bool otherSide = domino1.Side2 == domino2.Side1 && domino1.Side1 == domino2.Side2;
@@ -279,17 +280,17 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         }
 
         
-        public void FirstDomino(Domino dominoPlayed)
+        public void FirstDomino(NDomino dominoPlayed)
         {
             isFirstMove = false;
-            ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
+            ListOfPlayer[CurrentPlayer].Hand.Remove(dominoPlayed);
             Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
             SetCurrentPlayer();
         }
         
 
         //This function is use to check a move and if its legal to process it
-        public void DominoPlayed(Domino dominoPlayed, PlacementSide position)
+        public void DominoPlayed(NDomino dominoPlayed, PlacementSide position)
         {
             // What if the piece is valid for both left and right ? If the player
             // wants to add his/her piece on the right, he won't be able to...
@@ -307,11 +308,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 // to turn the domino in order to have it correctly placed. This happens because, if the list
                 // of LeftSideValidPlacement(dominoPlayed) contains 1, then the valid side of the piece is the
                 // one opposite to the beginning of the played dominoes
-                if (LeftSideValidPlacement(dominoPlayed).Contains(1)) dominoPlayed.Flip();
+                
+                //TODO : check if still needed
+                /*if (LeftSideValidPlacement(dominoPlayed).Contains(1)) dominoPlayed.Flip();
 
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.AddDominoToGameBoard(dominoPlayed, 0);
-                SetCurrentPlayer();
+                SetCurrentPlayer();*/
                 return;
 
             }
@@ -320,11 +323,13 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 //he wants to play right
                 // Careful, if there is a valid right side placement and the function returns 2, then we have
                 // to turn the domino in order to have it correctly placed.
-                if (RightSideValidPlacement(dominoPlayed).Contains(2)) dominoPlayed.Flip();
+
+                //TODO : check if still needed
+                /*if (RightSideValidPlacement(dominoPlayed).Contains(2)) dominoPlayed.Flip();
 
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
-                SetCurrentPlayer();
+                SetCurrentPlayer();/*/
                 return;
             }
             else
@@ -339,14 +344,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int inGameIdPlayerWithBiggestDouble = ImpossibleId;
             foreach (Player player in ListOfPlayer)
             {
-                foreach (Domino domino in player.Hand.PlayerHand)
+                foreach (NDomino domino in player.Hand)
                 {
                     if (domino.Side1 == domino.Side2)
                     {
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
                         {
-                            indexBiggestDomino = player.Hand.PlayerHand.IndexOf(domino);
+                            indexBiggestDomino = player.Hand.IndexOf(domino);
                             biggestDouble = temp;
                             inGameIdPlayerWithBiggestDouble = player.InGameId;
                         }
@@ -362,12 +367,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             int inGameIdPlayerWithBiggestDomino = ImpossibleId;
             foreach (Player player in ListOfPlayer)
             {
-                foreach (Domino domino in player.Hand.PlayerHand)
+                foreach (NDomino domino in player.Hand)
                 {
                     int temp = domino.SumOfGivenDomino();
                     if (temp > biggestDomino)
                     {
-                        indexBiggestDomino = player.Hand.PlayerHand.IndexOf(domino);
+                        indexBiggestDomino = player.Hand.IndexOf(domino);
                         biggestDomino = domino.SumOfGivenDomino();
                         inGameIdPlayerWithBiggestDomino = player.InGameId;
                     }
@@ -397,7 +402,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 // We assume that hands, at this point, are already full of the 7 dominoes.
 
                 // Iteration over the domino pieces of the hand of a given player
-                foreach (Domino domino in player.Hand.PlayerHand)
+                foreach (NDomino domino in player.Hand)
                 {
                     dominoCount[domino.Side1]++;
                     if (domino.Side1 != domino.Side2)
@@ -423,15 +428,15 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             List<int> playerIds = new List<int>();
 
             // Perform ordering and selection
-            var orderedPlayers = ListOfPlayer.OrderBy(player => player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino()));
+            var orderedPlayers = ListOfPlayer.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino()));
 
             // Get the minimum points
-            int minPoints = orderedPlayers.First().Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino());
+            int minPoints = orderedPlayers.First().Hand.Sum(domino => domino.SumOfGivenDomino());
 
             // Extract player IDs with minimum points
             foreach (Player player in orderedPlayers)
             {
-                int playerPoints = player.Hand.PlayerHand.Sum(domino => domino.SumOfGivenDomino());
+                int playerPoints = player.Hand.Sum(domino => domino.SumOfGivenDomino());
                 if (playerPoints == minPoints)
                 {
                     playerIds.Add(player.InGameId);
@@ -458,7 +463,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             foreach (Player player in ListOfPlayer)
             {
-                if (player.Hand.EmptyHand())
+                if (player.EmptyHand())
                 {
                     return player.InGameId;
                 }
@@ -500,7 +505,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Get number of players
             foreach (Player player in ListOfPlayer)
             {
-                foreach (Domino domino in player.Hand.PlayerHand)
+                foreach (NDomino domino in player.Hand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
                     if (LeftSideValidPlacement(domino).Count != 0 || RightSideValidPlacement(domino).Count != 0) //TODO:  extract method ValidPlacment?
@@ -519,7 +524,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // TODO: Tester la fonction
             bool k = true;
-            foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
+            foreach (NDomino domino in ListOfPlayer[CurrentPlayer].Hand)
             {
                 // TODO: Fix bug found while playing
                 // Iterate through all the elements of the player hand, if none are 
@@ -547,7 +552,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private void FullStackDraw()
         {
             //The stack is not empty
-            Domino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
+            NDomino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
 
             //Remove the drawed domino from stack
             Gameboard.RemoveDominoInStackByIndex(Gameboard.DominoStack.Count - 1);
@@ -574,7 +579,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             else
             {
                 //if the player can't play the domino he had it to his hand
-                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawnPiece);
+                ListOfPlayer[CurrentPlayer].AddDominoToHand(drawnPiece);
                 SetCurrentPlayer();
             }
 
@@ -584,7 +589,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             // Alternative version, here, the player takes pieces from the stack until he/she finds a playable piece
             //The stack is not empty
-            Domino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
+            NDomino drawnPiece = Gameboard.DominoStack[Gameboard.DominoStack.Count - 1];
             
             if (LeftSideValidPlacement(drawnPiece).Count > 0)
             {
@@ -605,7 +610,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             else
             {
                 //if the player can't play the domino he had it to his hand
-                ListOfPlayer[CurrentPlayer].Hand.AddDominoToHand(drawnPiece);
+                ListOfPlayer[CurrentPlayer].AddDominoToHand(drawnPiece);
                 // Recursive Call
                 FullStackDrawAlternative();
             }
@@ -626,10 +631,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        public void AddDominoToGameboardIHM(Domino dominoPlayed, PlacementSide side)
+        public void AddDominoToGameboardIHM(NDomino dominoPlayed, PlacementSide side)
         {
             Gameboard.AddDominoToGameBoard(dominoPlayed, side);
-            ListOfPlayer[CurrentPlayer].Hand.PlayerHand.Remove(dominoPlayed);
+            ListOfPlayer[CurrentPlayer].Hand.Remove(dominoPlayed);
         }
     }
 

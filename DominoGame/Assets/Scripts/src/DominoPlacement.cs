@@ -1,5 +1,6 @@
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Models;
+using NewModels;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 
 public class DominoPlacement : MonoBehaviour
 {
-    public static Domino dominoPress;
+    public static NDomino dominoPress;
     public static Vector3 positionLeft;
     public static Vector3 positionRight;
 

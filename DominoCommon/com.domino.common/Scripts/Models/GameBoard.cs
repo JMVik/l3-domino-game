@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
+using NewModels;
 
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
@@ -18,12 +19,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets or sets the stack of dominoes.
         /// </summary>
-        public List<Domino> DominoStack { get; set; } = new List<Domino>();
+        public List<NDomino> DominoStack { get; set; } = new List<NDomino>();
 
         /// <summary>
         /// Gets or sets the list of played dominoes.
         /// </summary>
-        public List<Domino> ListOfPlayedDomino { get; set; } = new List<Domino>();
+        public List<NDomino> ListOfPlayedDomino { get; set; } = new List<NDomino>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="GameBoard"/> class.
@@ -42,7 +43,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             Random random = new Random();
             int listSize = DominoStack.Count;
             int rand = 0;
-            Domino temp;
+            NDomino temp;
             while (listSize > 1)
             {
                 listSize--;
@@ -67,7 +68,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     //Domino newDomino = new Domino(i, j);
                     //DominoStack.Add(newDomino);
                     // After Refactoring (same time, fewer lines)
-                    DominoStack.Add(new Domino(i, j));
+                    DominoStack.Add(new NDomino(i, j));
                 }
             }
             DominoShuffle();
@@ -90,7 +91,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         
         
         //to do refactoring
-        public void AddDominoToGameBoard(Domino playedDomino, PlacementSide side)
+        public void AddDominoToGameBoard(NDomino playedDomino, PlacementSide side)
         {
             // Before Refactoring
             /*

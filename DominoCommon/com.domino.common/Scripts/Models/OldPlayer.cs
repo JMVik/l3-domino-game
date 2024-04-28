@@ -7,7 +7,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     /// <summary>
     /// Represents a player in the game.
     /// </summary>
-    public class Player
+    public class OldPlayer
     {
         /// <summary>
         /// The minimum age allowed for a player.
@@ -96,7 +96,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="avatar">The avatar of the player.</param>
         /// <param name="age">The age of the player.</param>
         /// <param name="playerRole">The role of the player (default is Player).</param>
-        public Player(string login, PlayerAvatar avatar, int age, Role playerRole = Role.Player)
+        public OldPlayer(string login, PlayerAvatar avatar, int age, Role playerRole = Role.Player)
         {
             IdPlayer = PlayerGeneralId++;
             // TODO: Implement login uniqueness checking

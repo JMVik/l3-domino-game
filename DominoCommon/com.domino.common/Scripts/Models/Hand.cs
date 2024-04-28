@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using NewModels;
+using System.Collections.Generic;
 
 namespace DominoCommon.com.domino.common.Scripts.Models
 {
@@ -10,14 +11,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets or sets the dominoes in the player's hand.
         /// </summary>
-        public List<Domino> PlayerHand { get; set; } = new List<Domino>();
+        public List<NDomino> PlayerHand { get; set; } = new List<NDomino>();
 
         // Adds the given domino to the player's hand.
         /// <summary>
         /// Adds a domino to the player's hand.
         /// </summary>
         /// <param name="domino">The domino to add.</param>
-        public void AddDominoToHand(Domino domino)
+        public void AddDominoToHand(NDomino domino)
         {
             PlayerHand.Add(domino);
         }
@@ -27,7 +28,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// Removes a domino from the player's hand.
         /// </summary>
         /// <param name="domino">The domino to remove.</param>
-        public void RemoveDominoFromHand(Domino domino)
+        public void RemoveDominoFromHand(NDomino domino)
         {
             PlayerHand.Remove(domino);
         }

@@ -16,7 +16,7 @@ namespace NewModels
             validator = new MoveValidator(this.grid);
         }
 
-        public void PlaceFirstDomino(NPlayer currentPlayer, Move move)
+        public void PlaceFirstDomino(Player currentPlayer, Move move)
         {
             if (currentPlayer.Hand.Contains(move.Domino))
             {
@@ -29,7 +29,7 @@ namespace NewModels
             }
         }
 
-        public void PlaceDomino(NPlayer currentPlayer, Move move)
+        public void PlaceDomino(Player currentPlayer, Move move)
         {
             if (CanPlaceDomino(move) && currentPlayer.Hand.Contains(move.Domino))
             {
@@ -70,7 +70,8 @@ namespace NewModels
             }
         }
 
-        public List<Move> GetDominoPossibleMoves(NDomino domino)
+        //version JM
+        public List<Move> GetDominoPossibleMoves(NDomino domino, int mock)
         {
             List<Move> possibleMoves = new List<Move>();
 
@@ -95,12 +96,81 @@ namespace NewModels
             return possibleMoves;
         }
 
-        public List<Move> GetPlayerPossibleMoves(NPlayer player)
+        //version elias
+        public List<List<Move>> GetDominoPossibleMoves(NDomino domino) /////////refactoring
+        {
+            List<List<Move>> possibleMoves = new List<List<Move>>();
+            List<Move> possibleMovesRight = new List<Move>();
+            List<Move> possibleMovesLeft = new List<Move>();
+            List<Move> possibleMovesDown = new List<Move>();
+            List<Move> possibleMovesUp = new List<Move>();
+
+
+            foreach (var endPos in endPositions)
+            {
+                if (domino.Side1 == domino.Side2)
+                {
+                    Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
+                    foreach (Orientation orientation in perpendicularOrientations)
+                        if (CanPlaceDomino(new Move(domino, endPos.Row, endPos.Col, orientation)))
+                        {
+                            if (orientation == Orientation.PerpendicularHorizontalFromBottom)
+                            {
+                                possibleMovesDown.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                            }
+                            else if (orientation == Orientation.PerpendicularHorizontalFromTop)
+                            {
+                                possibleMovesUp.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                            }
+                            else if (orientation == Orientation.PerpendicularVerticalFromRight)
+                            {
+                                possibleMovesRight.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                            }
+                            else if (orientation == Orientation.PerpendicularVerticalFromLeft)
+                            {
+                                possibleMovesLeft.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                            }
+                        }
+                    continue;
+                }
+                Orientation[] normalOrientations = { Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown, Orientation.VerticalUp };
+                foreach (Orientation orientation in normalOrientations)
+                    if (CanPlaceDomino(new Move(domino, endPos.Row, endPos.Col, orientation)))
+                    {
+                        if (orientation == Orientation.VerticalDown)
+                        {
+                            possibleMovesDown.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                        }
+                        else if (orientation == Orientation.VerticalUp)
+                        {
+                            possibleMovesUp.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                        }
+                        else if (orientation == Orientation.HorizontalRight)
+                        {
+                            possibleMovesRight.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                        }
+                        else if (orientation == Orientation.HorizontalLeft)
+                        {
+                            possibleMovesLeft.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                        }
+                    }
+
+            }
+
+            possibleMoves.Add(possibleMovesDown);// indice : 0
+            possibleMoves.Add(possibleMovesUp);// indice : 1
+            possibleMoves.Add(possibleMovesLeft);// indice : 2
+            possibleMoves.Add(possibleMovesRight); // indice : 3
+
+            return possibleMoves;
+        }
+
+        public List<Move> GetPlayerPossibleMoves(Player player)
         {
             List<Move> possibleMoves = new List<Move>();
 
             foreach (NDomino domino in player.Hand)
-                foreach (Move possibleMove in GetDominoPossibleMoves(domino))
+                foreach (Move possibleMove in GetDominoPossibleMoves(domino, 1))
                     possibleMoves.Add(possibleMove);
             return possibleMoves;
         }

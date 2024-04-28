@@ -2,15 +2,20 @@
 
 namespace NewModels
 {
-    public class NPlayer
+    public class Player
     {
         public int Id { get; }
+        public int Level { get; set; } = 10000;
+        public int InGameId { get; set; }
+        public string Login { get; private set; }
+        public int PlayerRanking { get; set; }
         public List<NDomino> Hand { get; } = new List<NDomino>();
 
-        public NPlayer(int id)
+        public Player(int id, string login) //TODO : completer avec le reste de OldPlayer
         {
             Id = id;
-        }
+            Login = login;
+        }   
 
         public void AddDominoToHand(NDomino domino)
         {
@@ -25,6 +30,10 @@ namespace NewModels
                 hand += domino.ToString();
             }
             return hand;
+        }
+        public bool EmptyHand()
+        {
+            return Hand.Count == 0;
         }
     }
 }

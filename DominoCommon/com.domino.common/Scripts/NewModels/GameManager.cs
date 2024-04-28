@@ -1,7 +1,7 @@
-﻿using DominoCommon.com.domino.common.Scripts.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine; // TODO : Remove this
 
 namespace NewModels
 {
@@ -11,12 +11,12 @@ namespace NewModels
         private readonly int numberOfDominoPerPlayer = 2;
         private const int numberOfRow = 20;
         private const int numberOfCol = 20;
-        public readonly List<NPlayer> players;
+        public readonly List<Player> players;
         private readonly DominoStack stack;
         private readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
-        private NPlayer CurrentPlayer => players[CurrentPlayerIndex];
+        public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
         {
@@ -24,10 +24,10 @@ namespace NewModels
             grid = new Grid(numberOfRow, numberOfCol);
             placer = new DominoPlacer(grid);
 
-            players = new List<NPlayer>();
+            players = new List<Player>();
             for (int i = 0; i < numPlayers; i++)
             {
-                players.Add(new NPlayer(i));
+                players.Add(new Player(i,"Elias"));
             }
 
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
@@ -38,7 +38,7 @@ namespace NewModels
             DistributeDominos();
 
             //PlaceFirstDomino();
-            NextTurn();
+            //NextTurn();
 
             bool gameRunning = true;
 
@@ -72,7 +72,7 @@ namespace NewModels
 
         private void DistributeDominos()
         {
-            foreach (NPlayer player in players)
+            foreach (Player player in players)
                 for (int i = 0; i < numberOfDominoPerPlayer; i++)
                 {
                     NDomino domino = stack.Draw();
@@ -106,7 +106,7 @@ namespace NewModels
             int playerIdWithBiggestDouble = -1;
             int biggestDoubleIndex = -1;
             int biggestDouble = 0;
-            foreach (NPlayer player in players)
+            foreach (Player player in players)
                 foreach (NDomino domino in player.Hand)
                     if (!focusOnDouble || domino.Side1 == domino.Side2)
                     {
@@ -121,7 +121,7 @@ namespace NewModels
             return (playerIdWithBiggestDouble, biggestDoubleIndex);
         }
 
-        public void PlayTurn(NPlayer player)
+        public void PlayTurn(Player player)
         {
             // Temp: all possible moves are shown, we want only to know domino that we can play in reality
             ShowPossibleMoves(player);
@@ -142,7 +142,7 @@ namespace NewModels
 
             NDomino selectedDomino = player.Hand[index];
 
-            List<Move> possiblePositions = placer.GetDominoPossibleMoves(selectedDomino);
+            List<Move> possiblePositions = placer.GetDominoPossibleMoves(selectedDomino,1);
             // Temp: print in the console
             Console.WriteLine("Select a position to place your domino:");
             for (int i = 0; i < possiblePositions.Count; i++)
@@ -155,24 +155,25 @@ namespace NewModels
             placer.PlaceDomino(CurrentPlayer, new Move(selectedDomino, chosenPosition.Row, chosenPosition.Col, chosenPosition.Orientation));
         }
 
-        public void ShowPossibleMoves(NPlayer player)
+        public void ShowPossibleMoves(Player player)
         {
+            //deviens inutile car on va afficher directement les fleches
             List<Move> moves = placer.GetPlayerPossibleMoves(player);
             if (moves.Count == 0)
             {// Temp: print in the console
-                Console.WriteLine("No available moves.");
+                Debug.Log("No available moves.");
                 NextTurn();
                 return;
             }
             // Temp: print in the console
-            Console.WriteLine("Available moves:");
+            Debug.Log("Available moves:");
             foreach (var move in moves)
             {
-                Console.WriteLine(move);
+                Debug.Log(move);
             }
         }
 
-        private void NextTurn()
+        public void NextTurn()
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
         }
@@ -189,20 +190,20 @@ namespace NewModels
             return gameBlocked;
         }
 
-        private static bool CheckWin(NPlayer player)
+        private static bool CheckWin(Player player)
         {
             return player.Hand.Count == 0;
         }
 
-        private List<NPlayer> FindClassement()
+        private List<Player> FindClassement()
         {
-            List<NPlayer> classement = new List<NPlayer>();
+            List<Player> classement = new List<Player>();
 
             // Perform ordering and selection
             var orderedPlayers = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino()));
 
             // Extract player IDs with minimum points
-            foreach (NPlayer player in orderedPlayers)
+            foreach (Player player in orderedPlayers)
                 classement.Add(player);
             // TODO: we don't check if two players has a tie
             return classement;
