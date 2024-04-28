@@ -24,7 +24,7 @@ public class GameSetUp : MonoBehaviour
     public GameObject EndGame;
 
 
-    public static Game game;
+    //public static Game game;
     //new GameManager
     public static GameManager gameManager ;
 
@@ -63,9 +63,9 @@ public class GameSetUp : MonoBehaviour
         defaultPosition = ZoneDeJeu.transform.position;
         defaultScale = ZoneDeJeu.transform.localScale;
 
-        game = new Game(GameMode.UnRanked); //TODO changer le parametre
+        /*game = new Game(GameMode.UnRanked); //TODO changer le parametre
         game.AddPlayerToGame(player1);
-        game.AddPlayerToGame(player2);
+        game.AddPlayerToGame(player2);*/
 
         int nbPlayer = 2;
         int nbDominoesPlayer = 7;
@@ -268,12 +268,12 @@ public class GameSetUp : MonoBehaviour
     public static void UpdateDominoesLeft()
     {
         GameObject dominoesLeft;
-        for (int i = 1; i < game.NumberOfPlayers; i++)
+        for (int i = 1; i < gameManager.players.Count; i++)
         {
 
             dominoesLeft = GameObject.Find("DominoesRestO" + i);
             TextMeshProUGUI textMeshProComponent = dominoesLeft.GetComponent<TextMeshProUGUI>();
-            textMeshProComponent.text = game.ListOfPlayer[i].Hand.Count.ToString();
+            textMeshProComponent.text = gameManager.players[i].Hand.Count.ToString();
         }
     }
 
@@ -290,12 +290,12 @@ public class GameSetUp : MonoBehaviour
 
     public static void SetInteractable()
     {
-        foreach (Player player in game.ListOfPlayer)
+        foreach (Player player in gameManager.players)
         {
             foreach (Domino domino in player.Hand)
             {
 
-                if (player.InGameId == game.CurrentPlayer)
+                if (player.InGameId == gameManager.CurrentPlayerIndex)
                 {
                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
                 }
@@ -305,10 +305,10 @@ public class GameSetUp : MonoBehaviour
                 }
             }
         }
-        foreach (Domino domino in game.Gameboard.ListOfPlayedDomino)
+        foreach (Move move in gameManager.placer.moveHistory.moveHistory)
         {
             //TODO : Add it in a method AddDominoToGameboard
-            GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
+            GameObject.Find(move.Domino.ComponentName).GetComponent<Button>().interactable = false;
         }
         //CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
         ChangePlayerSignal();
@@ -318,11 +318,11 @@ public class GameSetUp : MonoBehaviour
 
     public static void ChangePlayerSignal()
     {
-        foreach (Player p in game.ListOfPlayer)
+        foreach (Player p in gameManager.players)
         {
-            if (p.InGameId == game.CurrentPlayer)
+            if (p.InGameId == gameManager.CurrentPlayerIndex)
             {
-                GameObject signalTurn = GameObject.Find("SignalTurn" + game.CurrentPlayer);
+                GameObject signalTurn = GameObject.Find("SignalTurn" + gameManager.CurrentPlayerIndex);
                 Color newColor = signalTurn.GetComponent<Image>().color;
                 newColor.a = 255;
                 signalTurn.GetComponent<Image>().color = newColor;
@@ -343,12 +343,12 @@ public class GameSetUp : MonoBehaviour
 
     public void StartPlayerTimer()
     {
-        playerTimers[game.CurrentPlayer].StartTimer();
+        playerTimers[gameManager.CurrentPlayerIndex].StartTimer();
     }
     
     public void CheckEndGameWinner()
     {
-        if (game.FindWinner() != -1)
+        /* (game.FindWinner() != -1)
         {
             int index = 0;
             foreach (Player player in game.ListOfPlayer)
@@ -356,7 +356,7 @@ public class GameSetUp : MonoBehaviour
                 PlayerNameEndGame[index++].text = player.Login;
             }
             EndGame.SetActive(true);
-        }
+        }*/
     }
 
     void UnDisable()

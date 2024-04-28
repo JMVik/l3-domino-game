@@ -18,8 +18,8 @@ public class DominoUI : MonoBehaviour
         List<Move> listDown = new List<Move>();
         List<List<Move>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV);
 
-        listUp = possibleMoves[0]; // a ajouter sur IHM
-        listDown = possibleMoves[1]; //a ajouter sur IHM
+        listUp = possibleMoves[0]; // bouton a ajouter sur IHM
+        listDown = possibleMoves[1]; //bouton a ajouter sur IHM
         listLeft = possibleMoves[2];
         listRight = possibleMoves[3];
 
