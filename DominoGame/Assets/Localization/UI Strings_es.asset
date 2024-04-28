@@ -129,6 +129,42 @@ MonoBehaviour:
     m_Localized: derecha
     m_Metadata:
       m_Items: []
+  - m_Id: 1928109891772416
+    m_Localized: usuario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928283603066880
+    m_Localized: nacionalidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928470950043648
+    m_Localized: fecha de inscripcion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1929067753365504
+    m_Localized: correo electronico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930000134561792
+    m_Localized: modificar contrasena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930684326207488
+    m_Localized: amigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930987448557568
+    m_Localized: informacion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931341330374656
+    m_Localized: perfil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938840213250048
+    m_Localized: historial de partidas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

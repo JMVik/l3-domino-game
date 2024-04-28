@@ -129,6 +129,46 @@ MonoBehaviour:
     m_Localized: droite
     m_Metadata:
       m_Items: []
+  - m_Id: 1928109891772416
+    m_Localized: pseudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928283603066880
+    m_Localized: nationalite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928470950043648
+    m_Localized: date d'inscription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1929067753365504
+    m_Localized: adresse email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930000134561792
+    m_Localized: modifier le mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930684326207488
+    m_Localized: amis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930987448557568
+    m_Localized: Informations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931119090982912
+    m_Localized: stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931341330374656
+    m_Localized: profil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938840213250048
+    m_Localized: historique des parties
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

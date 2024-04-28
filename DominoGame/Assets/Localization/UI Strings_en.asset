@@ -127,6 +127,46 @@ MonoBehaviour:
     m_Localized: right
     m_Metadata:
       m_Items: []
+  - m_Id: 1928109891772416
+    m_Localized: username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928283603066880
+    m_Localized: nationality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928470950043648
+    m_Localized: date of registration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1929067753365504
+    m_Localized: email address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930000134561792
+    m_Localized: modify password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930684326207488
+    m_Localized: friends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930987448557568
+    m_Localized: Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931119090982912
+    m_Localized: stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931341330374656
+    m_Localized: profile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938840213250048
+    m_Localized: game history
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
