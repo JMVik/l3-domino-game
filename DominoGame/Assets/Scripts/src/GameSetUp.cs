@@ -28,8 +28,8 @@ public class GameSetUp : MonoBehaviour
     //new GameManager
     public static GameManager gameManager ;
 
-    private NDomino DominoV;
-    private NDomino FirstDominoToDisplay;
+    private Domino DominoV;
+    private Domino FirstDominoToDisplay;
 
     // Players information
     private readonly Player player1 = new Player(10, "Joan");
@@ -71,8 +71,8 @@ public class GameSetUp : MonoBehaviour
         int nbDominoesPlayer = 7;
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
         
-        int index = 0;
-        /*foreach (NPlayer player in game.ListOfPlayer)
+        /*int index = 0;
+        foreach (NPlayer player in game.ListOfPlayer)
         {
             PlayerName[index++].text = player.Login;
         }*/
@@ -81,8 +81,8 @@ public class GameSetUp : MonoBehaviour
 
         position = new Vector3(-300, 0, 0);
         int indexOfStartPlayer = gameManager.CurrentPlayerIndex;
-        gameManager.PlaceFirstDomino();// add the first domino to
-        gameManager.NextTurn();
+        //gameManager.PlaceFirstDomino();// add the first domino to
+        //gameManager.NextTurn();
         FirstDominoToDisplay = gameManager.placer.moveHistory.moveHistory[0].Domino;
         Transform ParentElement2 = ZoneDeJeu.transform;
         Vector3 position2 = new Vector3(0, 0, 0);
@@ -223,7 +223,7 @@ public class GameSetUp : MonoBehaviour
         }
     }
 
-    public void DisplayDomino(NDomino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
+    public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
 
         //
@@ -245,7 +245,7 @@ public class GameSetUp : MonoBehaviour
     }
 
     //refresh domino after flip
-    public static void RefreshDomino(NDomino dominoVar)
+    public static void RefreshDomino(Domino dominoVar)
     {
         GameObject instance = GameObject.Find(dominoVar.ComponentName);
         Vector3 JeuScale = ZoneDeJeu.transform.localScale;
@@ -292,7 +292,7 @@ public class GameSetUp : MonoBehaviour
     {
         foreach (Player player in game.ListOfPlayer)
         {
-            foreach (NDomino domino in player.Hand)
+            foreach (Domino domino in player.Hand)
             {
 
                 if (player.InGameId == game.CurrentPlayer)
@@ -305,7 +305,7 @@ public class GameSetUp : MonoBehaviour
                 }
             }
         }
-        foreach (NDomino domino in game.Gameboard.ListOfPlayedDomino)
+        foreach (Domino domino in game.Gameboard.ListOfPlayedDomino)
         {
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;

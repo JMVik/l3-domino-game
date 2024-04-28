@@ -9,7 +9,7 @@ namespace NewModels
         public int InGameId { get; set; }
         public string Login { get; private set; }
         public int PlayerRanking { get; set; }
-        public List<NDomino> Hand { get; } = new List<NDomino>();
+        public List<Domino> Hand { get; } = new List<Domino>();
 
         public Player(int id, string login) //TODO : completer avec le reste de OldPlayer
         {
@@ -17,7 +17,7 @@ namespace NewModels
             Login = login;
         }   
 
-        public void AddDominoToHand(NDomino domino)
+        public void AddDominoToHand(Domino domino)
         {
             Hand.Add(domino);
         }
@@ -25,7 +25,7 @@ namespace NewModels
         public string GetPlayerHand() // Temp: print in the console
         {
             string hand = string.Empty;
-            foreach (NDomino domino in Hand)
+            foreach (Domino domino in Hand)
             {
                 hand += domino.ToString();
             }

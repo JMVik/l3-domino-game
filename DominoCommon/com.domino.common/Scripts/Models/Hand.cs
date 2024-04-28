@@ -11,14 +11,14 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets or sets the dominoes in the player's hand.
         /// </summary>
-        public List<NDomino> PlayerHand { get; set; } = new List<NDomino>();
+        public List<Domino> PlayerHand { get; set; } = new List<Domino>();
 
         // Adds the given domino to the player's hand.
         /// <summary>
         /// Adds a domino to the player's hand.
         /// </summary>
         /// <param name="domino">The domino to add.</param>
-        public void AddDominoToHand(NDomino domino)
+        public void AddDominoToHand(Domino domino)
         {
             PlayerHand.Add(domino);
         }
@@ -28,7 +28,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// Removes a domino from the player's hand.
         /// </summary>
         /// <param name="domino">The domino to remove.</param>
-        public void RemoveDominoFromHand(NDomino domino)
+        public void RemoveDominoFromHand(Domino domino)
         {
             PlayerHand.Remove(domino);
         }

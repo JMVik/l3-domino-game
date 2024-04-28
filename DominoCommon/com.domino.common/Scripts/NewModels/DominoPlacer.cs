@@ -22,6 +22,7 @@ namespace NewModels
             {
                 AddFirstDomino(move);
                 currentPlayer.Hand.Remove(move.Domino);
+               
             }
             else
             {// Temp: need to change exception
@@ -71,7 +72,7 @@ namespace NewModels
         }
 
         //version JM
-        public List<Move> GetDominoPossibleMoves(NDomino domino, int mock)
+        public List<Move> GetDominoPossibleMoves(Domino domino, int mock)
         {
             List<Move> possibleMoves = new List<Move>();
 
@@ -97,7 +98,7 @@ namespace NewModels
         }
 
         //version elias
-        public List<List<Move>> GetDominoPossibleMoves(NDomino domino) /////////refactoring
+        public List<List<Move>> GetDominoPossibleMoves(Domino domino) /////////refactoring
         {
             List<List<Move>> possibleMoves = new List<List<Move>>();
             List<Move> possibleMovesRight = new List<Move>();
@@ -169,7 +170,7 @@ namespace NewModels
         {
             List<Move> possibleMoves = new List<Move>();
 
-            foreach (NDomino domino in player.Hand)
+            foreach (Domino domino in player.Hand)
                 foreach (Move possibleMove in GetDominoPossibleMoves(domino, 1))
                     possibleMoves.Add(possibleMove);
             return possibleMoves;

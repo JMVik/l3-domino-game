@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class DominoPlacement : MonoBehaviour
 {
-    public static NDomino dominoPress;
+    public static Domino dominoPress;
     public static Vector3 positionLeft;
     public static Vector3 positionRight;
 

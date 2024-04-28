@@ -37,8 +37,8 @@ namespace NewModels
         {
             DistributeDominos();
 
-            //PlaceFirstDomino();
-            //NextTurn();
+            PlaceFirstDomino();
+            NextTurn();
 
             bool gameRunning = true;
 
@@ -75,7 +75,7 @@ namespace NewModels
             foreach (Player player in players)
                 for (int i = 0; i < numberOfDominoPerPlayer; i++)
                 {
-                    NDomino domino = stack.Draw();
+                    Domino domino = stack.Draw();
                     if (domino != null)
                         player.AddDominoToHand(domino);
                 }
@@ -107,7 +107,7 @@ namespace NewModels
             int biggestDoubleIndex = -1;
             int biggestDouble = 0;
             foreach (Player player in players)
-                foreach (NDomino domino in player.Hand)
+                foreach (Domino domino in player.Hand)
                     if (!focusOnDouble || domino.Side1 == domino.Side2)
                     {
                         int temp = domino.SumOfGivenDomino();
@@ -140,7 +140,7 @@ namespace NewModels
                 return;
             }
 
-            NDomino selectedDomino = player.Hand[index];
+            Domino selectedDomino = player.Hand[index];
 
             List<Move> possiblePositions = placer.GetDominoPossibleMoves(selectedDomino,1);
             // Temp: print in the console

@@ -19,12 +19,12 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <summary>
         /// Gets or sets the stack of dominoes.
         /// </summary>
-        public List<NDomino> DominoStack { get; set; } = new List<NDomino>();
+        public List<Domino> DominoStack { get; set; } = new List<Domino>();
 
         /// <summary>
         /// Gets or sets the list of played dominoes.
         /// </summary>
-        public List<NDomino> ListOfPlayedDomino { get; set; } = new List<NDomino>();
+        public List<Domino> ListOfPlayedDomino { get; set; } = new List<Domino>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="GameBoard"/> class.
@@ -43,7 +43,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             Random random = new Random();
             int listSize = DominoStack.Count;
             int rand = 0;
-            NDomino temp;
+            Domino temp;
             while (listSize > 1)
             {
                 listSize--;
@@ -68,7 +68,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     //Domino newDomino = new Domino(i, j);
                     //DominoStack.Add(newDomino);
                     // After Refactoring (same time, fewer lines)
-                    DominoStack.Add(new NDomino(i, j));
+                    DominoStack.Add(new Domino(i, j));
                 }
             }
             DominoShuffle();
@@ -91,7 +91,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         
         
         //to do refactoring
-        public void AddDominoToGameBoard(NDomino playedDomino, PlacementSide side)
+        public void AddDominoToGameBoard(Domino playedDomino, PlacementSide side)
         {
             // Before Refactoring
             /*
