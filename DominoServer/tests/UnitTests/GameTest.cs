@@ -376,6 +376,54 @@ public class GameTest
         
         Game.RegisteredLogins.Clear();
     }
+    [Fact]
+    public void PlayerBlocked_Test()
+    {
+        // Function to call n times for n players in a game to determine whether the game is blocked
+        // And to verify the game stack also
+        Game game1 = new Game(GameMode.UnRanked);
+        Player player1 = new Player("Benoit",PlayerAvatar.Avatar1, 23);
+        Player player2 = new Player("Kurt",PlayerAvatar.Avatar1, 23);
+        game1.AddPlayerToGame(player1); 
+        game1.AddPlayerToGame(player2); 
+        
+        //Domino list
+        Domino domino1 = new Domino(1, 2);
+        Domino domino2 = new Domino(3, 4);
+        
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        player1.Hand.AddDominoToHand(domino1);
+        
+        game1.Gameboard.DominoStack.Clear();
+        
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+        player2.Hand.AddDominoToHand(domino2);
+
+        for (int i = 0; i < 7; i++)
+        {
+            // game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left); //TODO : Check position
+            game1.Gameboard.AddDominoToGameBoard(domino1,PlacementSide.Left);
+            player1.Hand.RemoveDominoFromHand(domino1);
+            player1.Hand.AddDominoToHand(domino2);
+        }
+        
+        // Now player 1 and 2 have no valid cards to play and the game is supposed to be blocked
+        
+        Assert.True(game1.PlayerBlocked());
+        
+        Game.RegisteredLogins.Clear();
+        
+    }
 
     [Fact]
     public void InGameNoDoubleFirstPlayer_Test()
@@ -835,6 +883,7 @@ public class GameTest
     {
         Domino domino1 = new Domino(2, 3);
         Domino domino2 = new Domino(3, 2);
+
         
         domino1.Flip();
         
@@ -847,6 +896,9 @@ public class GameTest
     public void ForbiddenValues_Test()
     {
         Assert.Throws<InvalidPieceException>(() => new Domino(7, 2));
+        Assert.Throws<InvalidPieceException>(() => new Domino(6, -1));
+        Assert.Throws<InvalidPieceException>(() => new Domino(7, -1));
+        Assert.Throws<InvalidPieceException>(() => new Domino(-1, -1));
     }
 
     [Fact]
@@ -898,6 +950,12 @@ public class GameTest
     [Fact]
     public void IHM_AddDominoTest()
     {
+        // TODO: Verify the domino is on the Gameboard and not in the current player's hand anymore
+        /* public void AddDominoToGameboardIHM(Domino dominoPlayed, PlacementSide side)
+        {
+            Gameboard.AddDominoToGameBoard(dominoPlayed, side);
+            ListOfPlayer[CurrentPlayer].Hand.PlayerHand.Remove(dominoPlayed);
+        }*/
         
     }
 

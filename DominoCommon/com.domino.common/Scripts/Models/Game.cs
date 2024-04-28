@@ -325,7 +325,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 ListOfPlayer[CurrentPlayer].Hand.RemoveDominoFromHand(dominoPlayed);
                 Gameboard.ListOfPlayedDomino.Add(dominoPlayed);
                 SetCurrentPlayer();
-                return;
+                //return;
             }
             else
             {
@@ -517,7 +517,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
         public bool PlayerBlocked()
         {
-            // TODO: Tester la fonction
             bool k = true;
             foreach (Domino domino in ListOfPlayer[CurrentPlayer].Hand.PlayerHand)
             {
@@ -537,10 +536,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             {
                 SetCurrentPlayer();
             }
-            //else we need to stop the game because its blocked
-            //int winner = PlayerWithLowestTotalPointInHand();
-            //EndGame();
-            //return;
+            /*else we need to stop the game because its blocked
+            int winner = PlayerWithLowestTotalPointInHand();
+            EndGame();
+            return;*/
         }
 
 
@@ -555,6 +554,22 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             // Verify if whether the piece is playable or not
             // If playable, we add it and then move on to the next player
             // If not playable, we move on to the next player
+            
+            /*if ((LeftSideValidPlacement(drawnPiece).Count == 1) && (RightSideValidPlacement(drawnPiece).Count == 1))
+            {
+                // If the piece is playable for both sides, we randomly determine which side goes
+                // PSUEDOCODE
+                int random = Random(0, 1);
+                if (random == 0)
+                {
+                    // Play to the right
+                }
+                else if (random == 1)
+                {
+                    // play to the left
+                }
+                
+            }*/
             if (LeftSideValidPlacement(drawnPiece).Count == 1)
             {
                 // Valid Placement, we ask the player where he wanna play the domino
