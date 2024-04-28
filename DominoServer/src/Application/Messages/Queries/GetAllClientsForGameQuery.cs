@@ -1,0 +1,31 @@
+﻿using Application.Common;
+using Application.Interfaces;
+using Application.Interfaces.Managers;
+using Domain;
+
+namespace Application.Messages.Queries;
+
+public class GetAllClientsForGameQuery : IQuery<List<IClient>>
+{
+    public required int GameId { get; set; }
+}
+
+public class GetAllClientsForGameQueryHandler(IClientManager clientManager, IGameManager gameManager) : IQueryHandler<GetAllClientsForGameQuery, List<IClient>>
+{
+    public Task<List<IClient>> Handle(GetAllClientsForGameQuery request, CancellationToken cancellationToken)
+    {
+        Game game = gameManager.GetById(request.GameId);
+        List<IClient> allClients = clientManager.GetAllClients();
+        List<IClient> clientsInGame = [];
+
+        foreach (IClient client in allClients)
+        {
+            if (client.IsLoggedIn && game.Players.Any(gp => gp.Id == client.User!.Id))
+            {
+                clientsInGame.Add(client);
+            }
+        }
+
+        return Task.FromResult(clientsInGame);
+    }
+}

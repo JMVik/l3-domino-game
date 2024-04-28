@@ -1,8 +1,23 @@
 ﻿namespace Domain;
 
-public class User
+public class User(string email, string login)
 {
     public long Id { get; set; }
-    public string Email { get; set; }
-    public string Login { get; set; }
+    public string Email { get; } = email;
+    public string Login { get; } = login;
+
+    public User(User user) : this(user.Email, user.Login)
+    {
+        Id = user.Id;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is User user && Id == user.Id;
+    }
+
+    public override int GetHashCode()
+    {
+        return Email.GetHashCode() ^ Login.GetHashCode();
+    }
 }

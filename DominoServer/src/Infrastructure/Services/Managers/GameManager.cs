@@ -1,6 +1,7 @@
-﻿using Application.Interfaces.Managers;
+﻿using Application.Interfaces;
+using Application.Interfaces.Managers;
 
-using DominoCommon.com.domino.common.Scripts.Domain;
+using Domain;
 
 namespace Infrastructure.Services.Managers;
 
@@ -23,8 +24,16 @@ public class GameManager : IGameManager
             games.Add(new Game
             {
                 Id = lobby.Id,
-                Players = [.. lobby.PlayersInLobby]
+                Players = [.. lobby.PlayersInLobby.Select(lobbyPlayer => new GamePlayer(lobbyPlayer))]
             });
+        }
+    }
+
+    public Game? GetForClient(IClient client)
+    {
+        lock (games)
+        {
+            return games.FirstOrDefault(g => g.Players.Any(p => p.Id == client.User!.Id));
         }
     }
 }

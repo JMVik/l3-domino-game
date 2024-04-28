@@ -33,7 +33,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
             => new MessageFrame(FrameCommandType.LeaveLobby, string.Empty);
 
         public static MessageFrame ReadyLobbyFrame()
-            => new MessageFrame(FrameCommandType.ReadyStateChange, string.Empty);
+            => new MessageFrame(FrameCommandType.ReadyLobbyStateChange, string.Empty);
 
         public static MessageFrame JoinGlobalChatFrame()
             => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
@@ -49,5 +49,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame InfoProfileFrame()
             => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
+
+        public static MessageFrame ReadyInGameFrame()
+            => new MessageFrame(FrameCommandType.ReadyInGame, string.Empty);
+
+        public static MessageFrame GameStartingTimerFrame(TimerDto dto)
+            => new MessageFrame(FrameCommandType.GameStarting, dto.ToJson());
     }
 }

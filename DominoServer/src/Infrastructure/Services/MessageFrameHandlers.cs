@@ -1,19 +1,21 @@
 ﻿using Application.Common;
 using Application.Interfaces;
+using Application.Interfaces.Managers;
 using Application.Messages.Commands;
+using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
 using Application.Messages.Queries;
 
 using Domain;
-using DominoCommon.com.domino.common.Scripts.Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
+using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
 
@@ -21,18 +23,28 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 {
     public void RegisterHandlers()
     {
+        // Connection
         handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Disconnection, DeconnexionCallback);
+
+        // Lobby
         handler.RegisterHandler(FrameCommandType.CreationLobby, CreateLobbyCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
-        handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
+        handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChange, ReadyStateChangeCallback);
+
+        // Chat
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
         handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
+
+        // Profile
         handler.RegisterHandler(FrameCommandType.GetInfoProfile, GetInfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.UpdateProfile, UpdateProfileCallback);
+
+        // Game
+        handler.RegisterHandler(FrameCommandType.ReadyInGame, ReadyInGameCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -110,7 +122,16 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
         ResponseObjectDto<LobbiesDto> response = new()
         {
-            Object = new LobbiesDto(lobbies)
+            Object = new LobbiesDto
+            {
+                Lobbies = lobbies.Select(l => new LobbyDto
+                {
+                    Creator = l.Creator.Login,
+                    Id = l.Id,
+                    MaxNumberOfPlayer = l.MaxNumberOfPlayer,
+                    NumberOfPlayer = l.PlayersInLobby.Count
+                }).ToList()
+            }
         };
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetAllLobbies));
     }
@@ -121,7 +142,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             ReadyStateChangePlayer = client
         });
-        await SendOkToClient(client, FrameCommandType.ReadyStateChange);
+        await SendOkToClient(client, FrameCommandType.ReadyLobbyStateChange);
 
         Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
         {
@@ -197,6 +218,38 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Client = client
         });
         await SendOkToClient(client, FrameCommandType.UpdateProfile);
+    }
+
+    private async Task ReadyInGameCallback(MessageFrame frame, IClient client)
+    {
+        int gameId = await dispatcher.Dispatch(new PlayerReadyInGameCommand
+        {
+            Client = client
+        });
+        await SendOkToClient(client, FrameCommandType.ReadyInGame);
+
+        bool allPlayersInGameAreReady = await dispatcher.Dispatch(new AllPlayersReadyInGameQuery
+        {
+            GameId = gameId
+        });
+
+        if (!allPlayersInGameAreReady)
+        {
+            return;
+        }
+
+        List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery
+        {
+            GameId = gameId
+        });
+        foreach (IClient clientInGame in clientsInGame)
+        {
+            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(new TimerDto()
+            {
+                HasStarted = true,
+                Duration = IGameManager.GameTimerStarting
+            }));
+        }
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)

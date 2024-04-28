@@ -1,6 +1,6 @@
-﻿using DominoCommon.com.domino.common.Scripts.Domain;
+﻿using Domain;
 
-using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
+using Timer = Domain.Timer;
 
 namespace Application.Interfaces.Managers;
 

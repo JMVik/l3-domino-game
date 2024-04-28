@@ -1,0 +1,16 @@
+﻿Feature: Game
+
+Scenario: Un joueur se met prêt dans la game
+    Given Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    When Le client 1 se met prêt dans la game
+    Then Le client 1 est prêt dans la game
+    And Le client 1 reçoit une confirmation
+
+Scenario: Chaque joueur est prêt dans la game
+    Given Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Le client 1 est déjà prêt dans la game
+    When Le client 2 se met prêt dans la game
+    Then Un timer est envoyé aux clients pour indiquer que la game commence
+   

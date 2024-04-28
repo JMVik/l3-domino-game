@@ -22,10 +22,6 @@ public class UserEntity
 
     public User ToDomainEntity()
     {
-        return new User
-        {
-            Email = Email,
-            Login = Login
-        };
+        return new User(Email, Login);
     }
 }

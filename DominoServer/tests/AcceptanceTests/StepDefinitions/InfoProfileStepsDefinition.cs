@@ -25,8 +25,8 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     public void ThenLeClientRecoitBienSesInformations(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.Response);
-        Check.That(client.FrameSended!.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+        Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.Response);
+        Check.That(client.LastFrameSended!.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
         ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
         Check.That(dto.Object.Email).IsEqualTo(client.User!.Email);
         Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);

@@ -1,5 +1,6 @@
 using Application.Interfaces.Managers;
-using DominoCommon.com.domino.common.Scripts.Domain;
+
+using Domain;
 
 namespace Infrastructure.Services.Managers;
 

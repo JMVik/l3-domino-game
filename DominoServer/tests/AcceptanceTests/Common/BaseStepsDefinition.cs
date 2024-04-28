@@ -1,11 +1,12 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
 using Domain;
-using DominoCommon.com.domino.common.Scripts.Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
@@ -74,7 +75,7 @@ public class BaseStepsDefinition
         GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
     }
     
-    [Given(@"Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
+    [Given("Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
     public void GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
     {
         GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
@@ -136,14 +137,14 @@ public class BaseStepsDefinition
 
     protected static void VerifyBadResultForClient(ClientMock client, ErrorTypes error)
     {
-        ResponseDto dto = client.FrameSended!.GetObjectFromMessage<ResponseDto>();
+        ResponseDto dto = client.LastFrameSended!.GetObjectFromMessage<ResponseDto>();
         Check.That(dto.OkResult).IsFalse();
         Check.That(dto.ErrorType).IsEqualTo(error);
     }
 
     protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto
     {
-        T obj = client.FrameSended!.GetObjectFromMessage<T>();
+        T obj = client.LastFrameSended!.GetObjectFromMessage<T>();
         Check.That(obj.OkResult).IsTrue();
         return obj;
     }
@@ -175,11 +176,7 @@ public class BaseStepsDefinition
         => new(clientId)
         {
             IsLoggedIn = true,
-            User = new User
-            {
-                Login = $"Client{clientId}",
-                Email = $"client{clientId}@user.com"
-            }
+            User = new User($"client{clientId}@user.com", $"Client{clientId}")
         };
 
     [AfterScenario]

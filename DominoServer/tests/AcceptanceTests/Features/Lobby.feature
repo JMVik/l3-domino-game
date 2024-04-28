@@ -23,7 +23,7 @@ Scenario: Un client rejoint un lobby créé par un autre client
 Scenario: Un client essaye de rejoindre un lobby complet
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 9 connecté au serveur et logged in
-	And Le client 1 a déjà un lobby
+	And Le client 1 a déjà un lobby avec 1 places
 	And Le lobby est complet
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 reçoit une erreur de type "LobbyFull"

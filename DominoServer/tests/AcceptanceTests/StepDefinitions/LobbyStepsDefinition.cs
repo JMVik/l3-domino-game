@@ -1,10 +1,10 @@
 ﻿using Application.Interfaces.Managers;
+
 using CommonTests.Fixtures;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
-
-using Timer = DominoCommon.com.domino.common.Scripts.Domain.Timer;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -29,7 +29,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     [Given("Le lobby est complet")]
     public void GivenLeLobbyEstComplet()
     {
-        Lobby!.MaxNumberOfPlayer = 1;
+        Check.That(Lobby!.IsFull()).IsTrue();
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby")]
@@ -127,8 +127,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
@@ -140,8 +140,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
@@ -151,8 +151,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAllReady);
         }
     }
@@ -163,8 +163,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsFalse();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
     }

@@ -16,10 +16,12 @@
         JoinLobby,
         LeaveLobby,
         GetAllLobbies,
-        ReadyStateChange,
+        ReadyLobbyStateChange,
         LobbyTimerUpdated,
 
         // In Game Command Type
+        ReadyInGame,
+        GameStarting,
         PlayerPoints,
         Draw,
         ValidMovements,
@@ -33,6 +35,6 @@
         Report,
 
         // Other
-        Response // Good or bad result
+        Response, // Good or bad result
     }
 }

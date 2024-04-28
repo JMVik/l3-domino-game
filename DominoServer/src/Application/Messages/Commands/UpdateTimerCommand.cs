@@ -1,5 +1,6 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
+using Domain;
 
 namespace Application.Messages.Commands;
 
@@ -13,9 +14,9 @@ public class UpdateTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHan
     public Task<List<int>> Handle(UpdateTimerCommand request, CancellationToken cancellationToken)
     {
         List<int> lobbyIdWithTimerExpired = [];
-        List<DominoCommon.com.domino.common.Scripts.Domain.Lobby> lobbies = lobbyManager.GetLobbiesWithTimerStarted();
+        List<Domain.Lobby> lobbies = lobbyManager.GetLobbiesWithTimerStarted();
 
-        foreach (DominoCommon.com.domino.common.Scripts.Domain.Lobby lobby in lobbies)
+        foreach (Domain.Lobby lobby in lobbies)
         {
             int newTimerDuration = lobby.Timer.Duration - request.TimeElapsed;
             if (newTimerDuration <= 0)

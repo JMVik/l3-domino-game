@@ -7,7 +7,8 @@ using MediatR;
 namespace Application.Messages.Commands.Lobby;
 
 using Application.Interfaces.Managers;
-using DominoCommon.com.domino.common.Scripts.Domain;
+
+using Domain;
 
 public class LeaveLobbyCommand : ICommand
 {
@@ -16,14 +17,12 @@ public class LeaveLobbyCommand : ICommand
 
 public class LeaveLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<LeaveLobbyCommand, Unit>
 {
-    public async Task<Unit> Handle(LeaveLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Unit> Handle(LeaveLobbyCommand request, CancellationToken cancellationToken)
     {
         Lobby lobby = lobbyManager.GetLobbyForClient(request.LeavingPlayer) ?? throw new PlayerNotInALobbyException("User is not in a lobby");
         
         lobbyManager.RemovePlayerFromLobby(request.LeavingPlayer, lobby.Id);
-
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        
+        return Task.FromResult(Unit.Value);
     }
 }

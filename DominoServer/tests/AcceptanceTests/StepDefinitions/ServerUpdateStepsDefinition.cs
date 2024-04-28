@@ -29,8 +29,8 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.FrameSended!.GetObjectFromMessage<TimerDto>();
+            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(0);
         }
     }

@@ -15,7 +15,8 @@ public class ClientMock : IClient, IDisposable
     public const int ThreadSleepTime = 250;
     public bool IsConnectedReturns { get; set; } = true;
     public MessageFrame ReceiveAsyncReturns { get; set; } = new(FrameCommandType.None, string.Empty);
-    public MessageFrame? FrameSended { get; private set; }
+    public MessageFrame? LastFrameSended => FramesSended.Count != 0 ? FramesSended.Last() : null;
+    public List<MessageFrame> FramesSended { get; } = [];
     public int Id { get; set; } = idCounter++;
     public bool IsLoggedIn { get; set; } = false;
     public User? User { get; set; } = null;
@@ -42,7 +43,7 @@ public class ClientMock : IClient, IDisposable
 
     public Task SendAsync(MessageFrame frame)
     {
-        FrameSended = frame;
+        FramesSended.Add(frame);
         return Task.CompletedTask;
     }
 

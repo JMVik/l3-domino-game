@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
-using DominoCommon.com.domino.common.Scripts.Domain;
+
+using Domain;
 
 namespace Application.Messages.Queries;
 

@@ -6,7 +6,7 @@ using MediatR;
 
 namespace Application.Messages.Commands.Game;
 
-using DominoCommon.com.domino.common.Scripts.Domain;
+using Domain;
 
 public class CreateGameCommand : ICommand
 {
@@ -18,7 +18,9 @@ public class CreateGameCommandHandler(IGameManager gameManager, ILobbyManager lo
     public Task<Unit> Handle(CreateGameCommand request, CancellationToken cancellationToken)
     {
         Lobby lobby = lobbyManager.GetLobbyById(request.LobbyId) ?? throw new LobbyNotExistingException("Lobby not found");
+        
         gameManager.CreateGameFromLobby(lobby);
+        
         return Task.FromResult(Unit.Value);
     }
 }

@@ -1,4 +1,4 @@
-using DominoCommon.com.domino.common.Scripts.Domain;
+using Domain;
 
 namespace Application.Interfaces.Managers;
 

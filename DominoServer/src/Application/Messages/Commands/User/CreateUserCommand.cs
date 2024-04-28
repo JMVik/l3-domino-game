@@ -24,12 +24,7 @@ public class CreateUserCommandHandler(IUserRepository userRepository) : ICommand
             throw new UserAlreadyExistException("User with this email already exists");
         }
 
-        User user = new()
-        {
-            Email = request.Email,
-            Login = request.Login
-        };
-
+        User user = new(request.Email, request.Login);
         await userRepository.Create(user, request.Password);
 
         return Unit.Value;
