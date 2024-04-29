@@ -306,6 +306,7 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.SetParent(ZoneDeJeu.transform);
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
+        GameSetUp.gameManager.NextTurn();
         SetInteractable();
         UpdateDominoesLeft();
 
@@ -320,12 +321,12 @@ public class GameSetUp : MonoBehaviour
 
                 if (player.InGameId == gameManager.CurrentPlayerIndex)
                 {
-                    Debug.Log("la");
+                    //Debug.Log("la");
                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
                 }
                 else
                 {
-                    Debug.Log("ici");
+                    //Debug.Log("ici");
                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
                 }
             }
@@ -343,6 +344,7 @@ public class GameSetUp : MonoBehaviour
 
     public static void ChangePlayerSignal()
     {
+        Debug.Log(gameManager.CurrentPlayerIndex);
         foreach (Player p in gameManager.players)
         {
             if (p.InGameId == gameManager.CurrentPlayerIndex)

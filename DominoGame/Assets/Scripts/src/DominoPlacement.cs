@@ -35,7 +35,7 @@ public class DominoPlacement : MonoBehaviour
         positionLeft += new Vector3(-4, 0, 0);
         GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
         Place(true, rotation, GameSetUp.gameManager.placer.GetDominoPossibleMoves(dominoPress)[2][0]);
-
+        
     }
 
     public void PlaceRight()
@@ -65,7 +65,6 @@ public class DominoPlacement : MonoBehaviour
         positionRight += new Vector3(4, 0, 0);
         GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
         Place(false, rotation, GameSetUp.gameManager.placer.GetDominoPossibleMoves(dominoPress)[3][0]);
-
     }
 
     public void Place(bool Left, Vector3 rotation,Move move)
