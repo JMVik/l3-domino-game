@@ -26,5 +26,10 @@ namespace NewModels
         {
             return $"[{Side1}|{Side2}]";
         }
+
+        public void Flip()
+        {
+            (Side1, Side2) = (Side2, Side1);
+        }
     }
 }

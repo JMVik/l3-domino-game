@@ -209,16 +209,28 @@ namespace NewModels
             {
                 case Orientation.HorizontalLeft:
                     normalOrientation = (grid.grid[move.Row][move.Col + 1] == move.Domino.Side1) || (grid.grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.grid[move.Row + 1][move.Col] == move.Domino.Side1);
+                    if (!normalOrientation)
+                    {
+                        move.Domino.Flip();
+                    }
                     grid.grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                     grid.grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                     break;
                 case Orientation.HorizontalRight:
                     normalOrientation = (grid.grid[move.Row][move.Col - 1] == move.Domino.Side1) || (grid.grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.grid[move.Row + 1][move.Col] == move.Domino.Side1);
+                    if (!normalOrientation)
+                    {
+                        move.Domino.Flip();
+                    }
                     grid.grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                     grid.grid[move.Row][move.Col + 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                     break;
                 case Orientation.VerticalUp:
                     normalOrientation = (grid.grid[move.Row + 1][move.Col] == move.Domino.Side1) || (grid.grid[move.Row][move.Col - 1] == move.Domino.Side1) || (grid.grid[move.Row][move.Col + 1] == move.Domino.Side1);
+                    if (!normalOrientation)
+                    {
+                        move.Domino.Flip();
+                    }
                     grid.grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                     grid.grid[move.Row - 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                     break;
