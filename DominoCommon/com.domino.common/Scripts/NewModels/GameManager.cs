@@ -16,6 +16,7 @@ namespace NewModels
         private readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
+        public int IdentifiantJoueurEnPartie = 0;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -27,7 +28,8 @@ namespace NewModels
             players = new List<Player>();
             for (int i = 0; i < numPlayers; i++)
             {
-                players.Add(new Player(i,"Elias"));
+                players.Add(new Player(i,"Elias",IdentifiantJoueurEnPartie));
+                IdentifiantJoueurEnPartie++;
             }
 
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
@@ -37,10 +39,10 @@ namespace NewModels
         {
             DistributeDominos();
 
-            //PlaceFirstDomino();
+            PlaceFirstDomino();
             //NextTurn();
 
-            bool gameRunning = true;
+            //bool gameRunning = true;
 
             /*while (gameRunning)
             {
@@ -121,7 +123,7 @@ namespace NewModels
             return (playerIdWithBiggestDouble, biggestDoubleIndex);
         }
 
-        public void PlayTurn(Player player)
+        /*public void PlayTurn(Player player)
         {
             // Temp: all possible moves are shown, we want only to know domino that we can play in reality
             ShowPossibleMoves(player);
@@ -153,9 +155,9 @@ namespace NewModels
             int positionIndex = int.Parse(Console.ReadLine());
             Move chosenPosition = possiblePositions[positionIndex];
             placer.PlaceDomino(CurrentPlayer, new Move(selectedDomino, chosenPosition.Row, chosenPosition.Col, chosenPosition.Orientation));
-        }
+        }*/
 
-        public void ShowPossibleMoves(Player player)
+        /*public void ShowPossibleMoves(Player player)
         {
             //deviens inutile car on va afficher directement les fleches
             List<Move> moves = placer.GetPlayerPossibleMoves(player);
@@ -171,14 +173,14 @@ namespace NewModels
             {
                 Debug.Log(move);
             }
-        }
+        }*/
 
         public void NextTurn()
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
         }
 
-        private bool GameBlocked()
+        /*private bool GameBlocked()
         {
             bool gameBlocked = true;
             foreach (var player in players)
@@ -188,7 +190,7 @@ namespace NewModels
                     break;
                 }
             return gameBlocked;
-        }
+        }*/
 
         private static bool CheckWin(Player player)
         {

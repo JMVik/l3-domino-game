@@ -71,7 +71,7 @@ namespace NewModels
         }
 
         //version JM
-        public List<Move> GetDominoPossibleMoves(NDomino domino, int mock)
+        /*public List<Move> GetDominoPossibleMoves(NDomino domino, int mock)
         {
             List<Move> possibleMoves = new List<Move>();
 
@@ -94,7 +94,7 @@ namespace NewModels
             }
 
             return possibleMoves;
-        }
+        }*/
 
         //version elias
         public List<List<Move>> GetDominoPossibleMoves(NDomino domino) /////////refactoring
@@ -165,7 +165,7 @@ namespace NewModels
             return possibleMoves;
         }
 
-        public List<Move> GetPlayerPossibleMoves(Player player)
+        /*public List<Move> GetPlayerPossibleMoves(Player player)
         {
             List<Move> possibleMoves = new List<Move>();
 
@@ -173,7 +173,7 @@ namespace NewModels
                 foreach (Move possibleMove in GetDominoPossibleMoves(domino, 1))
                     possibleMoves.Add(possibleMove);
             return possibleMoves;
-        }
+        }*/
 
         private void AddFirstDomino(Move move)
         {

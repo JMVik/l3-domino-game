@@ -70,11 +70,11 @@ public class DominoPlacement : MonoBehaviour
 
     public void Place(bool Left, Vector3 rotation)
     {
-        GameSetUp.lastPlayer = GameSetUp.game.CurrentPlayer;
-        GameSetUp.game.DominoPlayed(dominoPress, (Left ? PlacementSide.Left : PlacementSide.Right));
+        GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
+        //GameSetUp.game.DominoPlayed(dominoPress, (Left ? PlacementSide.Left : PlacementSide.Right)); Je vois apres
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
-        if (GameSetUp.game.FindWinner() != -1)
+        /*if (GameSetUp.game.FindWinner() != -1)
         {
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
             GameSetUp.game.CurrentPlayer = -1;
@@ -85,7 +85,7 @@ public class DominoPlacement : MonoBehaviour
             StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
             GameSetUp.game.SetCurrentPlayer();
             GameSetUp.SetInteractable();
-        }
+        }*/
     }
 
     IEnumerator ShowMessageForDuration(string text)

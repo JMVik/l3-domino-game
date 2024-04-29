@@ -8,11 +8,8 @@ public class DominoUI : MonoBehaviour
     public NDomino DominoV;
     //public DominoPlacer DominoPlacer;
     
-    public void Onclick()
+    public void Onclick() //probleme car on peux cliquer pour les 2 joueurs. Le setInteractable est faux
     {
-        Debug.Log(GameSetUp.gameManager.CurrentPlayer.Hand.Count);
-        //GameSetUp.gameManager.ShowPossibleMoves(GameSetUp.gameManager.CurrentPlayer);
-
         List<Move> listRight = new List<Move>();
         List<Move> listLeft = new List<Move>();
         List<Move> listUp = new List<Move>();
@@ -26,24 +23,23 @@ public class DominoUI : MonoBehaviour
 
         if (listRight.Count > 0)
         {
-            GameObject.Find("Right" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = true;
+            GameObject.Find("Right" + GameSetUp.gameManager.CurrentPlayerIndex).GetComponent<Button>().interactable = true;
         }
         else
         {
-            GameObject.Find("Right" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = false;
+            GameObject.Find("Right" + GameSetUp.gameManager.CurrentPlayerIndex).GetComponent<Button>().interactable = false;
         }
         if (listLeft.Count > 0)
         {
-            GameObject.Find("Left" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = true;
+            GameObject.Find("Left" + GameSetUp.gameManager.CurrentPlayerIndex).GetComponent<Button>().interactable = true;
         }
         else
         {
-            GameObject.Find("Left" + GameSetUp.game.CurrentPlayer).GetComponent<Button>().interactable = false;
+            GameObject.Find("Left" + GameSetUp.gameManager.CurrentPlayerIndex).GetComponent<Button>().interactable = false;
         }
 
         ////used in DominoPlacement 
         DominoPlacement.dominoPress = DominoV;
-
-        //GameSetUp.gameManager.ShowPossibleMoves(GameSetUp.game.ListOfPlayer[GameSetUp.game.CurrentPlayer]);
+        Debug.Log(DominoV);
     }
 }

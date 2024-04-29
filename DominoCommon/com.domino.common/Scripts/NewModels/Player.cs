@@ -11,10 +11,11 @@ namespace NewModels
         public int PlayerRanking { get; set; }
         public List<NDomino> Hand { get; } = new List<NDomino>();
 
-        public Player(int id, string login) //TODO : completer avec le reste de OldPlayer
+        public Player(int id, string login,int InGameId) //TODO : completer avec le reste de OldPlayer
         {
             Id = id;
             Login = login;
+            this.InGameId = InGameId;
         }   
 
         public void AddDominoToHand(NDomino domino)
