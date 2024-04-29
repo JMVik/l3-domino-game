@@ -20,6 +20,12 @@ public class DominoUI : MonoBehaviour
         listDown = possibleMoves[1]; //bouton a ajouter sur IHM
         listLeft = possibleMoves[2];
         listRight = possibleMoves[3];
+        Debug.Log("debut");
+        Debug.Log(listLeft.Count);
+        Debug.Log(listRight.Count);
+        Debug.Log(listUp.Count);
+        Debug.Log(listDown.Count);
+        Debug.Log("fin");
 
         if (listRight.Count > 0)
         {
