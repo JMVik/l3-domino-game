@@ -5,7 +5,7 @@ namespace NewModels
 {
     public class DominoPlacer
     {
-        private Grid grid;
+        public Grid grid;
         private MoveValidator validator;
         public List<GridCell> endPositions = new List<GridCell>();
         public MoveRecorder moveHistory = new MoveRecorder();

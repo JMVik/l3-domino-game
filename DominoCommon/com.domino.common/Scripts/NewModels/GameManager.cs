@@ -13,7 +13,7 @@ namespace NewModels
         private const int numberOfCol = 20;
         public readonly List<Player> players;
         private readonly DominoStack stack;
-        private readonly Grid grid;
+        public readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
         public int IdentifiantJoueurEnPartie = 0;
