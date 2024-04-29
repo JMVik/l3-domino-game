@@ -14,7 +14,7 @@ public class DominoUI : MonoBehaviour
         List<Move> listLeft = new List<Move>();
         List<Move> listUp = new List<Move>();
         List<Move> listDown = new List<Move>();
-        List<List<Move>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV);
+        List<List<Move>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV); //un seul move possible par domino de chawque cote il faut que possibleMove devienne 1D
 
         listUp = possibleMoves[0]; // bouton a ajouter sur IHM
         listDown = possibleMoves[1]; //bouton a ajouter sur IHM
