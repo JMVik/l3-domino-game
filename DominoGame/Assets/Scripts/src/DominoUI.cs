@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class DominoUI : MonoBehaviour
 {
-    public NDomino DominoV;
+    public Domino DominoV;
     //public DominoPlacer DominoPlacer;
     
     public void Onclick() //probleme car on peux cliquer pour les 2 joueurs. Le setInteractable est faux
@@ -16,8 +16,8 @@ public class DominoUI : MonoBehaviour
         List<Move> listDown = new List<Move>();
         List<List<Move>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV);
 
-        listUp = possibleMoves[0]; // a ajouter
-        listDown = possibleMoves[1]; //a ajouter
+        listUp = possibleMoves[0]; // bouton a ajouter sur IHM
+        listDown = possibleMoves[1]; //bouton a ajouter sur IHM
         listLeft = possibleMoves[2];
         listRight = possibleMoves[3];
 

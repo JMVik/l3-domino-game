@@ -2,12 +2,12 @@
 {
     public class Move
     {
-        public NDomino Domino { get; }
+        public Domino Domino { get; }
         public int Row { get; }
         public int Col { get; }
         public Orientation Orientation { get; }
 
-        public Move(NDomino domino, int row, int col, Orientation orientation)
+        public Move(Domino domino, int row, int col, Orientation orientation)
         {
             Domino = domino;
             Row = row;

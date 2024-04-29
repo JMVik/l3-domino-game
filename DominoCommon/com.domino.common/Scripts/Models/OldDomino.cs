@@ -5,7 +5,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
     /// <summary>
     /// Represents a domino tile.
     /// </summary>
-    public class Domino
+    public class OldDomino
     {
         /// <summary>
         /// Gets the value of the first side of the domino.
@@ -25,7 +25,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// </summary>
         /// <param name="side1">The value of the first side of the domino.</param>
         /// <param name="side2">The value of the second side of the domino.</param>
-        public Domino(int side1, int side2)
+        public OldDomino(int side1, int side2)
         {
             if (side1 < 0 || side1 > 6 || side2 < 0 || side2 > 6)
             {

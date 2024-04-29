@@ -28,8 +28,8 @@ public class GameSetUp : MonoBehaviour
     //new GameManager
     public static GameManager gameManager ;
 
-    private NDomino DominoV;
-    private NDomino FirstDominoToDisplay;
+    private Domino DominoV;
+    private Domino FirstDominoToDisplay;
 
     // Players information
     //private readonly Player player1 = new Player(10, "Joan");
@@ -220,7 +220,7 @@ public class GameSetUp : MonoBehaviour
         }
     }
 
-    public void DisplayDomino(NDomino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
+    public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
 
         //
@@ -242,7 +242,7 @@ public class GameSetUp : MonoBehaviour
     }
 
     //refresh domino after flip
-    public static void RefreshDomino(NDomino dominoVar)
+    public static void RefreshDomino(Domino dominoVar)
     {
         GameObject instance = GameObject.Find(dominoVar.ComponentName);
         Vector3 JeuScale = ZoneDeJeu.transform.localScale;
@@ -289,7 +289,7 @@ public class GameSetUp : MonoBehaviour
     {
         foreach (Player player in gameManager.players)
         {
-            foreach (NDomino domino in player.Hand)
+            foreach (Domino domino in player.Hand)
             {
 
                 if (player.InGameId == gameManager.CurrentPlayerIndex)

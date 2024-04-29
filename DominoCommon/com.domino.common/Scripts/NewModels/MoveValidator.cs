@@ -24,7 +24,7 @@
         /// <param name="col">The column position to check.</param>
         /// <param name="previousDominoOnLeft">Whether the placement is left to right or right to left.</param>
         /// <returns>true if the move is valid; otherwise, false.</returns>
-        public bool CanPlaceHorizontal(NDomino domino, int row, int col, bool previousDominoOnLeft)
+        public bool CanPlaceHorizontal(Domino domino, int row, int col, bool previousDominoOnLeft)
         {
             // TODO: extract it // vérifie que les cases autour sont libres
             if ((grid.grid[row - 1][col - 1] != null && grid.grid[row - 1][col + 1] != null) || (grid.grid[row + 1][col - 1] != null && grid.grid[row + 1][col + 1] != null)) return false;
@@ -70,7 +70,7 @@
         /// <param name="col">The column position to check.</param>
         /// <param name="previousDominoAtTop">Whether the placement is top to bottom or bottom to top.</param>
         /// <returns>true if the move is valid; otherwise, false.</returns>
-        public bool CanPlaceVertical(NDomino domino, int row, int col, bool previousDominoAtTop)
+        public bool CanPlaceVertical(Domino domino, int row, int col, bool previousDominoAtTop)
         {
             // vérifie que les cases autour sont libres
             if ((grid.grid[row - 1][col - 1] != null && grid.grid[row + 1][col - 1] != null) || (grid.grid[row - 1][col + 1] != null && grid.grid[row + 1][col + 1] != null)) return false;
@@ -116,7 +116,7 @@
         /// <param name="col">The column position to check for placement.</param>
         /// <param name="previousDominoUp">Indicates whether the previous domino's placement is above this one.</param>
         /// <returns>true if the move is valid, otherwise false. Validation is based on the orientation and proximity to other dominos.</returns>
-        public bool CanPlaceDoubleHorizontal(NDomino domino, int row, int col, bool previousDominoUp)
+        public bool CanPlaceDoubleHorizontal(Domino domino, int row, int col, bool previousDominoUp)
         { // TODO: ajouter vérification
             if (row < 0 || col < 0 || row > grid.Row - 1 || col > grid.Col - 1) return false; // vérifie que la cellule principale est dans la grille
 
@@ -142,7 +142,7 @@
         /// <param name="col">The column position to check.</param>
         /// <param name="previousDominoLeft">Indicates whether the previous connected domino is left of the current position.</param>
         /// <returns>true if the move is valid, otherwise false. Checks include orientation and valid connections to adjacent dominos.</returns>
-        public bool CanPlaceDoubleVertical(NDomino domino, int row, int col, bool previousDominoLeft)
+        public bool CanPlaceDoubleVertical(Domino domino, int row, int col, bool previousDominoLeft)
         { // TODO: ajouter vérification
             if (row < 0 || col < 0 || row > grid.Row - 1 || col > grid.Col - 1) return false; // vérifie que la cellule principale est dans la grille
 
