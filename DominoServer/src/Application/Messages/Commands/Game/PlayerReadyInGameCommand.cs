@@ -3,11 +3,9 @@ using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-using MediatR;
-
 namespace Application.Messages.Commands.Game;
 
-using Domain;
+using Domain.Game;
 
 public class PlayerReadyInGameCommand : ICommand<int>
 {

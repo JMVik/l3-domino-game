@@ -1,6 +1,5 @@
 ﻿using Application.Common;
 using Application.Interfaces;
-using Application.Interfaces.Managers;
 using Application.Messages.Commands;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
@@ -33,7 +32,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
-        handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChange, ReadyStateChangeCallback);
+        handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChange, ReadyLobbyStateChangeCallback);
 
         // Chat
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
@@ -136,7 +135,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetAllLobbies));
     }
 
-    private async Task ReadyStateChangeCallback(MessageFrame frame, IClient client)
+    private async Task ReadyLobbyStateChangeCallback(MessageFrame frame, IClient client)
     {
         int lobbyId = await dispatcher.Dispatch(new ReadyStateChangeCommand
         {
@@ -228,12 +227,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         });
         await SendOkToClient(client, FrameCommandType.ReadyInGame);
 
-        bool allPlayersInGameAreReady = await dispatcher.Dispatch(new AllPlayersReadyInGameQuery
+        Timer? timer = await dispatcher.Dispatch(new GetStartTimerOfGameQuery
         {
             GameId = gameId
         });
 
-        if (!allPlayersInGameAreReady)
+        if (timer is null)
         {
             return;
         }
@@ -244,10 +243,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         });
         foreach (IClient clientInGame in clientsInGame)
         {
-            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(new TimerDto()
+            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(new TimerDto
             {
-                HasStarted = true,
-                Duration = IGameManager.GameTimerStarting
+                HasStarted = timer.HasStarted,
+                Duration = timer.Duration
             }));
         }
     }

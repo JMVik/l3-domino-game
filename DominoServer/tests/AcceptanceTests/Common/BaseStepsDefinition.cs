@@ -28,8 +28,10 @@ public class BaseStepsDefinition
     protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
     protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     protected Lobby? Lobby { get; set; }
+    protected int GameId { get; set; }
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
+    private static int gameIdCounter = 0;
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
@@ -111,6 +113,31 @@ public class BaseStepsDefinition
     {
         GivenLeClientEstDejaPret(clientId1);
         GivenLeClientEstDejaPret(clientId2);
+    }
+
+    [Given("Il existe une game avec le client (.*) et (.*) pour (.*) joueurs")]
+    public void GivenIlExisteUneGameAvecLeClientEt(int clientId1, int clientId2, int numberOfPlayer)
+    {
+        GameId = gameIdCounter++;
+        LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer)
+        {
+            PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
+        });
+    }
+
+    [Given("Le client (.*) est déjà prêt dans la game")]
+    public void GivenLeClientEstDejaPretDansLaGame(int clientId)
+    {
+        ClientMock mock = GetClientWithId(clientId);
+        GetService<IGameManager>().GetForClient(mock)!.Players.First(gp => gp.Id == mock.User!.Id).IsReady = true;
+    }
+
+    [Given("Les clients (.*) et (.*) sont prêt dans la game")]
+    public void GivenLesClientsEtSontPretDansLaGame(int clientId1, int clientId2)
+    {
+        GivenLeClientEstDejaPretDansLaGame(clientId1);
+        GivenLeClientEstDejaPretDansLaGame(clientId2);
     }
 
     [Then(@"Le client (.*) reçoit une erreur de type ""([^""]*)""")]

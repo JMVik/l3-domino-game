@@ -130,7 +130,7 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         }
     }
 
-    public void UpdateTimerInLobby(long lobbyId, int newDuration)
+    public void UpdateTimerInLobby(int lobbyId, int newDuration)
     {
         lock (lobbies)
         {

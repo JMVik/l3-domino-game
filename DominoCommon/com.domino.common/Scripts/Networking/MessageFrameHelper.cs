@@ -1,6 +1,7 @@
 ﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
@@ -55,5 +56,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame GameStartingTimerFrame(TimerDto dto)
             => new MessageFrame(FrameCommandType.GameStarting, dto.ToJson());
+
+        public static MessageFrame DominoDistributionFrame(HandDto dto)
+            => new MessageFrame(FrameCommandType.DominoDistribution, dto.ToJson());
+
+        public static MessageFrame ChangePlayerTurnFrame(PlayerTurnDto dto)
+            => new MessageFrame(FrameCommandType.ChangePlayerTurn, dto.ToJson());
     }
 }

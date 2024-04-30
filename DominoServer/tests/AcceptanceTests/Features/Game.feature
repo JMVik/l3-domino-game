@@ -13,4 +13,3 @@ Scenario: Chaque joueur est prêt dans la game
     And Le client 1 est déjà prêt dans la game
     When Le client 2 se met prêt dans la game
     Then Un timer est envoyé aux clients pour indiquer que la game commence
-   

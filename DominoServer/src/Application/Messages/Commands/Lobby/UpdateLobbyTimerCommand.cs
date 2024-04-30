@@ -1,17 +1,16 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
-using Domain;
 
-namespace Application.Messages.Commands;
+namespace Application.Messages.Commands.Lobby;
 
-public class UpdateTimerCommand : ICommand<List<int>>
+public class UpdateLobbyTimerCommand : ICommand<List<int>>
 {
     public required int TimeElapsed { get; set; }
 }
 
-public class UpdateTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<UpdateTimerCommand, List<int>>
+public class UpdateLobbyTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<UpdateLobbyTimerCommand, List<int>>
 {
-    public Task<List<int>> Handle(UpdateTimerCommand request, CancellationToken cancellationToken)
+    public Task<List<int>> Handle(UpdateLobbyTimerCommand request, CancellationToken cancellationToken)
     {
         List<int> lobbyIdWithTimerExpired = [];
         List<Domain.Lobby> lobbies = lobbyManager.GetLobbiesWithTimerStarted();

@@ -1,11 +1,5 @@
-﻿using Application.Common;
-using Application.Interfaces;
+﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
-using Application.Messages.Commands.Lobby;
-using Application.Messages.Queries;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using Infrastructure.Services;
 
@@ -42,11 +36,11 @@ public class Server
 
         while (tcpServer.Running(token))
         {
-            TimeSpan time = chronometer.GetTimedElapsed();
+            TimeSpan deltaTime = chronometer.GetTimedElapsed();
             chronometer.StartFrame();
 
             await CheckForNewClientsAsync();
-            await serverUpdater.UpdateAsync(time);
+            await serverUpdater.UpdateAsync(deltaTime);
             
             chronometer.EndFrame();
         }

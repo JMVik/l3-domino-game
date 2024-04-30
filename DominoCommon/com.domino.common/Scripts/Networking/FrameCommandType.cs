@@ -11,7 +11,7 @@
         GetInfoProfile,
         UpdateProfile,
 
-        // Game Creation Command Type
+        // Lobby Creation Command Type
         CreationLobby,
         JoinLobby,
         LeaveLobby,
@@ -22,6 +22,8 @@
         // In Game Command Type
         ReadyInGame,
         GameStarting,
+        DominoDistribution,
+        ChangePlayerTurn,
         PlayerPoints,
         Draw,
         ValidMovements,
