@@ -169,6 +169,10 @@ MonoBehaviour:
     m_Localized: historique des parties
     m_Metadata:
       m_Items: []
+  - m_Id: 2542460336070656
+    m_Localized: Pioche
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

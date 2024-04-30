@@ -171,6 +171,18 @@ MonoBehaviour:
     m_Key: historique des parties
     m_Metadata:
       m_Items: []
+  - m_Id: 2540024485634048
+    m_Key: New Entry 4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2542460336070656
+    m_Key: Pioche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543923598712832
+    m_Key: New Entry 5
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

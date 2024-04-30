@@ -167,6 +167,14 @@ MonoBehaviour:
     m_Localized: game history
     m_Metadata:
       m_Items: []
+  - m_Id: 172233842688
+    m_Localized: how to play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2542460336070656
+    m_Localized: stock
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
