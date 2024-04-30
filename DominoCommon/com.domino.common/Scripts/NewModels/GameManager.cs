@@ -1,5 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace NewModels
 {
@@ -7,14 +10,16 @@ namespace NewModels
     {
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
-        private const int numberOfRow = 20;
-        private const int numberOfCol = 20;
+        private const int numberOfRow = 40;
+        private const int numberOfCol = 40;
         public readonly List<Player> players;
         private readonly DominoStack stack;
         public readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
         public int IdentifiantJoueurEnPartie = 0;
+        private int ImpossibleId = -1;
+        private bool tie = false;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -173,11 +178,6 @@ namespace NewModels
             }
         }*/
 
-        public void NextTurn()
-        {
-            CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
-        }
-
         /*private bool GameBlocked()
         {
             bool gameBlocked = true;
@@ -190,12 +190,93 @@ namespace NewModels
             return gameBlocked;
         }*/
 
-        private static bool CheckWin(Player player)
+
+        public List<int> PlayerWithLowestTotalPointInHand()
         {
-            return player.Hand.Count == 0;
+            List<int> playerIds = new List<int>();
+
+            // Perform ordering and selection
+            var orderedPlayers = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino()));
+
+            // Get the minimum points
+            int minPoints = orderedPlayers.First().Hand.Sum(domino => domino.SumOfGivenDomino());
+
+            // Extract player IDs with minimum points
+            foreach (Player player in orderedPlayers)
+            {
+                int playerPoints = player.Hand.Sum(domino => domino.SumOfGivenDomino());
+                if (playerPoints == minPoints)
+                {
+                    playerIds.Add(player.InGameId);
+                }
+                else
+                {
+                    break; // If we reach players with more points, we can stop since we have the minimum.
+                }
+            }
+
+            // We only return the list with the minimum Ids, this will take into account ties
+            int size = playerIds.Count;
+            if (size > 1)
+            {
+                tie = true;
+            }
+
+            return playerIds;
         }
 
-        private List<Player> FindClassement()
+        //EndGame detection
+        private int PlayerWithEmptyHand()
+        {
+            foreach (Player player in players)
+            {
+                if (player.EmptyHand())
+                {
+                    return player.InGameId;
+                }
+            }
+            //No player has an empty hand
+            return ImpossibleId;
+        }
+
+        public bool StackIsEmpty()
+        {
+            return stack.dominos.Count == 0;
+        }
+
+        public bool IsBlocked()
+        {
+            bool isBlocked = true;
+
+            // Get number of players
+            foreach (Player player in players)
+            {
+                foreach (Domino domino in player.Hand)
+                {
+                    // Iterate through all the elements of the player hand, if none are 
+                    if (placer.GetDominoPossibleMoves(domino).Count != 0) //TODO:  extract method ValidPlacment?
+                    {
+                        // As soon as there is a single player with a valid piece, the game is not blocked
+                        isBlocked = false;
+                    }
+                }
+            }
+            // TODO: Tester fonction avec nouvelle structure
+            return isBlocked;//&& Gameboard.StackIsEmpty(); // TODO put it back
+
+        }
+
+
+        public bool CheckWin()
+        {
+            if (!IsBlocked())
+            {
+                return PlayerWithEmptyHand()!=-1;
+            }
+            return PlayerWithLowestTotalPointInHand()[0]!=-1;
+        }
+
+        public List<Player> FindClassement()
         {
             List<Player> classement = new List<Player>();
 
@@ -208,5 +289,47 @@ namespace NewModels
             // TODO: we don't check if two players has a tie
             return classement;
         }
+
+        public void NextTurn()
+        {
+            CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
+            if (CheckWin() == false)
+            {
+                PlayerBlocked(); //on verifie si le joueur n'est pas bloque
+            }
+            else
+            {
+                //checkwin fais buger le projet
+                UnityEngine.Debug.Log("Fin");
+            }
+        }
+
+        public bool PlayerBlocked()
+        {
+            bool bloque = true;
+            // TODO: Tester la fonction
+            foreach (Domino domino in CurrentPlayer.Hand)
+            {
+                // TODO: Fix bug found while playing
+                // Iterate through all the elements of the player hand, if none are 
+                List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
+                for(int i=0; i< possibleMove.Count;i++)
+                {
+                    if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
+                    {
+                        UnityEngine.Debug.Log("pas bloque");
+                        bloque = false;
+                    }
+                }
+            }
+            if (bloque)
+            {
+                UnityEngine.Debug.Log("bloque");
+                NextTurn();
+            }
+            return bloque;
+        }
     }
+
+    
 }

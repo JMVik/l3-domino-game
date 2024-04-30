@@ -110,7 +110,9 @@ public class GameSetUp : MonoBehaviour
         //game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
 
         UpdateDominoesLeft();
+        
         gameManager.NextTurn();
+        
 
         StartPlayerTimerEvent += StartPlayerTimer;
         //CheckEndGameWinnerEvent += CheckEndGameWinner;
@@ -306,7 +308,7 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.SetParent(ZoneDeJeu.transform);
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
-        GameSetUp.gameManager.NextTurn();
+        gameManager.NextTurn();
         SetInteractable();
         UpdateDominoesLeft();
 

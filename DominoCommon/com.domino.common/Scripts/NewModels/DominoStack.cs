@@ -5,7 +5,7 @@ namespace NewModels
 {
     public class DominoStack
     {
-        private List<Domino> dominos;
+        public List<Domino> dominos;
 
         public DominoStack(int nDomino)
         {

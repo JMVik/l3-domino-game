@@ -40,6 +40,5 @@ public class DominoUI : MonoBehaviour
 
         ////used in DominoPlacement 
         DominoPlacement.dominoPress = DominoV;
-        Debug.Log(DominoV);
     }
 }
