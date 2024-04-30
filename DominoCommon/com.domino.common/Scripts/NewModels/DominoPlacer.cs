@@ -117,19 +117,19 @@ namespace NewModels
                         {
                             if (orientation == Orientation.PerpendicularHorizontalFromBottom)
                             {
-                                possibleMovesDown.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                                possibleMovesUp.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
                             }
                             else if (orientation == Orientation.PerpendicularHorizontalFromTop)
                             {
-                                possibleMovesUp.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                                possibleMovesDown.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
                             }
                             else if (orientation == Orientation.PerpendicularVerticalFromRight)
                             {
-                                possibleMovesRight.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                                possibleMovesLeft.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
                             }
                             else if (orientation == Orientation.PerpendicularVerticalFromLeft)
                             {
-                                possibleMovesLeft.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
+                                possibleMovesRight.Add(new Move(domino, endPos.Row, endPos.Col, orientation));
                             }
                         }
                     continue;
