@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 90d53fa08b4a04d9fb1bbd00cb59d38a
   m_currentHash:
     serializedVersion: 2
-    Hash: e7661ec2008526a717c8b5bfb42233cd
+    Hash: a9ed3a792776ad8537a0d85c036349e9
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -51,6 +51,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e17811e77664d4b95b64ccf7b908e0d8, type: 2}
   - {fileID: 11400000, guid: 2dcc8107627c941329a93d598ccdd4c2, type: 2}
   - {fileID: 11400000, guid: 43fd5a2aea01e470b96bd03ff8960d32, type: 2}
+  - {fileID: 11400000, guid: c745c6674a517411cbddbb7e2c4f6dd6, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -96,6 +97,7 @@ MonoBehaviour:
     - Locale-fr-FR
     - Locale-es
     - Locale-en
+    - Locale-de
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: a66d106bf36d441d6aa95ed867f6999e, type: 2}

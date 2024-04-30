@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI Strings_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 506172c9ad2184a77be2f6ea2ec81249, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2542460336070656
+    m_Localized: Talon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928109891772416
+    m_Localized: benutzername
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30929710997504
+    m_Localized: links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31929675014144
+    m_Localized: rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30663959896064
+    m_Localized: punktzahl
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
