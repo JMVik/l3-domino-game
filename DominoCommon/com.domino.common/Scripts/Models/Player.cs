@@ -135,6 +135,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <returns>true if data is valid, false otherwise</returns>
         private bool ValidLogin()
         {
+            // TODO: Modify so it checks the uniqueness of the login
             return !string.IsNullOrEmpty(Login) || Login.Length != 0;
         }
 

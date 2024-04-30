@@ -278,6 +278,48 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return oneSide || otherSide;
         }
 
+        /// <summary>
+        /// Plays the biggest valid piece. Priority is given to the left side
+        /// </summary>
+        public void ia()
+        {
+            // TODO: Test
+            // We assume that the current player is an AI
+            // First, we go through all his/her cards
+            Player player_ai = ListOfPlayer[CurrentPlayer];
+            List<int> playerIds = new List<int>();
+            List<Domino> valid = new List<Domino>();
+            foreach (Domino domino in player_ai.Hand.PlayerHand)
+            {
+                if ((LeftSideValidPlacement(domino).Count > 0) || (RightSideValidPlacement(domino).Count > 0))
+                {
+                    valid.Append(domino);
+                }
+            }
+            // If the list is empty, we take pieces from the pioche
+            if (valid.Count != 0)
+            {
+                // Sort the list by descending sums of the domino
+                valid.OrderByDescending(domino => domino.SumOfGivenDomino()).ToList();
+                // Play the first domino on this list
+                if (LeftSideValidPlacement(valid[0]).Count != 0)
+                {
+                    // Play to the left
+                    AddDominoToGameboardIHM(valid[0], PlacementSide.Left);
+                }
+                else if (RightSideValidPlacement(valid[0]).Count != 0)
+                {
+                    // Play to the right
+                    AddDominoToGameboardIHM(valid[0], PlacementSide.Right);
+                }
+
+            }
+            else
+            {
+                FullStackDraw();
+            }
+        }
+
         
         public void FirstDomino(Domino dominoPlayed)
         {
