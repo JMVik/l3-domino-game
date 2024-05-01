@@ -118,7 +118,7 @@ public class GameSetUp : MonoBehaviour
         
 
         StartPlayerTimerEvent += StartPlayerTimer;
-        //CheckEndGameWinnerEvent += CheckEndGameWinner;
+        CheckEndGameWinnerEvent += CheckEndGameWinner;
 
         if (gameManager.CheckWin()!=-1)  /// Appel a game a retirer
         {
@@ -344,7 +344,7 @@ public class GameSetUp : MonoBehaviour
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
         }*/
-        //CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
+        CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
@@ -383,15 +383,15 @@ public class GameSetUp : MonoBehaviour
     
     public static void CheckEndGameWinner()
     {
-        /*if (gameManager.finDePartie)
+        if (gameManager.finDePartie)
         {
             int index = 0;
             foreach (Player player in gameManager.players)
             {
                PlayerNameEndGame[index++].text = player.Login;
             }
-            //EndGame.SetActive(true);
-        }*/
+            EndGame.SetActive(true);
+        }
     }
 
     void UnDisable()

@@ -306,31 +306,29 @@ namespace NewModels
 
         public bool PlayerBlocked()
         {
-            bool bloque = true;
-            // TODO: Tester la fonction
-            if (finDePartie == false)
+        bool bloque = true;
+        // TODO: Tester la fonction
+            foreach (Domino domino in CurrentPlayer.Hand)
             {
-                foreach (Domino domino in CurrentPlayer.Hand)
+                // TODO: Fix bug found while playing
+                // Iterate through all the elements of the player hand, if none are 
+                List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
+                for (int i = 0; i < possibleMove.Count; i++)
                 {
-                    // TODO: Fix bug found while playing
-                    // Iterate through all the elements of the player hand, if none are 
-                    List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
-                    for (int i = 0; i < possibleMove.Count; i++)
+                    if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
                     {
-                        if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
-                        {
-                            //UnityEngine.Debug.Log("pas bloque");
-                            bloque = false;
-                        }
+                        //UnityEngine.Debug.Log("pas bloque");
+                        bloque = false;
                     }
                 }
-                if (bloque)
-                {
-                    UnityEngine.Debug.Log("bloque");
-                    NextTurn();
-                }
-
             }
+            if (bloque)
+            {
+                UnityEngine.Debug.Log("bloque");
+                NextTurn();
+            }
+
+            
             return bloque;
         }
     }
