@@ -1,10 +1,7 @@
-﻿using DominoCommon.com.domino.common.Scripts.Models;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace NewModels
 {
@@ -209,6 +206,7 @@ namespace NewModels
                     idPlayerLowestScore = player.InGameId;
                 }
             }
+            UnityEngine.Debug.Log("lowest score");
             return idPlayerLowestScore;
         }
 
@@ -220,6 +218,7 @@ namespace NewModels
             {
                 if (player.EmptyHand())
                 {
+                    UnityEngine.Debug.Log("main vide");
                     return player.InGameId;
                 }
             }
@@ -239,11 +238,15 @@ namespace NewModels
             {
                 foreach (Domino domino in player.Hand)
                 {
+                    List<List<Move>> possibleMoves = placer.GetDominoPossibleMoves(domino);
                     // Iterate through all the elements of the player hand, if none are 
-                    if (placer.GetDominoPossibleMoves(domino).Count != 0) 
+                    for(int i=0; i<possibleMoves.Count;i++)
                     {
-                        // As soon as there is a single player with a valid piece, the game is not blocked
-                        return false;
+                        if (possibleMoves[i].Count != 0)
+                        {
+                            // As soon as there is a single player with a valid piece, the game is not blocked
+                            return false;
+                        }
                     }
                 }
             }
@@ -257,10 +260,16 @@ namespace NewModels
         {
             if (!IsBlocked())
             {
+                UnityEngine.Debug.Log("is not blocked");
+                UnityEngine.Debug.Log(PlayerWithEmptyHand());
                 return PlayerWithEmptyHand();
             }
-            return PlayerWithLowestTotalPointInHand();
-            //return false;
+            else
+            {
+                UnityEngine.Debug.Log("isblocked");
+                UnityEngine.Debug.Log(PlayerWithLowestTotalPointInHand());
+                return PlayerWithLowestTotalPointInHand();
+            }
         }
 
         public List<Player> FindClassement()
@@ -282,14 +291,15 @@ namespace NewModels
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
             if (CheckWin() !=-1)
             {
-                PlayerBlocked(); //on verifie si le joueur n'est pas bloque
-                finDePartie = false;
+                UnityEngine.Debug.Log("Fin de partiiiiiiiiiiiieeeeeeeeee");
+                finDePartie = true;
                 return;
             }
             else
             {
-                UnityEngine.Debug.Log("Fin");
-                finDePartie =  true;//true correspond a win
+                PlayerBlocked(); //on verifie si le joueur n'est pas bloque
+                finDePartie =  false;//true correspond a win
+
                 return;
             }
         }
@@ -319,7 +329,7 @@ namespace NewModels
                     UnityEngine.Debug.Log("bloque");
                     NextTurn();
                 }
-                
+
             }
             return bloque;
         }

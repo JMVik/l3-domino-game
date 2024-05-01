@@ -352,7 +352,7 @@ public class GameSetUp : MonoBehaviour
 
     public static void ChangePlayerSignal()
     {
-        Debug.Log(gameManager.CurrentPlayerIndex);
+        //Debug.Log(gameManager.CurrentPlayerIndex);
         foreach (Player p in gameManager.players)
         {
             if (p.InGameId == gameManager.CurrentPlayerIndex)
@@ -383,15 +383,15 @@ public class GameSetUp : MonoBehaviour
     
     public static void CheckEndGameWinner()
     {
-        if (gameManager.CheckWin()!=-1)
+        /*if (gameManager.finDePartie)
         {
             int index = 0;
             foreach (Player player in gameManager.players)
             {
-                PlayerNameEndGame[index++].text = player.Login;
+               PlayerNameEndGame[index++].text = player.Login;
             }
-            EndGame.SetActive(true);
-        }
+            //EndGame.SetActive(true);
+        }*/
     }
 
     void UnDisable()
