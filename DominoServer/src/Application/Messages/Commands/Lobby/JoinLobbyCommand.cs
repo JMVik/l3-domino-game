@@ -3,19 +3,20 @@ using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
-public class JoinLobbyCommand : ICommand
+public class JoinLobbyCommand(IClient joiningPlayer, int lobbyIdToJoin) : ICommand
 {
-    public required IClient JoiningPlayer { get; set; }
-    public required int LobbyIdToJoin { get; set; }
+    public IClient JoiningPlayer { get; set; } = joiningPlayer;
+    public int LobbyIdToJoin { get; set; } = lobbyIdToJoin;
 }
 
 public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Unit>
 {
-    public async Task<Unit> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Unit> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
     {
         if (lobbyManager.PlayerIsAlreadyInALobby(request.JoiningPlayer))
         {
@@ -29,8 +30,6 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
 
         lobbyManager.AddPlayerToLobby(request.JoiningPlayer, request.LobbyIdToJoin);
 
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        return Task.FromResult(Unit.Value);
     }
 }

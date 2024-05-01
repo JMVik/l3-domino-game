@@ -3,9 +3,9 @@ using Application.Interfaces.Managers;
 
 namespace Application.Messages.Commands.Lobby;
 
-public class UpdateLobbyTimerCommand : ICommand<List<int>>
+public class UpdateLobbyTimerCommand(int timeElapsed) : ICommand<List<int>>
 {
-    public required int TimeElapsed { get; set; }
+    public int TimeElapsed { get; set; } = timeElapsed;
 }
 
 public class UpdateLobbyTimerCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<UpdateLobbyTimerCommand, List<int>>

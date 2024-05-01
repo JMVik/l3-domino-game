@@ -5,6 +5,7 @@ using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -56,12 +57,26 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     }
 
     [Then("Chaque joueur reçoit une liste de ses domino")]
-    public async Task ThenChaqueJoueurRecoitUneListeDeSesDomino()
-    {
-        await WaitOneCycle();
+    public void ThenChaqueJoueurRecoitUneListeDeSesDomino()
+    { 
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FramesSended.Any(mf => mf.CommandType == FrameCommandType.DominoDistribution)).IsTrue();
+            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.DominoDistribution);
+            HandDto dto = frame.GetObjectFromMessage<HandDto>();
+            Check.That(dto.Dominoes).CountIs(7);
+        }
+    }
+
+    [Then("Un premier domino est placé automatiquement")]
+    public async Task ThenUnPremierDominoEstPlaceAutomatiquement()
+    {
+        await Task.Delay(1000);
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerPlays);
+            PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
+            Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
+            Check.That(dto.IdUserPlayed).IsStrictlyGreaterThan(0);
         }
     }
 
@@ -70,7 +85,9 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.FramesSended.Any(mf => mf.CommandType == FrameCommandType.ChangePlayerTurn)).IsTrue();
+            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.ChangePlayerTurn);
+            PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
+            Check.That(dto.IdUserPlaying).IsStrictlyGreaterThan(0);
         }
     }
 }

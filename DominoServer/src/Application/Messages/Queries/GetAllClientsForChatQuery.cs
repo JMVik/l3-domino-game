@@ -4,9 +4,9 @@ using Application.Interfaces.Managers;
 
 namespace Application.Messages.Queries;
 
-public class GetAllClientsForChatQuery : IQuery<List<IClient>>
+public class GetAllClientsForChatQuery(int chatId) : IQuery<List<IClient>>
 {
-    public required int ChatId { get; set; }
+    public int ChatId { get; set; } = chatId;
 }
 
 public class GetAllClientsForChatQueryHandler(IChatManager chatManager, IClientManager clientManager) : IQueryHandler<GetAllClientsForChatQuery, List<IClient>>

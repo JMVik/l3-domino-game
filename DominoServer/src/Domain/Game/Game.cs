@@ -1,16 +1,28 @@
 ﻿namespace Domain.Game;
 
-public class Game(int id, List<GamePlayer> players)
+public class Game
 {
     private const int NumberOfDominoesPerPlayer = 7;
+    private const int NumberOfRows = 60;
+    private const int NumberOfCols = 60;
 
-    public int Id { get; } = id;
-    public List<GamePlayer> Players { get; } = players;
+    public int Id { get; }
+    public List<GamePlayer> Players { get; }
     public GamePlayer PlayerPlaying  => Players[currentPlayerIndex];
     public Timer StartTimer { get; set; } = new();
     public DominoStack Stack { get; } = new();
+    public GameMove LastGameMove => placer.MoveHistory.LastMove();
 
+    private readonly GameGrid grid = new(NumberOfRows, NumberOfCols);
+    private readonly DominoPlacer placer;
     private int currentPlayerIndex;
+
+    public Game(int id, List<GamePlayer> players)
+    {
+        Id = id;
+        Players = players;
+        placer = new DominoPlacer(grid);
+    }
 
     public void DistributeDominoes()
     {
@@ -23,6 +35,45 @@ public class Game(int id, List<GamePlayer> players)
                 player.Hand.Add(domino);
             }
         }
+    }
+
+    public void PlaceFirstDomino()
+    {
+        (GamePlayer? playerWithBiggestDomino, Domino? biggestDomino) = PlayerWithBiggestDomino(focusOnDouble: true);
+        if (playerWithBiggestDomino is not null && biggestDomino is not null)
+        {
+            GameMove move = new(biggestDomino, NumberOfRows / 2, NumberOfCols / 2, Orientation.PerpendicularVerticalFromLeft, playerWithBiggestDomino.Id);
+            placer.PlaceFirstDomino(PlayerPlaying, move);
+        }
+        else
+        {
+            (playerWithBiggestDomino, biggestDomino) = PlayerWithBiggestDomino(focusOnDouble: false);
+            GameMove move = new(biggestDomino!, NumberOfRows / 2, NumberOfCols / 2, Orientation.HorizontalLeft, playerWithBiggestDomino!.Id);
+            placer.PlaceFirstDomino(playerWithBiggestDomino, move) ;
+        }
+        currentPlayerIndex = Players.IndexOf(playerWithBiggestDomino);
+    }
+
+    private (GamePlayer? player, Domino? domino) PlayerWithBiggestDomino(bool focusOnDouble)
+    {
+        GamePlayer? playerWithBiggestDomino = null;
+        Domino? biggestDomino = null;
+        int biggestDouble = 0;
+        foreach (GamePlayer player in Players)
+        {
+            foreach (Domino domino in player.Hand)
+            {
+                if (focusOnDouble && domino.Side1 != domino.Side2) continue;
+
+                int temp = domino.SumOfSides();
+
+                if (temp <= biggestDouble) continue;
+                biggestDomino = domino;
+                biggestDouble = temp;
+                playerWithBiggestDomino = player;
+            }
+        }
+        return (playerWithBiggestDomino, biggestDomino);
     }
 
     public void NextTurn()

@@ -8,9 +8,9 @@ using Application.Interfaces.Managers;
 
 using Domain;
 
-public class ReadyStateChangeCommand : ICommand<int>
+public class ReadyStateChangeCommand(IClient readdyStateChangePlayer) : ICommand<int>
 {
-    public required IClient ReadyStateChangePlayer { get; set; }
+    public IClient ReadyStateChangePlayer { get; set; } = readdyStateChangePlayer;
 }
 
 public class ReadyStateChangeCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<ReadyStateChangeCommand, int>

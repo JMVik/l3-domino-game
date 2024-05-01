@@ -4,9 +4,9 @@ using Application.Interfaces.Managers;
 
 namespace Application.Messages.Queries;
 
-public class GetAllClientsForLobbyQuery : IQuery<List<IClient>>
+public class GetAllClientsForLobbyQuery(int lobbyId) : IQuery<List<IClient>>
 {
-    public required int LobbyId { get; set; }
+    public int LobbyId { get; set; } = lobbyId;
 }
 
 public class GetAllClientForLobbyQueryHandler(ILobbyManager lobbyManager, IClientManager clientManager) : IQueryHandler<GetAllClientsForLobbyQuery, List<IClient>>

@@ -7,9 +7,9 @@ namespace Application.Messages.Commands.Game;
 
 using Domain.Game;
 
-public class PlayerReadyInGameCommand : ICommand<int>
+public class PlayerReadyInGameCommand(IClient client) : ICommand<int>
 {
-    public required IClient Client { get; set; }
+    public IClient Client { get; set; } = client;
 }
 
 public class PlayerReadyInGameCommandHandler(IGameManager gameManager) : ICommandHandler<PlayerReadyInGameCommand, int>

@@ -6,6 +6,7 @@ using Infrastructure.Database;
 using Infrastructure.Services;
 using Infrastructure.Services.Managers;
 using Infrastructure.Services.Repositories;
+using Infrastructure.Services.ServerUpdate;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,8 +22,11 @@ public static class DependencyInjection
         services.AddSingleton<ITcpServer, TcpServer>();
         services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
 
-        services.AddScoped<MessageFrameHandlers>(); // Scoped necessary because it consumes scoped service
-        services.AddScoped<ServerUpdater>(); // Scoped necessary because it consumes scoped service
+        // Scoped necessary because it consumes scoped service
+        services.AddScoped<MessageFrameHandlers>(); 
+        services.AddScoped<ServerUpdater>();
+        services.AddScoped<LobbyServerUpdater>();
+        services.AddScoped<GameServerUpdater>();
 
         services.AddScoped<IUserRepository, UserRepository>();
 

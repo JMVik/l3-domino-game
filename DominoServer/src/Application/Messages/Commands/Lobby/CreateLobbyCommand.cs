@@ -2,19 +2,20 @@
 using Application.Exceptions.Player;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using MediatR;
 
 namespace Application.Messages.Commands.Lobby;
 
-public class CreateLobbyCommand : ICommand
+public class CreateLobbyCommand(IClient creator, int maxNumberOfPlayer): ICommand
 {
-    public required IClient Creator { get; set; }
-    public required int MaxNumberOfPlayer { get; set; }
+    public IClient Creator { get; set; } = creator;
+    public int MaxNumberOfPlayer { get; set; } = maxNumberOfPlayer;
 }
 
 public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<CreateLobbyCommand, Unit>
 {
-    public async Task<Unit> Handle(CreateLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Unit> Handle(CreateLobbyCommand request, CancellationToken cancellationToken)
     {
         if (lobbyManager.PlayerHasAlreadyALobby(request.Creator))
         {
@@ -23,8 +24,6 @@ public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHan
 
         lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer);
 
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        return Task.FromResult(Unit.Value);
     }
 }

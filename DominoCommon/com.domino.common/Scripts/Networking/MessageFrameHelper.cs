@@ -62,5 +62,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame ChangePlayerTurnFrame(PlayerTurnDto dto)
             => new MessageFrame(FrameCommandType.ChangePlayerTurn, dto.ToJson());
+
+        public static MessageFrame PlayerPlaysFrame(PlayerPlayDto dto)
+            => new MessageFrame(FrameCommandType.PlayerPlays, dto.ToJson());
     }
 }

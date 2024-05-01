@@ -48,7 +48,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
     {
-        RegistrationDto? dto = frame.GetObjectFromMessage<RegistrationDto>();
+        RegistrationDto dto = frame.GetObjectFromMessage<RegistrationDto>();
         await dispatcher.Dispatch(new CreateUserCommand
         {
             Login = dto.Login,
@@ -76,42 +76,28 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        await dispatcher.Dispatch(new LogoutUserCommand
-        {
-            Client = client
-        });
+        await dispatcher.Dispatch(new LogoutUserCommand(client));
         await SendOkToClient(client, FrameCommandType.Disconnection);
     }
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
     {
         CreateLobbyDto dto = frame.GetObjectFromMessage<CreateLobbyDto>();
-        await dispatcher.Dispatch(new CreateLobbyCommand
-        {
-            Creator = client,
-            MaxNumberOfPlayer = dto.MaxNumberOfPlayer
-        });
+        await dispatcher.Dispatch(new CreateLobbyCommand(client, dto.MaxNumberOfPlayer));
         await SendOkToClient(client, FrameCommandType.CreationLobby);
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
     {
         JoinLobbyDto dto = frame.GetObjectFromMessage<JoinLobbyDto>();
-        await dispatcher.Dispatch(new JoinLobbyCommand
-        {
-            JoiningPlayer = client,
-            LobbyIdToJoin = dto.LobbyIdToJoin
-        });
+        await dispatcher.Dispatch(new JoinLobbyCommand(client, dto.LobbyIdToJoin));
         await SendOkToClient(client, FrameCommandType.JoinLobby);
         // TODO: envoyer info aux clients
     }
 
     private async Task LeaveLobbyCallback(MessageFrame _, IClient client)
     {
-        await dispatcher.Dispatch(new LeaveLobbyCommand
-        {
-            LeavingPlayer = client
-        });
+        await dispatcher.Dispatch(new LeaveLobbyCommand(client));
         await SendOkToClient(client, FrameCommandType.LeaveLobby);
         // TODO: envoyer info aux clients
     }
@@ -137,20 +123,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task ReadyLobbyStateChangeCallback(MessageFrame frame, IClient client)
     {
-        int lobbyId = await dispatcher.Dispatch(new ReadyStateChangeCommand
-        {
-            ReadyStateChangePlayer = client
-        });
+        int lobbyId = await dispatcher.Dispatch(new ReadyStateChangeCommand(client));
         await SendOkToClient(client, FrameCommandType.ReadyLobbyStateChange);
 
-        Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
-        {
-            LobbyId = lobbyId
-        });
-        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
-        {
-            LobbyId = lobbyId
-        });
+        Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery(lobbyId));
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
+
         foreach (IClient clientInLobby in clients)
         {
             await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto
@@ -163,10 +141,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     
     private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
     {
-        User user = await dispatcher.Dispatch(new GetUserInfoQuery
-        {
-            Client = client
-        });
+        User user = await dispatcher.Dispatch(new GetUserInfoQuery(client));
         ResponseObjectDto<InfoProfileDto> response = new()
         {
             Object = new InfoProfileDto
@@ -180,20 +155,14 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)
     {
-        await dispatcher.Dispatch(new JoinGlobalChatCommand
-        {
-            Client = client
-        });
+        await dispatcher.Dispatch(new JoinGlobalChatCommand(client));
         await SendOkToClient(client, FrameCommandType.JoinGlobalChat);
     }
 
     private async Task SendChatMessageCallback(MessageFrame frame, IClient client)
     {
         SendChatMessageDto dto = frame.GetObjectFromMessage<SendChatMessageDto>();
-        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForChatQuery
-        {
-            ChatId = dto.ChatId
-        });
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForChatQuery(dto.ChatId));
         ReceiveChatMessageDto dtoToSend = new()
         {
             ChatId = dto.ChatId,
@@ -221,26 +190,17 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task ReadyInGameCallback(MessageFrame frame, IClient client)
     {
-        int gameId = await dispatcher.Dispatch(new PlayerReadyInGameCommand
-        {
-            Client = client
-        });
+        int gameId = await dispatcher.Dispatch(new PlayerReadyInGameCommand(client));
         await SendOkToClient(client, FrameCommandType.ReadyInGame);
 
-        Timer? timer = await dispatcher.Dispatch(new GetStartTimerOfGameQuery
-        {
-            GameId = gameId
-        });
+        Timer timer = await dispatcher.Dispatch(new GetStartTimerOfGameQuery(gameId));
 
-        if (timer is null)
+        if (!timer.HasStarted)
         {
             return;
         }
 
-        List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery
-        {
-            GameId = gameId
-        });
+        List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
         foreach (IClient clientInGame in clientsInGame)
         {
             await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(new TimerDto

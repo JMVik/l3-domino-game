@@ -1,15 +1,15 @@
 ﻿using Application.Common;
 using Application.Exceptions;
-using Application.Exceptions.Connection;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using MediatR;
 
 namespace Application.Messages.Commands;
 
-public class JoinGlobalChatCommand : ICommand
+public class JoinGlobalChatCommand(IClient client) : ICommand
 {
-    public required IClient Client { get; set; }
+    public IClient Client { get; set; } = client;
 }
 
 public class JoinGlobalChatCommandHandler(IChatManager chatManager) : ICommandHandler<JoinGlobalChatCommand, Unit>

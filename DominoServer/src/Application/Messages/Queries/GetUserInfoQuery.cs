@@ -6,9 +6,9 @@ using Domain;
 
 namespace Application.Messages.Queries;
 
-public class GetUserInfoQuery : IQuery<User>
+public class GetUserInfoQuery(IClient client) : IQuery<User>
 {
-    public required IClient Client { get; set; }
+    public IClient Client { get; set; } = client;
 }
 
 public class GetUserInfoQueryHandler(IUserRepository userRepository) : IQueryHandler<GetUserInfoQuery, User>

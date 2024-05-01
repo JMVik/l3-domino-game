@@ -10,9 +10,9 @@ using Application.Interfaces.Managers;
 
 using Domain;
 
-public class LeaveLobbyCommand : ICommand
+public class LeaveLobbyCommand(IClient leavingPlayer) : ICommand
 {
-    public required IClient LeavingPlayer { get; set; }
+    public IClient LeavingPlayer { get; set; } = leavingPlayer;
 }
 
 public class LeaveLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<LeaveLobbyCommand, Unit>

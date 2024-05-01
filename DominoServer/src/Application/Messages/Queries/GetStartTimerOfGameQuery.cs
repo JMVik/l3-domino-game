@@ -5,21 +5,19 @@ namespace Application.Messages.Queries;
 
 using Domain;
 
-public class GetStartTimerOfGameQuery : IQuery<Timer?>
+public class GetStartTimerOfGameQuery(int gameId) : IQuery<Timer>
 {
-    public required int GameId { get; set; }
+    public int GameId { get; set; } = gameId;
 }
 
-public class GetStartTimerOfQueryQueryHandler(IGameManager gameManager) : IQueryHandler<GetStartTimerOfGameQuery, Timer?>
+public class GetStartTimerOfQueryQueryHandler(IGameManager gameManager) : IQueryHandler<GetStartTimerOfGameQuery, Timer>
 {
-    public Task<Timer?> Handle(GetStartTimerOfGameQuery request, CancellationToken cancellationToken)
+    public Task<Timer> Handle(GetStartTimerOfGameQuery request, CancellationToken cancellationToken)
     {
         if (gameManager.AllPlayersReadyForGame(request.GameId))
         {
             gameManager.StartTimerForGame(request.GameId);
-            return Task.FromResult(gameManager.GetStartTimerForGame(request.GameId));
         }
-
-        return Task.FromResult((Timer?)null);
+        return Task.FromResult(gameManager.GetStartTimerForGame(request.GameId));
     }
 }

@@ -5,9 +5,9 @@ using Timer = Domain.Timer;
 
 namespace Application.Messages.Queries;
 
-public class GetLobbyTimerQuery : IQuery<Timer>
+public class GetLobbyTimerQuery(int lobbyId) : IQuery<Timer>
 {
-    public required int LobbyId { get; set; }
+    public int LobbyId { get; set; } = lobbyId;
 }
 
 public class TimerCheckQueryHandler(ILobbyManager lobbyManager) : IQueryHandler<GetLobbyTimerQuery, Timer>

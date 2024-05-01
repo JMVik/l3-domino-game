@@ -8,9 +8,9 @@ namespace Application.Messages.Commands.Game;
 
 using Domain;
 
-public class CreateGameCommand : ICommand
+public class CreateGameCommand(int lobbyId) : ICommand
 {
-    public required int LobbyId { get; set; }
+    public int LobbyId { get; set; } = lobbyId;
 }
 
 public class CreateGameCommandHandler(IGameManager gameManager, ILobbyManager lobbyManager) : ICommandHandler<CreateGameCommand, Unit>

@@ -24,6 +24,7 @@
         GameStarting,
         DominoDistribution,
         ChangePlayerTurn,
+        PlayerPlays,
         PlayerPoints,
         Draw,
         ValidMovements,

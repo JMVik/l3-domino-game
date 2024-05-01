@@ -5,9 +5,9 @@ namespace Application.Messages.Commands.Game;
 
 using Domain.Game;
 
-public class GameStartingCommand : ICommand<Game>
+public class GameStartingCommand(int gameId) : ICommand<Game>
 {
-    public required int GameId { get; set; }
+    public int GameId { get; set; } = gameId;
 }
 
 public class GameStartingCommandHandler(IGameManager gameManager) : ICommandHandler<GameStartingCommand, Game>

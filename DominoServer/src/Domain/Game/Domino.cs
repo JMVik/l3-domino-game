@@ -20,4 +20,6 @@ public class Domino
         Side1 = side1;
         Side2 = side2;
     }
+
+    public int SumOfSides() => Side1 + Side2;
 }

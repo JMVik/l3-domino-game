@@ -5,9 +5,9 @@ namespace Application.Messages.Commands.Game;
 
 using Domain.Game;
 
-public class UpdateGameTimerCommand : ICommand<List<int>>
+public class UpdateGameTimerCommand(int timeElapsed) : ICommand<List<int>>
 {
-    public required int TimeElapsed { get; set; }
+    public int TimeElapsed { get; set; } = timeElapsed;
 }
 
 public class UpdateGameTimerCommandHandler(IGameManager gameManager) : ICommandHandler<UpdateGameTimerCommand, List<int>>

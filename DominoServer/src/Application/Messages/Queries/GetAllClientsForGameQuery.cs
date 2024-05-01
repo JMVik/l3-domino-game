@@ -5,9 +5,9 @@ using Domain.Game;
 
 namespace Application.Messages.Queries;
 
-public class GetAllClientsForGameQuery : IQuery<List<IClient>>
+public class GetAllClientsForGameQuery(int gameId) : IQuery<List<IClient>>
 {
-    public required int GameId { get; set; }
+    public int GameId { get; set; } = gameId;
 }
 
 public class GetAllClientsForGameQueryHandler(IClientManager clientManager, IGameManager gameManager) : IQueryHandler<GetAllClientsForGameQuery, List<IClient>>
