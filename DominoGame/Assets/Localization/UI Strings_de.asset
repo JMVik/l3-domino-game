@@ -38,6 +38,142 @@ MonoBehaviour:
     m_Localized: punktzahl
     m_Metadata:
       m_Items: []
+  - m_Id: 172233842688
+    m_Localized: wie spielt man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005139907502080
+    m_Localized: erstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005304856895488
+    m_Localized: mit code beitreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005510017081344
+    m_Localized: zurueck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006338119491584
+    m_Localized: lobby erstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1607847632896
+    m_Localized: 'Sie befinden sich im Hauptmenu
+
+      haben Sie die folgenden Moeglichkeiten:
+
+
+      -
+      Treten Sie direkt einem Ranglistenspiel bei, bei dem es darum geht, die hoechste
+      Punktzahl zu erreichen.
+
+      - Gehen Sie in die Lobby und erstellen Sie einen
+      Spielraum oder treten Sie ihm bei
+
+      - Konsultiere dein Profil'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008137882755072
+    m_Localized: Name der Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008422629859328
+    m_Localized: private Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009782188335104
+    m_Localized: 'maximale Spielerzahl: 4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010083528105984
+    m_Localized: 'Ersteller der Lobby: Joan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010626078105600
+    m_Localized: 'lobbycode: 12456'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011878727966720
+    m_Localized: 'Zeitlimit pro Runde: 30s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012582523789312
+    m_Localized: 'Gesamtzeitlimit: 600s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013236864573440
+    m_Localized: spieler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013416439504896
+    m_Localized: fertige Spieler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3858259501056
+    m_Localized: profil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013999909134336
+    m_Localized: "spieler hinzuf\xFCgen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014277676916736
+    m_Localized: rauswerfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014486662307840
+    m_Localized: sperren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015076289175552
+    m_Localized: allgemein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015768995258368
+    m_Localized: lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015920896172032
+    m_Localized: privat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016079692521472
+    m_Localized: eine Nachricht senden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016244616749056
+    m_Localized: bereit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020609075273728
+    m_Localized: einladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5803590279168
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15507846586368
+    m_Localized: "Bildaufl\xF6sung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3572065361920
+    m_Localized: ranglisten-spiel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3729251098624
+    m_Localized: lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6120193122304
+    m_Localized: abschaltung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6293203968000
+    m_Localized: beenden
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -175,6 +175,94 @@ MonoBehaviour:
     m_Localized: stock
     m_Metadata:
       m_Items: []
+  - m_Id: 3005139907502080
+    m_Localized: create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005304856895488
+    m_Localized: join with code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005510017081344
+    m_Localized: return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006338119491584
+    m_Localized: create lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008137882755072
+    m_Localized: Lobby name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008422629859328
+    m_Localized: private lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009782188335104
+    m_Localized: 'max amount of players: 4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010083528105984
+    m_Localized: 'lobby creator: Joan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010626078105600
+    m_Localized: 'Lobby code: 12456'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011878727966720
+    m_Localized: 'time limit per round: 30s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012582523789312
+    m_Localized: 'total time limit: 600s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013236864573440
+    m_Localized: players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013416439504896
+    m_Localized: players ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013999909134336
+    m_Localized: Add
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014277676916736
+    m_Localized: kick out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014486662307840
+    m_Localized: block
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015076289175552
+    m_Localized: global
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015768995258368
+    m_Localized: lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015920896172032
+    m_Localized: private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016079692521472
+    m_Localized: write a message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016244616749056
+    m_Localized: ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020609075273728
+    m_Localized: invite
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

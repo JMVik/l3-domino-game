@@ -183,6 +183,106 @@ MonoBehaviour:
     m_Key: New Entry 5
     m_Metadata:
       m_Items: []
+  - m_Id: 3005139907502080
+    m_Key: creer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005304856895488
+    m_Key: rejoindre avec code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005510017081344
+    m_Key: retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006338119491584
+    m_Key: "Cr\xE9er un salon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007225013460992
+    m_Key: New Entry 6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008137882755072
+    m_Key: Nom du salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008422629859328
+    m_Key: "salon priv\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009782188335104
+    m_Key: 'maximum de joueurs : 4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010083528105984
+    m_Key: "cr\xE9ateur du salon : Joan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010626078105600
+    m_Key: 'code du salon : 12456'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011878727966720
+    m_Key: temps limite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012582523789312
+    m_Key: temps limite total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013236864573440
+    m_Key: joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013416439504896
+    m_Key: "joueurs pr\xEAts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013999909134336
+    m_Key: Ajouter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014277676916736
+    m_Key: Exclure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014486662307840
+    m_Key: Bloquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Key: New Entry 7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015076289175552
+    m_Key: global
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015768995258368
+    m_Key: salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015920896172032
+    m_Key: "priv\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016079692521472
+    m_Key: saisir un message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016244616749056
+    m_Key: pret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020609075273728
+    m_Key: inviter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Key: New Entry 8
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

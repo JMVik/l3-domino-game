@@ -667,9 +667,11 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 FullStackDrawAlternative();
             }
         }
-
-        // Function that takes n pieces off of the stack of dominoes until we find something playable
-        // Basic version: Take 1 single piece, if not playable, pass turn on to next player
+        /// <summary>
+        /// Function that takes n pieces off of the stack of dominoes until we find something playable
+        /// Basic version: Take 1 single piece, if not playable, pass turn on to next player
+        /// </summary>
+        
         public void Draw()
         {
             // The stack is empty

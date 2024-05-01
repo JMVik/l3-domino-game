@@ -173,6 +173,94 @@ MonoBehaviour:
     m_Localized: Pioche
     m_Metadata:
       m_Items: []
+  - m_Id: 3005139907502080
+    m_Localized: creer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005304856895488
+    m_Localized: rejoindre avec code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3005510017081344
+    m_Localized: retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3006338119491584
+    m_Localized: "Cr\xE9er un salon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008137882755072
+    m_Localized: Nom du salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3008422629859328
+    m_Localized: "salon priv\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3009782188335104
+    m_Localized: 'maximum de joueurs : 4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010083528105984
+    m_Localized: "cr\xE9ateur du salon : Joan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3010626078105600
+    m_Localized: 'code du salon : 12456'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3011878727966720
+    m_Localized: 'temps limite par tour : 30s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012582523789312
+    m_Localized: 'temps limite total : 600s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013236864573440
+    m_Localized: joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013416439504896
+    m_Localized: "joueurs pr\xEAts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3013999909134336
+    m_Localized: Ajouter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014277676916736
+    m_Localized: Exclure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014486662307840
+    m_Localized: Bloquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015076289175552
+    m_Localized: global
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015768995258368
+    m_Localized: salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3015920896172032
+    m_Localized: "priv\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016079692521472
+    m_Localized: saisir un message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3016244616749056
+    m_Localized: pret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020609075273728
+    m_Localized: inviter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
