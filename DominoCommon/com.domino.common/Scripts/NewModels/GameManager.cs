@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using DominoCommon.com.domino.common.Scripts.Models;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
@@ -20,6 +22,7 @@ namespace NewModels
         public int IdentifiantJoueurEnPartie = 0;
         private int ImpossibleId = -1;
         private bool tie = false;
+        public bool finDePartie=false;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -191,39 +194,24 @@ namespace NewModels
         }*/
 
 
-        public List<int> PlayerWithLowestTotalPointInHand()
+        public int PlayerWithLowestTotalPointInHand() //TODO: Rename this method
         {
-            List<int> playerIds = new List<int>();
-
-            // Perform ordering and selection
-            var orderedPlayers = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino()));
-
-            // Get the minimum points
-            int minPoints = orderedPlayers.First().Hand.Sum(domino => domino.SumOfGivenDomino());
-
-            // Extract player IDs with minimum points
-            foreach (Player player in orderedPlayers)
+            int idPlayerLowestScore = ImpossibleId;
+            int minScore = int.MaxValue;
+            int totalPointPlayer;
+            foreach (Player player in players)
             {
-                int playerPoints = player.Hand.Sum(domino => domino.SumOfGivenDomino());
-                if (playerPoints == minPoints)
+                totalPointPlayer = player.Hand.Sum(d => d.SumOfGivenDomino());
+
+                if (totalPointPlayer < minScore)
                 {
-                    playerIds.Add(player.InGameId);
-                }
-                else
-                {
-                    break; // If we reach players with more points, we can stop since we have the minimum.
+                    minScore = totalPointPlayer;
+                    idPlayerLowestScore = player.InGameId;
                 }
             }
-
-            // We only return the list with the minimum Ids, this will take into account ties
-            int size = playerIds.Count;
-            if (size > 1)
-            {
-                tie = true;
-            }
-
-            return playerIds;
+            return idPlayerLowestScore;
         }
+
 
         //EndGame detection
         private int PlayerWithEmptyHand()
@@ -246,34 +234,33 @@ namespace NewModels
 
         public bool IsBlocked()
         {
-            bool isBlocked = true;
-
             // Get number of players
             foreach (Player player in players)
             {
                 foreach (Domino domino in player.Hand)
                 {
                     // Iterate through all the elements of the player hand, if none are 
-                    if (placer.GetDominoPossibleMoves(domino).Count != 0) //TODO:  extract method ValidPlacment?
+                    if (placer.GetDominoPossibleMoves(domino).Count != 0) 
                     {
                         // As soon as there is a single player with a valid piece, the game is not blocked
-                        isBlocked = false;
+                        return false;
                     }
                 }
             }
             // TODO: Tester fonction avec nouvelle structure
-            return isBlocked;//&& Gameboard.StackIsEmpty(); // TODO put it back
+            return true;//&& Gameboard.StackIsEmpty(); // TODO put it back
 
         }
 
 
-        public bool CheckWin()
+        public int CheckWin()
         {
             if (!IsBlocked())
             {
-                return PlayerWithEmptyHand()!=-1;
+                return PlayerWithEmptyHand();
             }
-            return PlayerWithLowestTotalPointInHand()[0]!=-1;
+            return PlayerWithLowestTotalPointInHand();
+            //return false;
         }
 
         public List<Player> FindClassement()
@@ -293,14 +280,17 @@ namespace NewModels
         public void NextTurn()
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
-            if (CheckWin() == false)
+            if (CheckWin() !=-1)
             {
                 PlayerBlocked(); //on verifie si le joueur n'est pas bloque
+                finDePartie = false;
+                return;
             }
             else
             {
-                //checkwin fais buger le projet
                 UnityEngine.Debug.Log("Fin");
+                finDePartie =  true;//true correspond a win
+                return;
             }
         }
 
@@ -308,24 +298,28 @@ namespace NewModels
         {
             bool bloque = true;
             // TODO: Tester la fonction
-            foreach (Domino domino in CurrentPlayer.Hand)
+            if (finDePartie == false)
             {
-                // TODO: Fix bug found while playing
-                // Iterate through all the elements of the player hand, if none are 
-                List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
-                for(int i=0; i< possibleMove.Count;i++)
+                foreach (Domino domino in CurrentPlayer.Hand)
                 {
-                    if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
+                    // TODO: Fix bug found while playing
+                    // Iterate through all the elements of the player hand, if none are 
+                    List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
+                    for (int i = 0; i < possibleMove.Count; i++)
                     {
-                        UnityEngine.Debug.Log("pas bloque");
-                        bloque = false;
+                        if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
+                        {
+                            //UnityEngine.Debug.Log("pas bloque");
+                            bloque = false;
+                        }
                     }
                 }
-            }
-            if (bloque)
-            {
-                UnityEngine.Debug.Log("bloque");
-                NextTurn();
+                if (bloque)
+                {
+                    UnityEngine.Debug.Log("bloque");
+                    NextTurn();
+                }
+                
             }
             return bloque;
         }

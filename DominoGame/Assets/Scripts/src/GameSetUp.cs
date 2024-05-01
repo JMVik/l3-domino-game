@@ -18,7 +18,7 @@ public class GameSetUp : MonoBehaviour
     public static bool LastDominoLeftDouble = true;
     public static bool LastDominoRightDouble = true;
     public static GameObject DisplayMessage;
-    public GameObject EndGame;
+    public static GameObject EndGame;
 
 
     //blic static Game game;
@@ -32,7 +32,7 @@ public class GameSetUp : MonoBehaviour
     //private readonly Player player1 = new Player(10, "Joan");
     //private readonly Player player2 = new Player(11, "Elias");
     public List<TMP_Text> PlayerName;
-    public List<TMP_Text> PlayerNameEndGame;
+    public static List<TMP_Text> PlayerNameEndGame;
 
     public Transform ParentElement;
     private Vector3 position;
@@ -66,11 +66,11 @@ public class GameSetUp : MonoBehaviour
         int nbDominoesPlayer = 7;
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
         
-        //int index = 0;
-        /*foreach (NPlayer player in game.ListOfPlayer)
+        int index = 0;
+        foreach (Player player in gameManager.players)
         {
             PlayerName[index++].text = player.Login;
-        }*/
+        }
 
         gameManager.StartGame();
 
@@ -110,40 +110,42 @@ public class GameSetUp : MonoBehaviour
         //game.AddDominoToGameboardIHM(game.ListOfPlayer[indexOfStartPlayer].Hand.PlayerHand[indexOfBiggestDomino], PlacementSide.Left);
 
         UpdateDominoesLeft();
-        
         gameManager.NextTurn();
+        if (gameManager.finDePartie)
+        {
+            CheckEndGameWinner();
+        }
         
 
         StartPlayerTimerEvent += StartPlayerTimer;
         //CheckEndGameWinnerEvent += CheckEndGameWinner;
 
-        /*if (game.FindWinner() != -1)
+        if (gameManager.CheckWin()!=-1)  /// Appel a game a retirer
         {
             index = 0;
-            foreach (Player player in game.ListOfPlayer)
+            foreach (Player player in gameManager.players)
             {
                 PlayerNameEndGame[index++].text = player.Login;
             }
             EndGame.SetActive(true);
-            StartCoroutine(ShowMessageForDuration("Player " + game.FindWinner() + " won!"));
-            game.CurrentPlayer = -1;
+            StartCoroutine(ShowMessageForDuration("Player " + gameManager.CheckWin() + " won!"));
+            gameManager.CurrentPlayerIndex = -1;
             SetInteractable();
         }
-        else if (game.PlayerBlocked())
+        else if (gameManager.PlayerBlocked()) //deplacer dans newmodels
         {
-            if (game.IsBlocked())
+            if (gameManager.IsBlocked())
             {
                 index = 0;
-                foreach (Player player in game.ListOfPlayer)
+                foreach (Player player in gameManager.players)
                 {
                     PlayerNameEndGame[index++].text = player.Login;
                 }
                 EndGame.SetActive(true);
             }
-            StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
-            game.SetCurrentPlayer();
+            StartCoroutine(ShowMessageForDuration("Player " + (gameManager.CurrentPlayerIndex + 1) + " blocked!"));
             SetInteractable();
-        }*/
+        }
 
         //disable opponent dominoes for the current player
         SetInteractable();
@@ -309,6 +311,10 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         gameManager.NextTurn();
+        if (gameManager.finDePartie)
+        {
+            CheckEndGameWinner();
+        }
         SetInteractable();
         UpdateDominoesLeft();
 
@@ -375,17 +381,17 @@ public class GameSetUp : MonoBehaviour
         playerTimers[gameManager.CurrentPlayerIndex].StartTimer();
     }
     
-    public void CheckEndGameWinner()
+    public static void CheckEndGameWinner()
     {
-        /*if (game.FindWinner() != -1)
+        if (gameManager.CheckWin()!=-1)
         {
             int index = 0;
-            foreach (Player player in game.ListOfPlayer)
+            foreach (Player player in gameManager.players)
             {
                 PlayerNameEndGame[index++].text = player.Login;
             }
             EndGame.SetActive(true);
-        }*/
+        }
     }
 
     void UnDisable()
