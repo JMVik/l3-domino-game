@@ -23,7 +23,7 @@ namespace NewModels
         public int IdentifiantJoueurEnPartie = 0;
         private int ImpossibleId = -1;
         private bool tie = false;
-        public bool finDePartie=false;
+        public bool gameIsFinish=false;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -211,7 +211,6 @@ namespace NewModels
                     idPlayerLowestScore = player.InGameId;
                 }
             }
-            UnityEngine.Debug.Log("lowest score");
             return idPlayerLowestScore;
         }
 
@@ -223,7 +222,6 @@ namespace NewModels
             {
                 if (player.EmptyHand())
                 {
-                    UnityEngine.Debug.Log("main vide");
                     return player.InGameId;
                 }
             }
@@ -231,23 +229,23 @@ namespace NewModels
             return ImpossibleId;
         }
 
-        public bool StackIsEmpty()
+        public bool StackIsEmpty() //refactored
         {
             return stack.dominos.Count == 0;
         }
 
-        public bool IsBlocked()
+        public bool IsBlocked()// almost refactored
         {
-            // Get number of players
             foreach (Player player in players)
             {
                 foreach (Domino domino in player.Hand)
                 {
+                    //List of all possible move for a player (Up, down, right , left)
                     List<List<Move>> possibleMoves = placer.GetDominoPossibleMoves(domino);
-                    // Iterate through all the elements of the player hand, if none are 
                     for(int i=0; i<possibleMoves.Count;i++)
                     {
-                        if (possibleMoves[i].Count != 0)
+                        //if a sublist contain something it means that there is an available move, the player is not blocked
+                        if (possibleMoves[i].Count != 0) //extract in a method
                         {
                             // As soon as there is a single player with a valid piece, the game is not blocked
                             return false;
@@ -255,29 +253,24 @@ namespace NewModels
                     }
                 }
             }
-            // TODO: Tester fonction avec nouvelle structure
             return true;//&& Gameboard.StackIsEmpty(); // TODO put it back
 
         }
 
 
-        public int CheckWin()
+        public int CheckWin() //refactored
         {
             if (!IsBlocked())
             {
-                UnityEngine.Debug.Log("is not blocked");
-                UnityEngine.Debug.Log(PlayerWithEmptyHand());
                 return PlayerWithEmptyHand();
             }
             else
             {
-                UnityEngine.Debug.Log("isblocked");
-                UnityEngine.Debug.Log(PlayerWithLowestTotalPointInHand());
                 return PlayerWithLowestTotalPointInHand();
             }
         }
 
-        public List<Player> FindClassement()
+        public List<Player> FindClassement()//refactored
         {
             List<Player> classement = new List<Player>();
 
@@ -291,51 +284,46 @@ namespace NewModels
             return classement;
         }
 
-        public void NextTurn()
+        public void NextTurn()//refactored
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
-            if (CheckWin() !=-1)
+            if (CheckWin() !=ImpossibleId) // if different from ImpossibleId then there is a winner and the game is finish
             {
-                UnityEngine.Debug.Log("Fin de partiiiiiiiiiiiieeeeeeeeee");
-                finDePartie = true;
+                gameIsFinish = true;
+                //invoke of the event to display the ranking screen at the end of a game
                 CheckEndGameMethodEvent.Invoke();
-                return;
             }
             else
             {
-                PlayerBlocked(); //on verifie si le joueur n'est pas bloque
-                finDePartie =  false;//true correspond a win
-
-                return;
+                PlayerBlocked(); //If the game is not blocked we check if the current player is. If he is we go next turn
+                gameIsFinish =  false;
             }
         }
 
-        public bool PlayerBlocked()
+        public bool PlayerBlocked() //refactored
         {
-        bool bloque = true;
-        // TODO: Tester la fonction
+            bool playerIsBlocked = true;
             foreach (Domino domino in CurrentPlayer.Hand)
             {
-                // TODO: Fix bug found while playing
-                // Iterate through all the elements of the player hand, if none are 
+                // TODO: Fix bug found while playing ???? 
+                //List of all possible move for a player (Up, down, right , left)
                 List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
                 for (int i = 0; i < possibleMove.Count; i++)
                 {
-                    if (possibleMove[i].Count != 0) //TODO:  extract method ValidPlacment?
+                    //if a sublist contain something it means that there is an available move, the player is not blocked
+                    if (possibleMove[i].Count != 0)  //extract in a method
                     {
-                        //UnityEngine.Debug.Log("pas bloque");
-                        bloque = false;
+                        return false;
                     }
                 }
             }
-            if (bloque)
+            if (playerIsBlocked) //if the current player is blocked, we change players
             {
-                UnityEngine.Debug.Log("bloque");
                 NextTurn();
             }
 
             
-            return bloque;
+            return playerIsBlocked;
         }
     }
 

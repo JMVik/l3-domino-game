@@ -113,7 +113,7 @@ public class GameSetUp : MonoBehaviour
 
         UpdateDominoesLeft();
         gameManager.NextTurn();
-        if (gameManager.finDePartie)
+        if (gameManager.gameIsFinish)
         {
             CheckEndGameWinner();
         }
@@ -384,7 +384,7 @@ public class GameSetUp : MonoBehaviour
 
     public void CheckEndGameWinner()
     {
-        if (gameManager.finDePartie)
+        if (gameManager.gameIsFinish)
         {
             int index = 0;
             foreach (Player player in gameManager.players)

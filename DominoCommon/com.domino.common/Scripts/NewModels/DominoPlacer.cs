@@ -1,5 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using UnityEngine;
+
 
 namespace NewModels
 {
@@ -159,6 +166,7 @@ namespace NewModels
             }
 
             possibleMoves.Add(possibleMovesDown);// indice : 0
+            UnityEngine.Debug.Log(possibleMovesDown.Count);
             possibleMoves.Add(possibleMovesUp);// indice : 1
             possibleMoves.Add(possibleMovesLeft);// indice : 2
             possibleMoves.Add(possibleMovesRight); // indice : 3
