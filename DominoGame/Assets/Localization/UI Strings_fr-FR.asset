@@ -162,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1931341330374656
-    m_Localized: profil
+    m_Localized: 2eme
     m_Metadata:
       m_Items: []
   - m_Id: 1938840213250048
@@ -259,6 +259,56 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3020609075273728
     m_Localized: inviter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3275648394059776
+    m_Localized: signaler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3276077567827968
+    m_Localized: quitter le jeu ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3278868579344384
+    m_Localized: "Abandonner peut entra\xEEner des p\xE9nalit\xE9s en mati\xE8re
+      d'elo ou de matchmaking."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279515307466752
+    m_Localized: ajouter un ami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280067412090880
+    m_Localized: envoyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285238854705152
+    m_Localized: France
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285482212417536
+    m_Localized: parties gagnees
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285738404700160
+    m_Localized: parties perdues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6964028366848
+    m_Localized: "La partie est termin\xE9e !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7173760344064
+    m_Localized: 1er
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938629625634816
+    m_Localized: En cliquant sur "Revanche" vous reviendrez directement dans un nouveau
+      lobby avec les autres joueurs de la partie qui auront aussi cliquer dessus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2540024485634048
+    m_Localized: revanche
     m_Metadata:
       m_Items: []
   references:

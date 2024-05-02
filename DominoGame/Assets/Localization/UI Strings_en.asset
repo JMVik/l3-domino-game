@@ -160,7 +160,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1931341330374656
-    m_Localized: profile
+    m_Localized: 2nd
     m_Metadata:
       m_Items: []
   - m_Id: 1938840213250048
@@ -261,6 +261,55 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3020609075273728
     m_Localized: invite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3275648394059776
+    m_Localized: report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3276077567827968
+    m_Localized: leave game ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3278868579344384
+    m_Localized: Abandoning a game may entail penalties in your Elo score or in matchmaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279515307466752
+    m_Localized: add a friend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280067412090880
+    m_Localized: send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285238854705152
+    m_Localized: Country
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285482212417536
+    m_Localized: games won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285738404700160
+    m_Localized: lost games
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6964028366848
+    m_Localized: the game is over!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7173760344064
+    m_Localized: 1st
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938629625634816
+    m_Localized: Clicking on "Revanche" will take you directly back to a new lobby
+      with the other players in the game who have also clicked on it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2540024485634048
+    m_Localized: rematch
     m_Metadata:
       m_Items: []
   references:

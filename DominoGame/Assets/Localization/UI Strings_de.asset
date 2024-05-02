@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: de
   m_SharedData: {fileID: 11400000, guid: 506172c9ad2184a77be2f6ea2ec81249, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 6556586905657147395
   m_TableData:
   - m_Id: 2542460336070656
     m_Localized: Talon
@@ -174,6 +175,97 @@ MonoBehaviour:
     m_Localized: beenden
     m_Metadata:
       m_Items: []
+  - m_Id: 3275648394059776
+    m_Localized: melden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3276077567827968
+    m_Localized: spiel verlassen ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3278868579344384
+    m_Localized: "Der Abbruch eines Spiels kann zu Abz\xFCgen bei der Elo-Zahl oder
+      beim Matchmaking f\xFChren."
+    m_Metadata:
+      m_Items:
+      - rid: 6556586905657147395
+  - m_Id: 3279515307466752
+    m_Localized: einen Freund hinzufuegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18030871437312
+    m_Localized: abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280067412090880
+    m_Localized: senden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930987448557568
+    m_Localized: Persoenliche Nachrichten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931119090982912
+    m_Localized: stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930684326207488
+    m_Localized: freunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938840213250048
+    m_Localized: spielverlauf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928283603066880
+    m_Localized: staatsangehorigkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285238854705152
+    m_Localized: Land
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285482212417536
+    m_Localized: gewonnene spiele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285738404700160
+    m_Localized: verlorene spiele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18241853317120
+    m_Localized: standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18424775303168
+    m_Localized: anwenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6964028366848
+    m_Localized: Die Spiel ist beendet !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7173760344064
+    m_Localized: 1st
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931341330374656
+    m_Localized: 2nd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938629625634816
+    m_Localized: Wenn du auf "Revanche" klickst, kommst du direkt in eine neue Lobby
+      mit den anderen Spielern des Spiels, die ebenfalls darauf geklickt haben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2540024485634048
+    m_Localized: "R\xFCckkampf"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 6556586905657147395
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00e0ef141da60b00

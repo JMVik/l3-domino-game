@@ -158,7 +158,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1931341330374656
-    m_Localized: perfil
+    m_Localized: 2do
     m_Metadata:
       m_Items: []
   - m_Id: 1938840213250048
@@ -255,6 +255,61 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3020609075273728
     m_Localized: invitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3275648394059776
+    m_Localized: reportar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3276077567827968
+    m_Localized: "\xBFsalir del juego? "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3278868579344384
+    m_Localized: El abandono de un juego puede tener penalidades en tu puntuacion
+      Elo o en matchmaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279515307466752
+    m_Localized: anadir a un amigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280067412090880
+    m_Localized: enviar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1931119090982912
+    m_Localized: stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285238854705152
+    m_Localized: Pais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285482212417536
+    m_Localized: partidas ganadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3285738404700160
+    m_Localized: partidas perdidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6964028366848
+    m_Localized: Partida terminada !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7173760344064
+    m_Localized: 1ero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1938629625634816
+    m_Localized: "Si haces clic en \"Revancha\", acceder\xE1s directamente a un nuevo
+      vest\xEDbulo con los dem\xE1s jugadores de la partida que tambi\xE9n hayan
+      hecho clic en \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2540024485634048
+    m_Localized: revancha
     m_Metadata:
       m_Items: []
   references:
