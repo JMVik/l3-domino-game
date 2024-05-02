@@ -17,22 +17,21 @@ public class GameSetUp : MonoBehaviour
     public static float[][] BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f }, new float[] {-75f, 455f}};
     public static bool LastDominoLeftDouble = true;
     public static bool LastDominoRightDouble = true;
-    public static GameObject DisplayMessage;
-    public static GameObject EndGame;
+    public  GameObject DisplayMessage;
+    public  GameObject EndGame;
 
 
     //blic static Game game;
     //new GameManager
     public static GameManager gameManager ;
-
     private Domino DominoV;
     private Domino FirstDominoToDisplay;
 
-    // Players information
+    // Players information///
     //private readonly Player player1 = new Player(10, "Joan");
     //private readonly Player player2 = new Player(11, "Elias");
     public List<TMP_Text> PlayerName;
-    public static List<TMP_Text> PlayerNameEndGame;
+    public  List<TMP_Text> PlayerNameEndGame;
 
     public Transform ParentElement;
     private Vector3 position;
@@ -40,6 +39,7 @@ public class GameSetUp : MonoBehaviour
     // Default position
     private Vector3 defaultPosition;
     private Vector3 defaultScale;
+
 
     // List of GameObject where it is not allowed to move the game board
     public List<GameObject> NoMouvementGameObject;
@@ -65,13 +65,15 @@ public class GameSetUp : MonoBehaviour
         int nbPlayer = 2;
         int nbDominoesPlayer = 7;
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
-        
+       // OnEnable();
+
+
         int index = 0;
         foreach (Player player in gameManager.players)
         {
             PlayerName[index++].text = player.Login;
         }
-
+        gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartGame();
 
         position = new Vector3(-300, 0, 0);
@@ -158,7 +160,6 @@ public class GameSetUp : MonoBehaviour
         {
             return;
         }
-
         if (Input.GetKey(KeyCode.F))
         {
             ZoneDeJeu.transform.position = defaultPosition;
@@ -311,10 +312,10 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         gameManager.NextTurn();
-        if (gameManager.finDePartie)
+        /*if (gameManager.finDePartie)
         {
             CheckEndGameWinner();
-        }
+        }*/
         SetInteractable();
         UpdateDominoesLeft();
 
@@ -380,8 +381,8 @@ public class GameSetUp : MonoBehaviour
     {
         playerTimers[gameManager.CurrentPlayerIndex].StartTimer();
     }
-    
-    public static void CheckEndGameWinner()
+
+    public void CheckEndGameWinner()
     {
         if (gameManager.finDePartie)
         {
@@ -392,6 +393,7 @@ public class GameSetUp : MonoBehaviour
             }
             EndGame.SetActive(true);
         }
+        gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
     }
 
     void UnDisable()
@@ -407,14 +409,14 @@ public class GameSetUp : MonoBehaviour
 
     IEnumerator ShowMessageForDuration(string text)
     {
-        Color newColor = GameSetUp.DisplayMessage.GetComponent<Image>().color;
+        Color newColor = DisplayMessage.GetComponent<Image>().color;
         newColor.a = 255;
-        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
-        TextMeshProUGUI textMeshProComponent = GameSetUp.DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
+        DisplayMessage.GetComponent<Image>().color = newColor;
+        TextMeshProUGUI textMeshProComponent = DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
         textMeshProComponent.text = text;
         yield return new WaitForSeconds(2f);
         textMeshProComponent.text = "";// Hide the text after the duration
         newColor.a = 0;
-        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
+        DisplayMessage.GetComponent<Image>().color = newColor;
     }
 }

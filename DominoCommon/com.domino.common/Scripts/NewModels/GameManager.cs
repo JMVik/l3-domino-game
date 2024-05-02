@@ -1,12 +1,16 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
 
 namespace NewModels
 {
+    public delegate void EndGameEvent();
     public class GameManager
     {
+        
+        public event EndGameEvent CheckEndGameMethodEvent;
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
         private const int numberOfRow = 40;
@@ -31,7 +35,8 @@ namespace NewModels
             players = new List<Player>();
             for (int i = 0; i < numPlayers; i++)
             {
-                players.Add(new Player(i,"Elias",IdentifiantJoueurEnPartie));
+                ////////// iciiiiiiiiiiiiiiiiiiii   ajout de joueur
+                players.Add(new Player(i,"Elias"+i,IdentifiantJoueurEnPartie));
                 IdentifiantJoueurEnPartie++;
             }
 
@@ -293,6 +298,7 @@ namespace NewModels
             {
                 UnityEngine.Debug.Log("Fin de partiiiiiiiiiiiieeeeeeeeee");
                 finDePartie = true;
+                CheckEndGameMethodEvent.Invoke();
                 return;
             }
             else

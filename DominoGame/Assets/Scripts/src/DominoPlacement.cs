@@ -89,7 +89,7 @@ public class DominoPlacement : MonoBehaviour
         }*/
     }
 
-    IEnumerator ShowMessageForDuration(string text)
+    /*IEnumerator ShowMessageForDuration(string text)
     {
         Color newColor = GameSetUp.DisplayMessage.GetComponent<Image>().color;
         newColor.a = 255;
@@ -100,5 +100,5 @@ public class DominoPlacement : MonoBehaviour
         textMeshProComponent.text = "";// Hide the text after the duration
         newColor.a = 0;
         GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
-    }
+    }*/
 }
