@@ -36,8 +36,13 @@ public class RegistrationForm : MonoBehaviour
         if (IsThereAnyEmptyFields() || !PasswordsAreTheSame() || !EmailIsValid() || !BirthdayIsValid())
         {
             registrationButton.interactable = false;
+            EmailInput.transform.Find("Text Area/Text").GetComponent<TMP_Text>().margin = new Vector4(0, 0, 0, 0);
+            EmailInput.transform.Find("Text Area/Text").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
             if (!EmailIsValid())
+            {
                 EmailErrorText.text = "Doit être au format *@*.##(#)";
+                EmailInput.transform.Find("Text Area/Text").GetComponent<TMP_Text>().margin = new Vector4(0, 0, 310, 0);
+            }
             else
                 EmailErrorText.text = "";
             if (!PasswordsAreTheSame())
