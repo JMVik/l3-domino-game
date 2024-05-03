@@ -332,7 +332,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3285238854705152
-    m_Key: Pays
+    m_Key: France
     m_Metadata:
       m_Items: []
   - m_Id: 3285482212417536
@@ -349,6 +349,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3296020426383360
     m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665296085737472
+    m_Key: Menu principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665659706728448
+    m_Key: rejoindre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3666173823541248
+    m_Key: Salon Help Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3667416860057600
+    m_Key: elo moyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3671074142150656
+    m_Key: sons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3673455231754240
+    m_Key: score classe
     m_Metadata:
       m_Items: []
   m_Metadata:

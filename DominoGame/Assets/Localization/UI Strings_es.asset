@@ -283,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3285238854705152
-    m_Localized: Pais
+    m_Localized: francia
     m_Metadata:
       m_Items: []
   - m_Id: 3285482212417536
@@ -310,6 +310,33 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2540024485634048
     m_Localized: revancha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665296085737472
+    m_Localized: Menu principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665659706728448
+    m_Localized: unirse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3666173823541248
+    m_Localized: "Se encuentra en el men\xFA \"Exposiciones\".\nPuede elegir entre
+      :\n\n- Unirte a una de las partidas p\xFAblicas que aparecen en la lista de
+      la derecha\n- Crear una partida con tus propios par\xE1metros\n- Unirse a una
+      partida utilizando un c\xF3digo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3667416860057600
+    m_Localized: 'elo medio: 10400'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3671074142150656
+    m_Localized: sonidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3673455231754240
+    m_Localized: puntaje elo
     m_Metadata:
       m_Items: []
   references:

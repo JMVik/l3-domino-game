@@ -156,15 +156,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15507846586368
-    m_Localized: "Bildaufl\xF6sung"
+    m_Localized: bildauflosung
     m_Metadata:
       m_Items: []
   - m_Id: 3572065361920
-    m_Localized: ranglisten-spiel
+    m_Localized: ranglistenspiel
     m_Metadata:
       m_Items: []
   - m_Id: 3729251098624
-    m_Localized: lobby
+    m_Localized: lobbys
     m_Metadata:
       m_Items: []
   - m_Id: 6120193122304
@@ -222,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3285238854705152
-    m_Localized: Land
+    m_Localized: frankreich
     m_Metadata:
       m_Items: []
   - m_Id: 3285482212417536
@@ -260,6 +260,65 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2540024485634048
     m_Localized: "R\xFCckkampf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665296085737472
+    m_Localized: Hauptmenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3665659706728448
+    m_Localized: beitreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3214161207296
+    m_Localized: privat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3666173823541248
+    m_Localized: "Sie befinden sich im Men\xFC \"Lobbys\".\nSie haben die Wahl zwischen
+      :\n\n- Einer der \xF6ffentlichen Partien beitreten, die in der Liste rechts
+      angezeigt werden.\n- Eine Partie mit Ihren eigenen Einstellungen erstellen\n-
+      Einem Spiel mithilfe eines Codes beitreten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3667416860057600
+    m_Localized: 'durchschnittliches elo: 10400'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15905433051136
+    m_Localized: bildschirmtyp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17020354551808
+    m_Localized: zugaenglichkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17287678517248
+    m_Localized: lautstaerke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17674099744768
+    m_Localized: musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3671074142150656
+    m_Localized: klaenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1929067753365504
+    m_Localized: email adresse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1928470950043648
+    m_Localized: anmeldedatum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1930000134561792
+    m_Localized: kennwort veraendern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3673455231754240
+    m_Localized: elo-punktzahl
     m_Metadata:
       m_Items: []
   references:
