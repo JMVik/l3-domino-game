@@ -12,13 +12,13 @@ stages:
     - dotnet run
     - cd ../..
   services:
-    - name: mysql:8.4.0
-      alias: mysql
+    - mysql:8.4.0
   variables:
     MYSQL_DATABASE: db
     MYSQL_USER: user
     MYSQL_PASSWORD: password
-    MysqlConnectionString: Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;
+    MYSQL_ROOT_PASSWORD: password
+    MysqlConnectionString: Server=mysql;Port=3306;Database=db;Uid=user;Pwd=password;
 
 build_server:
   stage: build

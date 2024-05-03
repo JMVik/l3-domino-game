@@ -33,11 +33,13 @@ public class Program
 
     private static ServiceProvider CreateServices()
     {
+        string mysqlConnectionString = Environment.GetEnvironmentVariable("MysqlConnectionString") ?? "Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;";
+
         return new ServiceCollection()
             .AddFluentMigratorCore()
             .ConfigureRunner(rb => rb
                 .AddMySql8()
-                .WithGlobalConnectionString("Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;")
+                .WithGlobalConnectionString(mysqlConnectionString)
                 .ScanIn(typeof(Program).Assembly).For.Migrations())
             .AddLogging(lb => lb.AddFluentMigratorConsole())
             .BuildServiceProvider(false);
