@@ -5,6 +5,21 @@ stages:
 .dotnet_default:
   image: mcr.microsoft.com/dotnet/sdk:8.0
 
+.dotnet_with_database:
+  extends: .dotnet_default
+  before_script:
+    - cd DominoServer/FluentMigration
+    - dotnet run
+    - cd ../..
+  services:
+    - name: mysql:8.4.0
+      alias: mysql
+  variables:
+    MYSQL_DATABASE: db
+    MYSQL_USER: user
+    MYSQL_PASSWORD: password
+    MysqlConnectionString: Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;
+
 build_server:
   stage: build
   extends: .dotnet_default
@@ -42,13 +57,31 @@ build_server:
         - ./**/*test-result.xml
     expire_in: 1 week
 
+.server_tests_base_with_database:
+  stage: tests
+  extends: .dotnet_with_database
+  needs: ["build_server"]
+  dependencies:
+    - build_server
+  script:
+    # Assume variable TESTS_DIR is set
+    - dotnet test DominoServer/tests/$TESTS_DIR --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+  artifacts:
+    when: always
+    paths:
+      - ./**/*test-result.xml
+    reports:
+      junit:
+        - ./**/*test-result.xml
+    expire_in: 1 week
+
 server_unit_tests:
   extends: .server_tests_base
   variables:
     TESTS_DIR: UnitTests
 
 server_integration_tests:
-  extends: .server_tests_base
+  extends: .server_tests_base_with_database
   variables:
     TESTS_DIR: IntegrationTests
 
