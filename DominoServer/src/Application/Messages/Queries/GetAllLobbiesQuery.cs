@@ -13,6 +13,6 @@ public class GetAllLobbiesQueryHandler(ILobbyManager lobbyManager) : IQueryHandl
 {
     public Task<List<Lobby>> Handle(GetAllLobbiesQuery request, CancellationToken cancellationToken)
     {
-        return Task.FromResult(lobbyManager.GetAllLobbies());
+        return Task.FromResult(lobbyManager.GetAllPublicLobbies());
     }
 }

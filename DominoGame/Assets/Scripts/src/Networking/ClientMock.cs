@@ -7,6 +7,11 @@ public class ClientMock : IClient
 {
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
+    public User User { get; private set; } = new User("UserTest@test.com", "UserTest")
+    {
+        Id = 123456
+    };
+
     public void Start()
     {
         

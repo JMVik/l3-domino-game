@@ -1,4 +1,5 @@
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,6 +18,12 @@ public class MenuPlayPrincipal : MonoBehaviour
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
         loadingScreen = loadingScreenGameObject.GetComponent<LoadingScreen>();
+        // Temp
+        client.AddToSendQueue(MessageFrameHelper.ConnectionFrame(new LoggingDto()
+        {
+            Login = "test",
+            Password = "test"
+        }));
     }
 
     public void Disconnect()

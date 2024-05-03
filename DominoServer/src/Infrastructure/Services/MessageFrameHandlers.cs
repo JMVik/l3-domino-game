@@ -61,15 +61,19 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
     {
         LoggingDto dto = frame.GetObjectFromMessage<LoggingDto>();
-        Tuple<long, Guid> tokenAndId = await dispatcher.Dispatch(new LoginUserCommand
+        Tuple<User, Guid> userAndGuid = await dispatcher.Dispatch(new LoginUserCommand
         {
             Login = dto.Login,
             Password = dto.Password,
             Client = client
         });
-        ResponseObjectDto<TokenAndIdDto> response = new()
+        ResponseObjectDto<ConnectionResponseDto> response = new()
         {
-            Object = new TokenAndIdDto(tokenAndId.Item2, tokenAndId.Item1)
+            Object = new ConnectionResponseDto
+            {
+                User = userAndGuid.Item1,
+                Token = userAndGuid.Item2.ToString()
+            }
         };
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.Connection));
     }
@@ -83,8 +87,26 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
     {
         CreateLobbyDto dto = frame.GetObjectFromMessage<CreateLobbyDto>();
-        await dispatcher.Dispatch(new CreateLobbyCommand(client, dto.MaxNumberOfPlayer));
-        await SendOkToClient(client, FrameCommandType.CreationLobby);
+        Lobby lobby = await dispatcher.Dispatch(new CreateLobbyCommand
+        {
+            Creator = client,
+            LobbyPublic = dto.Public,
+            MaxNumberOfPlayer = dto.MaxNumberOfPlayer,
+            Name = dto.Name
+        });
+        ResponseObjectDto<LobbyDto> response = new()
+        {
+            Object = new LobbyDto
+            {
+                Creator = lobby.Creator.Login,
+                Id = lobby.Id,
+                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
+                Name = lobby.Name,
+                NumberOfPlayer = lobby.PlayersInLobby.Count,
+                IsPublic = lobby.IsPublic
+            }
+        };
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.CreationLobby));
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
@@ -114,7 +136,9 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                     Creator = l.Creator.Login,
                     Id = l.Id,
                     MaxNumberOfPlayer = l.MaxNumberOfPlayer,
-                    NumberOfPlayer = l.PlayersInLobby.Count
+                    NumberOfPlayer = l.PlayersInLobby.Count,
+                    Name = l.Name,
+                    IsPublic = l.IsPublic
                 }).ToList()
             }
         };

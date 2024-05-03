@@ -2,7 +2,7 @@
 using Application.Messages.Commands.User;
 
 using Domain;
-
+using DominoCommon.com.domino.common.Scripts.Networking;
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
@@ -20,7 +20,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         {
             Email = user.Email,
             Login = user.Login,
-            Password = password // TODO: hash
+            Password = PasswordHasher.Hash(password)
         };
         await dbContext.Users.AddAsync(entity);
         await dbContext.SaveChangesAsync();
@@ -46,8 +46,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public static bool VerifyPassword(UserEntity user, string password)
     {
-        // A changer dans le futur, quand on saura de quelle manière est protégé le mot de passe
-        return user.Password.Equals(password);
+        return PasswordHasher.Verify(password, user.Password);
     }
 
     public async Task<User> GetById(long id)

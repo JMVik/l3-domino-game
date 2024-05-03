@@ -2,15 +2,16 @@
 
 using Application.Interfaces;
 
-using Domain;
-
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Infrastructure.ExtensionMethods;
 
+using Microsoft.Extensions.Logging;
+
 namespace Infrastructure.Services;
 
-public class Client(TcpClient tcpClient, int id) : IClient
+// the logger is temp
+public class Client(TcpClient tcpClient, int id, ILogger<TcpServer> logger) : IClient
 {
     public int Id { get; } = id;
     public bool IsLoggedIn { get; set; } = false;
@@ -38,6 +39,7 @@ public class Client(TcpClient tcpClient, int id) : IClient
     public async Task SendAsync(MessageFrame frame)
     {
         byte[] buffer = MessageFrameProcess.Encode(frame);
+        logger.LogInformation("Send to client {clientId} : {message}", Id, frame.Message);
         await stream.WriteAsync(buffer, 0, buffer.Length);
     }
 }

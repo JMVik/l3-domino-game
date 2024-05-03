@@ -6,13 +6,13 @@ public class CreateUsersTable : Migration
     public override void Up()
     {
         Create.Table("Users")
-            .WithColumn("user_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("user_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("login").AsString().NotNullable().Unique()
             .WithColumn("password").AsString().NotNullable()
             .WithColumn("email").AsString().NotNullable().Unique()
-            .WithColumn("date_signup").AsDateTime().NotNullable()
+            .WithColumn("date_signup").AsDateTime().NotNullable().WithDefault(SystemMethods.CurrentDateTime)
             .WithColumn("user_avatar").AsString().Nullable()
-            .WithColumn("birthday").AsDate().NotNullable()
+            .WithColumn("birthday").AsDate().Nullable()
             .WithColumn("date_deletion").AsDateTime().Nullable();
     }
 

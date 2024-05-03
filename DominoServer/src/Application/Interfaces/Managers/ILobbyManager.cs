@@ -6,13 +6,13 @@ namespace Application.Interfaces.Managers;
 
 public interface ILobbyManager
 {
-    void CreateLobby(IClient creator, int maxNumberOfPlayer);
+    Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name);
     void AddPlayerToLobby(IClient player, int lobbyId);
     void RemovePlayerFromLobby(IClient player, int lobbyId);
     void ReadyPlayerStateChange(IClient player, int lobbyId);
     Lobby? GetLobbyForClient(IClient client);
     Lobby? GetLobbyById(int lobbyId);
-    List<Lobby> GetAllLobbies();
+    List<Lobby> GetAllPublicLobbies();
     List<Lobby> GetLobbiesWithTimerStarted();
     bool PlayerHasAlreadyALobby(IClient player);
     bool PlayerIsAlreadyInALobby(IClient player);

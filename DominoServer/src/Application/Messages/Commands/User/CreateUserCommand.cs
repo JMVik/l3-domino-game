@@ -7,6 +7,7 @@ using MediatR;
 namespace Application.Messages.Commands.User;
 
 using Domain;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
 public class CreateUserCommand : ICommand
 {

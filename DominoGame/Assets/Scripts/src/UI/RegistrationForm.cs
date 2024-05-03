@@ -25,6 +25,7 @@ public class RegistrationForm : MonoBehaviour
     public event Action RegisterButtonClicked;
 
     private string previousBirthdayValue = string.Empty;
+
     public void InputsOnValueChanged()
     {
         CheckForValidRegistration();

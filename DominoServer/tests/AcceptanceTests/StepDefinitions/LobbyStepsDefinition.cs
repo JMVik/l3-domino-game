@@ -21,7 +21,16 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeClientADejaUnLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4);
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
+    }
+
+    [Given("Le client (.*) a déjà un lobby privé")]
+    public void GivenLeClientADejaUnLobbyPrive(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -32,13 +41,29 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.IsFull()).IsTrue();
     }
 
-    [When("Le client (.*) envoie une requête pour créer un lobby")]
-    public async Task WhenLeClientEnvoieUneRequetePourCreerUnLobby(int clientId)
+    [When("Le client (.*) envoie une requête pour créer un lobby public")]
+    public async Task WhenLeClientEnvoieUneRequetePourCreerUnLobbyPublic(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
         CreateLobbyDto dto = new()
         {
-            MaxNumberOfPlayer = 4
+            Name = "Lobby",
+            MaxNumberOfPlayer = 4,
+            Public = true
+        };
+
+        await SendRequest(MessageFrameHelper.CreateLobbyFrame(dto), client);
+    }
+
+    [When("Le client (.*) envoie une requête pour créer un lobby privé")]
+    public async Task WhenLeClientEnvoieUneRequetePourCreerUnLobbyPrive(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        CreateLobbyDto dto = new()
+        {
+            MaxNumberOfPlayer = 4,
+            Public = false,
+            Name = "Lobby"
         };
 
         await SendRequest(MessageFrameHelper.CreateLobbyFrame(dto), client);
@@ -84,6 +109,15 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(client)).IsTrue();
     }
 
+    [Then("Le client (.*) reçoit une confirmation avec le lobby créé")]
+    public void ThenLeClientRecoitUneConfirmationAvecLeLobbyCree(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(client.LastFrameSended!.SubCommandType).IsEqualTo(FrameCommandType.CreationLobby);
+        ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
+        Check.That(dto.Object.Creator).IsEqualTo(client.User!.Login);
+    }
+    
     [Then("Un nouveau lobby pour le client (.*) est créé")]
     public void ThenUnNouveauLobbyPourLeClientEstCree(int clientId)
     {
@@ -110,6 +144,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         ResponseObjectDto<LobbiesDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesDto>>(client);
         Check.That(dto.Object.Lobbies.Count).IsStrictlyGreaterThan(0);
+        Check.That(dto.Object.Lobbies.All(l => !string.IsNullOrWhiteSpace(l.Name))).IsTrue();
+        Check.That(dto.Object.Lobbies.All(l => !string.IsNullOrWhiteSpace(l.Creator))).IsTrue();
     }
 
     [Then("La liste vide des lobby est retourné au client (.*)")]

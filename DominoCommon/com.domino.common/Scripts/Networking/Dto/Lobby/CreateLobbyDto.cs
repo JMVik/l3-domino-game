@@ -2,6 +2,8 @@
 {
     public class CreateLobbyDto
     {
+        public string Name { get; set; }
         public int MaxNumberOfPlayer { get; set; }
+        public bool Public { get; set; } 
     }
 }

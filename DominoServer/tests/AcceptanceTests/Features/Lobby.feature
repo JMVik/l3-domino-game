@@ -1,15 +1,21 @@
 ﻿Feature: Lobby
 
-Scenario: Un client crée un lobby
+Scenario: Un client crée un lobby public
 	Given Un client d'id 1 connecté au serveur et logged in
-	When Le client 1 envoie une requête pour créer un lobby
+	When Le client 1 envoie une requête pour créer un lobby public
 	Then Un nouveau lobby pour le client 1 est créé 
-	And Le client 1 reçoit une confirmation
+	And Le client 1 reçoit une confirmation avec le lobby créé
+
+Scenario: Un client crée un lobby privé
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 envoie une requête pour créer un lobby privé
+	Then Un nouveau lobby pour le client 1 est créé 
+	And Le client 1 reçoit une confirmation avec le lobby créé
 
 Scenario: Un client crée un lobby alors qu'il est dans un lobby
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
-	When Le client 1 envoie une requête pour créer un lobby
+	When Le client 1 envoie une requête pour créer un lobby public
 	Then Le client 1 reçoit une erreur de type "CreationLobbyFailed"
 
 Scenario: Un client rejoint un lobby créé par un autre client
@@ -68,6 +74,13 @@ Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un
 
 Scenario: Un client souhaite obtenir la liste des lobby et il n'existe aucun lobby
 	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 envoie une requête pour obtenir la liste des lobby
+	Then La liste vide des lobby est retourné au client 1
+
+Scenario: Un client souhaite obtenir la liste des lobby et il n'existe qu'un lobby privé
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Le client 2 a déjà un lobby privé
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste vide des lobby est retourné au client 1
 

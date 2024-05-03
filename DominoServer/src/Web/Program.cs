@@ -2,7 +2,7 @@
 using Application.Common;
 
 using Infrastructure;
-
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -26,7 +26,7 @@ public class Program
             case "server":
             {
                 int maxClients = int.Parse(args[2]);
-                await StartServerAsync(ConfigureServices().BuildServiceProvider(), port, maxClients, CancellationToken.None);
+                await StartServerAsync(ConfigureServices(new ConfigurationManager()).BuildServiceProvider(), port, maxClients, CancellationToken.None);
                 break;
             }
             case "client":
@@ -44,13 +44,13 @@ public class Program
         await server.StartAsync(token);
     }
 
-    public static IServiceCollection ConfigureServices()
+    public static IServiceCollection ConfigureServices(IConfiguration configuration)
     {
         ServiceCollection services = [];
 
         services.AddLogging(builder => builder.AddConsole());
         services.AddScoped<IMessageDispatcher, MessageDispatcher>();
-        services.AddInfrastructure();
+        services.AddInfrastructure(configuration);
         services.AddApplication();
 
         return services;

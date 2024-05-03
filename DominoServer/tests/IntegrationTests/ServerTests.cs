@@ -1,5 +1,5 @@
 ﻿using CommonTests.Fixtures;
-
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
@@ -8,7 +8,7 @@ namespace IntegrationTests;
 
 public class ServerTests : IDisposable
 {
-    private readonly IServiceProvider provider = Web.Program.ConfigureServices().BuildServiceProvider();
+    private readonly IServiceProvider provider = Web.Program.ConfigureServices(new ConfigurationManager()).BuildServiceProvider();
     private readonly CancellationTokenSource tokenSource = new();
     private readonly ClientFake clientMock = new();
 

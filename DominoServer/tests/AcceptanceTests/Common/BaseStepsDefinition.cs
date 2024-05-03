@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
-
+using Application.Interfaces.Repositories;
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
@@ -54,35 +54,28 @@ public class BaseStepsDefinition
     }
 
     [Given("Un client d'id (.*) connecté au serveur et logged in")]
-    public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
+    public async Task GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
-        UserEntity entity = new()
-        {
-            Email = client.User!.Email,
-            Login = client.User!.Login,
-            Password = "GoodPassword!"
-        };
-        DbContext.Users.Add(entity);
-        DbContext.SaveChanges();
-        client.User!.Id = entity.Id;
+        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword!");
+        client.User!.Id = user.Id;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
     }
 
     [Given("Deux clients d'id (.*) et (.*) sont connectés et logged in")]
-    public void GivenDeuxClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2)
+    public async Task GivenDeuxClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2)
     {
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
     }
     
     [Given("Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
-    public void GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
+    public async Task GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
     {
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId3);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId3);
     }
 
     [Given("Le client (.*) a rejoint le lobby")]
@@ -96,7 +89,7 @@ public class BaseStepsDefinition
     public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers);
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -120,7 +113,7 @@ public class BaseStepsDefinition
     {
         GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer)
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         });

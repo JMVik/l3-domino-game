@@ -1,12 +1,14 @@
-﻿using CommonTests.Fixtures;
+﻿using Application.Interfaces.Repositories;
+
+using CommonTests.Fixtures;
+
+using Domain;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Infrastructure.Database.Entities;
-
-using SpecFlow.Internal.Json;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -24,18 +26,12 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     }
 
     [Given(@"Un client inscrit avec l'email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
-    public void GivenUnClientInscritAvecLemailLeLoginEtLeMdp(string emailClient, string loginClient, string passwordClient)
+    public async Task GivenUnClientInscritAvecLemailLeLoginEtLeMdp(string emailClient, string loginClient, string passwordClient)
     {
         email = emailClient;
         login = loginClient;
         password = passwordClient;
-        DbContext.Users.Add(new UserEntity
-        {
-            Login = login,
-            Email = email,
-            Password = password
-        });
-        DbContext.SaveChanges();
+        await GetService<IUserRepository>().Create(new User(email, login), password);
     }
 
     [Given("Le client (.*) est logged in")]
@@ -93,13 +89,14 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     {
         await SendRequest(MessageFrameHelper.DisconnectionFrame(), GetClientWithId(cliendId));
     }
-
-    [Then("Le client (.*) reçoit son token et son id")]
-    public void ThenLeClientRecoitSonTokenEtSonId(int clientId)
+    
+    [Then("Le client (.*) reçoit son token et son utilisateur")]
+    public void ThenLeClientRecoitSonTokenEtSonUtilisateur(int clientId)
     {
-        ResponseObjectDto<TokenAndIdDto> dto = VerifyOkResultForClient<ResponseObjectDto<TokenAndIdDto>>(GetClientWithId(clientId));
+        ClientMock client = GetClientWithId(clientId);
+        ResponseObjectDto<ConnectionResponseDto> dto = VerifyOkResultForClient<ResponseObjectDto<ConnectionResponseDto>>(client);
         Check.That(dto.Object.Token).IsNotEmpty();
-        Check.That(dto.Object.UserId).IsNotEqualTo(DbContext.Users.First(u => u.Login.Equals(login)).Id);
+        Check.That(dto.Object.User).IsNotNull();
     }
 
     [Then("Le client (.*) est connecté")]

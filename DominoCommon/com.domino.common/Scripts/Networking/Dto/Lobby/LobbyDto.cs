@@ -6,5 +6,7 @@
         public string Creator { get; set; } // Can be null
         public int MaxNumberOfPlayer { get; set; }
         public int NumberOfPlayer { get; set; }
+        public string Name { get; set; }
+        public bool IsPublic { get; set; }
     }
 }

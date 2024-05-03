@@ -1,6 +1,8 @@
 ﻿using Infrastructure.Database;
 using Infrastructure.Database.Entities;
+
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
@@ -11,11 +13,11 @@ public class DatabaseTests : IDisposable
 {
     private readonly ApplicationDbContext dbContext;
 
-    private long userId;
+    private const string UserLogin = "Login";
 
     public DatabaseTests()
     {
-        IServiceCollection services = Web.Program.ConfigureServices();
+        IServiceCollection services = Web.Program.ConfigureServices(new ConfigurationManager());
         IServiceProvider provider = services.BuildServiceProvider();
         dbContext = provider.GetRequiredService<ApplicationDbContext>();
     }
@@ -23,27 +25,29 @@ public class DatabaseTests : IDisposable
     [Fact]
     public async Task CanQueryDatabase()
     {
-        userId = long.MaxValue;
+        if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin)))
+        {
+            UserEntity userEntity = User();
+            await dbContext.Users.AddAsync(userEntity);
+            await dbContext.SaveChangesAsync();
+        }
 
-        await dbContext.Users.AddAsync(User(userId));
-        await dbContext.SaveChangesAsync();
-
-        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Id == userId);
+        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin));
         Check.That(user).IsNotNull();
+        Check.That(user!.DateSignup != DateTime.MinValue).IsTrue();
     }
 
-    private static UserEntity User(long id) => new()
+    private static UserEntity User() => new()
     {
         Login = "Login",
         Password = "Password",
         Email = "email@gmail.com",
-        Id = id
     };
 
     public void Dispose()
     {
         GC.SuppressFinalize(this);
-        UserEntity? user = dbContext.Users.FirstOrDefault(u => u.Id == userId);
+        UserEntity? user = dbContext.Users.FirstOrDefault(u => u.Login.Equals(UserLogin));
         if (user is null) return;
         dbContext.Users.Remove(user);
         dbContext.SaveChanges();

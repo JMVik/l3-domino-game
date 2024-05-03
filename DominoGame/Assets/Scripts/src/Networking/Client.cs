@@ -7,12 +7,16 @@ using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using UnityEngine;
 
 public class Client : IClient
 {
     public MessageFrameEventHandler EventHandlers { get; } = new();
+
+    public User User { get; private set; }
+    private string userToken;
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
@@ -35,21 +39,23 @@ public class Client : IClient
         tcpClient.Connect(IPAddress.Parse(host), port);
         Debug.Log("Client connected!");
         stream = tcpClient.GetStream();
-        sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync());
-        receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync());
+        sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync(), TaskCreationOptions.LongRunning);
+        receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync(), TaskCreationOptions.LongRunning);
     }
 
     private async Task StartReceivingLoopAsync()
     {
-        await Task.CompletedTask;
         try
         {
             while (running)
             {
-                //Thread.Sleep(1000);
                 if (!tcpClient.IsThereSomethingToRead()) continue;
                 MessageFrame frame = await ReceiveAsync();
                 Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+                if (frame.SubCommandType == FrameCommandType.Connection)
+                {
+                    SetUser(frame);
+                }
                 MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
             }
         }
@@ -65,7 +71,6 @@ public class Client : IClient
         {
             while (running)
             {
-                //Thread.Sleep(1000);
                 MessageFrame frame;
                 lock (queue)
                 {
@@ -111,5 +116,14 @@ public class Client : IClient
         var buffer = new byte[MessageFrame.BufferSize];
         int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
         return MessageFrameProcess.Decode(buffer);
+    }
+
+    private void SetUser(MessageFrame frame)
+    {
+        ResponseObjectDto<ConnectionResponseDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<ConnectionResponseDto>>();
+        if (!dto.OkResult) return;
+
+        User = dto.Object.User;
+        userToken = dto.Object.Token;
     }
 }

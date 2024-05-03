@@ -1,15 +1,31 @@
-﻿using Domain;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
+using Domain;
+using DominoCommon.com.domino.common.Scripts.Networking;
 using Infrastructure.Database.Entities.JoinEntities;
 
 namespace Infrastructure.Database.Entities;
 
 public class UserEntity
 {
+    [Column("user_id")]
     public long Id { get; set; }
-    public required string Email { get; set; }
-    public required string Password { get; set; }
-    public required string Login { get; set; }
+
+    [Column("email")]
+    public string Email { get; set; }
+
+    [Column("password")]
+    public string Password { get; set; }
+
+    [Column("login")]
+    public string Login { get; set; }
+
+    [Column("date_signup")]
+    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+    public DateTime DateSignup { get; set; }
+
+    [Column("birthday")]
+    public DateTime? Birthday { get; set; }
 
     public UserEntity()
     {
@@ -22,6 +38,9 @@ public class UserEntity
 
     public User ToDomainEntity()
     {
-        return new User(Email, Login);
+        return new User(Email, Login)
+        {
+            Id = Id
+        };
     }
 }

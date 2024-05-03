@@ -57,11 +57,6 @@ public class ClientManager(IServiceProvider serviceProvider) : IClientManager
                 }
 
                 await messageFrameHandler.HandleAsync(frame, client);
-                if (frame.CommandType == FrameCommandType.Disconnection)
-                {
-                    client.CloseConnection();
-                    break;
-                }
             }
             catch (Exception ex)
             {

@@ -6,6 +6,7 @@ using CommonTests.Fixtures;
 using Infrastructure.Database;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -17,9 +18,14 @@ public static class ServiceCollectionBuilder
     public const string MockIMessageDispatcher = "mock-imessagedispatcher";
     public const string DontMockIClientManager = "no-mock-iclientmanager";
 
+    private static readonly IConfiguration Configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        { "UseInMemoryDatabase", "true" }
+    }).Build();
+
     public static IServiceCollection BuildServices(ScenarioContext context)
     {
-        return Web.Program.ConfigureServices()
+        return Web.Program.ConfigureServices(Configuration)
             .ConfigureInMemoryDatabase()
             .SubstituteServices(context);
     }

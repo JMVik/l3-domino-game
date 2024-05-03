@@ -1,4 +1,6 @@
-﻿namespace Domain.Game;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
+
+namespace Domain.Game;
 
 public class GamePlayer(User user) : User(user)
 {

@@ -9,15 +9,16 @@ using Infrastructure.Services.Repositories;
 using Infrastructure.Services.ServerUpdate;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<ApplicationDbContext>(options => options.UseInMemoryDatabase("DominoDb"));
+        services.ConfigureDatabase(configuration);
         
         services.AddSingleton<ITcpServer, TcpServer>();
         services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
@@ -40,5 +41,21 @@ public static class DependencyInjection
         services.AddSingleton<IChatManager, ChatManager>();
 
         return services;
+    }
+
+    private static void ConfigureDatabase(this IServiceCollection services, IConfiguration configuration)
+    {
+        string? param = configuration["UseInMemoryDatabase"];
+        bool hasInMemoryDatabase = param?.Equals("true") ?? false;
+        string? mysqlConnectionString = Environment.GetEnvironmentVariable("MysqlConnectionString");
+
+        if (!hasInMemoryDatabase && !string.IsNullOrWhiteSpace(mysqlConnectionString))
+        {
+            services.AddDbContext<ApplicationDbContext>(options => options.UseMySql(mysqlConnectionString, ServerVersion.AutoDetect(mysqlConnectionString)));
+        }
+        else
+        {
+            services.AddDbContext<ApplicationDbContext>(options => options.UseInMemoryDatabase("DominoDb"));
+        }
     }
 }

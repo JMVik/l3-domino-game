@@ -21,6 +21,7 @@ public class Networking : MonoBehaviour
             return;
         }
         client = mock ? new ClientMock() : new Client(port, host);
+        client.Start();
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
