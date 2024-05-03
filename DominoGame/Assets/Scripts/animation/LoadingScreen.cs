@@ -34,12 +34,14 @@ public class LoadingScreen : MonoBehaviour
                 //Quand on arrive à la bonne parie de l'animation, on charge affiche la scène de jeu
                 if (animationStateID == 1) {
                     asyncLoad.allowSceneActivation = true;
+                    transition.speed = 0;
+                    // attendre ici que les 4 joueurs sont trouvés
+                    break;
                 }
                 animationStateID++;
             }
             yield return null;
         }
-
         asyncLoad.allowSceneActivation = true; //failsafe
     }
 

@@ -8,16 +8,12 @@ public class MenuPlayPrincipal : MonoBehaviour
 {
     [SerializeField] private PopupManager popupMainPanel;
     [SerializeField] private GameObject loadingScreenGameObject;
-
-    private LoadingScreen loadingScreen;
-
     private IClient client;
 
     private void Start()
     {
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
-        loadingScreen = loadingScreenGameObject.GetComponent<LoadingScreen>();
         // Temp
         client.AddToSendQueue(MessageFrameHelper.ConnectionFrame(new LoggingDto()
         {
@@ -40,6 +36,6 @@ public class MenuPlayPrincipal : MonoBehaviour
     public void GoToRankedGame()
     {
         loadingScreenGameObject.SetActive(true);
-        loadingScreen.LoadingScreenFunction();
+        loadingScreenGameObject.GetComponent<LoadingScreen>().LoadingScreenFunction();
     }
 }
