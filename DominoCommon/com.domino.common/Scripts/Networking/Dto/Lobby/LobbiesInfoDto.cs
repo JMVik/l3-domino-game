@@ -2,8 +2,8 @@
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 {
-    public class LobbiesDto
+    public class LobbiesInfoDto
     {
-        public List<LobbyDto> Lobbies { get; set; } = new List<LobbyDto>();
+        public List<LobbyInfoDto> Lobbies { get; set; } = new List<LobbyInfoDto>();
     }
 }

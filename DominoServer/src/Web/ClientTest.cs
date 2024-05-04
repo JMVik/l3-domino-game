@@ -13,8 +13,8 @@ public class ClientTest
     public TcpClient TcpClient { get; } = new();
     public long UserId { get; set; }
     public Guid ClientToken { get; set; }
-    public string ClientLogin { get; } = $"Client{new Random().Next()}";
-    public string ClientPassword { get; } = $"password{new Random().Next()}";
+    public string ClientLogin { get; } = "ClientTest";
+    public string ClientPassword { get; } = "PasswordTest";
     private readonly Mutex mutex = new();
 
     private NetworkStream? stream;
@@ -149,7 +149,9 @@ public static class ChoiceLogic
     {
         CreateLobbyDto dto = new()
         {
-            MaxNumberOfPlayer = 4
+            MaxNumberOfPlayer = 4,
+            Name = "MonLobby",
+            Public = true
         };
         client.Send(MessageFrameHelper.CreateLobbyFrame(dto));
     }

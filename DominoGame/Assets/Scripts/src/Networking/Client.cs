@@ -15,7 +15,7 @@ public class Client : IClient
 {
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
-    public User User { get; private set; }
+    public UserDto User { get; private set; }
     private string userToken;
 
     private readonly TcpClient tcpClient = new();

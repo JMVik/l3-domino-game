@@ -6,8 +6,7 @@ using Application.Interfaces.Repositories;
 namespace Application.Messages.Commands.User;
 
 using Application.Interfaces.Managers;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
+using Domain;
 
 public class LoginUserCommand : ICommand<Tuple<User, Guid>>
 {

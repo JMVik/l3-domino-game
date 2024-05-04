@@ -65,5 +65,14 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame PlayerPlaysFrame(PlayerPlayDto dto)
             => new MessageFrame(FrameCommandType.PlayerPlays, dto.ToJson());
+
+        public static MessageFrame PlayerJoinedLobbyFrame(PlayerDto dto)
+            => new MessageFrame(FrameCommandType.PlayerJoinedLobby, dto.ToJson());
+
+        public static MessageFrame PlayerLeftLobbyFrame(PlayerDto dto)
+            => new MessageFrame(FrameCommandType.PlayerLeftLobby, dto.ToJson());
+
+        public static MessageFrame LobbyCreatorChangedFrame(PlayerDto dto)
+            => new MessageFrame(FrameCommandType.LobbyCreatorChanged, dto.ToJson());
     }
 }

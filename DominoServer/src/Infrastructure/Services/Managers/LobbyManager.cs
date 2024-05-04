@@ -45,6 +45,10 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
             {
                 lobbies.Remove(lobby);
             }
+            else
+            {
+                lobby.Creator = lobby.PlayersInLobby[0];
+            }
         }
     }
 

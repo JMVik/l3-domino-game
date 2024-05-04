@@ -3,7 +3,7 @@
 public class Lobby(int id, LobbyPlayer creator, int maxNumberOfPlayer, bool isPublic, string name)
 {
     public int Id { get; } = id;
-    public LobbyPlayer Creator { get; } = creator;
+    public LobbyPlayer Creator { get; set; } = creator;
     public int MaxNumberOfPlayer { get; } = maxNumberOfPlayer;
     public List<LobbyPlayer> PlayersInLobby { get; set; } = [];
     public Timer Timer { get; set; } = new();

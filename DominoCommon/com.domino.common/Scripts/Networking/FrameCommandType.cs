@@ -18,6 +18,9 @@
         GetAllLobbies,
         ReadyLobbyStateChange,
         LobbyTimerUpdated,
+        PlayerJoinedLobby,
+        PlayerLeftLobby,
+        LobbyCreatorChanged,
 
         // In Game Command Type
         ReadyInGame,

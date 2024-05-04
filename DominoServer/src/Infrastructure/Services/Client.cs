@@ -2,6 +2,8 @@
 
 using Application.Interfaces;
 
+using Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Infrastructure.ExtensionMethods;
@@ -39,7 +41,7 @@ public class Client(TcpClient tcpClient, int id, ILogger<TcpServer> logger) : IC
     public async Task SendAsync(MessageFrame frame)
     {
         byte[] buffer = MessageFrameProcess.Encode(frame);
-        logger.LogInformation("Send to client {clientId} : {message}", Id, frame.Message);
+        logger.LogInformation("Send [{type}] to client {clientId} : {message}", frame.CommandType, Id, frame.Message);
         await stream.WriteAsync(buffer, 0, buffer.Length);
     }
 }

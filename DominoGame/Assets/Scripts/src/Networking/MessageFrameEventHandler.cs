@@ -17,8 +17,13 @@ public class MessageFrameEventHandler
     public event Action<ResponseDto> RegistrationResponseEvent;
     public event Action<ResponseDto> ConnectionResponseEvent;
     public event Action<ResponseDto> DisconnectionResponseEvent;
-    public event Action<ResponseObjectDto<LobbiesDto>> GetAllLobbiesResponseEvent;
+    public event Action<ResponseObjectDto<LobbiesInfoDto>> GetAllLobbiesResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> CreateLobbyResponseEvent;
+    public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
+
+    public event Action<PlayerDto> PlayerJoinedLobbyEvent;
+    public event Action<PlayerDto> PlayerLeftLobbyEvent;
+    public event Action<PlayerDto> LobbyCreatorChangedEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -35,10 +40,26 @@ public class MessageFrameEventHandler
                 DisconnectionResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
             case FrameCommandType.GetAllLobbies:
-                GetAllLobbiesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesDto>>());
+                GetAllLobbiesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesInfoDto>>());
                 break;
             case FrameCommandType.CreationLobby:
                 CreateLobbyResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbyDto>>());
+                break;
+            case FrameCommandType.JoinLobby:
+                JoinLobbyResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbyDto>>());
+                break;
+        }
+
+        switch (frame.CommandType)
+        {
+            case FrameCommandType.PlayerJoinedLobby:
+                PlayerJoinedLobbyEvent?.Invoke(frame.GetObjectFromMessage<PlayerDto>());
+                break;
+            case FrameCommandType.PlayerLeftLobby:
+                PlayerLeftLobbyEvent?.Invoke(frame.GetObjectFromMessage<PlayerDto>());
+                break;
+            case FrameCommandType.LobbyCreatorChanged:
+                LobbyCreatorChangedEvent?.Invoke(frame.GetObjectFromMessage<PlayerDto>());
                 break;
         }
     }

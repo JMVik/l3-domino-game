@@ -67,14 +67,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Password = dto.Password,
             Client = client
         });
-        ResponseObjectDto<ConnectionResponseDto> response = new()
-        {
-            Object = new ConnectionResponseDto
-            {
-                User = userAndGuid.Item1,
-                Token = userAndGuid.Item2.ToString()
-            }
-        };
+        ResponseObjectDto<ConnectionResponseDto> response = DtoBuilder.GetConnectionResponseDto(userAndGuid);
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.Connection));
     }
 
@@ -94,54 +87,49 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             MaxNumberOfPlayer = dto.MaxNumberOfPlayer,
             Name = dto.Name
         });
-        ResponseObjectDto<LobbyDto> response = new()
-        {
-            Object = new LobbyDto
-            {
-                Creator = lobby.Creator.Login,
-                Id = lobby.Id,
-                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
-                Name = lobby.Name,
-                NumberOfPlayer = lobby.PlayersInLobby.Count,
-                IsPublic = lobby.IsPublic
-            }
-        };
+        ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.CreationLobby));
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
     {
         JoinLobbyDto dto = frame.GetObjectFromMessage<JoinLobbyDto>();
-        await dispatcher.Dispatch(new JoinLobbyCommand(client, dto.LobbyIdToJoin));
-        await SendOkToClient(client, FrameCommandType.JoinLobby);
-        // TODO: envoyer info aux clients
+        Lobby lobby = await dispatcher.Dispatch(new JoinLobbyCommand(client, dto.LobbyIdToJoin));
+
+        ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.JoinLobby));
+
+        PlayerDto playerDto = DtoBuilder.GetPlayerDto(client.User!);
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(dto.LobbyIdToJoin));
+        foreach (IClient clientInLobby in clients)
+        {
+            if (clientInLobby.Id == client.Id) continue; // We do not send to the user who joined the lobby
+            await clientInLobby.SendAsync(MessageFrameHelper.PlayerJoinedLobbyFrame(playerDto));
+        }
     }
 
     private async Task LeaveLobbyCallback(MessageFrame _, IClient client)
     {
-        await dispatcher.Dispatch(new LeaveLobbyCommand(client));
+        Lobby? lobby = await dispatcher.Dispatch(new LeaveLobbyCommand(client));
         await SendOkToClient(client, FrameCommandType.LeaveLobby);
-        // TODO: envoyer info aux clients
+
+        if (lobby is null) return; // The lobby has been deleted
+
+        PlayerDto playerLeftDto = DtoBuilder.GetPlayerDto(client.User!);
+        PlayerDto newPlayerCreator = DtoBuilder.GetPlayerDto(lobby.Creator);
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobby.Id));
+        foreach (IClient clientInLobby in clients)
+        {
+            if (clientInLobby.Id == client.Id) continue; // We do not send to the user who left the lobby
+            await clientInLobby.SendAsync(MessageFrameHelper.PlayerLeftLobbyFrame(playerLeftDto));
+            await clientInLobby.SendAsync(MessageFrameHelper.LobbyCreatorChangedFrame(newPlayerCreator));
+        }
     }
 
     private async Task GetAllLobbiesCallback(MessageFrame _, IClient client)
     {
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
-        ResponseObjectDto<LobbiesDto> response = new()
-        {
-            Object = new LobbiesDto
-            {
-                Lobbies = lobbies.Select(l => new LobbyDto
-                {
-                    Creator = l.Creator.Login,
-                    Id = l.Id,
-                    MaxNumberOfPlayer = l.MaxNumberOfPlayer,
-                    NumberOfPlayer = l.PlayersInLobby.Count,
-                    Name = l.Name,
-                    IsPublic = l.IsPublic
-                }).ToList()
-            }
-        };
+        ResponseObjectDto<LobbiesInfoDto> response = DtoBuilder.GetLobbiesInfoDto(lobbies);
         await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetAllLobbies));
     }
 
@@ -151,15 +139,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await SendOkToClient(client, FrameCommandType.ReadyLobbyStateChange);
 
         Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery(lobbyId));
+        TimerDto timerDto = DtoBuilder.GetTimerDto(timer);
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
-
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto
-            {
-                Duration = timer.Duration,
-                HasStarted = timer.HasStarted
-            }));
+            await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(timerDto));
         }
     }
     
@@ -219,19 +203,13 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
         Timer timer = await dispatcher.Dispatch(new GetStartTimerOfGameQuery(gameId));
 
-        if (!timer.HasStarted)
-        {
-            return;
-        }
+        if (!timer.HasStarted) return;
 
+        TimerDto timerDto = DtoBuilder.GetTimerDto(timer);
         List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
         foreach (IClient clientInGame in clientsInGame)
         {
-            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(new TimerDto
-            {
-                HasStarted = timer.HasStarted,
-                Duration = timer.Duration
-            }));
+            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(timerDto));
         }
     }
 

@@ -24,7 +24,8 @@ Scenario: Un client rejoint un lobby créé par un autre client
 	And Le client 1 a déjà un lobby
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 rejoint le lobby
-	And Le client 9 reçoit une confirmation
+	And Le client 9 reçoit les informations du lobby avec la liste des joueurs
+	And Tous les clients sont notifiés de l'arrivé du client de excepté le client 9
 
 Scenario: Un client essaye de rejoindre un lobby complet
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -50,6 +51,8 @@ Scenario: Un client quitte un lobby et il y a au moins un autre client
 	When Le client 9 envoie une requête pour quitter le lobby
 	Then Le client 9 quitte le lobby
 	And Le client 9 reçoit une confirmation
+	And Tous les clients sont notifiés du départ du client excepté le client 9
+	And Tous les clients sont notifiés du nouveau créateur du lobby excepté le client 9
 
 Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
 	Given Un client d'id 1 connecté au serveur et logged in

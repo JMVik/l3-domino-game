@@ -1,3 +1,4 @@
+using System;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 
 using TMPro;
@@ -9,9 +10,11 @@ public class LobbyListItem : MonoBehaviour
     [SerializeField] private TMP_Text creatorText;
     [SerializeField] private TMP_Text numberOfPlayer;
 
-    private LobbyDto lobbyDto;
+    public event Action<LobbyInfoDto> LobbySelected;
 
-    public void SetUpLobby(LobbyDto lobby)
+    private LobbyInfoDto lobbyDto;
+
+    public void SetUpLobby(LobbyInfoDto lobby)
     {
         lobbyDto = lobby;
         UpdateInfo();
@@ -26,5 +29,10 @@ public class LobbyListItem : MonoBehaviour
     {
         creatorText.text = lobbyDto.Creator;
         numberOfPlayer.text = $"{lobbyDto.NumberOfPlayer} / {lobbyDto.MaxNumberOfPlayer}";
+    }
+
+    public void LobbyListSelected()
+    {
+        LobbySelected?.Invoke(lobbyDto);
     }
 }

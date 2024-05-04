@@ -2,13 +2,16 @@
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 public class ClientMock : IClient
 {
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
-    public User User { get; private set; } = new User("UserTest@test.com", "UserTest")
+    public UserDto User { get; } = new()
     {
+        Email = "UserTest@test.com",
+        Login = "UserTest",
         Id = 123456
     };
 

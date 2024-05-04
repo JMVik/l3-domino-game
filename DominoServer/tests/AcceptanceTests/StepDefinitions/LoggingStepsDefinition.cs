@@ -97,6 +97,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         ResponseObjectDto<ConnectionResponseDto> dto = VerifyOkResultForClient<ResponseObjectDto<ConnectionResponseDto>>(client);
         Check.That(dto.Object.Token).IsNotEmpty();
         Check.That(dto.Object.User).IsNotNull();
+        Check.That(dto.Object.User.Login).IsEqualTo(client.User!.Login);
     }
 
     [Then("Le client (.*) est connecté")]

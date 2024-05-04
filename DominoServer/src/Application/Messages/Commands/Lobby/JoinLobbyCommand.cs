@@ -4,20 +4,22 @@ using Application.Exceptions.Player;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-using MediatR;
-
 namespace Application.Messages.Commands.Lobby;
 
-public class JoinLobbyCommand(IClient joiningPlayer, int lobbyIdToJoin) : ICommand
+using Domain;
+
+public class JoinLobbyCommand(IClient joiningPlayer, int lobbyIdToJoin) : ICommand<Lobby>
 {
     public IClient JoiningPlayer { get; set; } = joiningPlayer;
     public int LobbyIdToJoin { get; set; } = lobbyIdToJoin;
 }
 
-public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Unit>
+public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Lobby>
 {
-    public Task<Unit> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Lobby> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
     {
+        Lobby lobby = lobbyManager.GetLobbyById(request.LobbyIdToJoin) ?? throw new LobbyNotExistingException($"Lobby with id {request.LobbyIdToJoin} not found");
+
         if (lobbyManager.PlayerIsAlreadyInALobby(request.JoiningPlayer))
         {
             throw new PlayerAlreadyInALobbyException("User is already in a lobby");
@@ -30,6 +32,6 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
 
         lobbyManager.AddPlayerToLobby(request.JoiningPlayer, request.LobbyIdToJoin);
 
-        return Task.FromResult(Unit.Value);
+        return Task.FromResult(lobby);
     }
 }

@@ -3788,7 +3788,7 @@ RectTransform:
   m_GameObject: {fileID: 293718056}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.0200016, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2028127580}
@@ -3857,7 +3857,43 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 293718060}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1693768711}
+        m_TargetAssemblyTypeName: InLobby, Assembly-CSharp
+        m_MethodName: LeaveLobby
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1693768709}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1912516895}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &293718060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4083,7 +4119,6 @@ GameObject:
   - component: {fileID: 299970784}
   - component: {fileID: 299970783}
   - component: {fileID: 299970782}
-  - component: {fileID: 299970786}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -4180,20 +4215,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &299970786
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 299970781}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e847c24bf8b4a364cb3d4ff0b8790dcb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  popupMainPanel: {fileID: 2109557144}
-  loadingScreenGameObject: {fileID: 1477010139}
 --- !u!1 &309862959
 GameObject:
   m_ObjectHideFlags: 0
@@ -5994,6 +6015,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1304098196}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &499783754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7139,7 +7172,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 299970786}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MenuPlayPrincipal, Assembly-CSharp
         m_MethodName: Disconnect
         m_Mode: 1
@@ -7597,6 +7630,7 @@ MonoBehaviour:
   popupLobbyPanel: {fileID: 1247514777}
   createLobbyForm: {fileID: 1304098200}
   inLobby: {fileID: 1693768711}
+  joinButton: {fileID: 1379875874}
 --- !u!1 &630764097
 GameObject:
   m_ObjectHideFlags: 0
@@ -15455,7 +15489,7 @@ RectTransform:
   m_GameObject: {fileID: 1349701721}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.0200016, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1328382237}
@@ -15947,7 +15981,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1379875872
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16022,11 +16056,23 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1379875875}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 629820561}
+        m_TargetAssemblyTypeName: LobbiesManager, Assembly-CSharp
+        m_MethodName: JoinLobby
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1379875875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20891,7 +20937,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 299970786}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MenuPlayPrincipal, Assembly-CSharp
         m_MethodName: GoToRankedGame
         m_Mode: 1
@@ -21356,7 +21402,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -10}
+  m_AnchoredPosition: {x: 0, y: -20}
   m_SizeDelta: {x: 500, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1824809693
@@ -21846,6 +21892,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1912516896}
+  - component: {fileID: 1912516897}
   m_Layer: 5
   m_Name: MainPanel
   m_TagString: Untagged
@@ -21877,6 +21924,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1912516897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1912516895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e847c24bf8b4a364cb3d4ff0b8790dcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupMainPanel: {fileID: 2109557144}
+  loadingScreenGameObject: {fileID: 1477010139}
 --- !u!1 &1918259409
 GameObject:
   m_ObjectHideFlags: 0
@@ -23945,7 +24006,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 299970786}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MenuPlayPrincipal, Assembly-CSharp
         m_MethodName: Quit
         m_Mode: 1

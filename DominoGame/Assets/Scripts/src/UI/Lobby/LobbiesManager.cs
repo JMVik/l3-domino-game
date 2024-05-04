@@ -8,6 +8,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LobbiesManager : MonoBehaviour
 {
@@ -17,10 +18,12 @@ public class LobbiesManager : MonoBehaviour
     [SerializeField] private PopupManager popupLobbyPanel;
     [SerializeField] private CreateLobbyForm createLobbyForm;
     [SerializeField] private InLobby inLobby;
+    [SerializeField] private Button joinButton;
 
     private IClient client;
     private readonly List<LobbyListItem> lobbyPanels = new();
-
+    private LobbyInfoDto lobbySelected;
+    
     private void Start()
     {
         client = Networking.Instance.GetClient();
@@ -28,6 +31,7 @@ public class LobbiesManager : MonoBehaviour
 
         client.EventHandlers.GetAllLobbiesResponseEvent += GetAllLobbiesCallback;
         client.EventHandlers.CreateLobbyResponseEvent += CreateLobbyCallback;
+        client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
         createLobbyForm.CreateLobbyButtonClicked += CreateLobbyButtonCallback;
     }
 
@@ -35,10 +39,11 @@ public class LobbiesManager : MonoBehaviour
     {
         client.EventHandlers.GetAllLobbiesResponseEvent -= GetAllLobbiesCallback;
         client.EventHandlers.CreateLobbyResponseEvent -= CreateLobbyCallback;
+        client.EventHandlers.JoinLobbyResponseEvent -= JoinLobbyCallback;
         createLobbyForm.CreateLobbyButtonClicked -= CreateLobbyButtonCallback;
     }
 
-    private void GetAllLobbiesCallback(ResponseObjectDto<LobbiesDto> dto)
+    private void GetAllLobbiesCallback(ResponseObjectDto<LobbiesInfoDto> dto)
     {
         if (dto.OkResult)
         {
@@ -76,15 +81,16 @@ public class LobbiesManager : MonoBehaviour
         }));
     }
 
-    private void CreateLobbiesUi(ResponseObjectDto<LobbiesDto> dto)
+    private void CreateLobbiesUi(ResponseObjectDto<LobbiesInfoDto> dto)
     {
-        foreach (LobbyDto lobbyDto in dto.Object.Lobbies)
+        foreach (LobbyInfoDto lobbyDto in dto.Object.Lobbies)
         {
             LobbyListItem lobbyListItem = lobbyPanels.FirstOrDefault(lp => lp.GetLobbyId() == lobbyDto.Id);
             if (lobbyListItem == null)
             {
                 GameObject lobbyUi = Instantiate(lobbyPrefab, lobbyContainer.transform);
                 LobbyListItem lli = lobbyUi.GetComponent<LobbyListItem>();
+                lli.LobbySelected += LobbySelectedCallback;
                 lli.SetUpLobby(lobbyDto);
                 lobbyPanels.Add(lli);
             }
@@ -95,13 +101,42 @@ public class LobbiesManager : MonoBehaviour
         }
     }
 
-    private void DeleteNonExistingLobbies(ResponseObjectDto<LobbiesDto> dto)
+    private void DeleteNonExistingLobbies(ResponseObjectDto<LobbiesInfoDto> dto)
     {
         foreach (LobbyListItem lobbyPanel in lobbyPanels.ToList()) // Copy of list here
         {
             if (dto.Object.Lobbies.Any(l => l.Id == lobbyPanel.GetLobbyId())) continue;
+            lobbyPanel.LobbySelected -= LobbySelectedCallback;
             lobbyPanels.Remove(lobbyPanel);
             Destroy(lobbyPanel.gameObject);
         }
+    }
+
+    private void LobbySelectedCallback(LobbyInfoDto lobbyInfoDto)
+    {
+        joinButton.interactable = true;
+        lobbySelected = lobbyInfoDto;
+    }
+
+    private void JoinLobbyCallback(ResponseObjectDto<LobbyDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            gameObject.SetActive(false);
+            inLobby.gameObject.SetActive(true);
+            inLobby.SetUp(dto.Object);
+        }
+        else
+        {
+            popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
+        }
+    }
+
+    public void JoinLobby()
+    {
+        client.AddToSendQueue(MessageFrameHelper.JoinLobbyFrame(new JoinLobbyDto()
+        {
+            LobbyIdToJoin = lobbySelected.Id
+        }));
     }
 }

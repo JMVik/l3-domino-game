@@ -8,6 +8,7 @@ public class MenuPlayPrincipal : MonoBehaviour
 {
     [SerializeField] private PopupManager popupMainPanel;
     [SerializeField] private GameObject loadingScreenGameObject;
+
     private IClient client;
 
     private void Start()

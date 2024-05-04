@@ -1,0 +1,105 @@
+﻿using Domain;
+
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using Timer = Domain.Timer;
+
+namespace Infrastructure.Services;
+
+public static class DtoBuilder
+{
+    public static ResponseObjectDto<LobbyDto> GetLobbyDto(Lobby lobby)
+    {
+        return new ResponseObjectDto<LobbyDto>
+        {
+            Object = new LobbyDto
+            {
+                Creator = new PlayerDto
+                {
+                    Id = lobby.Creator.Id,
+                    Name = lobby.Creator.Login
+                },
+                Players = lobby.PlayersInLobby.Select(p => new PlayerDto
+                {
+                    Id = p.Id,
+                    Name = p.Login
+                }).ToList(),
+                Id = lobby.Id,
+                Name = lobby.Name,
+                IsPublic = lobby.IsPublic,
+                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer
+            }
+        };
+    }
+
+    public static PlayerDto GetPlayerDto(User user)
+    {
+        return new PlayerDto
+        {
+            Id = user.Id,
+            Name = user.Login
+        };
+    }
+
+    public static ResponseObjectDto<LobbyInfoDto> GetLobbyInfoDto(Lobby lobby)
+    {
+        return new ResponseObjectDto<LobbyInfoDto>
+        {
+            Object = new LobbyInfoDto
+            {
+                Creator = lobby.Creator.Login,
+                Id = lobby.Id,
+                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
+                Name = lobby.Name,
+                NumberOfPlayer = lobby.PlayersInLobby.Count,
+                IsPublic = lobby.IsPublic
+            }
+        };
+    }
+
+    public static ResponseObjectDto<LobbiesInfoDto> GetLobbiesInfoDto(List<Lobby> lobbies)
+    {
+        return new ResponseObjectDto<LobbiesInfoDto>
+        {
+            Object = new LobbiesInfoDto
+            {
+                Lobbies = lobbies.Select(l => new LobbyInfoDto
+                {
+                    Creator = l.Creator.Login,
+                    Id = l.Id,
+                    MaxNumberOfPlayer = l.MaxNumberOfPlayer,
+                    NumberOfPlayer = l.PlayersInLobby.Count,
+                    Name = l.Name,
+                    IsPublic = l.IsPublic
+                }).ToList()
+            }
+        };
+    }
+
+    public static TimerDto GetTimerDto(Timer timer)
+    {
+        return new TimerDto
+        {
+            Duration = timer.Duration,
+            HasStarted = timer.HasStarted
+        };
+    }
+
+    public static ResponseObjectDto<ConnectionResponseDto> GetConnectionResponseDto(Tuple<User, Guid> userAndGuid)
+    {
+        return new ResponseObjectDto<ConnectionResponseDto>
+        {
+            Object = new ConnectionResponseDto
+            {
+                User = new UserDto
+                {
+                    Email = userAndGuid.Item1.Email,
+                    Id = userAndGuid.Item1.Id,
+                    Login = userAndGuid.Item1.Login
+                },
+                Token = userAndGuid.Item2.ToString()
+            }
+        };
+    }
+}

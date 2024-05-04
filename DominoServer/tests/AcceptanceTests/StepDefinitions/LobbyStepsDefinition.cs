@@ -6,6 +6,8 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 
+using Infrastructure.Services;
+
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
@@ -115,9 +117,59 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         Check.That(client.LastFrameSended!.SubCommandType).IsEqualTo(FrameCommandType.CreationLobby);
         ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
-        Check.That(dto.Object.Creator).IsEqualTo(client.User!.Login);
+        Check.That(dto.Object.Creator.Name).IsEqualTo(client.User!.Login);
     }
-    
+
+    [Then(@"Le client (.*) reçoit les informations du lobby avec la liste des joueurs")]
+    public void ThenLeClientRecoitLesInformationsDuLobbyAvecLaListeDesJoueurs(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
+        Check.That(dto.Object.Players.Count).IsEqualTo(2);
+    }
+
+    [Then("Tous les clients sont notifiés de l'arrivé du client de excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDeLarriveDuClientDeExcepteLeClient(int clientId)
+    {
+        ClientMock clientJoined = GetClientWithId(clientId);
+        Check.That(clientJoined.FramesSended.Any(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby)).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientJoined.User!.Login);
+        }   
+    }
+
+    [Then("Tous les clients sont notifiés du départ du client excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuDepartDuClientExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.That(clientLeft.FramesSended.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby)).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+        }
+    }
+
+    [Then("Tous les clients sont notifiés du nouveau créateur du lobby excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuNouveauCreateurDuLobbyExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.That(clientLeft.FramesSended.Any(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged)).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsNotEqualTo(clientLeft.User!.Login);
+        }
+    }
+
     [Then("Un nouveau lobby pour le client (.*) est créé")]
     public void ThenUnNouveauLobbyPourLeClientEstCree(int clientId)
     {
@@ -142,7 +194,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenLaListeDesLobbyEstRetourneAuClient(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        ResponseObjectDto<LobbiesDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesDto>>(client);
+        ResponseObjectDto<LobbiesInfoDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesInfoDto>>(client);
         Check.That(dto.Object.Lobbies.Count).IsStrictlyGreaterThan(0);
         Check.That(dto.Object.Lobbies.All(l => !string.IsNullOrWhiteSpace(l.Name))).IsTrue();
         Check.That(dto.Object.Lobbies.All(l => !string.IsNullOrWhiteSpace(l.Creator))).IsTrue();
@@ -152,7 +204,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenLaListeVideDesLobbyEstRetourneAuClient(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        ResponseObjectDto<LobbiesDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesDto>>(client);
+        ResponseObjectDto<LobbiesInfoDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesInfoDto>>(client);
         Check.That(dto.Object.Lobbies.Count).IsEqualTo(0);
     }
 
