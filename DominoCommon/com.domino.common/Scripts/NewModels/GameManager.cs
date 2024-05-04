@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 namespace NewModels
 {
     public delegate void EndGameEvent();
     public class GameManager
     {
-        
+
         public event EndGameEvent CheckEndGameMethodEvent;
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
@@ -20,10 +17,13 @@ namespace NewModels
         public readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
-        public int IdentifiantJoueurEnPartie = 0;
+        public int InGamePlayerId = 0;
         private int ImpossibleId = -1;
-        private bool tie = false;
-        public bool gameIsFinish=false;
+        private int ImpossibleIndex = -1;
+        private bool tie = false; //TODO : implement this
+        public bool gameIsFinish = false;
+        private int emptyStack = 0;
+        private int noMovePossible = 0;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -32,12 +32,13 @@ namespace NewModels
             grid = new Grid(numberOfRow, numberOfCol);
             placer = new DominoPlacer(grid);
 
+            //add players to the game
             players = new List<Player>();
             for (int i = 0; i < numPlayers; i++)
             {
-                ////////// iciiiiiiiiiiiiiiiiiiii   ajout de joueur
-                players.Add(new Player(i,"Elias"+i,IdentifiantJoueurEnPartie));
-                IdentifiantJoueurEnPartie++;
+                // TODO : add this to the button join
+                players.Add(new Player(i, "Elias" + i, InGamePlayerId));
+                InGamePlayerId++;
             }
 
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
@@ -46,49 +47,20 @@ namespace NewModels
         public void StartGame()
         {
             DistributeDominos();
-
             PlaceFirstDomino();
-            //NextTurn();
-
-            //bool gameRunning = true;
-
-            /*while (gameRunning)
-            {
-                grid.DisplayGrid();
-
-                //PlayTurn(CurrentPlayer);
-
-                if (CheckWin(CurrentPlayer) || GameBlocked())
-                {
-                    List<NPlayer> classement = FindClassement();
-                    // Temp: print in the console
-                    Console.WriteLine($"Classement:");
-                    for (int i = 0; i < classement.Count; i++)
-                    {
-                        Console.WriteLine($"{i + 1} : {classement[i].Id}");
-                        Console.WriteLine($"Player's points: {classement[i].Hand.Sum(domino => domino.SumOfGivenDomino())}");
-                    }
-                    return;
-                }
-
-                // Temp: Add a way to quit the game
-                Console.WriteLine("Type 'exit' to quit or press Enter to continue...");
-                if (Console.ReadLine() == "exit")
-                    gameRunning = false;
-
-                NextTurn();
-            }*/
         }
 
         private void DistributeDominos()
         {
             foreach (Player player in players)
+            {
                 for (int i = 0; i < numberOfDominoPerPlayer; i++)
                 {
                     Domino domino = stack.Draw();
                     if (domino != null)
                         player.AddDominoToHand(domino);
                 }
+            }
         }
 
         public void PlaceFirstDomino()
@@ -96,26 +68,22 @@ namespace NewModels
             int playerId, dominoIndex;
             (playerId, dominoIndex) = PlayerWithBiggestDomino(true);
             CurrentPlayerIndex = playerId;
-            if (playerId != -1 && dominoIndex != -1) // placer un double
+            if (playerId != ImpossibleId && dominoIndex != ImpossibleIndex) // placer un double
                 placer.PlaceFirstDomino(CurrentPlayer, new Move(CurrentPlayer.Hand[dominoIndex], numberOfRow / 2, numberOfCol / 2, Orientation.PerpendicularVerticalFromLeft));
             else // placer un non-double
             {
                 (playerId, dominoIndex) = PlayerWithBiggestDomino(false);
                 CurrentPlayerIndex = playerId;
-                if (playerId != -1 && dominoIndex != -1)
+                if (playerId != ImpossibleId && dominoIndex != ImpossibleIndex)
                     placer.PlaceFirstDomino(CurrentPlayer, new Move(CurrentPlayer.Hand[dominoIndex], numberOfRow / 2, numberOfCol / 2, Orientation.HorizontalLeft));
             }
-
-
-            //indexOfBiggestDomino = 99;
-            //i--;
         }
 
         private (int playerDoubleId, int dominoDoubleIndex) PlayerWithBiggestDomino(bool focusOnDouble)
         {
-            int playerIdWithBiggestDouble = -1;
-            int biggestDoubleIndex = -1;
-            int biggestDouble = 0;
+            int playerIdWithBiggestDouble = ImpossibleId;
+            int biggestDoubleIndex = ImpossibleIndex;
+            int biggestDouble = int.MinValue;
             foreach (Player player in players)
                 foreach (Domino domino in player.Hand)
                     if (!focusOnDouble || domino.Side1 == domino.Side2)
@@ -130,71 +98,6 @@ namespace NewModels
                     }
             return (playerIdWithBiggestDouble, biggestDoubleIndex);
         }
-
-        /*public void PlayTurn(Player player)
-        {
-            // Temp: all possible moves are shown, we want only to know domino that we can play in reality
-            ShowPossibleMoves(player);
-            // Temp: print in the console
-            Console.WriteLine("Select a domino by index or draw by typing 10:");
-            for (int i = 0; i < player.Hand.Count; i++)
-            {
-                Console.WriteLine($"{i}: {player.Hand[i].Side1}|{player.Hand[i].Side2}");
-            }
-
-            // Temp: draw a domino is by writing 10
-            int index = int.Parse(Console.ReadLine());
-            if (index == 10 && !stack.IsEmpty())
-            {
-                player.AddDominoToHand(stack.Draw());
-                return;
-            }
-
-            Domino selectedDomino = player.Hand[index];
-
-            List<Move> possiblePositions = placer.GetDominoPossibleMoves(selectedDomino,1);
-            // Temp: print in the console
-            Console.WriteLine("Select a position to place your domino:");
-            for (int i = 0; i < possiblePositions.Count; i++)
-            {
-                Console.WriteLine($"{i}: Place at ({possiblePositions[i].Row}, {possiblePositions[i].Col}) {possiblePositions[i].Orientation}");
-            }
-
-            int positionIndex = int.Parse(Console.ReadLine());
-            Move chosenPosition = possiblePositions[positionIndex];
-            placer.PlaceDomino(CurrentPlayer, new Move(selectedDomino, chosenPosition.Row, chosenPosition.Col, chosenPosition.Orientation));
-        }*/
-
-        /*public void ShowPossibleMoves(Player player)
-        {
-            //deviens inutile car on va afficher directement les fleches
-            List<Move> moves = placer.GetPlayerPossibleMoves(player);
-            if (moves.Count == 0)
-            {// Temp: print in the console
-                Debug.Log("No available moves.");
-                NextTurn();
-                return;
-            }
-            // Temp: print in the console
-            Debug.Log("Available moves:");
-            foreach (var move in moves)
-            {
-                Debug.Log(move);
-            }
-        }*/
-
-        /*private bool GameBlocked()
-        {
-            bool gameBlocked = true;
-            foreach (var player in players)
-                if (placer.GetPlayerPossibleMoves(player).Count != 0)
-                {
-                    gameBlocked = false;
-                    break;
-                }
-            return gameBlocked;
-        }*/
-
 
         public int PlayerWithLowestTotalPointInHand() //TODO: Rename this method
         {
@@ -231,29 +134,21 @@ namespace NewModels
 
         public bool StackIsEmpty() //refactored
         {
-            return stack.dominos.Count == 0;
+            return stack.dominos.Count == emptyStack;
         }
 
-        public bool IsBlocked()// almost refactored
+        public bool IsBlocked()// almost refactored may be call PlayerBlocked
         {
+            int isBlocked = 0;
             foreach (Player player in players)
             {
-                foreach (Domino domino in player.Hand)
+                if (PlayerBlocked(player))
                 {
-                    //List of all possible move for a player (Up, down, right , left)
-                    List<List<Move>> possibleMoves = placer.GetDominoPossibleMoves(domino);
-                    for(int i=0; i<possibleMoves.Count;i++)
-                    {
-                        //if a sublist contain something it means that there is an available move, the player is not blocked
-                        if (possibleMoves[i].Count != 0) //extract in a method
-                        {
-                            // As soon as there is a single player with a valid piece, the game is not blocked
-                            return false;
-                        }
-                    }
+                    isBlocked++;
                 }
             }
-            return true;//&& Gameboard.StackIsEmpty(); // TODO put it back
+            //if everyone is blocked, the game is blocked
+            return isBlocked == players.Count;//&& Gameboard.StackIsEmpty(); // TODO put it back
 
         }
 
@@ -287,7 +182,7 @@ namespace NewModels
         public void NextTurn()//refactored
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
-            if (CheckWin() !=ImpossibleId) // if different from ImpossibleId then there is a winner and the game is finish
+            if (CheckWin() != ImpossibleId) // if different from ImpossibleId then there is a winner and the game is finish
             {
                 gameIsFinish = true;
                 //invoke of the event to display the ranking screen at the end of a game
@@ -295,15 +190,19 @@ namespace NewModels
             }
             else
             {
-                PlayerBlocked(); //If the game is not blocked we check if the current player is. If he is we go next turn
-                gameIsFinish =  false;
+                if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
+                {
+                    gameIsFinish = false;
+                    NextTurn();
+                }
+
             }
         }
 
-        public bool PlayerBlocked() //refactored
+        //if the call is from IsBlocked we dont change the currentPlayer
+        public bool PlayerBlocked(Player player) //refactored
         {
-            bool playerIsBlocked = true;
-            foreach (Domino domino in CurrentPlayer.Hand)
+            foreach (Domino domino in player.Hand)
             {
                 // TODO: Fix bug found while playing ???? 
                 //List of all possible move for a player (Up, down, right , left)
@@ -311,21 +210,16 @@ namespace NewModels
                 for (int i = 0; i < possibleMove.Count; i++)
                 {
                     //if a sublist contain something it means that there is an available move, the player is not blocked
-                    if (possibleMove[i].Count != 0)  //extract in a method
+                    if (possibleMove[i].Count != noMovePossible)  //extract in a method
                     {
                         return false;
                     }
                 }
             }
-            if (playerIsBlocked) //if the current player is blocked, we change players
-            {
-                NextTurn();
-            }
 
-            
-            return playerIsBlocked;
+            return true;
         }
     }
 
-    
+
 }

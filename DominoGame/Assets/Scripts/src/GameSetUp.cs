@@ -134,7 +134,7 @@ public class GameSetUp : MonoBehaviour
             gameManager.CurrentPlayerIndex = -1;
             SetInteractable();
         }
-        else if (gameManager.PlayerBlocked()) //deplacer dans newmodels
+        else if (gameManager.PlayerBlocked(gameManager.CurrentPlayer)) //deplacer dans newmodels
         {
             if (gameManager.IsBlocked())
             {
