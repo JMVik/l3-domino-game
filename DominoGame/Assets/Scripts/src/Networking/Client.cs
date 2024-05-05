@@ -6,9 +6,11 @@ using System.Net.Sockets;
 using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 using UnityEngine;
 
 public class Client : IClient
@@ -16,7 +18,7 @@ public class Client : IClient
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
     public UserDto User { get; private set; }
-    private string userToken;
+    private Guid userToken;
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
@@ -50,13 +52,16 @@ public class Client : IClient
             while (running)
             {
                 if (!tcpClient.IsThereSomethingToRead()) continue;
-                MessageFrame frame = await ReceiveAsync();
-                Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
-                if (frame.SubCommandType == FrameCommandType.Connection)
+                NetworkFrame networkFrame = await ReceiveAsync();
+                foreach (MessageFrame frame in networkFrame.Frames)
                 {
-                    SetUser(frame);
+                    Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+                    if (frame.SubCommandType == FrameCommandType.Connection)
+                    {
+                        SetUser(frame);
+                    }
+                    MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
                 }
-                MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
             }
         }
         catch (Exception ex)
@@ -78,7 +83,7 @@ public class Client : IClient
                     frame = queue.Dequeue();
                 }
                 Debug.Log($"Need to send {frame.CommandType}");
-                await SendAsync(frame);
+                await SendAsync(new NetworkFrame(frame, User?.Id ?? 0, userToken));
             }
         }
         catch (Exception ex)
@@ -105,16 +110,16 @@ public class Client : IClient
         Debug.Log("Client disconnected!");
     }
 
-    public async Task<MessageFrame> ReceiveAsync()
+    public async Task<NetworkFrame> ReceiveAsync()
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer.AsMemory(0, MessageFrame.BufferSize));
-        return MessageFrameProcess.Decode(buffer);
+        var buffer = new byte[NetworkFrame.BufferSize];
+        int _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        return NetworkFrameProcess.Decode(buffer);
     }
 
-    public async Task SendAsync(MessageFrame frame)
+    public async Task SendAsync(NetworkFrame frame)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
         await stream.WriteAsync(buffer);
     }
 
@@ -124,6 +129,6 @@ public class Client : IClient
         if (!dto.OkResult) return;
 
         User = dto.Object.User;
-        userToken = dto.Object.Token;
+        userToken = new Guid(dto.Object.Token);
     }
 }

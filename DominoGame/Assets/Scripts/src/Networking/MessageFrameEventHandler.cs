@@ -1,9 +1,9 @@
 ﻿using System;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
-using UnityEngine;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 /// <summary>
 /// Cette classe est utilisée par Client.cs

@@ -7,6 +7,8 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Infrastructure.Services.ServerUpdate;
 
@@ -56,7 +58,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         };
         foreach (IClient client in clientsInGame)
         {
-            await client.SendAsync(MessageFrameBuilder.PlayerPlaysFrame(dto));
+            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.PlayerPlaysFrame(dto)));
         }
     }
 
@@ -65,14 +67,14 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         foreach (GamePlayer player in game.Players)
         {
             IClient clientForPlayer = clientsInGame.First(c => c.User!.Id == player.Id);
-            await clientForPlayer.SendAsync(MessageFrameBuilder.DominoDistributionFrame(new HandDto
+            await clientForPlayer.SendAsync(new NetworkFrame(MessageFrameBuilder.DominoDistributionFrame(new HandDto
             {
                 Dominoes = player.Hand.Select(d => new DominoDto
                 {
                     Side1 = d.Side1,
                     Side2 = d.Side2,
                 }).ToList()
-            }));
+            })));
         }
     }
 
@@ -80,10 +82,10 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
     {
         foreach (IClient client in clientsInGame)
         {
-            await client.SendAsync(MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
+            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
             {
                 IdUserPlaying = game.PlayerPlaying.Id
-            }));
+            })));
         }
     }
 }

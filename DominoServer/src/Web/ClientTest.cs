@@ -1,10 +1,10 @@
 ﻿using System.Net;
 using System.Net.Sockets;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Web;
 
@@ -63,35 +63,38 @@ public class ClientTest
         while (true)
         {
             Thread.Sleep(250);
-            MessageFrame frame = Receive();
+            NetworkFrame networkFrame = Receive();
             mutex.WaitOne();
-            Console.WriteLine($"> {frame}");
-            ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
-            Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
-            Console.WriteLine($"Message : {frame.Message}");
-            Console.WriteLine("");
-            mutex.ReleaseMutex();
-
-            if (frame.Message.Contains("Token:"))
+            foreach (MessageFrame frame in networkFrame.Frames)
             {
-                ResponseObjectDto<TokenAndIdDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
-                UserId = dto.Object.UserId;
-                ClientToken = new Guid(dto.Object.Token);
+                Console.WriteLine($"> {frame}");
+                ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
+                Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
+                Console.WriteLine($"Message : {frame.Message}");
+                Console.WriteLine("");
+
+                if (frame.Message.Contains("Token:"))
+                {
+                    ResponseObjectDto<TokenAndIdDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
+                    UserId = dto.Object.UserId;
+                    ClientToken = new Guid(dto.Object.Token);
+                }
             }
+            mutex.ReleaseMutex();
         }
     }
 
-    public void Send(MessageFrame frame)
+    public void Send(NetworkFrame frame)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
         stream!.Write(buffer, 0, buffer.Length);
     }
 
-    public MessageFrame Receive()
+    public NetworkFrame Receive()
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = stream!.Read(buffer, 0, MessageFrame.BufferSize);
-        return MessageFrameProcess.Decode(buffer);
+        var buffer = new byte[NetworkFrame.BufferSize];
+        int _ = stream!.Read(buffer, 0, NetworkFrame.BufferSize);
+        return NetworkFrameProcess.Decode(buffer);
     }
 
     private int GetChoiceOfUser()
@@ -127,7 +130,7 @@ public static class ChoiceLogic
             Login = client.ClientLogin,
             Password = client.ClientPassword
         };
-        client.Send(MessageFrameBuilder.RegistrationFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.RegistrationFrame(dto)));
     }
 
     public static void Connexion(ClientTest client)
@@ -137,12 +140,12 @@ public static class ChoiceLogic
             Login = client.ClientLogin,
             Password = client.ClientPassword
         };
-        client.Send(MessageFrameBuilder.ConnectionFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.ConnectionFrame(dto)));
     }
 
     public static void Deconnexion(ClientTest client)
     {
-        client.Send(MessageFrameBuilder.DisconnectionFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.DisconnectionFrame()));
     }
 
     public static void CreateLobby(ClientTest client)
@@ -153,12 +156,12 @@ public static class ChoiceLogic
             Name = "MonLobby",
             Public = true
         };
-        client.Send(MessageFrameBuilder.CreateLobbyFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.CreateLobbyFrame(dto)));
     }
 
     public static void GetAllLobbies(ClientTest client)
     {
-        client.Send(MessageFrameBuilder.GetAllLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.GetAllLobbyFrame()));
     }
 
     public static void JoinLobby(ClientTest client)
@@ -169,16 +172,16 @@ public static class ChoiceLogic
         {
             LobbyIdToJoin = lobby
         };
-        client.Send(MessageFrameBuilder.JoinLobbyFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.JoinLobbyFrame(dto)));
     }
 
     public static void LeaveLobby(ClientTest client)
     {
-        client.Send(MessageFrameBuilder.LeaveLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.LeaveLobbyFrame()));
     }
 
     public static void ReadyLobby(ClientTest client)
     {
-        client.Send(MessageFrameBuilder.ReadyLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.ReadyLobbyFrame()));
     }
 }

@@ -5,8 +5,8 @@ using Application.Messages.Commands.Lobby;
 using Application.Messages.Queries;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Infrastructure.Services.ServerUpdate;
 
@@ -45,11 +45,11 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher)
     {
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(MessageFrameBuilder.LobbyTimerUpdatedFrame(new TimerDto
+            await clientInLobby.SendAsync(new NetworkFrame(MessageFrameBuilder.LobbyTimerUpdatedFrame(new TimerDto
             {
                 Duration = 0,
                 HasStarted = true
-            }));
+            })));
         }
     }
 }

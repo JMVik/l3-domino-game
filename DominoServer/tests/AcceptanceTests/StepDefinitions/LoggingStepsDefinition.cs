@@ -4,11 +4,9 @@ using CommonTests.Fixtures;
 
 using Domain;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-
-using Infrastructure.Services;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 

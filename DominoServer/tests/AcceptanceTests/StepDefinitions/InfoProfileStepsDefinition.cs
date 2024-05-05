@@ -1,8 +1,8 @@
 ﻿using CommonTests.Fixtures;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -25,8 +25,10 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     public void ThenLeClientRecoitBienSesInformations(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.Response);
-        Check.That(client.LastFrameSended!.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.Response);
+        Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
+        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+
         ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
         Check.That(dto.Object.Email).IsEqualTo(client.User!.Email);
         Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);

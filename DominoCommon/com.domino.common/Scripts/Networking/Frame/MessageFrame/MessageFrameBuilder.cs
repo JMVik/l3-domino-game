@@ -5,7 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-namespace DominoCommon.com.domino.common.Scripts.Networking
+namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 {
     public static class MessageFrameBuilder
     {

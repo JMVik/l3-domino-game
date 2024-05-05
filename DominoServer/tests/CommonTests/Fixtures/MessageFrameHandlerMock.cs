@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace CommonTests.Fixtures;
 

@@ -9,7 +9,7 @@ using Domain;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
@@ -157,14 +157,14 @@ public class BaseStepsDefinition
 
     protected static void VerifyBadResultForClient(ClientMock client, ErrorTypes error)
     {
-        ResponseDto dto = client.LastFrameSended!.GetObjectFromMessage<ResponseDto>();
+        ResponseDto dto = client.LastFrameSended!.Frames.First().GetObjectFromMessage<ResponseDto>();
         Check.That(dto.OkResult).IsFalse();
         Check.That(dto.ErrorType).IsEqualTo(error);
     }
 
     protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto
     {
-        T obj = client.LastFrameSended!.GetObjectFromMessage<T>();
+        T obj = client.LastFrameSended!.Frames.First().GetObjectFromMessage<T>();
         Check.That(obj.OkResult).IsTrue();
         return obj;
     }

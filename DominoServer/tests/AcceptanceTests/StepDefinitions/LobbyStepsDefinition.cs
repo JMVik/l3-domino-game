@@ -1,10 +1,11 @@
 ﻿using Application.Interfaces.Managers;
 
 using CommonTests.Fixtures;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.Services;
 
@@ -115,7 +116,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenLeClientRecoitUneConfirmationAvecLeLobbyCree(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(client.LastFrameSended!.SubCommandType).IsEqualTo(FrameCommandType.CreationLobby);
+        Check.That(client.LastFrameSended!.Frames.First().SubCommandType).IsEqualTo(FrameCommandType.CreationLobby);
         ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
         Check.That(dto.Object.Creator.Name).IsEqualTo(client.User!.Login);
     }
@@ -132,11 +133,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenTousLesClientsSontNotifiesDeLarriveDuClientDeExcepteLeClient(int clientId)
     {
         ClientMock clientJoined = GetClientWithId(clientId);
-        Check.That(clientJoined.FramesSended.Any(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby)).IsFalse();
+        Check.That(clientJoined.FramesSended.Any(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby))).IsFalse();
         foreach (ClientMock client in Clients)
         {
             if (client.Id == clientId) continue;
-            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby);
+            NetworkFrame networkFrame = client.FramesSended.First(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby));
+            MessageFrame mf = networkFrame.Frames.First(mf => mf.CommandType == FrameCommandType.PlayerJoinedLobby);
             PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
             Check.That(player.Name).IsEqualTo(clientJoined.User!.Login);
         }   
@@ -146,11 +148,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenTousLesClientsSontNotifiesDuDepartDuClientExcepteLeClient(int clientId)
     {
         ClientMock clientLeft = GetClientWithId(clientId);
-        Check.That(clientLeft.FramesSended.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby)).IsFalse();
+        Check.That(clientLeft.FramesSended.Any(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby))).IsFalse();
         foreach (ClientMock client in Clients)
         {
             if (client.Id == clientId) continue;
-            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby);
+            NetworkFrame networkFrame = client.FramesSended.First(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby));
+            MessageFrame mf = networkFrame.Frames.First(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby);
             PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
             Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
         }
@@ -160,11 +163,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenTousLesClientsSontNotifiesDuNouveauCreateurDuLobbyExcepteLeClient(int clientId)
     {
         ClientMock clientLeft = GetClientWithId(clientId);
-        Check.That(clientLeft.FramesSended.Any(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged)).IsFalse();
+        Check.That(clientLeft.FramesSended.Any( n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged))).IsFalse();
         foreach (ClientMock client in Clients)
         {
             if (client.Id == clientId) continue;
-            MessageFrame mf = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged);
+            NetworkFrame networkFrame = client.FramesSended.First(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged));
+            MessageFrame mf = networkFrame.Frames.First(mf => mf.CommandType == FrameCommandType.LobbyCreatorChanged);
             PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
             Check.That(player.Name).IsNotEqualTo(clientLeft.User!.Login);
         }
@@ -214,8 +218,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock clientReady = GetClientWithId(clientId);
         foreach (ClientMock client in Clients)
         {
-            MessageFrame mf = client.FramesSended.First(m => m.CommandType == FrameCommandType.LobbyPlayerReadyChanged);
-            PlayerReadyDto playerReadyDto = mf.GetObjectFromMessage<PlayerReadyDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyPlayerReadyChanged);
+            PlayerReadyDto playerReadyDto = frame.GetObjectFromMessage<PlayerReadyDto>();
             Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
             Check.That(playerReadyDto.IsReady).IsTrue();
         }
@@ -227,8 +231,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock clientReady = GetClientWithId(clientId);
         foreach (ClientMock client in Clients)
         {
-            MessageFrame mf = client.FramesSended.First(m => m.CommandType == FrameCommandType.LobbyPlayerReadyChanged);
-            PlayerReadyDto playerReadyDto = mf.GetObjectFromMessage<PlayerReadyDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyPlayerReadyChanged);
+            PlayerReadyDto playerReadyDto = frame.GetObjectFromMessage<PlayerReadyDto>();
             Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
             Check.That(playerReadyDto.IsReady).IsFalse();
         }
@@ -241,8 +245,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
@@ -254,8 +258,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsTrue();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAtLeastOneReady);
         }
     }
@@ -265,8 +269,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerAllReady);
         }
     }
@@ -277,8 +281,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(Lobby!.Timer.HasStarted).IsFalse();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
     }

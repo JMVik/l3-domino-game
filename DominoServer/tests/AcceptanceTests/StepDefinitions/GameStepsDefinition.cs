@@ -1,9 +1,11 @@
-﻿using Application.Interfaces.Managers;
+﻿using System.Data;
+
+using Application.Interfaces.Managers;
 
 using CommonTests.Fixtures;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -34,8 +36,8 @@ public class GameStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.GameStarting);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.GameStarting);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(IGameManager.GameTimerStarting);
         }
     }

@@ -1,6 +1,6 @@
 ﻿using Domain;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Application.Interfaces;
 
@@ -12,6 +12,6 @@ public interface IClient
 
     bool IsConnected(); // In terms of network connection
     void CloseConnection();
-    Task<MessageFrame> ReceiveAsync();
-    Task SendAsync(MessageFrame frame);
+    Task<NetworkFrame> ReceiveAsync();
+    Task SendAsync(NetworkFrame frame);
 }
