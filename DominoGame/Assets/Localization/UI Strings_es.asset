@@ -343,6 +343,50 @@ MonoBehaviour:
     m_Localized: 2 salas activas
     m_Metadata:
       m_Items: []
+  - m_Id: 4449678119657472
+    m_Localized: "Para registrarse, debe introducir :\n - un nombre de usuario que
+      otros jugadores puedan ver\n - una direcci\xF3n de correo electr\xF3nico\n
+      - una contrase\xF1a (especifique los requisitos de la contrase\xF1a), que deber\xE1
+      escribir dos veces\n - su fecha de nacimiento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450847093153792
+    m_Localized: 'Para crear una cuenta, haga clic en "Registrarse".
+
+      Si ya
+      tiene una, puede hacer clic en "Conectar".'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4451182243209216
+    m_Localized: "Para conectarse, debe introducir :\n - El nombre de usuario que
+      eligi\xF3 al registrarse o su direcci\xF3n de correo electr\xF3nico\n - La
+      contrase\xF1a que introdujo al registrarse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4463029319098368
+    m_Localized: CONEXION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465502813413376
+    m_Localized: conectarse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465901163241472
+    m_Localized: usuario o email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466053043183616
+    m_Localized: contrasena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466329800138752
+    m_Localized: confirmar contrasena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466518774505472
+    m_Localized: fecha de nacimiento
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

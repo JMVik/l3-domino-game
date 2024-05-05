@@ -342,6 +342,48 @@ MonoBehaviour:
     m_Localized: 2 salons actifs
     m_Metadata:
       m_Items: []
+  - m_Id: 4449678119657472
+    m_Localized: "Afin de vous inscrire, vous devez indiquer :\n - un pseudo que
+      les autres joueurs pourront voir\n - une adresse E-mail\n - un mot de passe
+      (pr\xE9ciser les requis du mdp) \xE0 \xE9crire deux fois\n - Votre date de
+      naissance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450847093153792
+    m_Localized: "Pour cr\xE9er un compte, cliquez sur \"Inscription\"\nSi vous en
+      poss\xE9dez d\xE9j\xE0 un, vous pouvez cliquer sur \"Connecter\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4451182243209216
+    m_Localized: "Afin de vous connecter, vous devez indiquer :\n - Le pseudo que
+      vous avez choisi lors de votre inscription ou votre adresse E-mail\n - Le mot
+      de passe que vous avez rempli lors de votre inscription"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4463029319098368
+    m_Localized: CONNEXION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465502813413376
+    m_Localized: se connecter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465901163241472
+    m_Localized: pseudo ou email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466053043183616
+    m_Localized: mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466329800138752
+    m_Localized: confirmer le mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466518774505472
+    m_Localized: date de naissance
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

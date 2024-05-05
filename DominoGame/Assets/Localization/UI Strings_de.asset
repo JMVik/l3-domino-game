@@ -325,6 +325,52 @@ MonoBehaviour:
     m_Localized: 2 aktive Lobbys
     m_Metadata:
       m_Items: []
+  - m_Id: 4449678119657472
+    m_Localized: "Um sich zu registrieren, m\xFCssen Sie angeben :\n - einen Nickname,
+      den andere Spieler sehen k\xF6nnen\n - eine E-Mail-Adresse\n - ein Passwort
+      (geben Sie die Anforderungen des Kennworts an), das Sie zweimal schreiben m\xFCssen.\n
+      - Ihr Geburtsdatum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450847093153792
+    m_Localized: "Um ein Konto zu erstellen, klicken Sie auf \"Anmelden\".\nWenn
+      Sie bereits eines besitzen, k\xF6nnen Sie auf \"Anmelden\" klicken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4451182243209216
+    m_Localized: "Um sich einzuloggen, m\xFCssen Sie Folgendes angeben:\n - Den Nickname,
+      den Sie bei der Anmeldung gew\xE4hlt haben, oder Ihre E-Mail-Adresse.\n - Das
+      Passwort, das Sie bei der Anmeldung angegeben haben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27648725082112
+    m_Localized: Anmeldung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4463029319098368
+    m_Localized: VERBINDUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465502813413376
+    m_Localized: sich anmelden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465901163241472
+    m_Localized: benutzername oder email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466053043183616
+    m_Localized: kennwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466329800138752
+    m_Localized: das kennwort bestaetigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466518774505472
+    m_Localized: geburtsdatum
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

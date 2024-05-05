@@ -379,6 +379,42 @@ MonoBehaviour:
     m_Key: 2 salons actifs
     m_Metadata:
       m_Items: []
+  - m_Id: 4449678119657472
+    m_Key: Afin de vous inscrire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450847093153792
+    m_Key: To create an account.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4451182243209216
+    m_Key: Afin de vous connecter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4463029319098368
+    m_Key: CONNEXION 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465502813413376
+    m_Key: se connecter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465901163241472
+    m_Key: pseudo ou email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466053043183616
+    m_Key: mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466329800138752
+    m_Key: confirmer le mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466518774505472
+    m_Key: date de naissance
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

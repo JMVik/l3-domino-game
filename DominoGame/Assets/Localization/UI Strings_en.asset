@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 27648725082112
-    m_Localized: register
+    m_Localized: Inscription
     m_Metadata:
       m_Items: []
   - m_Id: 28137122422784
@@ -353,6 +353,48 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4331553990631424
     m_Localized: 2 active lobbies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449678119657472
+    m_Localized: "To register, you need to enter :\n - a username that other players
+      can see\n - an e-mail address\n - a password (specify the password requirements),
+      to be written twice\n - Your date of birth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4450847093153792
+    m_Localized: 'To create an account, click on "Register".
+
+      If you already
+      have an account, click on "Connect".'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4451182243209216
+    m_Localized: "To log in, you must enter :\n - The username you chose when registering
+      or your e-mail address\n - The password you filled in when registering"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4463029319098368
+    m_Localized: CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465502813413376
+    m_Localized: connect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4465901163241472
+    m_Localized: username or email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466053043183616
+    m_Localized: password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466329800138752
+    m_Localized: confirm password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4466518774505472
+    m_Localized: date of birth
     m_Metadata:
       m_Items: []
   references:
