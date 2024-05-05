@@ -32,7 +32,8 @@ namespace NewModels
             grid = new Grid(numberOfRow, numberOfCol);
             placer = new DominoPlacer(grid);
 
-            //add players to the game
+            //TODO : Add this to the salon function
+            //add players to the game 
             players = new List<Player>();
             for (int i = 0; i < numPlayers; i++)
             {
@@ -50,7 +51,7 @@ namespace NewModels
             PlaceFirstDomino();
         }
 
-        private void DistributeDominos()
+        private void DistributeDominos() //every player receive numberOfDominoPerPlayer domino
         {
             foreach (Player player in players)
             {
@@ -68,9 +69,9 @@ namespace NewModels
             int playerId, dominoIndex;
             (playerId, dominoIndex) = PlayerWithBiggestDomino(true);
             CurrentPlayerIndex = playerId;
-            if (playerId != ImpossibleId && dominoIndex != ImpossibleIndex) // placer un double
+            if (playerId != ImpossibleId && dominoIndex != ImpossibleIndex) // place a double domino
                 placer.PlaceFirstDomino(CurrentPlayer, new Move(CurrentPlayer.Hand[dominoIndex], numberOfRow / 2, numberOfCol / 2, Orientation.PerpendicularVerticalFromLeft));
-            else // placer un non-double
+            else // place a regular domino
             {
                 (playerId, dominoIndex) = PlayerWithBiggestDomino(false);
                 CurrentPlayerIndex = playerId;
@@ -79,6 +80,7 @@ namespace NewModels
             }
         }
 
+        
         private (int playerDoubleId, int dominoDoubleIndex) PlayerWithBiggestDomino(bool focusOnDouble)
         {
             int playerIdWithBiggestDouble = ImpossibleId;
@@ -86,7 +88,7 @@ namespace NewModels
             int biggestDouble = int.MinValue;
             foreach (Player player in players)
                 foreach (Domino domino in player.Hand)
-                    if (!focusOnDouble || domino.Side1 == domino.Side2)
+                    if (!focusOnDouble || domino.Side1 == domino.Side2) 
                     {
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
@@ -99,12 +101,12 @@ namespace NewModels
             return (playerIdWithBiggestDouble, biggestDoubleIndex);
         }
 
-        public int PlayerWithLowestTotalPointInHand() //TODO: Rename this method
+        public int PlayerWithLowestTotalPointInHand()
         {
             int idPlayerLowestScore = ImpossibleId;
             int minScore = int.MaxValue;
             int totalPointPlayer;
-            foreach (Player player in players)
+            foreach (Player player in players) //research of the lowest amout of point in the hand of a player
             {
                 totalPointPlayer = player.Hand.Sum(d => d.SumOfGivenDomino());
 
@@ -125,7 +127,7 @@ namespace NewModels
             {
                 if (player.EmptyHand())
                 {
-                    return player.InGameId;
+                    return player.InGameId; //the inGameId of the player with an empty hand
                 }
             }
             //No player has an empty hand
@@ -137,7 +139,7 @@ namespace NewModels
             return stack.dominos.Count == emptyStack;
         }
 
-        public bool IsBlocked()// almost refactored may be call PlayerBlocked
+        public bool IsBlocked() //refactored
         {
             int isBlocked = 0;
             foreach (Player player in players)
@@ -147,7 +149,7 @@ namespace NewModels
                     isBlocked++;
                 }
             }
-            //if everyone is blocked, the game is blocked
+            //if everyone is blocked and the stack is empty then the game is blocked
             return isBlocked == players.Count;//&& Gameboard.StackIsEmpty(); // TODO put it back
 
         }
@@ -155,11 +157,11 @@ namespace NewModels
 
         public int CheckWin() //refactored
         {
-            if (!IsBlocked())
+            if (!IsBlocked()) // if the game is not blocked and a player has an empty hand then there is a winner
             {
                 return PlayerWithEmptyHand();
             }
-            else
+            else // if the game is blocked then the player with the lowest amount of point in his hand win
             {
                 return PlayerWithLowestTotalPointInHand();
             }
@@ -181,11 +183,11 @@ namespace NewModels
 
         public void NextTurn()//refactored
         {
-            CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count;
-            if (CheckWin() != ImpossibleId) // if different from ImpossibleId then there is a winner and the game is finish
+            CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count; // compute next player inGameId
+            if (CheckWin() != ImpossibleId) // if the returned id is different from ImpossibleId then there is a winner and the game is finish
             {
                 gameIsFinish = true;
-                //invoke of the event to display the ranking screen at the end of a game
+                //invoke the event to display the ranking screen at the end of a game
                 CheckEndGameMethodEvent.Invoke();
             }
             else
@@ -195,7 +197,6 @@ namespace NewModels
                     gameIsFinish = false;
                     NextTurn();
                 }
-
             }
         }
 
@@ -204,19 +205,17 @@ namespace NewModels
         {
             foreach (Domino domino in player.Hand)
             {
-                // TODO: Fix bug found while playing ???? 
-                //List of all possible move for a player (Up, down, right , left)
+                //List of list of all possible move for a player (Up, down, right , left)
                 List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
                 for (int i = 0; i < possibleMove.Count; i++)
                 {
                     //if a sublist contain something it means that there is an available move, the player is not blocked
-                    if (possibleMove[i].Count != noMovePossible)  //extract in a method
+                    if (possibleMove[i].Count != noMovePossible) //noMovePossible is equal to 0
                     {
                         return false;
                     }
                 }
             }
-
             return true;
         }
     }
