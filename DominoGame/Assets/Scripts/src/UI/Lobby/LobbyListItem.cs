@@ -9,6 +9,7 @@ public class LobbyListItem : MonoBehaviour
 {
     [SerializeField] private TMP_Text creatorText;
     [SerializeField] private TMP_Text numberOfPlayer;
+    [SerializeField] private TMP_Text lobbyName;
 
     public event Action<LobbyInfoDto> LobbySelected;
 
@@ -29,6 +30,7 @@ public class LobbyListItem : MonoBehaviour
     {
         creatorText.text = lobbyDto.Creator;
         numberOfPlayer.text = $"{lobbyDto.NumberOfPlayer} / {lobbyDto.MaxNumberOfPlayer}";
+        lobbyName.text = lobbyDto.Name;
     }
 
     public void LobbyListSelected()

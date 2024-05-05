@@ -28,6 +28,7 @@ public class LobbiesManager : MonoBehaviour
     {
         client = Networking.Instance.GetClient();
         client.AddToSendQueue(MessageFrameBuilder.GetAllLobbyFrame());
+        joinButton.interactable = false;
     }
 
     private void Start()
@@ -76,9 +77,10 @@ public class LobbiesManager : MonoBehaviour
 
     private void CreateLobbyButtonCallback()
     {
+        int numberOfPlayer = int.Parse(createLobbyForm.LobbyNumberOfPlayerDropDown.options[createLobbyForm.LobbyNumberOfPlayerDropDown.value].text);
         client.AddToSendQueue(MessageFrameBuilder.CreateLobbyFrame(new CreateLobbyDto
         {
-            MaxNumberOfPlayer = 4,
+            MaxNumberOfPlayer = numberOfPlayer,
             Name = createLobbyForm.LobbyNameInput.text,
             Public = !createLobbyForm.LobbyPrivate.isOn
         }));

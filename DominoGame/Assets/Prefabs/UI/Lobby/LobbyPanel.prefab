@@ -898,3 +898,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   creatorText: {fileID: 3714412195013544245}
   numberOfPlayer: {fileID: 3770991298628667014}
+  lobbyName: {fileID: 1298966564598825237}

@@ -3,14 +3,15 @@
 using Application.Interfaces;
 
 using Domain;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.ExtensionMethods;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 
-public class Client(TcpClient tcpClient, int id) : IClient
+public class Client(TcpClient tcpClient, int id, ILogger<ITcpServer> logger) : IClient
 {
     public int Id { get; } = id;
     public bool IsLoggedIn { get; set; } = false;
@@ -37,6 +38,10 @@ public class Client(TcpClient tcpClient, int id) : IClient
 
     public async Task SendAsync(NetworkFrame frame)
     {
+        foreach (MessageFrame messageFrame in frame.Frames)
+        {
+            logger.LogInformation("Sending [{commandType}] to client {clientId} : {message}", messageFrame.CommandType, Id, messageFrame.Message);
+        }
         byte[] buffer = NetworkFrameProcess.Encode(frame);
         await stream.WriteAsync(buffer);
     }

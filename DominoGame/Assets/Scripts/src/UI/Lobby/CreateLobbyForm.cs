@@ -9,6 +9,7 @@ public class CreateLobbyForm : MonoBehaviour
 {
     public TMP_InputField LobbyNameInput;
     public Toggle LobbyPrivate;
+    public TMP_Dropdown LobbyNumberOfPlayerDropDown;
 
     [SerializeField] private Button createLobbyButton;
 
