@@ -56,7 +56,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         };
         foreach (IClient client in clientsInGame)
         {
-            await client.SendAsync(MessageFrameHelper.PlayerPlaysFrame(dto));
+            await client.SendAsync(MessageFrameBuilder.PlayerPlaysFrame(dto));
         }
     }
 
@@ -65,7 +65,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         foreach (GamePlayer player in game.Players)
         {
             IClient clientForPlayer = clientsInGame.First(c => c.User!.Id == player.Id);
-            await clientForPlayer.SendAsync(MessageFrameHelper.DominoDistributionFrame(new HandDto
+            await clientForPlayer.SendAsync(MessageFrameBuilder.DominoDistributionFrame(new HandDto
             {
                 Dominoes = player.Hand.Select(d => new DominoDto
                 {
@@ -80,7 +80,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
     {
         foreach (IClient client in clientsInGame)
         {
-            await client.SendAsync(MessageFrameHelper.ChangePlayerTurnFrame(new PlayerTurnDto
+            await client.SendAsync(MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
             {
                 IdUserPlaying = game.PlayerPlaying.Id
             }));

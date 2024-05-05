@@ -7,7 +7,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking
 {
-    public static class MessageFrameHelper
+    public static class MessageFrameBuilder
     {
         public static MessageFrame ResponseFrame(ResponseDto response, FrameCommandType subCommandtype)
             => new MessageFrame(FrameCommandType.Response, subCommandtype, response.ToJson());
@@ -34,7 +34,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
             => new MessageFrame(FrameCommandType.LeaveLobby, string.Empty);
 
         public static MessageFrame ReadyLobbyFrame()
-            => new MessageFrame(FrameCommandType.ReadyLobbyStateChange, string.Empty);
+            => new MessageFrame(FrameCommandType.ReadyLobbyStateChanged, string.Empty);
 
         public static MessageFrame JoinGlobalChatFrame()
             => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
@@ -74,5 +74,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking
 
         public static MessageFrame LobbyCreatorChangedFrame(PlayerDto dto)
             => new MessageFrame(FrameCommandType.LobbyCreatorChanged, dto.ToJson());
+
+        public static MessageFrame PlayerReadyChangedFrame(PlayerReadyDto dto)
+            => new MessageFrame(FrameCommandType.LobbyPlayerReadyChanged, dto.ToJson());
     }
 }

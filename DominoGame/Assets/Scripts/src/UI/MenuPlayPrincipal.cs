@@ -16,7 +16,7 @@ public class MenuPlayPrincipal : MonoBehaviour
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
         // Temp
-        client.AddToSendQueue(MessageFrameHelper.ConnectionFrame(new LoggingDto()
+        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto()
         {
             Login = "test",
             Password = "test"
@@ -25,7 +25,7 @@ public class MenuPlayPrincipal : MonoBehaviour
 
     public void Disconnect()
     {
-        client.AddToSendQueue(MessageFrameHelper.DisconnectionFrame());
+        client.AddToSendQueue(MessageFrameBuilder.DisconnectionFrame());
         SceneManager.LoadScene(0);
     }
 

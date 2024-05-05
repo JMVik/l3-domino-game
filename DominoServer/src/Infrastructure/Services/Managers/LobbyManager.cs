@@ -128,19 +128,19 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         }
     }
 
-    public Timer GetTimerOfLobby(int lobbyId)
-    {
-        lock (lobbies)
-        {
-            return lobbies.First(l => l.Id == lobbyId).Timer;
-        }
-    }
-
     public void UpdateTimerInLobby(int lobbyId, int newDuration)
     {
         lock (lobbies)
         {
             lobbies.First(l => l.Id == lobbyId).Timer.Duration = newDuration;
+        }
+    }
+
+    public void DeleteLobby(int lobbyId)
+    {
+        lock (lobbies)
+        {
+            lobbies.Remove(lobbies.First(l => l.Id == lobbyId));
         }
     }
 }

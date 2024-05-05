@@ -16,10 +16,11 @@
         JoinLobby,
         LeaveLobby,
         GetAllLobbies,
-        ReadyLobbyStateChange,
+        ReadyLobbyStateChanged,
         LobbyTimerUpdated,
         PlayerJoinedLobby,
         PlayerLeftLobby,
+        LobbyPlayerReadyChanged,
         LobbyCreatorChanged,
 
         // In Game Command Type

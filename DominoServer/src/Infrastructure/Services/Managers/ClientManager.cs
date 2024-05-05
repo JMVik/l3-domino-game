@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Managers;
 
-public class ClientManager(IServiceProvider serviceProvider) : IClientManager
+public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientManager
 {
     public int MaxClients { get; private set; }
     private readonly List<IClient> clients = [];
@@ -19,25 +19,35 @@ public class ClientManager(IServiceProvider serviceProvider) : IClientManager
 
     public bool HasEnoughSpaceForAnotherClient()
     {
-        return clients.Count < MaxClients;
+        lock (clients)
+        {
+            return clients.Count < MaxClients;
+        }
     }
 
     public void HandleNewClient(IClient newClient)
     {
-        clients.Add(newClient);
+        lock (clients)
+        {
+            clients.Add(newClient);
+        }
         Task.Factory.StartNew(async() => await HandleClientAsync(newClient), TaskCreationOptions.LongRunning);
     }
 
     public List<IClient> GetAllClients()
     {
-        return clients;
+        lock (clients)
+        {
+            return clients;
+        }
     }
 
     private async Task HandleClientAsync(IClient client)
     {
-        using IServiceScope scope = serviceProvider.CreateScope();
+        using IServiceScope scope = serviceScopeFactory.CreateScope();
         ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
         IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+        scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
@@ -57,13 +67,12 @@ public class ClientManager(IServiceProvider serviceProvider) : IClientManager
                 }
 
                 await messageFrameHandler.HandleAsync(frame, client);
-            }
-            catch (Exception ex)
+            } catch (Exception ex)
             {
                 // IOException => Connection forcibly closed by the remote
                 logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
                 break;
-            } 
+            }
         }
 
         lock (clients)

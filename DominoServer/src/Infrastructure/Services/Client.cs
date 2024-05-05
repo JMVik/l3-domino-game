@@ -34,14 +34,14 @@ public class Client(TcpClient tcpClient, int id, ILogger<TcpServer> logger) : IC
     public async Task<MessageFrame> ReceiveAsync()
     {
         var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
+        int _ = await stream.ReadAsync(buffer.AsMemory(0, MessageFrame.BufferSize));
         return MessageFrameProcess.Decode(buffer);
     }
 
     public async Task SendAsync(MessageFrame frame)
     {
         byte[] buffer = MessageFrameProcess.Encode(frame);
-        logger.LogInformation("Send [{type}] to client {clientId} : {message}", frame.CommandType, Id, frame.Message);
-        await stream.WriteAsync(buffer, 0, buffer.Length);
+        logger.LogInformation("Send [{type}] to client {clientId} : {message} (size={size})", frame.CommandType, Id, frame.Message, frame.Message.Length);
+        await stream.WriteAsync(buffer);
     }
 }

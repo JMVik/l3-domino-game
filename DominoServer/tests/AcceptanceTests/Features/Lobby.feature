@@ -93,16 +93,18 @@ Scenario: Un client dans un lobby se met prêt pour démarrer la partie
 	And Le client 1 a déjà un lobby
 	And Le client 2 a rejoint le lobby
 	When Le client 1 envoie une requête pour changer son état de préparation 
-	Then Un timer est envoyé aux clients
+	Then Tous les clients sont notifiés de l'état prêt du client 1 
+	And Un timer est envoyé aux clients
 
-Scenario: Un client se met prêt et il y a déjà un client de prêt
+Scenario: Un client se met prêt et il y a déjà un client de prêt dans un lobby pour 4 personnes
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby avec 4 places
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
 	When Le client 2 envoie une requête pour changer son état de préparation 
-	Then Le timer envoyé aux clients est inchangé
+	Then Tous les clients sont notifiés de l'état prêt du client 2  
+	And Le timer envoyé aux clients est inchangé
 
 Scenario: Un client se met prêt et tous les autres clients le sont déjà
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -111,7 +113,8 @@ Scenario: Un client se met prêt et tous les autres clients le sont déjà
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
 	When Le client 2 envoie une requête pour changer son état de préparation
-	Then Le timer le plus court est envoyé aux clients
+	Then Tous les clients sont notifiés de l'état prêt du client 2  
+	And Le timer le plus court est envoyé aux clients
 
 Scenario: Un client ne se met plus prêt
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -120,4 +123,5 @@ Scenario: Un client ne se met plus prêt
 	And Le client 2 a rejoint le lobby
 	And Le client 1 est déjà prêt
 	When Le client 1 envoie une requête pour changer son état de préparation
-	Then Le timer annulé est envoyé aux clients
+	Then Tous les clients sont notifiés de l'état non prêt du client 1  
+	And Le timer annulé est envoyé aux clients

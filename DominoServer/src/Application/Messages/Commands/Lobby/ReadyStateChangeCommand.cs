@@ -8,19 +8,19 @@ using Application.Interfaces.Managers;
 
 using Domain;
 
-public class ReadyStateChangeCommand(IClient readdyStateChangePlayer) : ICommand<int>
+public class ReadyStateChangeCommand(IClient readdyStateChangePlayer) : ICommand<Lobby>
 {
     public IClient ReadyStateChangePlayer { get; set; } = readdyStateChangePlayer;
 }
 
-public class ReadyStateChangeCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<ReadyStateChangeCommand, int>
+public class ReadyStateChangeCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<ReadyStateChangeCommand, Lobby>
 {
-    public Task<int> Handle(ReadyStateChangeCommand request, CancellationToken cancellationToken)
+    public Task<Lobby> Handle(ReadyStateChangeCommand request, CancellationToken cancellationToken)
     {
         Lobby lobby = lobbyManager.GetLobbyForClient(request.ReadyStateChangePlayer) ?? throw new PlayerNotInTheLobbyException("Player is not in this lobby");
 
         lobbyManager.ReadyPlayerStateChange(request.ReadyStateChangePlayer, lobby.Id);
         
-        return Task.FromResult(lobby.Id);
+        return Task.FromResult(lobby);
     }
 }

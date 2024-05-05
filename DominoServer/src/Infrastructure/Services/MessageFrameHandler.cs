@@ -55,6 +55,6 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
             OkResult = false,
             ErrorType = exception.ToErrorType()
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(dto, sendedCommandType));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(dto, sendedCommandType));
     }
 }

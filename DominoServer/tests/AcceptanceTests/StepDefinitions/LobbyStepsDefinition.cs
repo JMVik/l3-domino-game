@@ -54,7 +54,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             Public = true
         };
 
-        await SendRequest(MessageFrameHelper.CreateLobbyFrame(dto), client);
+        await SendRequest(MessageFrameBuilder.CreateLobbyFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby privé")]
@@ -68,7 +68,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             Name = "Lobby"
         };
 
-        await SendRequest(MessageFrameHelper.CreateLobbyFrame(dto), client);
+        await SendRequest(MessageFrameBuilder.CreateLobbyFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour rejoindre le lobby")]
@@ -80,28 +80,28 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             LobbyIdToJoin = Lobby!.Id,
         };
 
-        await SendRequest(MessageFrameHelper.JoinLobbyFrame(dto), client);
+        await SendRequest(MessageFrameBuilder.JoinLobbyFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour quitter le lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourQuitterLeLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        await SendRequest(MessageFrameHelper.LeaveLobbyFrame(), client);
+        await SendRequest(MessageFrameBuilder.LeaveLobbyFrame(), client);
     }
 
     [When("Le client (.*) envoie une requête pour obtenir la liste des lobby")]
     public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        await SendRequest(MessageFrameHelper.GetAllLobbyFrame(), client);
+        await SendRequest(MessageFrameBuilder.GetAllLobbyFrame(), client);
     }
 
     [When("Le client (.*) envoie une requête pour changer son état de préparation")]
     public async Task WhenLeClientEnvoieUneRequetePourChangerSonEtatDePreparation(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        await SendRequest(MessageFrameHelper.ReadyLobbyFrame(), client);
+        await SendRequest(MessageFrameBuilder.ReadyLobbyFrame(), client);
     }
 
     [Then("Le client (.*) rejoint le lobby")]
@@ -206,6 +206,32 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         ResponseObjectDto<LobbiesInfoDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbiesInfoDto>>(client);
         Check.That(dto.Object.Lobbies.Count).IsEqualTo(0);
+    }
+
+    [Then("Tous les clients sont notifiés de l'état prêt du client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDeLetatPretDuClient(int clientId)
+    {
+        ClientMock clientReady = GetClientWithId(clientId);
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame mf = client.FramesSended.First(m => m.CommandType == FrameCommandType.LobbyPlayerReadyChanged);
+            PlayerReadyDto playerReadyDto = mf.GetObjectFromMessage<PlayerReadyDto>();
+            Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
+            Check.That(playerReadyDto.IsReady).IsTrue();
+        }
+    }
+
+    [Then("Tous les clients sont notifiés de l'état non prêt du client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDeLetatNonPretDuClient(int clientId)
+    {
+        ClientMock clientReady = GetClientWithId(clientId);
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame mf = client.FramesSended.First(m => m.CommandType == FrameCommandType.LobbyPlayerReadyChanged);
+            PlayerReadyDto playerReadyDto = mf.GetObjectFromMessage<PlayerReadyDto>();
+            Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
+            Check.That(playerReadyDto.IsReady).IsFalse();
+        }
     }
 
     [Then("Un timer est envoyé aux clients")]

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,27 +9,40 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InLobby : MonoBehaviour
 {
+    [SerializeField] private float timeBetweenReadyClick = 1f;
     [SerializeField] private TMP_Text lobbyNameText;
     [SerializeField] private TMP_Text lobbyVisibilityText;
     [SerializeField] private TMP_Text lobbyMaxNumberOfPlayerText;
     [SerializeField] private TMP_Text lobbyCreatorText;
+    [SerializeField] private TMP_Text lobbyStateText;
+    [SerializeField] private TMP_Text numberOfPlayerReadyText;
 
     [SerializeField] private GameObject lobbyPlayersContainer;
     [SerializeField] private LobbyPlayerListItem lobbyPlayer;
     [SerializeField] private GameObject lobbyPlayerPrefab;
+    [SerializeField] private Button readyButton;
+
+    private TMP_Text readyButtonText;
 
     private IClient client;
     private readonly List<LobbyPlayerListItem> playersListItem = new();
+    private bool isReady;
 
     private void Start()
     {
+        if (!playersListItem.Contains(lobbyPlayer)) playersListItem.Add(lobbyPlayer);
+        readyButtonText = readyButton.GetComponentInChildren<TMP_Text>();
+
         client ??= Networking.Instance.GetClient();
         client.EventHandlers.PlayerJoinedLobbyEvent += PlayerJoinedLobbyCallback;
         client.EventHandlers.PlayerLeftLobbyEvent += PlayerLeftLobbyCallback;
         client.EventHandlers.LobbyCreatorChangedEvent += LobbyCreatorChangedCallback;
+        client.EventHandlers.LobbyPlayerReadyStateChangedEvent += LobbyPlayerReadyStateChangedCallback;
+        client.EventHandlers.LobbyTimerUpdatedEvent += LobbyTimerUpdatedCallback;
     }
 
     private void OnDestroy()
@@ -36,6 +50,8 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.PlayerJoinedLobbyEvent -= PlayerJoinedLobbyCallback;
         client.EventHandlers.PlayerLeftLobbyEvent -= PlayerLeftLobbyCallback;
         client.EventHandlers.LobbyCreatorChangedEvent -= LobbyCreatorChangedCallback;
+        client.EventHandlers.LobbyPlayerReadyStateChangedEvent -= LobbyPlayerReadyStateChangedCallback;
+        client.EventHandlers.LobbyTimerUpdatedEvent -= LobbyTimerUpdatedCallback;
     }
 
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
@@ -56,6 +72,21 @@ public class InLobby : MonoBehaviour
     private void LobbyCreatorChangedCallback(PlayerDto dto)
     {
         lobbyCreatorText.text = $"Créateur du salon : {dto.Name}";
+    }
+
+    private void LobbyTimerUpdatedCallback(TimerDto dto)
+    {
+        lobbyStateText.text = dto.HasStarted ? $"état de la partie : début dans {dto.Duration} secondes" : "état de la partie : en attente";
+    }
+
+    private void LobbyPlayerReadyStateChangedCallback(PlayerReadyDto dto)
+    {
+        foreach (LobbyPlayerListItem lpli in playersListItem)
+        {
+            if (lpli.PlayerId != dto.PlayerId) continue;
+            lpli.PlayerReadyChanged(dto.IsReady);
+            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
+        }
     }
 
     private void SetTextInfo(LobbyDto lobby)
@@ -104,6 +135,21 @@ public class InLobby : MonoBehaviour
 
     public void LeaveLobby()
     {
-        client.AddToSendQueue(MessageFrameHelper.LeaveLobbyFrame());
+        client.AddToSendQueue(MessageFrameBuilder.LeaveLobbyFrame());
+    }
+
+    public void Ready()
+    {
+        readyButton.interactable = false;
+        StartCoroutine(nameof(ReadyButtonCoroutine));
+        isReady = !isReady;
+        client.AddToSendQueue(MessageFrameBuilder.ReadyLobbyFrame());
+        readyButtonText.text = isReady ? "pas pret" : "pret";
+    }
+
+    private IEnumerator ReadyButtonCoroutine()
+    {
+        yield return new WaitForSeconds(timeBetweenReadyClick);
+        readyButton.interactable = true;
     }
 }

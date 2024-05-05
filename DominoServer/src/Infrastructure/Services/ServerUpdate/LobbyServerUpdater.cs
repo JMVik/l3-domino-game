@@ -37,6 +37,7 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher)
             List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
             await SendTimerExpiredToAllClientInLobby(clients);
             await dispatcher.Dispatch(new CreateGameCommand(lobbyId));
+            await dispatcher.Dispatch(new DeleteLobbyCommand(lobbyId));
         }
     }
 
@@ -44,7 +45,7 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher)
     {
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto
+            await clientInLobby.SendAsync(MessageFrameBuilder.LobbyTimerUpdatedFrame(new TimerDto
             {
                 Duration = 0,
                 HasStarted = true

@@ -23,12 +23,15 @@ public class LobbiesManager : MonoBehaviour
     private IClient client;
     private readonly List<LobbyListItem> lobbyPanels = new();
     private LobbyInfoDto lobbySelected;
-    
-    private void Start()
+
+    private void OnEnable()
     {
         client = Networking.Instance.GetClient();
-        client.AddToSendQueue(MessageFrameHelper.GetAllLobbyFrame());
+        client.AddToSendQueue(MessageFrameBuilder.GetAllLobbyFrame());
+    }
 
+    private void Start()
+    {
         client.EventHandlers.GetAllLobbiesResponseEvent += GetAllLobbiesCallback;
         client.EventHandlers.CreateLobbyResponseEvent += CreateLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
@@ -73,7 +76,7 @@ public class LobbiesManager : MonoBehaviour
 
     private void CreateLobbyButtonCallback()
     {
-        client.AddToSendQueue(MessageFrameHelper.CreateLobbyFrame(new CreateLobbyDto
+        client.AddToSendQueue(MessageFrameBuilder.CreateLobbyFrame(new CreateLobbyDto
         {
             MaxNumberOfPlayer = 4,
             Name = createLobbyForm.LobbyNameInput.text,
@@ -134,7 +137,7 @@ public class LobbiesManager : MonoBehaviour
 
     public void JoinLobby()
     {
-        client.AddToSendQueue(MessageFrameHelper.JoinLobbyFrame(new JoinLobbyDto()
+        client.AddToSendQueue(MessageFrameBuilder.JoinLobbyFrame(new JoinLobbyDto()
         {
             LobbyIdToJoin = lobbySelected.Id
         }));

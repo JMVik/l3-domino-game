@@ -18,6 +18,6 @@ public interface ILobbyManager
     bool PlayerIsAlreadyInALobby(IClient player);
     bool PlayerIsInLobby(IClient player, int lobbyId);
     bool MaxNumberOfPlayerReached(int lobbyId);
-    Timer GetTimerOfLobby(int lobbyId);
     void UpdateTimerInLobby(int lobbyId, int newDuration);
+    void DeleteLobby(int lobbyId);
 }

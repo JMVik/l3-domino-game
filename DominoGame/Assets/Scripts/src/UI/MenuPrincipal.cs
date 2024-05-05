@@ -41,7 +41,7 @@ public class MenuPrincipal : MonoBehaviour
 
     private void RegisterButtonCallback()
     {
-        client.AddToSendQueue(MessageFrameHelper.RegistrationFrame(
+        client.AddToSendQueue(MessageFrameBuilder.RegistrationFrame(
             new RegistrationDto
             {
                 Email = registrationForm.EmailInput.text,
@@ -67,7 +67,7 @@ public class MenuPrincipal : MonoBehaviour
 
     private void ConnectionButtonCallback()
     {
-        client.AddToSendQueue(MessageFrameHelper.ConnectionFrame(
+        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(
             new LoggingDto
             {
                 Login = connectionForm.LoginInput.text,

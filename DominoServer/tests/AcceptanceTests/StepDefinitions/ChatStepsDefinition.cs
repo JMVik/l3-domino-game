@@ -37,7 +37,7 @@ public class ChatStepsDefinition : BaseStepsDefinition
     [When("Le client d'id (.*) demande à se connecter au chat global")]
     public async Task WhenLeClientDidDemandeASeConnecterAuChatGlobal(int clientId)
     {
-        await SendRequest(MessageFrameHelper.JoinGlobalChatFrame(), GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.JoinGlobalChatFrame(), GetClientWithId(clientId));
     }
     
     [When("Le client d'id (.*) envoie un message dans le chat global")]
@@ -49,7 +49,7 @@ public class ChatStepsDefinition : BaseStepsDefinition
             Message = Message
         };
         clientSender = GetClientWithId(clientId);
-        await SendRequest(MessageFrameHelper.SendMessageFrame(dto), clientSender);
+        await SendRequest(MessageFrameBuilder.SendMessageFrame(dto), clientSender);
     }
 
     [Then("Le client (.*) est bien connecté au chat global")]

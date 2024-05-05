@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using Domain;
 
 namespace Infrastructure.Services.Managers;
@@ -16,13 +17,19 @@ public class ChatManager : IChatManager
 
     public bool ClientIsInChat(IClient client, int chatId)
     {
-        Chat chat = chats.First(c => c.Id == chatId);
-        return chat.Users.Any(u => u.Id == client.User!.Id);
+        lock (chats)
+        {
+            Chat chat = chats.First(c => c.Id == chatId);
+            return chat.Users.Any(u => u.Id == client.User!.Id);
+        }
     }
 
     public void ClientJoinChat(IClient client, int chatId)
     {
-        Chat chat = chats.First(c => c.Id == chatId);
-        chat.Users.Add(client.User!);
+        lock (chats)
+        {
+            Chat chat = chats.First(c => c.Id == chatId);
+            chat.Users.Add(client.User!);
+        }
     }
 }

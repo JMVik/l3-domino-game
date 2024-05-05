@@ -102,4 +102,13 @@ public static class DtoBuilder
             }
         };
     }
+
+    public static PlayerReadyDto GetPlayerReadyDto(User user, Lobby lobby)
+    {
+        return new PlayerReadyDto
+        {
+            PlayerId = user.Id,
+            IsReady = lobby.PlayersInLobby.First(p => p.Id == user.Id).IsReady
+        };
+    }
 }

@@ -19,7 +19,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [When("Le client (.*) se met prêt dans la game")]
     public async Task WhenLeClientSeMetPretDansLaGame(int clientId)
     {
-        await SendRequest(MessageFrameHelper.ReadyInGameFrame(), GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.ReadyInGameFrame(), GetClientWithId(clientId));
     }
     
     [Then("Le client (.*) est prêt dans la game")]

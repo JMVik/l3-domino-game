@@ -3,6 +3,7 @@
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using UnityEngine;
 
 /// <summary>
 /// Cette classe est utilisée par Client.cs
@@ -24,6 +25,8 @@ public class MessageFrameEventHandler
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
     public event Action<PlayerDto> LobbyCreatorChangedEvent;
+    public event Action<TimerDto> LobbyTimerUpdatedEvent;
+    public event Action<PlayerReadyDto> LobbyPlayerReadyStateChangedEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -60,6 +63,12 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.LobbyCreatorChanged:
                 LobbyCreatorChangedEvent?.Invoke(frame.GetObjectFromMessage<PlayerDto>());
+                break;
+            case FrameCommandType.LobbyTimerUpdated:
+                LobbyTimerUpdatedEvent?.Invoke(frame.GetObjectFromMessage<TimerDto>());
+                break;
+            case FrameCommandType.LobbyPlayerReadyChanged:
+                LobbyPlayerReadyStateChangedEvent?.Invoke(frame.GetObjectFromMessage<PlayerReadyDto>());
                 break;
         }
     }

@@ -26,7 +26,6 @@ public class Server
         chronometer = provider.GetRequiredService<IChronometer>();
         serverUpdater = provider.GetRequiredService<ServerUpdater>();
         clientManager.ConfigureMaxClients(maxClients);
-        provider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
     }
 
     public async Task StartAsync(CancellationToken token)

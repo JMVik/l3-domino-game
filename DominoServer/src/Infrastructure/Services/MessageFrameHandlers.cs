@@ -32,7 +32,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
-        handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChange, ReadyLobbyStateChangeCallback);
+        handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChanged, ReadyLobbyStateChangeCallback);
 
         // Chat
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
@@ -68,7 +68,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Client = client
         });
         ResponseObjectDto<ConnectionResponseDto> response = DtoBuilder.GetConnectionResponseDto(userAndGuid);
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.Connection));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.Connection));
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
@@ -88,7 +88,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Name = dto.Name
         });
         ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.CreationLobby));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.CreationLobby));
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
@@ -97,14 +97,14 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         Lobby lobby = await dispatcher.Dispatch(new JoinLobbyCommand(client, dto.LobbyIdToJoin));
 
         ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.JoinLobby));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby));
 
         PlayerDto playerDto = DtoBuilder.GetPlayerDto(client.User!);
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(dto.LobbyIdToJoin));
         foreach (IClient clientInLobby in clients)
         {
             if (clientInLobby.Id == client.Id) continue; // We do not send to the user who joined the lobby
-            await clientInLobby.SendAsync(MessageFrameHelper.PlayerJoinedLobbyFrame(playerDto));
+            await clientInLobby.SendAsync(MessageFrameBuilder.PlayerJoinedLobbyFrame(playerDto));
         }
     }
 
@@ -121,8 +121,9 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         foreach (IClient clientInLobby in clients)
         {
             if (clientInLobby.Id == client.Id) continue; // We do not send to the user who left the lobby
-            await clientInLobby.SendAsync(MessageFrameHelper.PlayerLeftLobbyFrame(playerLeftDto));
-            await clientInLobby.SendAsync(MessageFrameHelper.LobbyCreatorChangedFrame(newPlayerCreator));
+            await clientInLobby.SendAsync(MessageFrameBuilder.PlayerLeftLobbyFrame(playerLeftDto));
+            await Task.Delay(500); //TODO: fix send multiple frame at once
+            await clientInLobby.SendAsync(MessageFrameBuilder.LobbyCreatorChangedFrame(newPlayerCreator));
         }
     }
 
@@ -130,20 +131,22 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     {
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
         ResponseObjectDto<LobbiesInfoDto> response = DtoBuilder.GetLobbiesInfoDto(lobbies);
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetAllLobbies));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetAllLobbies));
     }
 
-    private async Task ReadyLobbyStateChangeCallback(MessageFrame frame, IClient client)
+    private async Task ReadyLobbyStateChangeCallback(MessageFrame _, IClient client)
     {
-        int lobbyId = await dispatcher.Dispatch(new ReadyStateChangeCommand(client));
-        await SendOkToClient(client, FrameCommandType.ReadyLobbyStateChange);
+        Lobby lobby = await dispatcher.Dispatch(new ReadyStateChangeCommand(client));
+        await SendOkToClient(client, FrameCommandType.ReadyLobbyStateChanged);
 
-        Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery(lobbyId));
-        TimerDto timerDto = DtoBuilder.GetTimerDto(timer);
-        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
+        PlayerReadyDto playerReadyDto = DtoBuilder.GetPlayerReadyDto(client.User!, lobby);
+        TimerDto timerDto = DtoBuilder.GetTimerDto(lobby.Timer);
+        List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobby.Id));
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(timerDto));
+            await clientInLobby.SendAsync(MessageFrameBuilder.PlayerReadyChangedFrame(playerReadyDto));
+            await Task.Delay(500); //TODO: fix send multiple frame at once
+            await clientInLobby.SendAsync(MessageFrameBuilder.LobbyTimerUpdatedFrame(timerDto));
         }
     }
     
@@ -158,7 +161,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 Email = user.Email,
             }
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetInfoProfile));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile));
     }
 
     private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)
@@ -180,7 +183,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         foreach (IClient clientToSend in clients)
         {
             if (clientToSend.Id == client.Id) continue;
-            await clientToSend.SendAsync(MessageFrameHelper.ReceiveMessageFrame(dtoToSend));
+            await clientToSend.SendAsync(MessageFrameBuilder.ReceiveMessageFrame(dtoToSend));
         }
     }
 
@@ -209,12 +212,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
         foreach (IClient clientInGame in clientsInGame)
         {
-            await clientInGame.SendAsync(MessageFrameHelper.GameStartingTimerFrame(timerDto));
+            await clientInGame.SendAsync(MessageFrameBuilder.GameStartingTimerFrame(timerDto));
         }
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)
     {
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(ResponseDto.Ok(), subCommandType));
+        await client.SendAsync(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), subCommandType));
     }
 }

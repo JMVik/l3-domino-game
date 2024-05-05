@@ -21,7 +21,7 @@ public static class DependencyInjection
         services.ConfigureDatabase(configuration);
         
         services.AddSingleton<ITcpServer, TcpServer>();
-        services.AddSingleton<IMessageFrameHandler, MessageFrameHandler>();
+        services.AddScoped<IMessageFrameHandler, MessageFrameHandler>();
 
         // Scoped necessary because it consumes scoped service
         services.AddScoped<MessageFrameHandlers>(); 

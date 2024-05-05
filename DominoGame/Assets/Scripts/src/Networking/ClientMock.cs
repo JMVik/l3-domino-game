@@ -35,16 +35,16 @@ public class ClientMock : IClient
                 switch (frame.CommandType)
                 {
                     case FrameCommandType.Registration:
-                        EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Registration));
-                        //EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyExist), FrameCommandType.Registration));
+                        EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Registration));
+                        //EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyExist), FrameCommandType.Registration));
                         break;
                     case FrameCommandType.Connection:
-                        EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Connection));
-                        //EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Error(ErrorTypes.WrongLoggingOrPassword), FrameCommandType.Registration));
+                        EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Connection));
+                        //EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.WrongLoggingOrPassword), FrameCommandType.Registration));
                         break;
                     case FrameCommandType.Disconnection:
-                        EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Disconnection));
-                        //EventHandlers.MessageFrameReceive(MessageFrameHelper.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyLoggedOut), FrameCommandType.Disconnection));
+                        EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Disconnection));
+                        //EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyLoggedOut), FrameCommandType.Disconnection));
                         break;
                 }
             });

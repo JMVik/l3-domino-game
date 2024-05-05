@@ -105,17 +105,17 @@ public class Client : IClient
         Debug.Log("Client disconnected!");
     }
 
-    private async Task SendAsync(MessageFrame frame)
-    {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        await stream.WriteAsync(buffer, 0, buffer.Length);
-    }
-
-    private async Task<MessageFrame> ReceiveAsync()
+    public async Task<MessageFrame> ReceiveAsync()
     {
         var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
+        int _ = await stream.ReadAsync(buffer.AsMemory(0, MessageFrame.BufferSize));
         return MessageFrameProcess.Decode(buffer);
+    }
+
+    public async Task SendAsync(MessageFrame frame)
+    {
+        byte[] buffer = MessageFrameProcess.Encode(frame);
+        await stream.WriteAsync(buffer);
     }
 
     private void SetUser(MessageFrame frame)

@@ -127,7 +127,7 @@ public static class ChoiceLogic
             Login = client.ClientLogin,
             Password = client.ClientPassword
         };
-        client.Send(MessageFrameHelper.RegistrationFrame(dto));
+        client.Send(MessageFrameBuilder.RegistrationFrame(dto));
     }
 
     public static void Connexion(ClientTest client)
@@ -137,12 +137,12 @@ public static class ChoiceLogic
             Login = client.ClientLogin,
             Password = client.ClientPassword
         };
-        client.Send(MessageFrameHelper.ConnectionFrame(dto));
+        client.Send(MessageFrameBuilder.ConnectionFrame(dto));
     }
 
     public static void Deconnexion(ClientTest client)
     {
-        client.Send(MessageFrameHelper.DisconnectionFrame());
+        client.Send(MessageFrameBuilder.DisconnectionFrame());
     }
 
     public static void CreateLobby(ClientTest client)
@@ -153,12 +153,12 @@ public static class ChoiceLogic
             Name = "MonLobby",
             Public = true
         };
-        client.Send(MessageFrameHelper.CreateLobbyFrame(dto));
+        client.Send(MessageFrameBuilder.CreateLobbyFrame(dto));
     }
 
     public static void GetAllLobbies(ClientTest client)
     {
-        client.Send(MessageFrameHelper.GetAllLobbyFrame());
+        client.Send(MessageFrameBuilder.GetAllLobbyFrame());
     }
 
     public static void JoinLobby(ClientTest client)
@@ -169,16 +169,16 @@ public static class ChoiceLogic
         {
             LobbyIdToJoin = lobby
         };
-        client.Send(MessageFrameHelper.JoinLobbyFrame(dto));
+        client.Send(MessageFrameBuilder.JoinLobbyFrame(dto));
     }
 
     public static void LeaveLobby(ClientTest client)
     {
-        client.Send(MessageFrameHelper.LeaveLobbyFrame());
+        client.Send(MessageFrameBuilder.LeaveLobbyFrame());
     }
 
     public static void ReadyLobby(ClientTest client)
     {
-        client.Send(MessageFrameHelper.ReadyLobbyFrame());
+        client.Send(MessageFrameBuilder.ReadyLobbyFrame());
     }
 }
