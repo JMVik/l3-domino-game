@@ -339,6 +339,10 @@ MonoBehaviour:
     m_Localized: puntaje elo
     m_Metadata:
       m_Items: []
+  - m_Id: 4331553990631424
+    m_Localized: 2 salas activas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -351,6 +351,10 @@ MonoBehaviour:
     m_Localized: elo score
     m_Metadata:
       m_Items: []
+  - m_Id: 4331553990631424
+    m_Localized: 2 active lobbies
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
