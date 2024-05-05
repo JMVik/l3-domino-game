@@ -1,7 +1,7 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
-using DominoCommon.com.domino.common.Scripts.Networking;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -55,19 +55,23 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         {
             try
             {
-                MessageFrame frame = await client.ReceiveAsync();
-                logger.LogInformation("Message from client {id} of type {cmd}", client.Id, frame.CommandType);
+                NetworkFrame networkFrame = await client.ReceiveAsync();
 
                 // It is possible that when the client forcibly disconnects, it sends few bytes which are not valid for a frame.
-                // Comparing the commandtype with 0 helps us to determine whether this is the case.
-                if (frame.CommandType == 0)
+                // Comparing the NumberOfFrame with 0 helps us to determine whether this is the case.
+                if (networkFrame.NumberOfFrames == 0)
                 {
                     client.CloseConnection();
                     break;
                 }
 
-                await messageFrameHandler.HandleAsync(frame, client);
-            } catch (Exception ex)
+                foreach (MessageFrame messageFrame in networkFrame.Frames)
+                {
+                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
+                    await messageFrameHandler.HandleAsync(messageFrame, client);
+                }
+            } 
+            catch (Exception ex)
             {
                 // IOException => Connection forcibly closed by the remote
                 logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);

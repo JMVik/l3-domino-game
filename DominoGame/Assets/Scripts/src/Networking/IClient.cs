@@ -1,5 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+﻿using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 public interface IClient
 {

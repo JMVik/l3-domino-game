@@ -1,8 +1,9 @@
 ﻿using System.Threading.Tasks;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 public class ClientMock : IClient
 {

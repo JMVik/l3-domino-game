@@ -1,9 +1,11 @@
 ﻿using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using Infrastructure.Exceptions;
 using Infrastructure.Services;
+
 using Microsoft.Extensions.Logging;
 
 namespace UnitTests;

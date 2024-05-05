@@ -4,16 +4,13 @@ using Application.Interfaces;
 
 using Domain;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.ExtensionMethods;
 
-using Microsoft.Extensions.Logging;
-
 namespace Infrastructure.Services;
 
-// the logger is temp
-public class Client(TcpClient tcpClient, int id, ILogger<TcpServer> logger) : IClient
+public class Client(TcpClient tcpClient, int id) : IClient
 {
     public int Id { get; } = id;
     public bool IsLoggedIn { get; set; } = false;
@@ -31,17 +28,16 @@ public class Client(TcpClient tcpClient, int id, ILogger<TcpServer> logger) : IC
         tcpClient.Close();
     }
 
-    public async Task<MessageFrame> ReceiveAsync()
+    public async Task<NetworkFrame> ReceiveAsync()
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer.AsMemory(0, MessageFrame.BufferSize));
-        return MessageFrameProcess.Decode(buffer);
+        var buffer = new byte[NetworkFrame.BufferSize];
+        int _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        return NetworkFrameProcess.Decode(buffer);
     }
 
-    public async Task SendAsync(MessageFrame frame)
+    public async Task SendAsync(NetworkFrame frame)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        logger.LogInformation("Send [{type}] to client {clientId} : {message} (size={size})", frame.CommandType, Id, frame.Message, frame.Message.Length);
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
         await stream.WriteAsync(buffer);
     }
 }

@@ -1,8 +1,10 @@
 ﻿using Application.Interfaces.Managers;
+
 using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -64,8 +66,8 @@ public class ChatStepsDefinition : BaseStepsDefinition
         foreach (ClientMock client in Clients)
         {
             if (client.Id == clientId) continue;
-            ReceiveChatMessageDto dto = client.LastFrameSended!.GetObjectFromMessage<ReceiveChatMessageDto>();
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.ReceiveChatMessage);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage);
+            ReceiveChatMessageDto dto = frame.GetObjectFromMessage<ReceiveChatMessageDto>();
             Check.That(dto.Message).IsEqualTo(Message);
             Check.That(dto.ChatId).IsEqualTo(GetService<IChatManager>().GlobalChatId);
             Check.That(dto.Sender).IsEqualTo(clientSender!.User!.Login);

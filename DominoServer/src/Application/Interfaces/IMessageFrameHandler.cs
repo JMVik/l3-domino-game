@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace Application.Interfaces;
 

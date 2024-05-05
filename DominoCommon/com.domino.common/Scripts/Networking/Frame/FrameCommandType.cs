@@ -1,4 +1,4 @@
-﻿namespace DominoCommon.com.domino.common.Scripts.Networking
+﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Frame
 {
     public enum FrameCommandType
     {

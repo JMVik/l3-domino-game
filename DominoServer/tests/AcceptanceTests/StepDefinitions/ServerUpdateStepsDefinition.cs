@@ -6,6 +6,8 @@ using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -44,8 +46,8 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
         foreach (ClientMock client in Clients)
         {
-            Check.That(client.LastFrameSended!.CommandType).IsEqualTo(FrameCommandType.LobbyTimerUpdated);
-            TimerDto dto = client.LastFrameSended!.GetObjectFromMessage<TimerDto>();
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(0);
         }
     }
@@ -61,7 +63,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     { 
         foreach (ClientMock client in Clients)
         {
-            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.DominoDistribution);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.DominoDistribution);
             HandDto dto = frame.GetObjectFromMessage<HandDto>();
             Check.That(dto.Dominoes).CountIs(7);
         }
@@ -73,7 +75,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await Task.Delay(1000);
         foreach (ClientMock client in Clients)
         {
-            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.PlayerPlays);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
             PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
             Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
             Check.That(dto.IdUserPlayed).IsStrictlyGreaterThan(0);
@@ -85,7 +87,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            MessageFrame frame = client.FramesSended.First(mf => mf.CommandType == FrameCommandType.ChangePlayerTurn);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
             Check.That(dto.IdUserPlaying).IsStrictlyGreaterThan(0);
         }
