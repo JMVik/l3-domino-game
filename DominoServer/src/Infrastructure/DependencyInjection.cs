@@ -1,7 +1,5 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Repositories;
-using Infrastructure.Database;
-using Infrastructure.Database.Entities;
 using Infrastructure.DatabaseDbFirst;
 using Infrastructure.Services;
 using Infrastructure.Services.Repositories;

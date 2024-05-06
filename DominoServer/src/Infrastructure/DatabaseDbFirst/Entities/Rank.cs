@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Rank
 {
-    public int RankId { get; set; }
+    public long RankId { get; set; }
 
     public string RankName { get; set; } = null!;
 

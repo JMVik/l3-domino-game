@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class GameEntity
 {
-    public int GameId { get; set; }
+    public long GameId { get; set; }
 
     public DateTime StartTime { get; set; }
 

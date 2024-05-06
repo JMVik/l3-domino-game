@@ -5,11 +5,11 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Report
 {
-    public int RepId { get; set; }
+    public long RepId { get; set; }
 
-    public int CombinantId { get; set; }
+    public long CombinantId { get; set; }
 
-    public int OffenderId { get; set; }
+    public long OffenderId { get; set; }
 
     public DateTime DateReport { get; set; }
 

@@ -1,8 +1,8 @@
 ﻿using Application;
 using Application.Common;
 using Infrastructure;
-using Infrastructure.Database;
-using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst;
+using Infrastructure.DatabaseDbFirst.Entities;
 using Infrastructure.DatabaseDbFirst;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

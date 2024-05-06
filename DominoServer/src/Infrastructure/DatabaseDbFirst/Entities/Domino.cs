@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Domino
 {
-    public int DomId { get; set; }
+    public long DomId { get; set; }
 
     public string DomType { get; set; } = null!;
 

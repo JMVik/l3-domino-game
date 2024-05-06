@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Login
 {
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
     public DateTime DateLogin { get; set; }
 

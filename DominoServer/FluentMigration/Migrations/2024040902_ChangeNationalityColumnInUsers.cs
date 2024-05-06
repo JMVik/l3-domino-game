@@ -6,7 +6,7 @@ public class ChangeNationalityColumnInUsersTable : Migration
     public override void Up()
     {
         Rename.Column("Nationality").OnTable("Users").To("nationality_id");
-        Alter.Column("nationality_id").OnTable("Users").AsInt32().Nullable();
+        Alter.Column("nationality_id").OnTable("Users").AsInt64().Nullable();
 
         Create.ForeignKey("FK_Users_Nationality_Id_Nationality_Id")
             .FromTable("Users").ForeignColumn("nationality_id")

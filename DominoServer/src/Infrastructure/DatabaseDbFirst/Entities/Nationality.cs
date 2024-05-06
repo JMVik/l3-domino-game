@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Nationality
 {
-    public int NationalityId { get; set; }
+    public long NationalityId { get; set; }
 
     public string Country { get; set; } = null!;
 

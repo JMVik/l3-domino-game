@@ -5,13 +5,13 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Piece
 {
-    public int GameId { get; set; }
+    public long GameId { get; set; }
 
-    public int PlayerId { get; set; }
+    public long PlayerId { get; set; }
 
-    public int PieceId { get; set; }
+    public long PieceId { get; set; }
 
-    public int DomId { get; set; }
+    public long DomId { get; set; }
 
     public virtual Domino Dom { get; set; } = null!;
 

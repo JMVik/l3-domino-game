@@ -5,9 +5,9 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class UserRole
 {
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
-    public int RoleId { get; set; }
+    public long RoleId { get; set; }
 
     public DateTime RoleStart { get; set; }
 

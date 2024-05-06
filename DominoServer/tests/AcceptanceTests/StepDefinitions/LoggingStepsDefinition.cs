@@ -4,7 +4,7 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst.Entities;
 
 using SpecFlow.Internal.Json;
 
@@ -99,7 +99,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     {
         ResponseObjectDto<TokenAndIdDto> dto = VerifyOkResultForClient<ResponseObjectDto<TokenAndIdDto>>(GetClientWithId(clientId));
         Check.That(dto.Object.Token).IsNotEmpty();
-        Check.That(dto.Object.UserId).IsNotEqualTo(DbContext.Users.First(u => u.Login.Equals(login)).Id);
+        Check.That(dto.Object.UserId).IsNotEqualTo(DbContext.Users.First(u => u.Login.Equals(login)).UserId);
     }
 
     [Then("Le client (.*) est connecté")]

@@ -11,7 +11,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst.Entities;
 using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace Infrastructure.Services;

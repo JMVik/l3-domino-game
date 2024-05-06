@@ -5,9 +5,9 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Friendship
 {
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
-    public int FriendId { get; set; }
+    public long FriendId { get; set; }
 
     public DateTime DateStart { get; set; }
 

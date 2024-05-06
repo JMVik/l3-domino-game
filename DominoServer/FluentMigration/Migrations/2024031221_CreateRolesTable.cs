@@ -6,7 +6,7 @@ public class CreateRolesTable : Migration
     public override void Up()
     {
         Create.Table("Roles")
-            .WithColumn("role_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("role_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("role_name").AsString(255).NotNullable();
     }
 

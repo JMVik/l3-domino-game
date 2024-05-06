@@ -3,7 +3,7 @@ using Application.Interfaces;
 
 using CommonTests.Fixtures;
 
-using Infrastructure.Database;
+using Infrastructure.DatabaseDbFirst;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,7 +30,7 @@ public static class ServiceCollectionBuilder
             .AddEntityFrameworkInMemoryDatabase()
             .BuildServiceProvider();
 
-        services.AddDbContext<ApplicationDbContext>((_, options) =>
+        services.AddDbContext<AppDbContext>((_, options) =>
         {
             options.UseInMemoryDatabase("test-db");
             options.UseInternalServiceProvider(serviceProvider);

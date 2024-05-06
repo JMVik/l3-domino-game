@@ -6,7 +6,7 @@ public class CreateNationalityTable : Migration
     public override void Up()
     {
         Create.Table("Nationality")
-            .WithColumn("nationality_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("nationality_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("country").AsString().NotNullable();
     }
 

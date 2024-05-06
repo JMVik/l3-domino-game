@@ -6,7 +6,7 @@ public class CreateUsersTable : Migration
     public override void Up()
     {
         Create.Table("Users")
-            .WithColumn("user_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("user_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("login").AsString().NotNullable().Unique()
             .WithColumn("password").AsString().NotNullable()
             .WithColumn("email").AsString().NotNullable().Unique()

@@ -5,9 +5,9 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Tourneysignup
 {
-    public int TourneyId { get; set; }
+    public long TourneyId { get; set; }
 
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
     public virtual Tourney Tourney { get; set; } = null!;
 

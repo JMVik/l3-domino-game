@@ -6,10 +6,10 @@ public class CreatePiecesTable : Migration
     public override void Up()
     {
         Create.Table("Pieces")
-            .WithColumn("game_id").AsInt32().NotNullable()
-            .WithColumn("player_id").AsInt32().NotNullable()
-            .WithColumn("piece_id").AsInt32().NotNullable()
-            .WithColumn("dom_id").AsInt32().NotNullable();
+            .WithColumn("game_id").AsInt64().NotNullable()
+            .WithColumn("player_id").AsInt64().NotNullable()
+            .WithColumn("piece_id").AsInt64().NotNullable()
+            .WithColumn("dom_id").AsInt64().NotNullable();
 
         Create.PrimaryKey("PK_Pieces").OnTable("Pieces").Columns("game_id", "player_id", "piece_id");
 

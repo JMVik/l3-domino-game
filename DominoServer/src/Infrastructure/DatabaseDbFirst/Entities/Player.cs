@@ -5,11 +5,11 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Player
 {
-    public int GameId { get; set; }
+    public long GameId { get; set; }
 
-    public int PlayerId { get; set; }
+    public long PlayerId { get; set; }
 
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
     public DateTime EndTime { get; set; }
 

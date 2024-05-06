@@ -5,7 +5,7 @@ namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class Tourney
 {
-    public int TourneyId { get; set; }
+    public long TourneyId { get; set; }
 
     public string TourneyName { get; set; } = null!;
 

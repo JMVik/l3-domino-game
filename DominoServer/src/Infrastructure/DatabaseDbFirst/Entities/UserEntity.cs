@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst.Entities;
 
 namespace Infrastructure.DatabaseDbFirst.Entities;
 
 public partial class UserEntity
 {
-    public int UserId { get; set; }
+    public long UserId { get; set; }
 
     [RegularExpression("^[A-Za-z]+[A-Za-z0-9]*$", ErrorMessage = "Invalid login format.")]
     public string Login { get; set; } = null!;
@@ -30,7 +30,7 @@ public partial class UserEntity
 
     public DateTime? DateDeletion { get; set; }
 
-    public int? NationalityId { get; set; }
+    public long? NationalityId { get; set; }
 
     public virtual ICollection<Ban> Bans { get; set; } = new List<Ban>();
 
