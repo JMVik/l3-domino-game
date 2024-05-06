@@ -63,6 +63,7 @@ public class InLobby : MonoBehaviour
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
     {
         playersListItem.Add(CreateLobbyPlayerListItem(dto));
+        Lobby.Players.Add(dto);
     }
 
     private void PlayerLeftLobbyCallback(PlayerDto dto)
@@ -71,6 +72,7 @@ public class InLobby : MonoBehaviour
         {
             if (lpli.PlayerId != dto.Id) continue;
             playersListItem.Remove(lobbyPlayer);
+            Lobby.Players.RemoveAll(p => p.Id == dto.Id);
             Destroy(lpli.gameObject);
         }
     }
@@ -85,7 +87,7 @@ public class InLobby : MonoBehaviour
         StopCoroutine(nameof(LobbyTimerCoroutine));
         if (dto.HasStarted && timer != dto.Duration)
         {
-            timer = dto.Duration;
+            timer = dto.Duration - 1; // We start at Duration - 1 because the server may be a little bit early
             lobbyStateText.text = $"Début dans {dto.Duration} secondes";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }

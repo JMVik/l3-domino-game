@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text dominoesText;
     [SerializeField] private TMP_Text playerPlayText;
     [SerializeField] private TMP_Text playerActionText;
+    [SerializeField] private HandManager handManager;
+    [SerializeField] private GameStartTimer gameStartTimer;
 
     private IClient client;
 
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
         SetupGameFromLobby(InLobby.Lobby);
         client = Networking.Instance.GetClient();
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
+        client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent += ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent += PlayerPlaysCallback;
@@ -30,9 +33,20 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        client.EventHandlers.GameStartingTimerEvent -= GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent -= DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent -= ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent -= PlayerPlaysCallback;
+    }
+
+    private void GameStartingTimerCallback(TimerDto dto)
+    {
+        gameStartTimer.StartTimer(dto);
+    }
+
+    private void DominoDistrubitionCallback(HandDto dto)
+    {
+        handManager.SetUpHand(dto);
     }
 
     private void PlayerPlaysCallback(PlayerPlayDto dto)
@@ -43,15 +57,6 @@ public class GameManager : MonoBehaviour
     private void ChangePlayerTurnCallback(PlayerTurnDto dto)
     {
         playerPlayText.text = $"Qui joue (id) : {dto.IdUserPlaying}";
-    }
-
-    private void DominoDistrubitionCallback(HandDto dto)
-    {
-        dominoesText.text = "Mes domino : \n";
-        foreach (DominoDto domino in dto.Dominoes)
-        {
-            dominoesText.text += $"- {domino.Side1}:{domino.Side2}\n";
-        }
     }
 
     private void SetupGameFromLobby(LobbyDto lobbyDto)
