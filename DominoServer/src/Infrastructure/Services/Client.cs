@@ -4,7 +4,7 @@ using Application.Interfaces;
 
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking;
-
+using Infrastructure.Database.Entities;
 using Infrastructure.ExtensionMethods;
 
 namespace Infrastructure.Services;

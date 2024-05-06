@@ -17,6 +17,8 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         {
             Email = user.Email,
             Login = user.Login,
+            UserAvatar = "avatar",//test
+            DateSignup = DateTime.Now,//test
             Password = password // TODO: hash
         };
         await dbContext.Users.AddAsync(entity);

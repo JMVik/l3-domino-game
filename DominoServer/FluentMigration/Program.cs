@@ -37,7 +37,8 @@ public class Program
             .AddFluentMigratorCore()
             .ConfigureRunner(rb => rb
                 .AddMySql8()
-                .WithGlobalConnectionString("Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;")
+                //.WithGlobalConnectionString("Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;")
+                .WithGlobalConnectionString("server=185.155.93.105;port=21000;user=admin;password=DoMiN2024B6;database=domino")
                 .ScanIn(typeof(Program).Assembly).For.Migrations())
             .AddLogging(lb => lb.AddFluentMigratorConsole())
             .BuildServiceProvider(false);

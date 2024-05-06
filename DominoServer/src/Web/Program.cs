@@ -1,8 +1,10 @@
 ﻿using Application;
 using Application.Common;
-
 using Infrastructure;
-
+using Infrastructure.Database;
+using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -20,13 +22,17 @@ public class Program
             return;
         }
 
+
+
         int port = int.Parse(args[1]);
         switch (args[0])
         {
             case "server":
             {
                 int maxClients = int.Parse(args[2]);
-                await StartServerAsync(ConfigureServices().BuildServiceProvider(), port, maxClients, CancellationToken.None);
+                var sp = ConfigureServices().BuildServiceProvider();
+                var list = sp.GetRequiredService<AppDbContext>().Users.Include(x => x.Nationality).ToList();
+                await StartServerAsync(sp, port, maxClients, CancellationToken.None);
                 break;
             }
             case "client":
