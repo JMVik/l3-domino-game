@@ -9,6 +9,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class InLobby : MonoBehaviour
@@ -26,11 +27,14 @@ public class InLobby : MonoBehaviour
     [SerializeField] private GameObject lobbyPlayerPrefab;
     [SerializeField] private Button readyButton;
 
+    public static LobbyDto Lobby { get; private set; }
+
     private TMP_Text readyButtonText;
 
     private IClient client;
     private readonly List<LobbyPlayerListItem> playersListItem = new();
     private bool isReady;
+    private int timer;
 
     private void Start()
     {
@@ -43,6 +47,7 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyCreatorChangedEvent += LobbyCreatorChangedCallback;
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent += LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent += LobbyTimerUpdatedCallback;
+        client.EventHandlers.LobbyTimerExpiredEvent += LobbyTimerExpiredCallback;
     }
 
     private void OnDestroy()
@@ -52,6 +57,7 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyCreatorChangedEvent -= LobbyCreatorChangedCallback;
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent -= LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent -= LobbyTimerUpdatedCallback;
+        client.EventHandlers.LobbyTimerExpiredEvent -= LobbyTimerExpiredCallback;
     }
 
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
@@ -76,7 +82,17 @@ public class InLobby : MonoBehaviour
 
     private void LobbyTimerUpdatedCallback(TimerDto dto)
     {
-        lobbyStateText.text = dto.HasStarted ? $"état de la partie : début dans {dto.Duration} secondes" : "état de la partie : en attente";
+        StopCoroutine(nameof(LobbyTimerCoroutine));
+        if (dto.HasStarted && timer != dto.Duration)
+        {
+            timer = dto.Duration;
+            lobbyStateText.text = $"Début dans {dto.Duration} secondes";
+            StartCoroutine(nameof(LobbyTimerCoroutine));
+        }
+        else
+        {
+            lobbyStateText.text = "En attente";
+        }
     }
 
     private void LobbyPlayerReadyStateChangedCallback(PlayerReadyDto dto)
@@ -87,6 +103,11 @@ public class InLobby : MonoBehaviour
             lpli.PlayerReadyChanged(dto.IsReady);
             numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
         }
+    }
+
+    private void LobbyTimerExpiredCallback()
+    {
+        SceneManager.LoadScene(3);
     }
 
     private void SetTextInfo(LobbyDto lobby)
@@ -128,6 +149,8 @@ public class InLobby : MonoBehaviour
         // We have to do this here and not in Start because it happens that the Start fonction is called after the setup in our logic
         client ??= Networking.Instance.GetClient();
 
+        Lobby = lobby;
+
         SetTextInfo(lobby);
         SetCurrentPlayer();
         SetPlayerList(lobby);
@@ -151,5 +174,15 @@ public class InLobby : MonoBehaviour
     {
         yield return new WaitForSeconds(timeBetweenReadyClick);
         readyButton.interactable = true;
+    }
+
+    private IEnumerator LobbyTimerCoroutine()
+    {
+        while (timer > 0)
+        {
+            yield return new WaitForSeconds(1);
+            timer--;
+            lobbyStateText.text = $"Début dans {timer} secondes";
+        }
     }
 }

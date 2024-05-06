@@ -1,6 +1,7 @@
 ﻿using System;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -27,6 +28,11 @@ public class MessageFrameEventHandler
     public event Action<PlayerDto> LobbyCreatorChangedEvent;
     public event Action<TimerDto> LobbyTimerUpdatedEvent;
     public event Action<PlayerReadyDto> LobbyPlayerReadyStateChangedEvent;
+    public event Action LobbyTimerExpiredEvent;
+    public event Action<TimerDto> GameStartingTimerEvent;
+    public event Action<HandDto> DominoDistrubitionEvent;
+    public event Action<PlayerPlayDto> PlayerPlaysEvent;
+    public event Action<PlayerTurnDto> ChangePlayerTurnEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -69,6 +75,21 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.LobbyPlayerReadyChanged:
                 LobbyPlayerReadyStateChangedEvent?.Invoke(frame.GetObjectFromMessage<PlayerReadyDto>());
+                break;
+            case FrameCommandType.LobbyTimerExpired:
+                LobbyTimerExpiredEvent?.Invoke();
+                break;
+            case FrameCommandType.GameStartingTimer:
+                GameStartingTimerEvent?.Invoke(frame.GetObjectFromMessage<TimerDto>());
+                break;
+            case FrameCommandType.DominoDistribution:
+                DominoDistrubitionEvent?.Invoke(frame.GetObjectFromMessage<HandDto>());
+                break;
+            case FrameCommandType.PlayerPlays:
+                PlayerPlaysEvent?.Invoke(frame.GetObjectFromMessage<PlayerPlayDto>());
+                break;
+            case FrameCommandType.ChangePlayerTurn:
+                ChangePlayerTurnEvent?.Invoke(frame.GetObjectFromMessage<PlayerTurnDto>());
                 break;
         }
     }

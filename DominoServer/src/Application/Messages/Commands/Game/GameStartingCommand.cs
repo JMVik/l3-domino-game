@@ -16,6 +16,7 @@ public class GameStartingCommandHandler(IGameManager gameManager) : ICommandHand
     {
         Game game = gameManager.GetById(request.GameId);
         game.DistributeDominoes();
+        game.StartTimer.HasStarted = false;
         return Task.FromResult(game);
     }
 }

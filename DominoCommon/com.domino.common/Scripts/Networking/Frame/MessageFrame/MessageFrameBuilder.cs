@@ -48,6 +48,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame LobbyTimerUpdatedFrame(TimerDto dto)
             => new MessageFrame(FrameCommandType.LobbyTimerUpdated, dto.ToJson());
 
+        public static MessageFrame LobbyTimerExpiredFrame()
+            => new MessageFrame(FrameCommandType.LobbyTimerExpired, string.Empty);
+
         public static MessageFrame InfoProfileFrame()
             => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
 
@@ -55,7 +58,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
             => new MessageFrame(FrameCommandType.ReadyInGame, string.Empty);
 
         public static MessageFrame GameStartingTimerFrame(TimerDto dto)
-            => new MessageFrame(FrameCommandType.GameStarting, dto.ToJson());
+            => new MessageFrame(FrameCommandType.GameStartingTimer, dto.ToJson());
 
         public static MessageFrame DominoDistributionFrame(HandDto dto)
             => new MessageFrame(FrameCommandType.DominoDistribution, dto.ToJson());

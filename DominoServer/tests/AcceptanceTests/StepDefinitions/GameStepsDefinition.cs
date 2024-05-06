@@ -36,7 +36,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.GameStarting);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.GameStartingTimer);
             TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(IGameManager.GameTimerStarting);
         }

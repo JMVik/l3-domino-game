@@ -10,13 +10,13 @@ EditorBuildSettings:
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/MenuPlayScene.unity
-    guid: 90d7f6c0d4e551d4eb7ff7d17fd54008
+    guid: f45b621cc1621334495b49596fc9f73b
   - enabled: 1
     path: Assets/Scenes/JeuScene.unity
-    guid: cb7a17dfdb1fe2340b8365c22f7a2f7f
-  - enabled: 0
-    path: Assets/Scenes/Empty.unity
-    guid: e42c5f567eabc2c4baa9025e26132116
+    guid: 06a6a4da02737724b832182a8125f30a
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 8f47adce964adbb4c9eade8fa30f70c6
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 97e4ed92ae03b4943b109a0964332547, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 267f0deac63304fccb3b9761d446dc8f, type: 2}

@@ -4,7 +4,6 @@ using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Queries;
 
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
@@ -45,11 +44,7 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher)
     {
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(new NetworkFrame(MessageFrameBuilder.LobbyTimerUpdatedFrame(new TimerDto
-            {
-                Duration = 0,
-                HasStarted = true
-            })));
+            await clientInLobby.SendAsync(new NetworkFrame(MessageFrameBuilder.LobbyTimerExpiredFrame()));
         }
     }
 }

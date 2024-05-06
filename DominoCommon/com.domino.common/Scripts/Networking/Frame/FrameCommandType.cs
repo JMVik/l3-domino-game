@@ -18,6 +18,7 @@
         GetAllLobbies,
         ReadyLobbyStateChanged,
         LobbyTimerUpdated,
+        LobbyTimerExpired,
         PlayerJoinedLobby,
         PlayerLeftLobby,
         LobbyPlayerReadyChanged,
@@ -25,7 +26,7 @@
 
         // In Game Command Type
         ReadyInGame,
-        GameStarting,
+        GameStartingTimer,
         DominoDistribution,
         ChangePlayerTurn,
         PlayerPlays,
