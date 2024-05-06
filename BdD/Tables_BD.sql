@@ -57,7 +57,7 @@ CREATE TABLE `Users`(
                                       password REGEXP '[^A-Za-z0-9]'),
      CONSTRAINT Login_check CHECK (login REGEXP '^[A-Za-z]+[A-Za-z0-9]*$'),
      CONSTRAINT Email_check CHECK (email REGEXP '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'),
-     CONSTRAINT Birthday_check CHECK (birthday <= date_inscription AND birthday >= '1940-01-01')
+     CONSTRAINT Birthday_check CHECK (birthday <= date_signup AND birthday >= '1940-01-01')
 );
 
 CREATE TABLE `Friendship`(
