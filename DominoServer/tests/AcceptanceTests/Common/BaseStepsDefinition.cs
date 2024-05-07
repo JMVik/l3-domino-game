@@ -116,7 +116,7 @@ public class BaseStepsDefinition
         GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
-        });
+        }, 2002);
     }
 
     [Given("Le client (.*) est déjà prêt dans la game")]

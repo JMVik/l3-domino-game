@@ -10,7 +10,7 @@ public interface IGameManager
     public const int GameTimerStarting = 5;
 
     Game GetById(int gameId);
-    void CreateGameFromLobby(Lobby lobby);
+    void CreateGameFromLobby(Lobby lobby, int seed);
     Game? GetForClient(IClient client);
     bool AllPlayersReadyForGame(int gameId);
     void StartTimerForGame(int gameId);

@@ -40,6 +40,8 @@ public static class DependencyInjection
         services.AddSingleton<IChronometer, Chronometer>();
         services.AddSingleton<IChatManager, ChatManager>();
 
+        services.AddSingleton<ISeedGenerator, SeedGenerator>();
+
         return services;
     }
 

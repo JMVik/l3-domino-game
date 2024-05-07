@@ -20,12 +20,12 @@ public class GameManager : IGameManager
         }
     }
 
-    public void CreateGameFromLobby(Lobby lobby)
+    public void CreateGameFromLobby(Lobby lobby, int seed)
     {
         List<GamePlayer> players = lobby.PlayersInLobby.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
         lock (games)
         {
-            games.Add(new Game(lobby.Id, players));
+            games.Add(new Game(lobby.Id, players, seed));
         }
     }
 

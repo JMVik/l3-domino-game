@@ -9,7 +9,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Infrastructure.Services.ServerUpdate;
 
-public class LobbyServerUpdater(IMessageDispatcher dispatcher)
+public class LobbyServerUpdater(IMessageDispatcher dispatcher, ISeedGenerator seedGenerator)
 {
     private TimeSpan timeElapsedForLobby;
 
@@ -35,7 +35,7 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher)
         {
             List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
             await SendTimerExpiredToAllClientInLobby(clients);
-            await dispatcher.Dispatch(new CreateGameCommand(lobbyId));
+            await dispatcher.Dispatch(new CreateGameCommand(lobbyId, seedGenerator.GetNewSeed()));
             await dispatcher.Dispatch(new DeleteLobbyCommand(lobbyId));
         }
     }

@@ -22,4 +22,9 @@ public class Domino
     }
 
     public int SumOfSides() => Side1 + Side2;
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Domino domino && domino.Side1 == Side1 && domino.Side2 == Side2;
+    }
 }

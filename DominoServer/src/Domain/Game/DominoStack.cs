@@ -5,10 +5,11 @@ public class DominoStack
     private const int NumberOfDomino = 7;
 
     private readonly List<Domino> dominoes = [];
-    private readonly Random random = new();
+    private readonly Random random;
 
-    public DominoStack()
+    public DominoStack(int? seed = null)
     {
+        random = seed is null ? new Random() : new Random(seed.Value);
         for (int i = 0; i < NumberOfDomino; i++)
         {
             for (int j = i; j < NumberOfDomino; j++)

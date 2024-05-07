@@ -45,7 +45,28 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
             game = await dispatcher.Dispatch(new GamePlaceFirstDominoCommand(gameId));
             await SendPlayerActionToPlayers(clientsInGame, game);
             await SendPlayerPlayingToPlayers(clientsInGame, game);
+            await SendPossibleMoves(clientsInGame.First(c => c.Id == game.PlayerPlaying.Id), game);
         }
+    }
+
+    private static async Task SendPossibleMoves(IClient client, Game game)
+    {
+        PossibleMovesDto dto = new()
+        {
+            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MovesDto
+            {
+                Col = p.Col,
+                Row = p.Row,
+                Orientation = p.Orientation,
+                Domino = new DominoDto
+                {
+                    Side1 = p.Domino.Side1,
+                    Side2 = p.Domino.Side2,
+                },
+                PlayerId = p.PlayerId
+            }).ToList()
+        };
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(dto)));
     }
 
     private static async Task SendPlayerActionToPlayers(List<IClient> clientsInGame, Game game)

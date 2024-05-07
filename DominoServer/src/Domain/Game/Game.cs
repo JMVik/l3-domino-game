@@ -1,4 +1,7 @@
-﻿namespace Domain.Game;
+﻿using DominoCommon.com.domino.common.Scripts.Models;
+using DominoCommon.com.domino.common.Scripts.Networking;
+
+namespace Domain.Game;
 
 public class Game
 {
@@ -10,15 +13,16 @@ public class Game
     public List<GamePlayer> Players { get; }
     public GamePlayer PlayerPlaying  => Players[currentPlayerIndex];
     public Timer StartTimer { get; set; } = new();
-    public DominoStack Stack { get; } = new();
+    public DominoStack Stack { get; }
     public GameMove LastGameMove => placer.MoveHistory.LastMove();
 
     private readonly GameGrid grid = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
 
-    public Game(int id, List<GamePlayer> players)
+    public Game(int id, List<GamePlayer> players, int? seed = null)
     {
+        Stack = new DominoStack(seed);
         Id = id;
         Players = players;
         placer = new DominoPlacer(grid);
@@ -43,7 +47,7 @@ public class Game
         if (playerWithBiggestDomino is not null && biggestDomino is not null)
         {
             GameMove move = new(biggestDomino, NumberOfRows / 2, NumberOfCols / 2, Orientation.PerpendicularVerticalFromLeft, playerWithBiggestDomino.Id);
-            placer.PlaceFirstDomino(PlayerPlaying, move);
+            placer.PlaceFirstDomino(playerWithBiggestDomino, move);
         }
         else
         {
@@ -74,6 +78,28 @@ public class Game
             }
         }
         return (playerWithBiggestDomino, biggestDomino);
+    }
+
+    public List<GameMove> GetPlayerPossibleMoves(GamePlayer player)
+    {
+        return placer.GetPlayerPossibleMoves(player);
+    }
+
+    // Need for test only
+    public void DisplayGrid() // Temp: print in the console
+    {
+        Console.WriteLine("Current State of the Grid:");
+        for (int i = 0; i < grid.Grid.Count; i++)
+        {
+            for (int j = 0; j < grid.Grid[i].Count; j++)
+            {
+                if (grid.Grid[i][j] != GameGrid.EmptySpotValue)
+                    Console.Write($"{grid.Grid[i][j]} |"); // Temp: print in the console
+                else
+                    Console.Write("  |"); // Temp: print in the console
+            }
+            Console.WriteLine();
+        }
     }
 
     public void NextTurn()

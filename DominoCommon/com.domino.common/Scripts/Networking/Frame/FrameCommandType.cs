@@ -32,7 +32,7 @@
         PlayerPlays,
         PlayerPoints,
         Draw,
-        ValidMovements,
+        PossibleMoves,
 
         // Chat Command Type
         JoinGlobalChat,

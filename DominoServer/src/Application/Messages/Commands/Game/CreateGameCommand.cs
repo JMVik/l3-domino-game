@@ -8,9 +8,10 @@ namespace Application.Messages.Commands.Game;
 
 using Domain;
 
-public class CreateGameCommand(int lobbyId) : ICommand
+public class CreateGameCommand(int lobbyId, int seed) : ICommand
 {
     public int LobbyId { get; set; } = lobbyId;
+    public int Seed { get; set; } = seed;
 }
 
 public class CreateGameCommandHandler(IGameManager gameManager, ILobbyManager lobbyManager) : ICommandHandler<CreateGameCommand, Unit>
@@ -19,7 +20,7 @@ public class CreateGameCommandHandler(IGameManager gameManager, ILobbyManager lo
     {
         Lobby lobby = lobbyManager.GetLobbyById(request.LobbyId) ?? throw new LobbyNotExistingException("Lobby not found");
         
-        gameManager.CreateGameFromLobby(lobby);
+        gameManager.CreateGameFromLobby(lobby, request.Seed);
         
         return Task.FromResult(Unit.Value);
     }

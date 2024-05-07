@@ -4,6 +4,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using System;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 {
@@ -80,5 +81,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame PlayerReadyChangedFrame(PlayerReadyDto dto)
             => new MessageFrame(FrameCommandType.LobbyPlayerReadyChanged, dto.ToJson());
+
+        public static MessageFrame PossibleMovesFrame(PossibleMovesDto dto)
+            => new MessageFrame(FrameCommandType.PossibleMoves, dto.ToJson());
     }
 }

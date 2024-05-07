@@ -1,10 +1,9 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
-
+using CommonTests;
 using CommonTests.Fixtures;
-
+using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -15,9 +14,12 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "ServerUpdate")]
 public class ServerUpdateStepsDefinition : BaseStepsDefinition
 {
+    private long currentPlayerId;
+
     protected ServerUpdateStepsDefinition(ScenarioContext context) : base(context)
     {
         GetService<ITcpServer, TcpServerMock>().ThreadSleepActive = false;
+        GetService<ISeedGenerator, SeedGeneratorMock>().Seed = 2002;
     }
 
     [Given("Le timer de la game a débuté")]
@@ -58,7 +60,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
 
     [Then("Chaque joueur reçoit une liste de ses domino")]
     public void ThenChaqueJoueurRecoitUneListeDeSesDomino()
-    { 
+    {
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.DominoDistribution);
@@ -87,7 +89,28 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
+            currentPlayerId = dto.IdUserPlaying;
             Check.That(dto.IdUserPlaying).IsStrictlyGreaterThan(0);
         }
     }
+
+    [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
+    public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
+    {
+        Game game = GetService<IGameManager>().GetById(0);
+        foreach (ClientMock client in Clients)
+        {
+            if (client.User!.Id == currentPlayerId)
+            {
+                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
+                PossibleMovesDto dto = frame.GetObjectFromMessage<PossibleMovesDto>();
+                Check.That(dto.Moves.Count).IsStrictlyGreaterThan(0);
+            }
+            else
+            {
+                Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves)).Throws<MessageFrameNotFoundException>();
+            }
+        }
+    }
+
 }
