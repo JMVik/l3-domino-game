@@ -6,6 +6,7 @@ using TMPro;
 
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class RegistrationForm : MonoBehaviour
 {
@@ -36,34 +37,42 @@ public class RegistrationForm : MonoBehaviour
         if (IsThereAnyEmptyFields() || !PasswordsAreTheSame() || !EmailIsValid() || !BirthdayIsValid())
         {
             registrationButton.interactable = false;
-            EmailInput.transform.Find("Text Area/Text").GetComponent<TMP_Text>().margin = new Vector4(0, 0, 0, 0);
-            EmailInput.transform.Find("Text Area/Text").GetComponent<RectTransform>().offsetMin = new Vector2(0, 0);
-            if (!EmailIsValid())
+            if (!EmailIsValid() && EmailInput.text != string.Empty)
             {
-                EmailErrorText.text = "Doit être au format *@*.##(#)";
-                EmailInput.transform.Find("Text Area/Text").GetComponent<TMP_Text>().margin = new Vector4(0, 0, 310, 0);
+                EmailErrorText.text = "Doit être au format +@+.##(#)";
+                EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-400, -7);
             }
             else
-                EmailErrorText.text = "";
-            if (!PasswordsAreTheSame())
+            {
+                EmailErrorText.text = string.Empty;
+                EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-50, -7);
+            }
+            if (!PasswordsAreTheSame() && ConfirmPasswordInput.InputPassword.text != string.Empty)
+            {
                 PasswordErrorText.text = "Les mots de passe doivent être identiques";
+                ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-530, -7);
+            }
             else
-                PasswordErrorText.text = "";
+            {
+                PasswordErrorText.text = string.Empty;
+                ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-50, -7);
+            }
             if (!BirthdayIsValid())
             {
-                if (BirthdayInput.text.Length != 10)
-                    BirthdayErrorText.text = "La date de naissance doit être au format jj/mm/aaaa";
+                if (BirthdayInput.text.Length < 10)
+                {
+                    if (BirthdayInput.text == string.Empty)
+                        BirthdayErrorText.text = string.Empty;
+                    else
+                        BirthdayErrorText.text = "La date de naissance doit être au format jj/mm/aaaa";
+                }
                 else
-                    BirthdayErrorText.text = "Il faut avoir au moins 7ans";
+                    BirthdayErrorText.text = "Il faut avoir au moins 7 ans";
             }
             else
-                BirthdayErrorText.text = "";
+                BirthdayErrorText.text = string.Empty;
             return;
         }
-
-        EmailErrorText.text = "";
-        PasswordErrorText.text = "";
-        BirthdayErrorText.text = "";
 
         registrationButton.interactable = true;
     }
@@ -84,7 +93,7 @@ public class RegistrationForm : MonoBehaviour
 
     private bool EmailIsValid()
     {
-        return Regex.IsMatch(EmailInput.text, @"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$");
+        return Regex.IsMatch(EmailInput.text, @"^([\w\.\-]+)@([\w\-]+)((\.([a-z]){2,3})+)$");
     }
 
     private bool BirthdayIsValid()
@@ -94,28 +103,51 @@ public class RegistrationForm : MonoBehaviour
         return datetime >= MinimumDateOfBirth;
     }
 
-    public void BirthdayInputOnValueChanged()
+    public void BirthdayInputOnValueChanged(string input)
     {
-        string input = BirthdayInput.text;
-        if (string.IsNullOrWhiteSpace(input)) return;
-        if (input.Length == 2 || input.Length == 5)
+        // Désactive l'écouteur pour éviter les boucles infinies
+        BirthdayInput.onValueChanged.RemoveListener(BirthdayInputOnValueChanged);
+
+        // Enlever les "/" de la chaîne actuelle
+        string inputWithoutSlash = input.Replace("/", string.Empty);
+
+        // Formatter la date si la longueur est de 2 ou 5
+        if (inputWithoutSlash.Length == 2)
         {
             if (previousBirthdayValue.Length < input.Length)
             {
-                input += "/";
-                BirthdayInput.text = input;
-                BirthdayInput.stringPosition = input.Length;
+                string formattedInput = inputWithoutSlash.Insert(2, "/");
+                BirthdayInput.text = formattedInput;
             }
             else
             {
-                input = input.Remove(input.Length - 1);
-                BirthdayInput.text = input;
-                BirthdayInput.stringPosition = input.Length;
+                string formattedInput = input.Remove(input.Length - 1);
+                BirthdayInput.text = formattedInput;
             }
+            BirthdayInput.stringPosition = BirthdayInput.text.Length;
         }
-        previousBirthdayValue = input;
+        else if (inputWithoutSlash.Length == 4)
+        {
+            if (previousBirthdayValue.Length < input.Length)
+            {
+                string formattedInput = inputWithoutSlash.Insert(2, "/").Insert(5, "/");
+                BirthdayInput.text = formattedInput;
+            }
+            else
+            {
+                string formattedInput = input.Remove(input.Length - 1);
+                BirthdayInput.text = formattedInput;
+            }
+            BirthdayInput.stringPosition = BirthdayInput.text.Length;
+        }
+
+        // Réactive l'écouteur
+        BirthdayInput.onValueChanged.AddListener(BirthdayInputOnValueChanged);
+
+        previousBirthdayValue = BirthdayInput.text;
         CheckForValidRegistration();
     }
+
 
     public void Register()
     {
