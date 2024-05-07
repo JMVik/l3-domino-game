@@ -304,10 +304,10 @@ public class GameSetUp : MonoBehaviour
                 }
             }
         }
-        foreach (Move move in gameManager.placer.moveHistory.moveHistory)  //Domino deja joue
+        /*foreach (Move move in gameManager.placer.moveHistory.moveHistory)  //Domino deja joue
         {
             GameObject.Find(move.Domino.ComponentName).GetComponent<Button>().interactable = false;
-        }
+        }*/
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
@@ -357,18 +357,5 @@ public class GameSetUp : MonoBehaviour
     {
         SceneManager.LoadScene(1);
         DisableEvent();
-    }
-
-    IEnumerator ShowMessageForDuration(string text)
-    {
-        Color newColor = DisplayMessage.GetComponent<Image>().color;
-        newColor.a = 255;
-        DisplayMessage.GetComponent<Image>().color = newColor;
-        TextMeshProUGUI textMeshProComponent = DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
-        textMeshProComponent.text = text;
-        yield return new WaitForSeconds(2f);
-        textMeshProComponent.text = "";
-        newColor.a = 0;
-        DisplayMessage.GetComponent<Image>().color = newColor;
     }
 }

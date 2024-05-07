@@ -73,5 +73,6 @@ public class DominoPlacement : MonoBehaviour
         GameSetUp.gameManager.placer.PlaceDomino(GameSetUp.gameManager.CurrentPlayer,move);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
+        GameObject.Find(dominoPress.ComponentName).GetComponent<Button>().interactable = false;
     }
 }
