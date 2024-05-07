@@ -71,35 +71,9 @@ public class DominoPlacement : MonoBehaviour
     public void Place(bool Left, Vector3 rotation,Move move)
     {
         GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
-        //GameSetUp.game.DominoPlayed(dominoPress, (Left ? PlacementSide.Left : PlacementSide.Right)); Je vois apres
         GameSetUp.gameManager.placer.PlaceDomino(GameSetUp.gameManager.CurrentPlayer,move);
         GameSetUp.RefreshDomino(dominoPress);
         GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
-        /*if (GameSetUp.game.FindWinner() != -1)
-        {
-            StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.FindWinner() + 1) + " won!"));
-            GameSetUp.game.CurrentPlayer = -1;
-            GameSetUp.SetInteractable();
-        }
-        else if (GameSetUp.game.PlayerBlocked())
-        {
-            StartCoroutine(ShowMessageForDuration("Player " + (GameSetUp.game.CurrentPlayer + 1) + " blocked!"));
-            GameSetUp.game.SetCurrentPlayer();
-
-            GameSetUp.SetInteractable();
-        }*/
+        GameObject.Find(dominoPress.ComponentName).GetComponent<Button>().interactable = false;
     }
-
-    /*IEnumerator ShowMessageForDuration(string text)
-    {
-        Color newColor = GameSetUp.DisplayMessage.GetComponent<Image>().color;
-        newColor.a = 255;
-        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
-        TextMeshProUGUI textMeshProComponent = GameSetUp.DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
-        textMeshProComponent.text = text;
-        yield return new WaitForSeconds(2f);
-        textMeshProComponent.text = "";// Hide the text after the duration
-        newColor.a = 0;
-        GameSetUp.DisplayMessage.GetComponent<Image>().color = newColor;
-    }*/
 }
