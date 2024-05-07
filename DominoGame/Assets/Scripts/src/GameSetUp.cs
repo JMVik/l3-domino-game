@@ -304,10 +304,6 @@ public class GameSetUp : MonoBehaviour
                 }
             }
         }
-        /*foreach (Move move in gameManager.placer.moveHistory.moveHistory)  //Domino deja joue
-        {
-            GameObject.Find(move.Domino.ComponentName).GetComponent<Button>().interactable = false;
-        }*/
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;

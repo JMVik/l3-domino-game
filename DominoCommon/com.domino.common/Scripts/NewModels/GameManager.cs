@@ -45,6 +45,8 @@ namespace NewModels
             }
 
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
+
+            //TODO : Bet 
         }
 
         public void StartGame()
