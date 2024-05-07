@@ -4,10 +4,12 @@ using System.Linq;
 namespace NewModels
 {
     public delegate void EndGameEvent();
+    public delegate void StartTimerEvent();
     public class GameManager
     {
 
         public event EndGameEvent CheckEndGameMethodEvent;
+        public event StartTimerEvent StartPlayerTimerEvent;
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
         private const int numberOfRow = 40;
@@ -197,6 +199,7 @@ namespace NewModels
                     gameIsFinish = false;
                     NextTurn();
                 }
+                StartPlayerTimerEvent.Invoke();
             }
         }
 

@@ -19,9 +19,7 @@ public class GameSetUp : MonoBehaviour
     public static bool LastDominoRightDouble = true;
     public  GameObject DisplayMessage;
     public  GameObject EndGame;
-
-
-    //blic static Game game;
+    
     //new GameManager
     public static GameManager gameManager ;
     private Domino DominoV;
@@ -62,7 +60,16 @@ public class GameSetUp : MonoBehaviour
     private void EnableEvent()
     {
         //use to display the ranking when there is a winner
-        CheckEndGameWinnerEvent += CheckEndGameWinner;
+        gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
+        gameManager.StartPlayerTimerEvent += StartPlayerTimer;
+    }
+
+    //TODO : Call it
+    private void DisableEvent()
+    {
+        //use to display the ranking when there is a winner
+        gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
+        gameManager.StartPlayerTimerEvent += StartPlayerTimer;
     }
 
     private void PlayerHandInitialization()
@@ -115,7 +122,6 @@ public class GameSetUp : MonoBehaviour
         //initialization of a new GameManager
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
         gameManager.StartGame(); // initialize the game
-
         SavePlayerName(); //save the player name for the message and raking display
         EnableEvent(); //event to display the event when someone has won
 
@@ -129,7 +135,7 @@ public class GameSetUp : MonoBehaviour
         //display the remaining domino in hand
         UpdateDominoesLeft();
         
-        StartPlayerTimerEvent += StartPlayerTimer;
+       
         SetInteractable();
     }
 
@@ -161,16 +167,6 @@ public class GameSetUp : MonoBehaviour
             float ScaleFactor = Math.Min(Math.Max((1f + Scroll*0.1f)*ZoneDeJeu.transform.localScale[0], 0.3f), 2f) / ZoneDeJeu.transform.localScale[0];
             
             ZoneDeJeu.transform.localScale *= ScaleFactor;
-            /*Array.ForEach(BordsZoneDeJeu, x => x[0] *= ScaleFactor);
-
-            if (BordsZoneDeJeu[0][0] <= BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] <= BordsZoneDeJeu[1][1] 
-             || BordsZoneDeJeu[2][0] >= BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] >= BordsZoneDeJeu[3][1])
-            {
-                ZoneDeJeu.transform.localScale /= ScaleFactor;
-                Array.ForEach(BordsZoneDeJeu, x => x[0] /= ScaleFactor);
-            }*/
-
-            //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
         }
     }
 
@@ -204,8 +200,6 @@ public class GameSetUp : MonoBehaviour
 
     public void DisplayDomino(Domino DominoV, Vector3 position, Transform ParentElement, string nameOfDomino, Vector3 rotation)
     {
-
-        //
         GameObject instance = Instantiate(DominoPrefab, position, Quaternion.Euler(Vector3.zero));
         instance.transform.SetParent(ParentElement);
         instance.transform.localPosition = position;
@@ -236,6 +230,7 @@ public class GameSetUp : MonoBehaviour
         Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
         Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
 
+        //TODO : refactoring de ca
         //inverser les cotes 
         Move lastMove = gameManager.placer.moveHistory.moveHistory[gameManager.placer.moveHistory.moveHistory.Count - 1];
 
@@ -268,11 +263,6 @@ public class GameSetUp : MonoBehaviour
         
     }
 
-    //private Domino FirstDomino()
-    //{
-    //    return game.ListOfPlayer[game.CurrentPlayer].Hand.PlayerHand[0];
-    //}
-
     public static void UpdateDominoesLeft()
     {
         GameObject dominoesLeft;
@@ -292,10 +282,6 @@ public class GameSetUp : MonoBehaviour
         domObject.transform.localPosition = positionD;
         domObject.transform.localRotation = Quaternion.Euler(rotationD);
         gameManager.NextTurn();
-        /*if (gameManager.finDePartie)
-        {
-            CheckEndGameWinner();
-        }*/
         SetInteractable();
         UpdateDominoesLeft();
 
@@ -310,22 +296,18 @@ public class GameSetUp : MonoBehaviour
 
                 if (player.InGameId == gameManager.CurrentPlayerIndex)
                 {
-                    //Debug.Log("la");
                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = true;
                 }
                 else
                 {
-                    //Debug.Log("ici");
                     GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
                 }
             }
         }
-        /*foreach (NDomino domino in game.Gameboard.ListOfPlayedDomino)  //Domino deja joue
+        foreach (Move move in gameManager.placer.moveHistory.moveHistory)  //Domino deja joue
         {
-            //TODO : Add it in a method AddDominoToGameboard
-            GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
-        }*/
-        CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
+            GameObject.Find(move.Domino.ComponentName).GetComponent<Button>().interactable = false;
+        }
         ChangePlayerSignal();
         GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
@@ -333,7 +315,6 @@ public class GameSetUp : MonoBehaviour
 
     public static void ChangePlayerSignal()
     {
-        //Debug.Log(gameManager.CurrentPlayerIndex);
         foreach (Player p in gameManager.players)
         {
             if (p.InGameId == gameManager.CurrentPlayerIndex)
@@ -342,7 +323,6 @@ public class GameSetUp : MonoBehaviour
                 Color newColor = signalTurn.GetComponent<Image>().color;
                 newColor.a = 255;
                 signalTurn.GetComponent<Image>().color = newColor;
-                StartPlayerTimerEvent.Invoke();
             }
             else
             {
@@ -354,8 +334,6 @@ public class GameSetUp : MonoBehaviour
         }
     }
 
-    public static event Action StartPlayerTimerEvent;
-    public static event Action CheckEndGameWinnerEvent;
 
     public void StartPlayerTimer()
     {
@@ -373,18 +351,12 @@ public class GameSetUp : MonoBehaviour
             }
             EndGame.SetActive(true);
         }
-        gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
-    }
-
-    void UnDisable()
-    {
-        StartPlayerTimerEvent -= StartPlayerTimer;
-        CheckEndGameWinnerEvent -= CheckEndGameWinner;
     }
 
     public void QuitterJeu()
     {
         SceneManager.LoadScene(1);
+        DisableEvent();
     }
 
     IEnumerator ShowMessageForDuration(string text)
@@ -395,7 +367,7 @@ public class GameSetUp : MonoBehaviour
         TextMeshProUGUI textMeshProComponent = DisplayMessage.GetComponentInChildren<TextMeshProUGUI>();
         textMeshProComponent.text = text;
         yield return new WaitForSeconds(2f);
-        textMeshProComponent.text = "";// Hide the text after the duration
+        textMeshProComponent.text = "";
         newColor.a = 0;
         DisplayMessage.GetComponent<Image>().color = newColor;
     }
