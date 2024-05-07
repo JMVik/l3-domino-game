@@ -387,6 +387,18 @@ MonoBehaviour:
     m_Localized: fecha de nacimiento
     m_Metadata:
       m_Items: []
+  - m_Id: 5062484049256448
+    m_Localized: buscar sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5062633379061760
+    m_Localized: 'estado del lobby:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5063063458799616
+    m_Localized: en espera
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

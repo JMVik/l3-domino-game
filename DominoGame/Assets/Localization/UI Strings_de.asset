@@ -371,6 +371,18 @@ MonoBehaviour:
     m_Localized: geburtsdatum
     m_Metadata:
       m_Items: []
+  - m_Id: 5062484049256448
+    m_Localized: lobby suchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5062633379061760
+    m_Localized: 'Zustand der Lobby :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5063063458799616
+    m_Localized: in Erwartung
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

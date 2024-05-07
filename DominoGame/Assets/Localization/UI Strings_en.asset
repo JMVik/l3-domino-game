@@ -374,7 +374,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4463029319098368
-    m_Localized: CONNECTION
+    m_Localized: connection
     m_Metadata:
       m_Items: []
   - m_Id: 4465502813413376
@@ -395,6 +395,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4466518774505472
     m_Localized: date of birth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5062484049256448
+    m_Localized: find lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5062633379061760
+    m_Localized: 'lobby status:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5063063458799616
+    m_Localized: waiting
     m_Metadata:
       m_Items: []
   references:

@@ -415,6 +415,18 @@ MonoBehaviour:
     m_Key: date de naissance
     m_Metadata:
       m_Items: []
+  - m_Id: 5062484049256448
+    m_Key: rechercher un salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5062633379061760
+    m_Key: "\xE9tat du lobby :"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5063063458799616
+    m_Key: en attente
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
