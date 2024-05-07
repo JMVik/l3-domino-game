@@ -11,7 +11,7 @@ public class DominoPlacer(GameGrid grid)
     public void PlaceFirstDomino(GamePlayer currentPlayer, GameMove move)
     {
         AddFirstDomino(move);
-        currentPlayer.Hand.RemoveAll(d => d == move.Domino);
+        currentPlayer.Hand.Remove(move.Domino);
     }
 
     private void AddFirstDomino(GameMove move)
@@ -41,49 +41,47 @@ public class DominoPlacer(GameGrid grid)
     {
         if (move.Row < 0 || move.Col < 0 || move.Row > grid.Row - 1 || move.Col > grid.Col - 1) return false;
 
-        switch (move.Orientation)
+        return move.Orientation switch
         {
-            case Orientation.HorizontalLeft:
-                return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: false);
-            case Orientation.HorizontalRight:
-                return validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: true);
-            case Orientation.VerticalUp:
-                return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: false);
-            case Orientation.VerticalDown:
-                return validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: true);
-            case Orientation.PerpendicularHorizontalFromBottom:
-                return validator.CanPlaceDoubleHorizontal(move.Domino, move.Row, move.Col, previousDominoUp: false);
-            case Orientation.PerpendicularHorizontalFromTop:
-                return validator.CanPlaceDoubleHorizontal(move.Domino, move.Row, move.Col, previousDominoUp: true);
-            case Orientation.PerpendicularVerticalFromLeft:
-                return validator.CanPlaceDoubleVertical(move.Domino, move.Row, move.Col, previousDominoLeft: true);
-            case Orientation.PerpendicularVerticalFromRight:
-                return validator.CanPlaceDoubleVertical(move.Domino, move.Row, move.Col, previousDominoLeft: false);
-            default:
-                return false;
-        }
+            Orientation.HorizontalLeft => validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: false),
+            Orientation.HorizontalRight => validator.CanPlaceHorizontal(move.Domino, move.Row, move.Col, previousDominoOnLeft: true),
+            Orientation.VerticalUp => validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: false),
+            Orientation.VerticalDown => validator.CanPlaceVertical(move.Domino, move.Row, move.Col, previousDominoAtTop: true),
+            Orientation.PerpendicularHorizontalFromBottom => validator.CanPlaceDoubleHorizontal(move.Domino, move.Row, move.Col, previousDominoUp: false),
+            Orientation.PerpendicularHorizontalFromTop => validator.CanPlaceDoubleHorizontal(move.Domino, move.Row, move.Col, previousDominoUp: true),
+            Orientation.PerpendicularVerticalFromLeft => validator.CanPlaceDoubleVertical(move.Domino, move.Row, move.Col, previousDominoLeft: true),
+            Orientation.PerpendicularVerticalFromRight => validator.CanPlaceDoubleVertical(move.Domino, move.Row, move.Col, previousDominoLeft: false),
+            _ => false
+        };
     }
 
     public List<GameMove> GetDominoPossibleMoves(Domino domino, long playerId)
     {
         List<GameMove> possibleMoves = [];
 
-        foreach (var endPos in EndPositions)
+        foreach (GridCell endPos in EndPositions)
         {
             if (domino.Side1 == domino.Side2)
             {
-                Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
+                Orientation[] perpendicularOrientations = [Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight];
                 foreach (Orientation orientation in perpendicularOrientations)
+                {
                     if (CanPlaceDomino(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId)))
                     {
                         possibleMoves.Add(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId));
                     }
+                }
                 continue;
             }
-            Orientation[] normalOrientations = { Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown, Orientation.VerticalUp };
+
+            Orientation[] normalOrientations = [Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown, Orientation.VerticalUp];
             foreach (Orientation orientation in normalOrientations)
+            {
                 if (CanPlaceDomino(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId)))
+                {
                     possibleMoves.Add(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId));
+                }
+            }
         }
         return possibleMoves;
     }
@@ -93,8 +91,13 @@ public class DominoPlacer(GameGrid grid)
         List<GameMove> possibleMoves = [];
 
         foreach (Domino domino in player.Hand)
+        {
             foreach (GameMove possibleMove in GetDominoPossibleMoves(domino, player.Id))
+            {
                 possibleMoves.Add(possibleMove);
+            }
+        }
+
         return possibleMoves;
     }
 

@@ -55,7 +55,8 @@ public class Game
             GameMove move = new(biggestDomino!, NumberOfRows / 2, NumberOfCols / 2, Orientation.HorizontalLeft, playerWithBiggestDomino!.Id);
             placer.PlaceFirstDomino(playerWithBiggestDomino, move) ;
         }
-        currentPlayerIndex = Players.IndexOf(playerWithBiggestDomino);
+
+        currentPlayerIndex = Players.FindIndex(p => p.Id == playerWithBiggestDomino.Id);
     }
 
     private (GamePlayer? player, Domino? domino) PlayerWithBiggestDomino(bool focusOnDouble)

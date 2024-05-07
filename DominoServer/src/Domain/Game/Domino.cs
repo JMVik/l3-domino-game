@@ -1,7 +1,9 @@
-﻿using Domain.Exceptions;
+﻿using System.Diagnostics;
+using Domain.Exceptions;
 
 namespace Domain.Game;
 
+[DebuggerDisplay("{Side1}, {Side2}")]
 public class Domino
 {
     private const int MinimumSideValue = 0;
