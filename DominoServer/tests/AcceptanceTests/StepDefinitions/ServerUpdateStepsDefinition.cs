@@ -97,7 +97,6 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
     public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
-        Game game = GetService<IGameManager>().GetById(0);
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)

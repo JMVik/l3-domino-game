@@ -24,13 +24,13 @@ public class DominoPlacer(GameGrid grid)
                     grid.Grid[move.Row + 1][move.Col] == move.Domino.Side1;
                 grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                 grid.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
-                EndPositions.Add(new GridCell(move.Row, move.Col));
+                EndPositions.Add(new GridCell(move.Row, move.Col + 1));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
                 grid.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
                 grid.Grid[move.Row][move.Col] = move.Domino.Side1;
                 grid.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
-                EndPositions.Add(new GridCell(move.Row, move.Col));
+                EndPositions.Add(new GridCell(move.Row, move.Col - 1));
                 break;
         }
         MoveHistory.AddToHistory(move);
