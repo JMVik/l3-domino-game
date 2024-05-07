@@ -92,7 +92,7 @@ namespace NewModels
             int biggestDouble = int.MinValue;
             foreach (Player player in players)
                 foreach (Domino domino in player.Hand)
-                    if (!focusOnDouble || domino.Side1 == domino.Side2) 
+                    if (!focusOnDouble || domino.isDouble()) 
                     {
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
@@ -137,12 +137,6 @@ namespace NewModels
             //No player has an empty hand
             return ImpossibleId;
         }
-
-        public bool StackIsEmpty() //refactored
-        {
-            return stack.dominos.Count == emptyStack;
-        }
-
         public bool IsBlocked() //refactored
         {
             int isBlocked = 0;
@@ -165,13 +159,13 @@ namespace NewModels
             {
                 return PlayerWithEmptyHand();
             }
-            else // if the game is blocked then the player with the lowest amount of point in his hand win
-            {
-                return PlayerWithLowestTotalPointInHand();
-            }
+            // if the game is blocked then the player with the lowest amount of point in his hand win
+            return PlayerWithLowestTotalPointInHand();
+            
         }
-
-        public List<Player> FindClassement()//refactored
+        
+        // Old version
+        /*public List<Player> FindClassement()//refactored
         {
             List<Player> classement = new List<Player>();
 
@@ -182,9 +176,24 @@ namespace NewModels
             foreach (Player player in orderedPlayers)
                 classement.Add(player);
             // TODO: we don't check if two players has a tie
+            // If the first and second player have the same points, we have a tie
+            if (classement[0] == classement[1])
+            {
+                tie = true;
+            }
             return classement;
-        }
+        }*/
+        
+        public List<Player> FindClassement()//refactored
+        {
+            List<Player> classement = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino())).ToList();
 
+            // Check for tie
+            tie = classement[0].Hand.Sum(domino => domino.SumOfGivenDomino()) == classement[1].Hand.Sum(domino => domino.SumOfGivenDomino());
+
+            return classement;
+
+        }
         public void NextTurn()//refactored
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count; // compute next player inGameId
