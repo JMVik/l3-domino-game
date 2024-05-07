@@ -396,6 +396,18 @@ MonoBehaviour:
     m_Localized: en attente
     m_Metadata:
       m_Items: []
+  - m_Id: 5072596264542208
+    m_Localized: "Plein \xE9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072800397123584
+    m_Localized: aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082108778242048
+    m_Localized: dyslexie
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -409,6 +409,14 @@ MonoBehaviour:
     m_Localized: waiting
     m_Metadata:
       m_Items: []
+  - m_Id: 5072596264542208
+    m_Localized: Full screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072800397123584
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

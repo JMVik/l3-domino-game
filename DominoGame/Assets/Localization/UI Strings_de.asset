@@ -156,7 +156,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15507846586368
-    m_Localized: bildauflosung
+    m_Localized: bildaufloesung
     m_Metadata:
       m_Items: []
   - m_Id: 3572065361920
@@ -381,6 +381,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5063063458799616
     m_Localized: in Erwartung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072596264542208
+    m_Localized: Voller Bildschirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072800397123584
+    m_Localized: keine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082108778242048
+    m_Localized: Legasthenie
     m_Metadata:
       m_Items: []
   references:

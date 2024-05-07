@@ -427,6 +427,18 @@ MonoBehaviour:
     m_Key: en attente
     m_Metadata:
       m_Items: []
+  - m_Id: 5072596264542208
+    m_Key: "Plein \xE9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072800397123584
+    m_Key: aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082108778242048
+    m_Key: dyslexie
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

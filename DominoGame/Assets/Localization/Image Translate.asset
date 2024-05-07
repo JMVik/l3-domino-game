@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Image Translate
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: d41f99d16623e4d77b116bbd08237934, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: e068e0a4084e8413c8b6a26b20109aaa, type: 2}
+  - {fileID: 11400000, guid: 9af0f2225b2c4421e9a4ce96732a6346, type: 2}
+  - {fileID: 11400000, guid: 18fb3130cefaf4b3eaec79b640b43662, type: 2}
+  - {fileID: 11400000, guid: 917ebe18e2bf94ec7bfa32ff9231073d, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

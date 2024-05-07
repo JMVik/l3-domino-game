@@ -20,7 +20,7 @@ MonoBehaviour:
     - rid: 897220712689303588
   m_TableData:
   - m_Id: 172233842688
-    m_Localized: "C\xF3mo jugar"
+    m_Localized: Como jugar
     m_Metadata:
       m_Items: []
   - m_Id: 1607847632896
@@ -397,6 +397,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5063063458799616
     m_Localized: en espera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072596264542208
+    m_Localized: Pantalla completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5072800397123584
+    m_Localized: ninguno
     m_Metadata:
       m_Items: []
   references:
