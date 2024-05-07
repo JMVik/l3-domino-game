@@ -75,7 +75,19 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         PlayerPlayDto dto = new()
         {
             IdUserPlayed = game.LastGameMove.PlayerId,
-            PlayActionType = PlayActionType.PlaceDomino
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MovesDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = game.LastGameMove.Domino.Side1,
+                    Side2 = game.LastGameMove.Domino.Side2
+                },
+                Col = game.LastGameMove.Col,
+                Row = game.LastGameMove.Row,
+                Orientation = game.LastGameMove.Orientation,
+                PlayerId = game.LastGameMove.PlayerId
+            }
         };
         foreach (IClient client in clientsInGame)
         {

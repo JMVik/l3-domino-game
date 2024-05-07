@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using DominoCommon.com.domino.common.Scripts.Models;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Domain.Game;
 
@@ -12,6 +13,15 @@ public class DominoPlacer(GameGrid grid)
     {
         AddFirstDomino(move);
         currentPlayer.Hand.Remove(move.Domino);
+    }
+
+    public void PlaceDomino(GamePlayer currentPlayer, GameMove move)
+    {
+        if (CanPlaceDomino(move) && currentPlayer.Hand.Contains(move.Domino))
+        {
+            AddDomino(move);
+            currentPlayer.Hand.Remove(move.Domino);
+        }
     }
 
     private void AddFirstDomino(GameMove move)

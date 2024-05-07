@@ -1,12 +1,16 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
+using Application.Messages.Commands.Game;
+using Application.Messages.Queries;
 using CommonTests;
 using CommonTests.Fixtures;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -41,7 +45,33 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerStarting);
         await WaitOneCycle();
     }
+    /*
+    [When(@"Le client place un domino")]
+    public async Task WhenLeClientPlaceUnDomino()
+    {
+        Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(client));
 
+        PlayerPlayDto dto = new()
+        {
+            IdUserPlayed = game.LastGameMove.PlayerId,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MovesDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = game.LastGameMove.Domino.Side1,
+                    Side2 = game.LastGameMove.Domino.Side2
+                },
+                Col = game.LastGameMove.Col,
+                Row = game.LastGameMove.Row,
+                Orientation = game.LastGameMove.Orientation,
+                PlayerId = game.LastGameMove.PlayerId
+            }
+        };
+
+        await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), client);
+    }
+    */
     [Then("Les clients reçoivent l'information du début de partie")]
     public async Task ThenLesClientsRecoiventLinformationDuDebutDePartie()
     {
@@ -112,4 +142,25 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
+    [Then(@"Le domino est placé et les autres joueurs reçoivent l'information")]
+    public void ThenLeClientPlaceUnDomino()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            if (client.User!.Id == currentPlayerId)
+            {
+                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
+                Check.That(dto.IdUserPlayed).IsStrictlyGreaterThan(0);
+            }
+            else
+            {
+                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
+                Check.That(dto.IdUserPlayed).IsEqualTo(client.User!.Id);
+            }
+        }
+    }
 }

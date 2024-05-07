@@ -7,8 +7,11 @@ using Application.Messages.Commands.User;
 using Application.Messages.Queries;
 
 using Domain;
+using Domain.Game;
+using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -44,6 +47,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
         // Game
         handler.RegisterHandler(FrameCommandType.ReadyInGame, ReadyInGameCallback);
+        handler.RegisterHandler(FrameCommandType.PlayerPlays, PlayerPlaysCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -221,6 +225,38 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.GameStartingTimerFrame(timerDto)));
         }
+    }
+
+    private async Task PlayerPlaysCallback(MessageFrame frame, IClient client)
+    {
+        Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(client));
+
+        PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
+        await dispatcher.Dispatch(new GamePlaceDominoCommand
+        {
+            Game = game,
+            IdUserPlayed = game.LastGameMove.PlayerId,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Move = new MovesDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = game.LastGameMove.Domino.Side1,
+                    Side2 = game.LastGameMove.Domino.Side2
+                },
+                Col = game.LastGameMove.Col,
+                Row = game.LastGameMove.Row,
+                Orientation = game.LastGameMove.Orientation,
+                PlayerId = game.LastGameMove.PlayerId
+            }
+        });
+
+        List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
+        foreach (IClient clientInGame in clientsInGame)
+        {
+            await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.PlayerPlaysFrame(dto)));
+        }
+        await SendOkToClient(client, FrameCommandType.PlayerPlays);
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)
