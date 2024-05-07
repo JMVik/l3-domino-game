@@ -305,8 +305,8 @@ public class GameSetUp : MonoBehaviour
             }
         }
         ChangePlayerSignal();
-        GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
-        GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
+        //GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
+        //GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
     }
 
     public static void ChangePlayerSignal()

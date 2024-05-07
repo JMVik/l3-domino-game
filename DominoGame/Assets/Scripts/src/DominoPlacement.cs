@@ -67,6 +67,7 @@ public class DominoPlacement : MonoBehaviour
         Place(false, rotation, GameSetUp.gameManager.placer.GetDominoPossibleMoves(dominoPress)[3][0]);
     }
 
+
     public void Place(bool Left, Vector3 rotation,Move move)
     {
         GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
