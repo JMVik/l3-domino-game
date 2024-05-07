@@ -110,7 +110,8 @@ namespace NewModels
 
             foreach (var endPos in endPositions)
             {
-                if (domino.Side1 == domino.Side2)
+                //if (domino.Side1 == domino.Side2)
+                if (domino.isDouble())
                 {
                     Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
                     foreach (Orientation orientation in perpendicularOrientations)
@@ -160,7 +161,7 @@ namespace NewModels
             }
 
             possibleMoves.Add(possibleMovesDown);// indice : 0
-            UnityEngine.Debug.Log(possibleMovesDown.Count);
+            //UnityEngine.Debug.Log(possibleMovesDown.Count);
             possibleMoves.Add(possibleMovesUp);// indice : 1
             possibleMoves.Add(possibleMovesLeft);// indice : 2
             possibleMoves.Add(possibleMovesRight); // indice : 3

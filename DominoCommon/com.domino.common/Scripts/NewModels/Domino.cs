@@ -31,5 +31,10 @@ namespace NewModels
         {
             (Side1, Side2) = (Side2, Side1);
         }
+
+        public bool isDouble()
+        {
+            return Side1 == Side2;
+        }
     }
 }
