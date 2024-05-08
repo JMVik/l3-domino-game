@@ -5,7 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DominoItem : MonoBehaviour
+public class DominoHand : MonoBehaviour
 {
     [SerializeField] private List<Sprite> dots;
     [SerializeField] private Image side1;

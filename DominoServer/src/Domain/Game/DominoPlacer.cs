@@ -1,13 +1,12 @@
-﻿using DominoCommon.com.domino.common.Scripts.Models;
-using DominoCommon.com.domino.common.Scripts.Networking;
+﻿using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Domain.Game;
 
-public class DominoPlacer(GameGrid grid)
+public class DominoPlacer(GameGridDto gridDto)
 {
     public List<GridCell> EndPositions = [];
     public MoveRecorder MoveHistory = new();
-    private readonly MoveValidator validator = new(grid);
+    private readonly MoveValidator validator = new(gridDto);
 
     public void PlaceFirstDomino(GamePlayer currentPlayer, GameMove move)
     {
@@ -29,17 +28,17 @@ public class DominoPlacer(GameGrid grid)
         switch (move.Orientation)
         {
             case Orientation.HorizontalLeft:
-                bool normalOrientation = grid.Grid[move.Row][move.Col + 1] == move.Domino.Side1 ||
-                    grid.Grid[move.Row - 1][move.Col] == move.Domino.Side1 ||
-                    grid.Grid[move.Row + 1][move.Col] == move.Domino.Side1;
-                grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
-                grid.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
+                bool normalOrientation = gridDto.Grid[move.Row][move.Col + 1] == move.Domino.Side1 ||
+                    gridDto.Grid[move.Row - 1][move.Col] == move.Domino.Side1 ||
+                    gridDto.Grid[move.Row + 1][move.Col] == move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
+                gridDto.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                 EndPositions.Add(new GridCell(move.Row, move.Col + 1));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
-                grid.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
-                grid.Grid[move.Row][move.Col] = move.Domino.Side1;
-                grid.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
                 EndPositions.Add(new GridCell(move.Row, move.Col - 1));
                 break;
         }
@@ -49,7 +48,7 @@ public class DominoPlacer(GameGrid grid)
 
     private bool CanPlaceDomino(GameMove move)
     {
-        if (move.Row < 0 || move.Col < 0 || move.Row > grid.Row - 1 || move.Col > grid.Col - 1) return false;
+        if (move.Row < 0 || move.Col < 0 || move.Row > gridDto.Row - 1 || move.Col > gridDto.Col - 1) return false;
 
         return move.Orientation switch
         {
@@ -118,36 +117,36 @@ public class DominoPlacer(GameGrid grid)
         switch (move.Orientation)
         {
             case Orientation.HorizontalLeft:
-                normalOrientation = (grid.Grid[move.Row][move.Col + 1] == move.Domino.Side1) || (grid.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.Grid[move.Row + 1][move.Col] == move.Domino.Side1);
-                grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
-                grid.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
+                normalOrientation = (gridDto.Grid[move.Row][move.Col + 1] == move.Domino.Side1) || (gridDto.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (gridDto.Grid[move.Row + 1][move.Col] == move.Domino.Side1);
+                gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
+                gridDto.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                 break;
             case Orientation.HorizontalRight:
-                normalOrientation = (grid.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (grid.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.Grid[move.Row + 1][move.Col] == move.Domino.Side1);
-                grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
-                grid.Grid[move.Row][move.Col + 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
+                normalOrientation = (gridDto.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (gridDto.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (gridDto.Grid[move.Row + 1][move.Col] == move.Domino.Side1);
+                gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
+                gridDto.Grid[move.Row][move.Col + 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                 break;
             case Orientation.VerticalUp:
-                normalOrientation = (grid.Grid[move.Row + 1][move.Col] == move.Domino.Side1) || (grid.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (grid.Grid[move.Row][move.Col + 1] == move.Domino.Side1);
-                grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
-                grid.Grid[move.Row - 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
+                normalOrientation = (gridDto.Grid[move.Row + 1][move.Col] == move.Domino.Side1) || (gridDto.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (gridDto.Grid[move.Row][move.Col + 1] == move.Domino.Side1);
+                gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
+                gridDto.Grid[move.Row - 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                 break;
             case Orientation.VerticalDown:
-                normalOrientation = (grid.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (grid.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (grid.Grid[move.Row][move.Col + 1] == move.Domino.Side1);
-                grid.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
-                grid.Grid[move.Row + 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
+                normalOrientation = (gridDto.Grid[move.Row - 1][move.Col] == move.Domino.Side1) || (gridDto.Grid[move.Row][move.Col - 1] == move.Domino.Side1) || (gridDto.Grid[move.Row][move.Col + 1] == move.Domino.Side1);
+                gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
+                gridDto.Grid[move.Row + 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
                 break;
             case Orientation.PerpendicularHorizontalFromBottom:
             case Orientation.PerpendicularHorizontalFromTop:
-                grid.Grid[move.Row][move.Col - 1] = move.Domino.Side1;
-                grid.Grid[move.Row][move.Col] = move.Domino.Side1;
-                grid.Grid[move.Row][move.Col + 1] = move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col - 1] = move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col + 1] = move.Domino.Side1;
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
             case Orientation.PerpendicularVerticalFromRight:
-                grid.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
-                grid.Grid[move.Row][move.Col] = move.Domino.Side1;
-                grid.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row][move.Col] = move.Domino.Side1;
+                gridDto.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
                 break;
         }
         //moveHistory.AddToHistory(move);
@@ -162,7 +161,7 @@ public class DominoPlacer(GameGrid grid)
 
         foreach (GridCell cell in EndPositions)
         {
-            if (grid.Grid[cell.Row][cell.Col] == GameGrid.EmptySpotValue)
+            if (gridDto.Grid[cell.Row][cell.Col] == GameGridDto.EmptySpotValue)
             {
                 newEndPos.Add(cell);
             }
@@ -175,7 +174,7 @@ public class DominoPlacer(GameGrid grid)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.HorizontalRight:
-                if (col + 2 < grid.Row - 1)
+                if (col + 2 < gridDto.Row - 1)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.VerticalUp:
@@ -183,7 +182,7 @@ public class DominoPlacer(GameGrid grid)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.VerticalDown:
-                if (row + 2 < grid.Col - 1)
+                if (row + 2 < gridDto.Col - 1)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.PerpendicularHorizontalFromBottom:
@@ -191,11 +190,11 @@ public class DominoPlacer(GameGrid grid)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.PerpendicularHorizontalFromTop:
-                if (row + 1 < grid.Row)
+                if (row + 1 < gridDto.Row)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
-                if (col + 1 < grid.Col - 1)
+                if (col + 1 < gridDto.Col - 1)
                     newEndPos.Add(new GridCell(row, col));
                 break;
             case Orientation.PerpendicularVerticalFromRight:

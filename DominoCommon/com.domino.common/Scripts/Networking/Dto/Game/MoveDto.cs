@@ -1,6 +1,6 @@
 ﻿namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Game
 {
-    public class MovesDto
+    public class MoveDto
     {
         public DominoDto Domino { get; set; }
         public int Row { get; set; }

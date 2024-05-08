@@ -53,7 +53,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
     {
         PossibleMovesDto dto = new()
         {
-            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MovesDto
+            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MoveDto
             {
                 Col = p.Col,
                 Row = p.Row,
@@ -76,7 +76,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         {
             IdUserPlayed = game.LastGameMove.PlayerId,
             PlayActionType = PlayActionType.PlaceDomino,
-            Moves = new MovesDto
+            Moves = new MoveDto
             {
                 Domino = new DominoDto
                 {

@@ -8,14 +8,14 @@ public class HandManager : MonoBehaviour
 {
     [SerializeField] private GameObject dominoPrefab;
 
-    private List<DominoItem> dominoes = new();
+    private List<DominoHand> dominoes = new();
 
     public void SetUpHand(HandDto hand)
     {
         foreach (DominoDto domino in hand.Dominoes)
         {
             GameObject go = Instantiate(dominoPrefab, gameObject.transform);
-            DominoItem item = go.GetComponent<DominoItem>();
+            DominoHand item = go.GetComponent<DominoHand>();
             item.SetUp(domino);
             dominoes.Add(item);
         }

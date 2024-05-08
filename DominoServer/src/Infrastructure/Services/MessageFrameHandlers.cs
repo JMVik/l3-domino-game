@@ -237,7 +237,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Game = game,
             IdUserPlayed = game.LastGameMove.PlayerId,
             PlayActionType = PlayActionType.PlaceDomino,
-            Move = new MovesDto
+            Move = new MoveDto
             {
                 Domino = new DominoDto
                 {

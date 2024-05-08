@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
     
     private void Start()
     {
-        SetupGameFromLobby(InLobby.Lobby);
+        //SetupGameFromLobby(InLobby.Lobby);
         client = Networking.Instance.GetClient();
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;

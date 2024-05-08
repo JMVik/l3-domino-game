@@ -16,7 +16,7 @@ public class Game
     public DominoStack Stack { get; }
     public GameMove LastGameMove => placer.MoveHistory.LastMove();
 
-    private readonly GameGrid grid = new(NumberOfRows, NumberOfCols);
+    private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
 
@@ -25,7 +25,7 @@ public class Game
         Stack = new DominoStack(seed);
         Id = id;
         Players = players;
-        placer = new DominoPlacer(grid);
+        placer = new DominoPlacer(gridDto);
     }
 
     public void DistributeDominoes()
@@ -98,12 +98,12 @@ public class Game
     public void DisplayGrid() // Temp: print in the console
     {
         Console.WriteLine("Current State of the Grid:");
-        for (int i = 0; i < grid.Grid.Count; i++)
+        for (int i = 0; i < gridDto.Grid.Count; i++)
         {
-            for (int j = 0; j < grid.Grid[i].Count; j++)
+            for (int j = 0; j < gridDto.Grid[i].Count; j++)
             {
-                if (grid.Grid[i][j] != GameGrid.EmptySpotValue)
-                    Console.Write($"{grid.Grid[i][j]} |"); // Temp: print in the console
+                if (gridDto.Grid[i][j] != GameGridDto.EmptySpotValue)
+                    Console.Write($"{gridDto.Grid[i][j]} |"); // Temp: print in the console
                 else
                     Console.Write("  |"); // Temp: print in the console
             }

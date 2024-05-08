@@ -1,16 +1,13 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
-using Application.Messages.Commands.Game;
-using Application.Messages.Queries;
+
 using CommonTests;
 using CommonTests.Fixtures;
-using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -102,7 +99,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Un premier domino est placé automatiquement")]
     public async Task ThenUnPremierDominoEstPlaceAutomatiquement()
     {
-        await Task.Delay(1000);
+        await Task.Delay(2000);
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);

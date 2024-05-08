@@ -12,7 +12,7 @@ public class GamePlaceDominoCommand : ICommand<Game>
     public required Game Game { get; set; }
     public PlayActionType PlayActionType { get; set; }
     public long IdUserPlayed { get; set; }
-    public required MovesDto Move { get; set; }
+    public required MoveDto Move { get; set; }
 }
 
 public class GamePlaceDominoCommandHandler(IGameManager gameManager) : ICommandHandler<GamePlaceDominoCommand, Game>
