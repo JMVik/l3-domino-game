@@ -1,3 +1,4 @@
+using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
@@ -15,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text playerActionText;
     [SerializeField] private HandManager handManager;
     [SerializeField] private GameStartTimer gameStartTimer;
+    [SerializeField] private GameGrid gameGrid;
 
     private IClient client;
 
@@ -29,6 +31,7 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent += ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent += PlayerPlaysCallback;
+        gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
     }
 
     private void OnDestroy()
@@ -37,6 +40,7 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.DominoDistrubitionEvent -= DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent -= ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent -= PlayerPlaysCallback;
+        gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
     }
 
     private void GameStartingTimerCallback(TimerDto dto)
@@ -57,6 +61,17 @@ public class GameManager : MonoBehaviour
     private void ChangePlayerTurnCallback(PlayerTurnDto dto)
     {
         playerPlayText.text = $"Qui joue (id) : {dto.IdUserPlaying}";
+    }
+
+    private void PossibleMoveSelectedCallback(MoveDto move)
+    {
+        Debug.Log($"Possible move for {move.Domino.Side1}:{move.Domino.Side2} [{move.Orientation}]");
+        client.AddToSendQueue(MessageFrameBuilder.PlayerPlaysFrame(new PlayerPlayDto
+        {
+            IdUserPlayed = client.User!.Id,
+            Moves = move,
+            PlayActionType = PlayActionType.PlaceDomino
+        }));
     }
 
     private void SetupGameFromLobby(LobbyDto lobbyDto)

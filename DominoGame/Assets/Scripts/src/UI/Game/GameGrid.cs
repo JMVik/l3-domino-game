@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 
@@ -5,13 +8,38 @@ using UnityEngine;
 
 public class GameGrid : MonoBehaviour
 {
-    private GameGridPlacer placer;
+    public float Gap = 5f;
+    public GameObject GridContainer;
+    public DominoBoard DominoPrefab;
+    public PossibleMove PossibleMovePrefab;
+
+    public event Action<MoveDto> PossibleMoveSelectedEvent;
+    private GameGridPlacer gridPlacer;
+    private GameGridPossiblesMoves gridPossiblesMoves;
     private readonly GameGridDto gridIndex = new(60, 60);
     private readonly GameGridDto gridValue = new(60, 60);
+    private readonly List<DominoBoard> dominoes = new();
+    private float dominoWidth, dominoHeight;
+    private float halfWidth, halfHeight, halfWidthAndHeight;
+
+    private void Awake()
+    {
+        gridPlacer = GetComponent<GameGridPlacer>();
+        gridPossiblesMoves = GetComponent<GameGridPossiblesMoves>();
+
+        gridPlacer.SetGameGrid(this);
+        gridPossiblesMoves.SetGameGrid(this);
+        gridPossiblesMoves.PossibleMoveSelected += PossibleMoveSelected;
+
+        dominoWidth = DominoPrefab.GetComponent<RectTransform>().rect.width;
+        dominoHeight = DominoPrefab.GetComponent<RectTransform>().rect.height;
+        halfHeight = dominoHeight / 2;
+        halfWidth = dominoWidth / 2;
+        halfWidthAndHeight = halfWidth + halfHeight;
+    }
 
     private void Start()
     {
-        placer = GetComponent<GameGridPlacer>();
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 60 / 2, Col = 60 / 2, Orientation = Orientation.PerpendicularVerticalFromLeft });
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
@@ -21,10 +49,138 @@ public class GameGrid : MonoBehaviour
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 3 }, Row = 28, Col = 35, Orientation = Orientation.VerticalDown });
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 2 }, Row = 30, Col = 35, Orientation = Orientation.PerpendicularHorizontalFromTop });
         PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 1 }, Row = 30, Col = 26, Orientation = Orientation.HorizontalLeft });
+        ShowPossiblesMoves(new PossibleMovesDto
+        {
+            Moves = new List<MoveDto>
+            {
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.HorizontalLeft,
+                },
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalDown,
+                },
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalUp,
+                }
+            }
+        });
+    }
+
+    private void OnDestroy()
+    {
+        gridPossiblesMoves.PossibleMoveSelected -= PossibleMoveSelected;
+    }
+
+    private void PossibleMoveSelected(MoveDto move)
+    {
+        PossibleMoveSelectedEvent?.Invoke(move);
     }
 
     public void PlaceDomino(MoveDto move)
     {
-        placer.PlaceDomino(move, gridIndex, gridValue);
+        gridPlacer.PlaceDomino(move, gridIndex, gridValue, dominoes);
+    }
+
+    public void ShowPossiblesMoves(PossibleMovesDto moves)
+    {
+        gridPossiblesMoves.ShowPossiblesMoves(moves, gridIndex, dominoes);
+    }
+
+    public Vector3 GetPositionOfNewDomino(MoveDto move, NearestDomino nearestDomino)
+    {
+        float x = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.x;
+        float y = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.y;
+
+        switch (move.Orientation)
+        {
+            case Orientation.HorizontalRight:
+                if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
+                {
+                    x += nearestDomino.Domino.Alignement == DominoAlignement.Vertical ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                }
+                else if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
+                {
+                    x += halfWidth;
+                    y += halfWidthAndHeight + Gap;
+                }
+                else // DominoRelativePosition.Bottom
+                {
+                    x += halfWidth;
+                    y -= halfWidthAndHeight + Gap;
+                }
+                break;
+
+            case Orientation.HorizontalLeft:
+                if (nearestDomino.RelativePosition == DominoRelativePosition.Left)
+                {
+                    x -= nearestDomino.Domino.Alignement == DominoAlignement.Vertical ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                }
+                else if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
+                {
+                    x -= halfWidth;
+                    y -= halfWidthAndHeight + Gap;
+                }
+                else // DominoRelativePosition.Bottom
+                {
+                    x -= halfWidth;
+                    y += halfWidthAndHeight + Gap;
+                }
+                break;
+
+            case Orientation.VerticalUp:
+                if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
+                {
+                    y -= nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                }
+                else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
+                {
+                    x += halfWidthAndHeight + Gap;
+                    y += halfWidth;
+                }
+                else // DominoRelativePosition.Left
+                {
+                    x -= halfWidthAndHeight + Gap;
+                    y += halfWidth;
+                }
+                break;
+
+            case Orientation.VerticalDown:
+                if (nearestDomino.RelativePosition == DominoRelativePosition.Bottom)
+                {
+                    y += nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                }
+                else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
+                {
+                    x += halfWidthAndHeight + Gap;
+                    y -= halfWidth;
+                }
+                else // DominoRelativePosition.Left
+                {
+                    x -= halfWidthAndHeight + Gap;
+                    y -= halfWidth;
+                }
+                break;
+
+            case Orientation.PerpendicularVerticalFromRight:
+                x -= halfWidthAndHeight + Gap;
+                break;
+
+            case Orientation.PerpendicularVerticalFromLeft:
+                x += halfWidthAndHeight + Gap;
+                break;
+
+            case Orientation.PerpendicularHorizontalFromTop:
+                y -= halfWidthAndHeight + Gap;
+                break;
+
+            case Orientation.PerpendicularHorizontalFromBottom:
+                y += halfWidthAndHeight + Gap;
+                break;
+        }
+
+        return new Vector3(x, y);
     }
 }

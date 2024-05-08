@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
@@ -8,35 +7,21 @@ using UnityEngine;
 
 public class GameGridPlacer : MonoBehaviour
 {
-    [SerializeField] private float gap = 5f;
-    [SerializeField] private GameObject gridContainer;
-    [SerializeField] private DominoBoard dominoPrefab;
+    private GameGrid gameGrid;
 
-    private readonly List<DominoBoard> dominoes = new();
     private bool firstDominoPlaced;
-    private float dominoWidth, dominoHeight;
-    private float halfWidth, halfHeight, halfWidthAndHeight;
 
-    private void Awake()
-    {
-        dominoWidth = dominoPrefab.GetComponent<RectTransform>().rect.width;
-        dominoHeight = dominoPrefab.GetComponent<RectTransform>().rect.height;
-        halfHeight = dominoHeight / 2;
-        halfWidth = dominoWidth / 2;
-        halfWidthAndHeight = halfWidth + halfHeight;
-    }
-
-    public void PlaceDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue)
+    public void PlaceDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
     {
         if (!firstDominoPlaced)
         {
-            PlaceFirstDomino(move, gridIndex, gridValue);
+            PlaceFirstDomino(move, gridIndex, gridValue, dominoes);
             firstDominoPlaced = true;
             return;
         }
 
-        NearestDomino nearestDomino = GetNearestDomino(move, gridIndex);
-        Vector3 position = GetPositionOfNewDomino(move, nearestDomino);
+        NearestDomino nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
+        Vector3 position = gameGrid.GetPositionOfNewDomino(move, nearestDomino);
         DominoBoard newDomino = CreateDominoAndPlaceIt(move, position, nearestDomino, gridValue);
         UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
         dominoes.Add(newDomino);
@@ -44,7 +29,7 @@ public class GameGridPlacer : MonoBehaviour
 
     private DominoBoard CreateDominoAndPlaceIt(MoveDto move, Vector3 position, NearestDomino nearestDomino, GameGridDto gridValue)
     {
-        DominoBoard newDomino = Instantiate(dominoPrefab, gridContainer.transform);
+        DominoBoard newDomino = Instantiate(gameGrid.DominoPrefab, gameGrid.GridContainer.transform);
         RectTransform newDominoRect = newDomino.GetComponent<RectTransform>();
         newDominoRect.localPosition = position;
 
@@ -79,7 +64,7 @@ public class GameGridPlacer : MonoBehaviour
         return newDomino;
     }
 
-    private bool HasToBeRotatedBy180Degree(MoveDto move, NearestDomino nearestDomino, GameGridDto gridValue)
+    private static bool HasToBeRotatedBy180Degree(MoveDto move, NearestDomino nearestDomino, GameGridDto gridValue)
     {
         switch (move.Orientation)
         {
@@ -89,158 +74,14 @@ public class GameGridPlacer : MonoBehaviour
             case Orientation.VerticalUp:
             case Orientation.HorizontalLeft:
                 return move.Domino.Side2 != gridValue[nearestDomino.Row][nearestDomino.Col];
-        }
-
-        throw new ArgumentOutOfRangeException();
-    }
-
-    private Vector3 GetPositionOfNewDomino(MoveDto move, NearestDomino nearestDomino)
-    {
-        float x = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.x;
-        float y = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.y;
-
-        switch (move.Orientation)
-        {
-            case Orientation.HorizontalRight:
-                if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
-                {
-                    x += nearestDomino.Domino.Alignement == DominoAlignement.Vertical ? halfWidthAndHeight + gap : dominoHeight + gap;
-                }
-                else if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
-                {
-                    x += halfWidth;
-                    y += halfWidthAndHeight + gap;
-                }
-                else // DominoRelativePosition.Bottom
-                {
-                    x += halfWidth;
-                    y -= halfWidthAndHeight + gap;
-                }
-                break;
-
-            case Orientation.HorizontalLeft:
-                if (nearestDomino.RelativePosition == DominoRelativePosition.Left)
-                {
-                    x -= nearestDomino.Domino.Alignement == DominoAlignement.Vertical ? halfWidthAndHeight + gap : dominoHeight + gap;
-                }
-                else if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
-                {
-                    x -= halfWidth;
-                    y -= halfWidthAndHeight + gap;
-                }
-                else // DominoRelativePosition.Bottom
-                {
-                    x -= halfWidth;
-                    y += halfWidthAndHeight + gap;
-                }
-                break;
-
-            case Orientation.VerticalUp:
-                if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
-                {
-                    y -= nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + gap : dominoHeight + gap;
-                }
-                else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
-                {
-                    x += halfWidthAndHeight + gap;
-                    y += halfWidth;
-                }
-                else // DominoRelativePosition.Left
-                {
-                    x -= halfWidthAndHeight + gap;
-                    y += halfWidth;
-                }
-                break;
-
-            case Orientation.VerticalDown:
-                if (nearestDomino.RelativePosition == DominoRelativePosition.Bottom)
-                {
-                    y += nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + gap : dominoHeight + gap;
-                }
-                else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
-                {
-                    x += halfWidthAndHeight + gap;
-                    y -= halfWidth;
-                }
-                else // DominoRelativePosition.Left
-                {
-                    x -= halfWidthAndHeight + gap;
-                    y -= halfWidth;
-                }
-                break;
-
-            case Orientation.PerpendicularVerticalFromRight:
-                x -= halfWidthAndHeight + gap;
-                break;
-
-            case Orientation.PerpendicularVerticalFromLeft:
-                x += halfWidthAndHeight + gap;
-                break;
-
-            case Orientation.PerpendicularHorizontalFromTop:
-                y -= halfWidthAndHeight + gap;
-                break;
-
-            case Orientation.PerpendicularHorizontalFromBottom:
-                y += halfWidthAndHeight + gap;
-                break;
-        }
-
-        return new Vector3(x, y);
-    }
-
-    private NearestDomino GetNearestDomino(MoveDto move, GameGridDto gridIndex)
-    {
-        switch (move.Orientation)
-        {
-            case Orientation.HorizontalLeft:
-                if (gridIndex[move.Row][move.Col + 1] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row][move.Col + 1]], DominoRelativePosition.Left, move.Row, move.Col + 1);
-                if (gridIndex[move.Row + 1][move.Col] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row + 1][move.Col]], DominoRelativePosition.Top, move.Row + 1, move.Col);
-                return new NearestDomino(dominoes[gridIndex[move.Row - 1][move.Col]], DominoRelativePosition.Bottom, move.Row - 1, move.Col);
-
-            case Orientation.HorizontalRight:
-                if (gridIndex[move.Row][move.Col - 1] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row][move.Col - 1]], DominoRelativePosition.Right, move.Row, move.Col - 1);
-                if (gridIndex[move.Row + 1][move.Col] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row + 1][move.Col]], DominoRelativePosition.Top, move.Row + 1, move.Col);
-                return new NearestDomino(dominoes[gridIndex[move.Row - 1][move.Col]], DominoRelativePosition.Bottom, move.Row - 1, move.Col);
-
-            case Orientation.VerticalUp:
-                if (gridIndex[move.Row][move.Col + 1] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row][move.Col + 1]], DominoRelativePosition.Left, move.Row, move.Col + 1);
-                if (gridIndex[move.Row + 1][move.Col] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row + 1][move.Col]], DominoRelativePosition.Top, move.Row + 1, move.Col);
-                return new NearestDomino(dominoes[gridIndex[move.Row][move.Col - 1]], DominoRelativePosition.Right, move.Row, move.Col - 1);
-
-            case Orientation.VerticalDown:
-               if (gridIndex[move.Row][move.Col + 1] != GameGridDto.EmptySpotValue)
-                    return new NearestDomino(dominoes[gridIndex[move.Row][move.Col + 1]], DominoRelativePosition.Left, move.Row, move.Col + 1);
-               if (gridIndex[move.Row - 1][move.Col] != GameGridDto.EmptySpotValue)
-                   return new NearestDomino(dominoes[gridIndex[move.Row - 1][move.Col]], DominoRelativePosition.Bottom, move.Row - 1, move.Col);
-               return new NearestDomino(dominoes[gridIndex[move.Row][move.Col - 1]], DominoRelativePosition.Right, move.Row, move.Col - 1);
-
-            case Orientation.PerpendicularHorizontalFromTop:
-                return new NearestDomino(dominoes[gridIndex[move.Row - 1][move.Col]], DominoRelativePosition.Bottom);
-
-            case Orientation.PerpendicularHorizontalFromBottom:
-                return new NearestDomino(dominoes[gridIndex[move.Row + 1][move.Col]], DominoRelativePosition.Top);
-
-            case Orientation.PerpendicularVerticalFromLeft:
-                return new NearestDomino(dominoes[gridIndex[move.Row][move.Col - 1]], DominoRelativePosition.Right);
-
-            case Orientation.PerpendicularVerticalFromRight:
-                return new NearestDomino(dominoes[gridIndex[move.Row][move.Col + 1]], DominoRelativePosition.Left);
-
             default:
-                throw new ArgumentOutOfRangeException();
+                return false;
         }
     }
 
-    private void PlaceFirstDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue)
+    private void PlaceFirstDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
     {
-        DominoBoard domino = Instantiate(dominoPrefab, gridContainer.transform);
+        DominoBoard domino = Instantiate(gameGrid.DominoPrefab, gameGrid.GridContainer.transform);
         domino.SetUp(move.Domino);
         RectTransform dominoRectTransform = domino.GetComponent<RectTransform>();
         dominoRectTransform.localPosition = new Vector3(0, 0);
@@ -313,25 +154,9 @@ public class GameGridPlacer : MonoBehaviour
                 break;
         }
     }
-}
 
-
-public class NearestDomino
-{
-    public int Col { get; set; }
-    public int Row { get; set; }
-    public DominoBoard Domino { get; set; }
-    public DominoRelativePosition RelativePosition { get; set; }
-
-    public NearestDomino(DominoBoard domino, DominoRelativePosition relativePosition)
+    public void SetGameGrid(GameGrid newGameGrid)
     {
-        Domino = domino;
-        RelativePosition = relativePosition;
-    }
-
-    public NearestDomino(DominoBoard domino, DominoRelativePosition relativePosition, int row, int col) : this(domino, relativePosition)
-    {
-        Row = row;
-        Col = col;
+        gameGrid = newGameGrid;
     }
 }

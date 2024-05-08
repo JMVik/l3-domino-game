@@ -621,6 +621,7 @@ MonoBehaviour:
   playerActionText: {fileID: 1193075085}
   handManager: {fileID: 1333661525}
   gameStartTimer: {fileID: 1208877853}
+  gameGrid: {fileID: 1879229400}
 --- !u!1 &274870208
 GameObject:
   m_ObjectHideFlags: 0
@@ -2552,7 +2553,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1656120874}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -2719,6 +2720,7 @@ GameObject:
   - component: {fileID: 1879229399}
   - component: {fileID: 1879229400}
   - component: {fileID: 1879229401}
+  - component: {fileID: 1879229402}
   m_Layer: 5
   m_Name: PanelGame
   m_TagString: Untagged
@@ -2766,6 +2768,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c108edcf5abe6341aa53c77cc6eeb23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Gap: 5
+  GridContainer: {fileID: 1656120874}
+  DominoPrefab: {fileID: -7127508898113587592, guid: 00a880fd8b823be44989880fcc140f96, type: 3}
+  PossibleMovePrefab: {fileID: 1441850608733947792, guid: 4146306a91bae444f8f13f7a72f25bd3, type: 3}
 --- !u!114 &1879229401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2778,9 +2784,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa470c29eada7cf438c99863bc8e1672, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gap: 5
-  gridContainer: {fileID: 1656120874}
-  dominoPrefab: {fileID: -7127508898113587592, guid: 00a880fd8b823be44989880fcc140f96, type: 3}
+--- !u!114 &1879229402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879229396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a7851a78cdd71e43b19127c3d970462, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  factorSpacePossibleMove: 4
 --- !u!1 &1910257570
 GameObject:
   m_ObjectHideFlags: 0
