@@ -76,7 +76,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Un premier domino est placé automatiquement")]
     public async Task ThenUnPremierDominoEstPlaceAutomatiquement()
     {
-        await Task.Delay(4000);
+        await Task.Delay(2000);
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -99,8 +99,9 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     }
 
     [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
-    public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
+    public async Task ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
+        await Task.Delay(2000);
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)
