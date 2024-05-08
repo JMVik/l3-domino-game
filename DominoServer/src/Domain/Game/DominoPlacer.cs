@@ -149,7 +149,7 @@ public class DominoPlacer(GameGridDto gridDto)
                 gridDto.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
                 break;
         }
-        //moveHistory.AddToHistory(move);
+        MoveHistory.AddToHistory(move);
         UpdatePlacementPositions(move.Row, move.Col, move.Orientation);
         foreach (GridCell endPos in EndPositions)
             Console.WriteLine(endPos.ToString());

@@ -23,12 +23,12 @@ Scenario: La game commence
 	And Le client qui commence à jouer reçoit la liste des mouvements possibles
 
 
-#Scenario: Un joueur place un domino
-	#Given Le serveur est en écoute sur le port 12000
-	#And Deux clients d'id 1 et 2 sont connectés et logged in
-    #And Il existe une game avec le client 1 et 2 pour 2 joueurs
-    #And Les clients 1 et 2 sont prêt dans la game
-	#And Le timer de la game a débuté
-	#When Le timer du début de partie est arrivé à expiration
-	#And Le client place un domino
-	#Then Le domino est placé et les autres joueurs reçoivent l'information
+Scenario: Un joueur place un domino
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+	And Le timer de la game a débuté
+	When Le timer du début de partie est arrivé à expiration
+	And Le client place un domino
+	Then Le domino est placé et les autres joueurs reçoivent l'information
