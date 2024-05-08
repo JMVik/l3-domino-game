@@ -13,3 +13,12 @@ Scenario: Chaque joueur est prêt dans la game
     And Le client 1 est déjà prêt dans la game
     When Le client 2 se met prêt dans la game
     Then Un timer est envoyé aux clients pour indiquer que la game commence
+
+Scenario: Un joueur place un domino
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+    And La partie a débuté
+	When Le client place un domino
+	Then Le domino est placé et les autres joueurs reçoivent l'information

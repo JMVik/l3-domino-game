@@ -46,40 +46,6 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
     
-    [When(@"Le client place un domino")]
-    public async Task WhenLeClientPlaceUnDomino()
-    {
-        await Task.Delay(5000);
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
-
-        PlayerPlayDto dto = new()
-        {
-            IdUserPlayed = game.LastGameMove.PlayerId,
-            PlayActionType = PlayActionType.PlaceDomino,
-            Moves = new MoveDto
-            {
-                Domino = new DominoDto
-                {
-                    Side1 = game.LastGameMove.Domino.Side1,
-                    Side2 = game.LastGameMove.Domino.Side2
-                },
-                Col = game.LastGameMove.Col,
-                Row = game.LastGameMove.Row,
-                Orientation = game.LastGameMove.Orientation,
-                PlayerId = game.LastGameMove.PlayerId
-            }
-        };
-
-        foreach (ClientMock client in Clients)
-        {
-            if (game.LastGameMove.PlayerId == client.User!.Id)
-            {
-                await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), client);
-            }
-        }
-        await WaitOneCycle();
-    }
-    
     [Then("Les clients reçoivent l'information du début de partie")]
     public async Task ThenLesClientsRecoiventLinformationDuDebutDePartie()
     {
@@ -146,31 +112,6 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
             else
             {
                 Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves)).Throws<MessageFrameNotFoundException>();
-            }
-        }
-    }
-
-    [Then(@"Le domino est placé et les autres joueurs reçoivent l'information")]
-    public void ThenLeClientPlaceUnDomino()
-    {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
-        foreach (ClientMock client in Clients)
-        {
-            if (client.User!.Id == game.LastGameMove.PlayerId)
-            {
-                GamePlayer player = game.Players.First(p => p.Id ==  client.User!.Id);
-                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
-                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
-                Check.That(dto.IdUserPlayed).IsStrictlyGreaterThan(0);
-                Check.That(player.Hand.Count).IsStrictlyLessThan(7);
-            }
-            else
-            {
-                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
-                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
-                Check.That(dto.IdUserPlayed).IsNotEqualTo(client.User!.Id);
             }
         }
     }
