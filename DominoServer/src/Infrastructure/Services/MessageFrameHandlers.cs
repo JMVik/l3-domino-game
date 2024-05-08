@@ -235,19 +235,17 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await dispatcher.Dispatch(new GamePlaceDominoCommand
         {
             Game = game,
-            IdUserPlayed = game.LastGameMove.PlayerId,
-            PlayActionType = PlayActionType.PlaceDomino,
             Move = new MoveDto
             {
                 Domino = new DominoDto
                 {
-                    Side1 = game.LastGameMove.Domino.Side1,
-                    Side2 = game.LastGameMove.Domino.Side2
+                    Side1 = dto.Moves.Domino.Side1,
+                    Side2 = dto.Moves.Domino.Side2
                 },
-                Col = game.LastGameMove.Col,
-                Row = game.LastGameMove.Row,
-                Orientation = game.LastGameMove.Orientation,
-                PlayerId = game.LastGameMove.PlayerId
+                Col = dto.Moves.Col,
+                Row = dto.Moves.Row,
+                Orientation = dto.Moves.Orientation,
+                PlayerId = dto.Moves.PlayerId
             }
         });
 
