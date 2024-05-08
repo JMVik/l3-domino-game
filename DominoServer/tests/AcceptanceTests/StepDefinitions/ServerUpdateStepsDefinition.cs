@@ -99,9 +99,8 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     }
 
     [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
-    public async Task ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
+    public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
-        await Task.Delay(2000);
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)
