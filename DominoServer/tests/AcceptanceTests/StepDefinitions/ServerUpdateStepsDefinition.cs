@@ -49,7 +49,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [When(@"Le client place un domino")]
     public async Task WhenLeClientPlaceUnDomino()
     {
-        await Task.Delay(2000);
+        await Task.Delay(5000);
         Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
