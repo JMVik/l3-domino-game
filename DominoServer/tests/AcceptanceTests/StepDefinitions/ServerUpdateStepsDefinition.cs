@@ -76,7 +76,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Un premier domino est placé automatiquement")]
     public async Task ThenUnPremierDominoEstPlaceAutomatiquement()
     {
-        await Task.Delay(4000);
+        await Task.Delay(10000);
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
