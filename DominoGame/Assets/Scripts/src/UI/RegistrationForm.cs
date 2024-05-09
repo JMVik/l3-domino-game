@@ -103,48 +103,25 @@ public class RegistrationForm : MonoBehaviour
         return datetime >= MinimumDateOfBirth;
     }
 
-    public void BirthdayInputOnValueChanged(string input)
+    public void BirthdayInputOnValueChanged()
     {
-        // Désactive l'écouteur pour éviter les boucles infinies
-        BirthdayInput.onValueChanged.RemoveListener(BirthdayInputOnValueChanged);
-
-        // Enlever les "/" de la chaîne actuelle
-        string inputWithoutSlash = input.Replace("/", string.Empty);
-
-        // Formatter la date si la longueur est de 2 ou 5
-        if (inputWithoutSlash.Length == 2)
+        string input = BirthdayInput.text;
+        if (input.Length == 2 || input.Length == 5)
         {
             if (previousBirthdayValue.Length < input.Length)
             {
-                string formattedInput = inputWithoutSlash.Insert(2, "/");
-                BirthdayInput.text = formattedInput;
+                input += "/";
+                BirthdayInput.text = input;
+                BirthdayInput.stringPosition = input.Length;
             }
             else
             {
-                string formattedInput = input.Remove(input.Length - 1);
-                BirthdayInput.text = formattedInput;
+                input = input.Remove(input.Length - 1, 1);
+                BirthdayInput.text = input;
+                BirthdayInput.stringPosition = input.Length;
             }
-            BirthdayInput.stringPosition = BirthdayInput.text.Length;
         }
-        else if (inputWithoutSlash.Length == 4)
-        {
-            if (previousBirthdayValue.Length < input.Length)
-            {
-                string formattedInput = inputWithoutSlash.Insert(2, "/").Insert(5, "/");
-                BirthdayInput.text = formattedInput;
-            }
-            else
-            {
-                string formattedInput = input.Remove(input.Length - 1);
-                BirthdayInput.text = formattedInput;
-            }
-            BirthdayInput.stringPosition = BirthdayInput.text.Length;
-        }
-
-        // Réactive l'écouteur
-        BirthdayInput.onValueChanged.AddListener(BirthdayInputOnValueChanged);
-
-        previousBirthdayValue = BirthdayInput.text;
+        previousBirthdayValue = input;
         CheckForValidRegistration();
     }
 
