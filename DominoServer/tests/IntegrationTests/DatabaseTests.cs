@@ -1,6 +1,7 @@
 ﻿using Infrastructure.DatabaseDbFirst;
 using Infrastructure.DatabaseDbFirst.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
@@ -15,7 +16,11 @@ public class DatabaseTests : IDisposable
 
     public DatabaseTests()
     {
-        IServiceCollection services = Web.Program.ConfigureServices();
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();
+
+        IServiceCollection services = Web.Program.ConfigureServices(configuration);
         IServiceProvider provider = services.BuildServiceProvider();
         dbContext = provider.GetRequiredService<AppDbContext>();
     }

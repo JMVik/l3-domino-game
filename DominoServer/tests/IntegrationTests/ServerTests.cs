@@ -1,5 +1,5 @@
 ﻿using CommonTests.Fixtures;
-
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
@@ -8,11 +8,16 @@ namespace IntegrationTests;
 
 public class ServerTests : IDisposable
 {
-    private readonly IServiceProvider provider = Web.Program.ConfigureServices().BuildServiceProvider();
+    private readonly IServiceProvider provider = Web.Program.ConfigureServices(GetConfiguration()).BuildServiceProvider();
     private readonly CancellationTokenSource tokenSource = new();
     private readonly ClientFake clientMock = new();
 
     private const string Localhost = "127.0.0.1";
+
+    private static IConfiguration GetConfiguration() => 
+        new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();         
 
     [Fact]
     public void ClientConnectToServer()

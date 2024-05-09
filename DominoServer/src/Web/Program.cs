@@ -7,6 +7,7 @@ using Infrastructure.DatabaseDbFirst;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Configuration;
 
 namespace Web;
 
@@ -22,7 +23,9 @@ public class Program
             return;
         }
 
-
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();
 
         int port = int.Parse(args[1]);
         switch (args[0])
@@ -30,8 +33,7 @@ public class Program
             case "server":
             {
                 int maxClients = int.Parse(args[2]);
-                var sp = ConfigureServices().BuildServiceProvider();
-                var list = sp.GetRequiredService<AppDbContext>().Users.Include(x => x.Nationality).ToList();
+                var sp = ConfigureServices(configuration).BuildServiceProvider();
                 await StartServerAsync(sp, port, maxClients, CancellationToken.None);
                 break;
             }
@@ -50,13 +52,13 @@ public class Program
         await server.StartAsync(token);
     }
 
-    public static IServiceCollection ConfigureServices()
+    public static IServiceCollection ConfigureServices(IConfiguration configuration)
     {
         ServiceCollection services = [];
 
         services.AddLogging(builder => builder.AddConsole());
         services.AddScoped<IMessageDispatcher, MessageDispatcher>();
-        services.AddInfrastructure();
+        services.AddInfrastructure(configuration);
         services.AddApplication();
 
         return services;

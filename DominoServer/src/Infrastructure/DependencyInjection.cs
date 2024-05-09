@@ -5,18 +5,16 @@ using Infrastructure.Services;
 using Infrastructure.Services.Repositories;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("DominoDb"));
-        //services.AddDbContext<AppDbContext>(options =>
-        //    options.UseMySql("server=185.155.93.105;port=21000;user=admin;password=DoMiN2024B6;database=domino", new MySqlServerVersion(new Version(8, 0, 37))));
-
+        services.ConfigureDatabase(configuration);
         services.AddSingleton<ITcpServer, TcpServer>();
         services.AddSingleton<IClientManager, ClientManager>();
         services.AddSingleton<ITokenManager, TokenManager>();
@@ -32,4 +30,20 @@ public static class DependencyInjection
 
         return services;
     }
+    private static void ConfigureDatabase(this IServiceCollection services, IConfiguration configuration)
+    {
+        string? param = configuration["UseInMemoryDatabase"];
+        bool hasInMemoryDatabase = param?.Equals("True") ?? false;
+        string? mysqlConnectionString = configuration.GetConnectionString("MySqlConnection");
+
+        if (!hasInMemoryDatabase && !string.IsNullOrWhiteSpace(mysqlConnectionString))
+        {
+            services.AddDbContext<AppDbContext>(options => options.UseMySql(mysqlConnectionString, ServerVersion.AutoDetect(mysqlConnectionString)));
+        }
+        else
+        {
+            services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("DominoDb"));
+        }
+    }
+
 }

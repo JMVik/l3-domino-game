@@ -6,6 +6,7 @@ using CommonTests.Fixtures;
 using Infrastructure.DatabaseDbFirst;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -19,7 +20,11 @@ public static class ServiceCollectionBuilder
 
     public static IServiceCollection BuildServices(ScenarioContext context)
     {
-        return Web.Program.ConfigureServices()
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();
+
+        return Web.Program.ConfigureServices(configuration)
             .ConfigureInMemoryDatabase()
             .SubstituteServices(context);
     }
