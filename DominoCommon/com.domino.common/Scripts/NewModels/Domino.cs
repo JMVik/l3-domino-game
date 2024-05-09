@@ -1,4 +1,5 @@
 ﻿using System;
+using DominoCommon.com.domino.common.Scripts.Exceptions;
 
 namespace NewModels
 {
@@ -10,8 +11,8 @@ namespace NewModels
         public Domino(int side1, int side2)
         {
             if (side1 < 0 || side1 > 6 || side2 < 0 || side2 > 6)
-            {// Temp: need to change exception
-                throw new Exception("The values given as parameters are not valid.");
+            {
+                throw new InvalidSideException("The values given as parameters are not valid.");
             }
             Side1 = side1;
             Side2 = side2;
