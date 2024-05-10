@@ -106,22 +106,24 @@ public class RegistrationForm : MonoBehaviour
     public void BirthdayInputOnValueChanged()
     {
         string input = BirthdayInput.text;
+        if (input == previousBirthdayValue) return;
         if (input.Length == 2 || input.Length == 5)
         {
             if (previousBirthdayValue.Length < input.Length)
             {
                 input += "/";
+                previousBirthdayValue = input;
                 BirthdayInput.text = input;
                 BirthdayInput.stringPosition = input.Length;
             }
             else
             {
                 input = input.Remove(input.Length - 1, 1);
+                previousBirthdayValue = input;
                 BirthdayInput.text = input;
                 BirthdayInput.stringPosition = input.Length;
             }
         }
-        previousBirthdayValue = input;
         CheckForValidRegistration();
     }
 

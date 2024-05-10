@@ -7,6 +7,8 @@ public class LoadingScreen : MonoBehaviour
 {
 
     public Animator transition;
+    private int animationStateID = 0;
+
     public void LoadingScreenFunction()
     {
         StartCoroutine(LoadingScreenToGame());
@@ -24,7 +26,6 @@ public class LoadingScreen : MonoBehaviour
 
         string stateName = transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString();
 
-        int animationStateID = 0;
 
         while (transition.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
@@ -56,6 +57,10 @@ public class LoadingScreen : MonoBehaviour
         // Attendez que l'animation soit terminée
         while (transition.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                transition.Play(Animator.StringToHash("TransitionPartie_End"), 0, 1);
+            }
             yield return null;
         }
     }
