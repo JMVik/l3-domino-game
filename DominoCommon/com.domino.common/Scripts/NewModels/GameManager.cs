@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using DominoCommon.com.domino.common.Scripts.Enums;
+using DominoCommon.com.domino.common.Scripts.Models;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace NewModels
@@ -26,6 +28,7 @@ namespace NewModels
         public bool gameIsFinish = false;
         private int emptyStack = 0;
         private int noMovePossible = 0;
+        private GameMode gameMode;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -44,9 +47,13 @@ namespace NewModels
                 InGamePlayerId++;
             }
 
+            //TODO : get the gameMode
+            gameMode = GameMode.Ranked; //mock
+
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
 
-            //TODO : Bet 
+            //TODO : displayBet win at the end of the game Bet 
+            Bet.GetBet(players,gameMode);
         }
 
         public void StartGame()
@@ -171,7 +178,7 @@ namespace NewModels
             }
         }
 
-        public List<Player> FindClassement()//refactored
+        /*public List<Player> FindClassement()//refactored
         {
             List<Player> classement = new List<Player>();
 
@@ -183,7 +190,7 @@ namespace NewModels
                 classement.Add(player);
             // TODO: we don't check if two players has a tie
             return classement;
-        }
+        }*/
 
         public void NextTurn()//refactored
         {
@@ -192,6 +199,9 @@ namespace NewModels
             {
                 gameIsFinish = true;
                 //invoke the event to display the ranking screen at the end of a game
+                //game is finish we compute the level won by each player
+                //TODO : Ranking 
+                Bet.UpdateScore(players, gameMode); 
                 CheckEndGameMethodEvent.Invoke();
             }
             else

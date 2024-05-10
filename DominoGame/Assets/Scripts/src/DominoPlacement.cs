@@ -13,14 +13,14 @@ public class DominoPlacement : MonoBehaviour
     public void PlaceLeft()
     {
         Vector3 rotation = new Vector3(0, 0, 90);
-        
-       
+        //double
         if (dominoPress.Side1 == dominoPress.Side2) {
             rotation = new Vector3(0, 0, 0);
             positionLeft += new Vector3(-110, 0, 0);
             GameSetUp.LastDominoLeftDouble = true;
             GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
+        //non double
         else {
             if (GameSetUp.LastDominoLeftDouble) {
                 positionLeft += new Vector3(-110, 0, 0);
@@ -41,6 +41,7 @@ public class DominoPlacement : MonoBehaviour
     public void PlaceRight()
     {
         Vector3 rotation = new Vector3(0, 0, 90);
+        //double
         if (dominoPress.Side1 == dominoPress.Side2)
         {
             rotation = new Vector3(0, 0, 0);
@@ -48,6 +49,7 @@ public class DominoPlacement : MonoBehaviour
             GameSetUp.LastDominoRightDouble = true;
             GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
+        //non double
         else
         {
             if (GameSetUp.LastDominoRightDouble)
@@ -71,7 +73,7 @@ public class DominoPlacement : MonoBehaviour
     {
         GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
         GameSetUp.gameManager.placer.PlaceDomino(GameSetUp.gameManager.CurrentPlayer,move);
-        GameSetUp.RefreshDomino(dominoPress);
+        GameSetUp.MakeDominoImage(dominoPress);
         GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
         GameObject.Find(dominoPress.ComponentName).GetComponent<Button>().interactable = false;
     }

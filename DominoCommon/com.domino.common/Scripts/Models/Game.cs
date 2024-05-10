@@ -165,7 +165,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         {
             isRunning = false;
             GameTotalDuration();
-            Bet.UpdateScore(this);
+            //Bet.UpdateScore(this);
             ListOfPlayer.Clear();
             Gameboard = null;
         }

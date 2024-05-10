@@ -46,7 +46,11 @@ public class GameSetUp : MonoBehaviour
 
     public List<PlayerTimer> playerTimers;
 
-    
+    //TODO : nbPlayer et nbDominoesPlayer doivent etre automatise dans Unity
+    private int nbPlayer = 2;
+    private int nbDominoesPlayer = 7;
+
+
     private void SavePlayerName()
     {
         //use to display message and ranking
@@ -115,10 +119,6 @@ public class GameSetUp : MonoBehaviour
         defaultPosition = ZoneDeJeu.transform.position;
         defaultScale = ZoneDeJeu.transform.localScale;
 
-        //TODO : nbPlayer et nbDominoesPlayer doivent etre automatise dans Unity
-        int nbPlayer = 2;
-        int nbDominoesPlayer = 7;
-
         //initialization of a new GameManager
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
         gameManager.StartGame(); // initialize the game
@@ -134,7 +134,6 @@ public class GameSetUp : MonoBehaviour
         
         //display the remaining domino in hand
         UpdateDominoesLeft();
-        
        
         SetInteractable();
     }
@@ -217,8 +216,8 @@ public class GameSetUp : MonoBehaviour
         number2Image.sprite = number2Sprite;
     }
 
-    //refresh domino after flip
-    public static void RefreshDomino(Domino dominoVar)
+    //make domino image
+    public static void MakeDominoImage(Domino dominoVar)
     {
         GameObject instance = GameObject.Find(dominoVar.ComponentName);
         Vector3 JeuScale = ZoneDeJeu.transform.localScale;
@@ -229,7 +228,8 @@ public class GameSetUp : MonoBehaviour
         Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);
         Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
         Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
-
+        number1Image.sprite = number1Sprite;
+        number2Image.sprite = number2Sprite;
         //TODO : refactoring de ca
         //inverser les cotes 
         Move lastMove = gameManager.placer.moveHistory.moveHistory[gameManager.placer.moveHistory.moveHistory.Count - 1];
@@ -241,11 +241,6 @@ public class GameSetUp : MonoBehaviour
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
             }
-            else
-            {
-                number1Image.sprite = number1Sprite;
-                number2Image.sprite = number2Sprite;
-            }
         }
         else if (lastMove.Orientation == Orientation.HorizontalLeft)
         {
@@ -253,11 +248,6 @@ public class GameSetUp : MonoBehaviour
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
-            }
-            else
-            {
-                number1Image.sprite = number1Sprite;
-                number2Image.sprite = number2Sprite;
             }
         }
         

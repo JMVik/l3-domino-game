@@ -38,7 +38,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// <param name="listOfPlayer">The list of players participating in the game.</param>
         /// <param name="mode">The mode of the game.</param>
         /// <returns>The total bet.</returns>
-        private static int GetBet(List<Player> listOfPlayer, GameMode mode)
+        public static int GetBet(List<Player> listOfPlayer, GameMode mode)
         {
             switch (mode)
             {
@@ -96,9 +96,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         /// Updates the scores of players after the game ends.
         /// </summary>
         /// <param name="game">The current game instance.</param>
-        public static void UpdateScore(Game game)
+        public static void UpdateScore(List<Player> players,GameMode gameMode)
         {
-            BetDistribution(game.ListOfPlayer, game.Mode);
+            BetDistribution(players, gameMode);
         }
     }
 }
