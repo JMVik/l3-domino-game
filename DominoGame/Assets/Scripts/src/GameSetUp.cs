@@ -15,7 +15,7 @@ public class GameSetUp : MonoBehaviour
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
     //Pour chaque tableau, la première valeur est la valeur actuelle et la deuxième est la limite
-    public static float[][] BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f }, new float[] {-75f, 455f}};
+    public static float[][] BordsZoneDeJeu;
     public static bool LastDominoLeftDouble = true;
     public static bool LastDominoRightDouble = true;
     public static GameObject DisplayMessage;
@@ -36,6 +36,7 @@ public class GameSetUp : MonoBehaviour
     // Default position
     private Vector3 defaultPosition;
     private Vector3 defaultScale;
+    public static float[][] defaultBordsZoneDeJeu = new float[][] { new float[] { 35f, -500f }, new float[] { 75f, -300f }, new float[] { -35f, 500f }, new float[] { -75f, 300f } };
 
     // List of GameObject where it is not allowed to move the game board
     public List<GameObject> NoMouvementGameObject;
@@ -51,6 +52,8 @@ public class GameSetUp : MonoBehaviour
 
     void Start()
     {
+        BordsZoneDeJeu = defaultBordsZoneDeJeu.Select(x => x.ToArray()).ToArray(); //copy array
+
         LoadingScreenPanel.SetActive(true);
         LoadScene.LoadingScreenFunctionInGame();
 
@@ -168,7 +171,7 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
-            BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f}, new float[] {-75f, 455f}};
+            BordsZoneDeJeu = defaultBordsZoneDeJeu.Select(x => x.ToArray()).ToArray();
         }
 
         ScrollManagement();

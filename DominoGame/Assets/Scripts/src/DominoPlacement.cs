@@ -16,23 +16,24 @@ public class DominoPlacement : MonoBehaviour
         Vector3 rotation = new Vector3(0, 0, 90);
         if (dominoPress.Side1 == dominoPress.Side2) {
             rotation = new Vector3(0, 0, 0);
-            positionLeft += new Vector3(-110, 0, 0);
+            positionLeft += new Vector3(-114, 0, 0);
+            GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
+            GameSetUp.defaultBordsZoneDeJeu[2][0] -= 114f;
             GameSetUp.LastDominoLeftDouble = true;
-            GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
         else {
             if (GameSetUp.LastDominoLeftDouble) {
-                positionLeft += new Vector3(-110, 0, 0);
-                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
+                positionLeft += new Vector3(-114, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 154f;
+                GameSetUp.defaultBordsZoneDeJeu[2][0] -= 154f;
             }
             else {
-                positionLeft += new Vector3(-150, 0, 0);
-                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
+                positionLeft += new Vector3(-154, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
+                GameSetUp.defaultBordsZoneDeJeu[2][0] -= 114f;
             }
             GameSetUp.LastDominoLeftDouble = false;
         }
-        positionLeft += new Vector3(-4, 0, 0);
-        GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
 
         Place(true, rotation);
     }
@@ -43,26 +44,27 @@ public class DominoPlacement : MonoBehaviour
         if (dominoPress.Side1 == dominoPress.Side2)
         {
             rotation = new Vector3(0, 0, 0);
-            positionRight += new Vector3(110, 0, 0);
+            positionRight += new Vector3(114, 0, 0);
+            GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
+            GameSetUp.defaultBordsZoneDeJeu[0][0] += 114f;
             GameSetUp.LastDominoRightDouble = true;
-            GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
         }
         else
         {
             if (GameSetUp.LastDominoRightDouble)
             {
-                positionRight += new Vector3(110, 0, 0);
-                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
+                positionRight += new Vector3(114, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 154f;
+                GameSetUp.defaultBordsZoneDeJeu[0][0] += 154f;
             }
             else
             {
-                positionRight += new Vector3(150, 0, 0);
-                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
+                positionRight += new Vector3(154, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
+                GameSetUp.defaultBordsZoneDeJeu[0][0] += 114f;
             }
             GameSetUp.LastDominoRightDouble = false;
         }
-        positionRight += new Vector3(4, 0, 0);
-        GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 4f;
 
         Place(false, rotation);
     }

@@ -32,7 +32,7 @@ public class LoadingScreen : MonoBehaviour
             if (stateName != transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString())
             {
                 stateName = transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString();
-                //Quand on arrive à la bonne parie de l'animation, on charge affiche la scène de jeu
+                //Quand on arrive à la bonne partie de l'animation, on autorise de chager la scène de jeu
                 if (animationStateID == 1) {
                     asyncLoad.allowSceneActivation = true;
                     transition.speed = 0;
@@ -54,7 +54,7 @@ public class LoadingScreen : MonoBehaviour
         //Met l'animation à la bonne partie
         transition.Play(Animator.StringToHash("TransitionPartie_End"), 0, 0);
 
-        // Attendez que l'animation soit terminée
+        // Attendre que l'animation soit terminée
         while (transition.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
