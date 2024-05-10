@@ -42,41 +42,55 @@ public class DominoUI : MonoBehaviour
         RightR = Resources.FindObjectsOfTypeAll<GameObject>()
             .FirstOrDefault(go => go.name == "RightR");
 
-        List<Move> listRight = new List<Move>();
-        List<Move> listLeft = new List<Move>();
-        List<Move> listUp = new List<Move>();
-        List<Move> listDown = new List<Move>();
-        List<List<Move>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV); //un seul move possible par domino de chawque cote il faut que possibleMove devienne 1D
+        List<Move> listRightR = new List<Move>();
+        List<Move> listLeftR = new List<Move>();
+        List<Move> listUpR = new List<Move>();
+        List<Move> listDownR = new List<Move>();
+        List<Move> listRightL = new List<Move>();
+        List<Move> listLeftL = new List<Move>();
+        List<Move> listUpL = new List<Move>();
+        List<Move> listDownL = new List<Move>();
+        List<List<List<Move>>> possibleMoves = GameSetUp.gameManager.placer.GetDominoPossibleMoves(DominoV); //un seul move possible par domino de chawque cote il faut que possibleMove devienne 1D
 
-        listUp = possibleMoves[0]; 
-        listDown = possibleMoves[1];
-        listLeft = possibleMoves[2];
-        listRight = possibleMoves[3];
-        
-        PlacementButtonsL.SetActive(true);
-        PlacementButtonsL.transform.localPosition = DominoPlacement.positionLeft+new Vector3(-50,0,0);
-        SetActiveGameObject(UpL,UpR, listUp);
+        listUpL = possibleMoves[0][0]; // bouton a ajouter sur IHM
+        listDownL = possibleMoves[0][1]; //bouton a ajouter sur IHM
+        listLeftL = possibleMoves[0][2];
+        listRightL = possibleMoves[0][3];
 
-        SetActiveGameObject(DownL,DownR, listDown);
+        listUpR = possibleMoves[1][0]; // bouton a ajouter sur IHM
+        listDownR = possibleMoves[1][1]; //bouton a ajouter sur IHM
+        listLeftR = possibleMoves[1][2];
+        listRightR = possibleMoves[1][3];
 
-        SetActiveGameObject(LeftL,LeftR, listLeft);
-
-        SetActiveGameObject(RightL,RightR, listRight);
+        PlacementButtonsL.transform.localPosition = DominoPlacement.positionLeft+new Vector3(-200,0,0);
+        PlacementButtonsR.transform.localPosition = DominoPlacement.positionLeft + new Vector3(+200, 0, 0);
+        SetActivePlacementButtons(LeftL,RightL,UpL,DownL, 
+            listLeftL,listRightL,listUpL,listDownL);
+        SetActivePlacementButtons(LeftR, RightR, UpR, DownR,
+            listLeftR, listRightR, listUpR, listDownR);
 
         ////used in DominoPlacement 
         DominoPlacement.dominoPress = DominoV;
     }
 
-    private void SetActiveGameObject(GameObject goL,GameObject goR,List<Move> list)
+    private void SetActivePlacementButtons(GameObject goL,GameObject goR,GameObject goU,GameObject goD,
+        List<Move> listL, List<Move> listR, List<Move> listU, List<Move> listD)
     {
-        //if(list.Count > 0)
-        //{
-        //   if (list[0].Count)
-        //    goL.SetActivSe(true);
-        //}
-        //else
-        //{
-        //   goL.SetActive(false);
-        //}
+        if (listL.Count > 0)
+            goL.SetActive(true);
+        else
+            goL.SetActive(false);
+        if (listR.Count>0)
+            goR.SetActive(true);
+        else
+            goR.SetActive(false);
+        if (listU.Count>0)
+            goU.SetActive(true);
+        else
+            goU.SetActive(false);
+        if (listD.Count>0)
+            goD.SetActive(true);
+        else
+            goD.SetActive(false);
     }
 }

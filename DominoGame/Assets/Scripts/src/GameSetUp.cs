@@ -14,20 +14,20 @@ public class GameSetUp : MonoBehaviour
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
     //Pour chaque tableau, la première valeur est la valeur actuelle et la deuxième est la limite
-    public static float[][] BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f }, new float[] {-75f, 455f}};
+    public static float[][] BordsZoneDeJeu = new float[][] { new float[] { 35f, -812f }, new float[] { 75f, -455f }, new float[] { -35f, 812f }, new float[] { -75f, 455f } };
     public static bool LastDominoLeftDouble = true;
     public static bool LastDominoRightDouble = true;
-    public  GameObject DisplayMessage;
-    public  GameObject EndGame;
-    
+    public GameObject DisplayMessage;
+    public GameObject EndGame;
+
     //new GameManager
-    public static GameManager gameManager ;
+    public static GameManager gameManager;
     private Domino DominoV;
     private Domino FirstDominoToDisplay;
 
     // Players information///
     public List<TMP_Text> PlayerName;
-    public  List<TMP_Text> PlayerNameEndGame;
+    public List<TMP_Text> PlayerNameEndGame;
 
     public Transform ParentElement;
     private Vector3 position;
@@ -45,10 +45,6 @@ public class GameSetUp : MonoBehaviour
     public GameTimer gameTimer;
 
     public List<PlayerTimer> playerTimers;
-
-    //TODO : nbPlayer et nbDominoesPlayer doivent etre automatise dans Unity
-    private int nbPlayer = 2;
-    private int nbDominoesPlayer = 7;
 
 
     private void SavePlayerName()
@@ -119,6 +115,10 @@ public class GameSetUp : MonoBehaviour
         defaultPosition = ZoneDeJeu.transform.position;
         defaultScale = ZoneDeJeu.transform.localScale;
 
+        //TODO : nbPlayer et nbDominoesPlayer doivent etre automatise dans Unity
+        int nbPlayer = 2;
+        int nbDominoesPlayer = 7;
+
         //initialization of a new GameManager
         gameManager = new GameManager(nbPlayer, nbDominoesPlayer);
         gameManager.StartGame(); // initialize the game
@@ -131,10 +131,11 @@ public class GameSetUp : MonoBehaviour
         DominoPlacement.positionLeft = new Vector3(0, 0, 0);
         DominoPlacement.positionRight = new Vector3(0, 0, 0);
         PlayerHandInitialization();
-        
+
         //display the remaining domino in hand
         UpdateDominoesLeft();
-       
+
+
         SetInteractable();
     }
 
@@ -149,7 +150,7 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
-            BordsZoneDeJeu = new float[][] {new float[] {35f, -812f}, new float[] {75f, -455f}, new float[] {-35f, 812f}, new float[] {-75f, 455f}};
+            BordsZoneDeJeu = new float[][] { new float[] { 35f, -812f }, new float[] { 75f, -455f }, new float[] { -35f, 812f }, new float[] { -75f, 455f } };
         }
 
         ScrollManagement();
@@ -163,33 +164,33 @@ public class GameSetUp : MonoBehaviour
         if (Scroll != 0)
         {
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
-            float ScaleFactor = Math.Min(Math.Max((1f + Scroll*0.1f)*ZoneDeJeu.transform.localScale[0], 0.3f), 2f) / ZoneDeJeu.transform.localScale[0];
-            
+            float ScaleFactor = Math.Min(Math.Max((1f + Scroll * 0.1f) * ZoneDeJeu.transform.localScale[0], 0.3f), 2f) / ZoneDeJeu.transform.localScale[0];
+
             ZoneDeJeu.transform.localScale *= ScaleFactor;
         }
     }
 
     public void DeplacementZoneDeJeu()
     {
-        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0][0] - ZoneDeJeu.transform.localScale[0]*35 > BordsZoneDeJeu[0][1])
+        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0][0] - ZoneDeJeu.transform.localScale[0] * 35 > BordsZoneDeJeu[0][1])
         {
             ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
             BordsZoneDeJeu[0][0] -= 200f * Time.deltaTime;
             BordsZoneDeJeu[2][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1][0] - ZoneDeJeu.transform.localScale[1]*75 > BordsZoneDeJeu[1][1])
+        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1][0] - ZoneDeJeu.transform.localScale[1] * 75 > BordsZoneDeJeu[1][1])
         {
             ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
             BordsZoneDeJeu[1][0] -= 200f * Time.deltaTime;
             BordsZoneDeJeu[3][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2][0] + ZoneDeJeu.transform.localScale[0]*35 < BordsZoneDeJeu[2][1])
+        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2][0] + ZoneDeJeu.transform.localScale[0] * 35 < BordsZoneDeJeu[2][1])
         {
             ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
             BordsZoneDeJeu[0][0] += 200f * Time.deltaTime;
             BordsZoneDeJeu[2][0] += 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3][0] + ZoneDeJeu.transform.localScale[1]*75 < BordsZoneDeJeu[3][1])
+        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3][0] + ZoneDeJeu.transform.localScale[1] * 75 < BordsZoneDeJeu[3][1])
         {
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
             BordsZoneDeJeu[1][0] += 200f * Time.deltaTime;
@@ -216,8 +217,8 @@ public class GameSetUp : MonoBehaviour
         number2Image.sprite = number2Sprite;
     }
 
-    //make domino image
-    public static void MakeDominoImage(Domino dominoVar)
+    //refresh domino after flip
+    public static void RefreshDomino(Domino dominoVar)
     {
         GameObject instance = GameObject.Find(dominoVar.ComponentName);
         Vector3 JeuScale = ZoneDeJeu.transform.localScale;
@@ -228,8 +229,7 @@ public class GameSetUp : MonoBehaviour
         Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);
         Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
         Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
-        number1Image.sprite = number1Sprite;
-        number2Image.sprite = number2Sprite;
+
         //TODO : refactoring de ca
         //inverser les cotes 
         Move lastMove = gameManager.placer.moveHistory.moveHistory[gameManager.placer.moveHistory.moveHistory.Count - 1];
@@ -241,6 +241,11 @@ public class GameSetUp : MonoBehaviour
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
             }
+            else
+            {
+                number1Image.sprite = number1Sprite;
+                number2Image.sprite = number2Sprite;
+            }
         }
         else if (lastMove.Orientation == Orientation.HorizontalLeft)
         {
@@ -249,8 +254,13 @@ public class GameSetUp : MonoBehaviour
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
             }
+            else
+            {
+                number1Image.sprite = number1Sprite;
+                number2Image.sprite = number2Sprite;
+            }
         }
-        
+
     }
 
     public static void UpdateDominoesLeft()
@@ -297,8 +307,21 @@ public class GameSetUp : MonoBehaviour
         ChangePlayerSignal();
         //GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
         //GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
+        ChangeActiveIfNotNull("LeftL");
+        ChangeActiveIfNotNull("RightL");
+        ChangeActiveIfNotNull("DownL");
+        ChangeActiveIfNotNull("UpL");
+        ChangeActiveIfNotNull("LeftR");
+        ChangeActiveIfNotNull("RightR");
+        ChangeActiveIfNotNull("DownR");
+        ChangeActiveIfNotNull("UpR");
     }
-
+    public static void ChangeActiveIfNotNull(string goName) 
+    {
+        GameObject go = GameObject.Find(goName);
+        if(go!=null)
+            go.SetActive(false);
+    }
     public static void ChangePlayerSignal()
     {
         foreach (Player p in gameManager.players)
@@ -333,7 +356,7 @@ public class GameSetUp : MonoBehaviour
             int index = 0;
             foreach (Player player in gameManager.players)
             {
-               PlayerNameEndGame[index++].text = player.Login;
+                PlayerNameEndGame[index++].text = player.Login;
             }
             EndGame.SetActive(true);
         }

@@ -1,6 +1,4 @@
-﻿using DominoCommon.com.domino.common.Scripts.Enums;
-using DominoCommon.com.domino.common.Scripts.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace NewModels
@@ -28,7 +26,6 @@ namespace NewModels
         public bool gameIsFinish = false;
         private int emptyStack = 0;
         private int noMovePossible = 0;
-        private GameMode gameMode;
         public Player CurrentPlayer => players[CurrentPlayerIndex];
 
         public GameManager(int numPlayers, int numberOfDominoPerPlayer)
@@ -47,13 +44,9 @@ namespace NewModels
                 InGamePlayerId++;
             }
 
-            //TODO : get the gameMode
-            gameMode = GameMode.Ranked; //mock
-
             this.numberOfDominoPerPlayer = numberOfDominoPerPlayer;
 
-            //TODO : displayBet win at the end of the game Bet 
-            Bet.GetBet(players,gameMode);
+            //TODO : Bet 
         }
 
         public void StartGame()
@@ -91,7 +84,7 @@ namespace NewModels
             }
         }
 
-        
+
         private (int playerDoubleId, int dominoDoubleIndex) PlayerWithBiggestDomino(bool focusOnDouble)
         {
             int playerIdWithBiggestDouble = ImpossibleId;
@@ -99,7 +92,7 @@ namespace NewModels
             int biggestDouble = int.MinValue;
             foreach (Player player in players)
                 foreach (Domino domino in player.Hand)
-                    if (!focusOnDouble || domino.isDouble()) 
+                    if (!focusOnDouble || domino.Side1 == domino.Side2)
                     {
                         int temp = domino.SumOfGivenDomino();
                         if (temp > biggestDouble)
@@ -144,15 +137,21 @@ namespace NewModels
             //No player has an empty hand
             return ImpossibleId;
         }
+
+        public bool StackIsEmpty() //refactored
+        {
+            return stack.dominos.Count == emptyStack;
+        }
+
         public bool IsBlocked() //refactored
         {
             int isBlocked = 0;
             foreach (Player player in players)
             {
-                if (PlayerBlocked(player))
+                /*if (PlayerBlocked(player))
                 {
                     isBlocked++;
-                }
+                }*/
             }
             //if everyone is blocked and the stack is empty then the game is blocked
             return isBlocked == players.Count;//&& Gameboard.StackIsEmpty(); // TODO put it back
@@ -166,13 +165,13 @@ namespace NewModels
             {
                 return PlayerWithEmptyHand();
             }
-            // if the game is blocked then the player with the lowest amount of point in his hand win
-            return PlayerWithLowestTotalPointInHand();
-            
+            else // if the game is blocked then the player with the lowest amount of point in his hand win
+            {
+                return PlayerWithLowestTotalPointInHand();
+            }
         }
-        
-        // Old version
-        /*public List<Player> FindClassement()//refactored
+
+        public List<Player> FindClassement()//refactored
         {
             List<Player> classement = new List<Player>();
 
@@ -183,24 +182,9 @@ namespace NewModels
             foreach (Player player in orderedPlayers)
                 classement.Add(player);
             // TODO: we don't check if two players has a tie
-            // If the first and second player have the same points, we have a tie
-            if (classement[0] == classement[1])
-            {
-                tie = true;
-            }
             return classement;
-        }*/
-        
-        public List<Player> FindClassement()//refactored
-        {
-            List<Player> classement = players.OrderBy(player => player.Hand.Sum(domino => domino.SumOfGivenDomino())).ToList();
-
-            // Check for tie
-            tie = classement[0].Hand.Sum(domino => domino.SumOfGivenDomino()) == classement[1].Hand.Sum(domino => domino.SumOfGivenDomino());
-
-            return classement;
-
         }
+
         public void NextTurn()//refactored
         {
             CurrentPlayerIndex = (CurrentPlayerIndex + 1) % players.Count; // compute next player inGameId
@@ -208,18 +192,15 @@ namespace NewModels
             {
                 gameIsFinish = true;
                 //invoke the event to display the ranking screen at the end of a game
-                //game is finish we compute the level won by each player
-                //TODO : Ranking 
-                Bet.UpdateScore(players, gameMode); 
                 CheckEndGameMethodEvent.Invoke();
             }
             else
             {
-                if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
+                /*if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
                 {
                     gameIsFinish = false;
                     NextTurn();
-                }
+                }*/
                 StartPlayerTimerEvent.Invoke();
             }
         }
@@ -230,7 +211,7 @@ namespace NewModels
             foreach (Domino domino in player.Hand)
             {
                 //List of list of all possible move for a player (Up, down, right , left)
-                List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino);
+                List<List<Move>> possibleMove = placer.GetDominoPossibleMoves(domino)[0]; // TODO fix the index
                 for (int i = 0; i < possibleMove.Count; i++)
                 {
                     //if a sublist contain something it means that there is an available move, the player is not blocked
