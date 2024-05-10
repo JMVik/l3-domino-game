@@ -33,6 +33,7 @@ public class MessageFrameEventHandler
     public event Action<HandDto> DominoDistrubitionEvent;
     public event Action<PlayerPlayDto> PlayerPlaysEvent;
     public event Action<PlayerTurnDto> ChangePlayerTurnEvent;
+    public event Action<PossibleMovesDto> PossiblesMovesEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -90,6 +91,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.ChangePlayerTurn:
                 ChangePlayerTurnEvent?.Invoke(frame.GetObjectFromMessage<PlayerTurnDto>());
+                break;
+            case FrameCommandType.PossibleMoves:
+                PossiblesMovesEvent?.Invoke(frame.GetObjectFromMessage<PossibleMovesDto>());
                 break;
         }
     }

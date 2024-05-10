@@ -125,3 +125,18 @@ Scenario: Un client ne se met plus prêt
 	When Le client 1 envoie une requête pour changer son état de préparation
 	Then Tous les clients sont notifiés de l'état non prêt du client 1  
 	And Le timer annulé est envoyé aux clients
+
+Scenario: Un client tout seul dans un lobby se met prêt
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Le client 1 a déjà un lobby
+	When Le client 1 envoie une requête pour changer son état de préparation
+	Then Le timer annulé est envoyé aux clients
+
+Scenario: Un client tout seul dans un lobby est prêt et un client rejoint
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Le client 1 a déjà un lobby
+	And Le client 1 est déjà prêt
+	When Le client 2 envoie une requête pour rejoindre le lobby
+	Then Un timer est envoyé aux clients
+	And Le client 2 est notifié de l'état prêt du client 1

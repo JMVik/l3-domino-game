@@ -1,7 +1,5 @@
 ﻿using Domain;
 
-using Timer = Domain.Timer;
-
 namespace Application.Interfaces.Managers;
 
 public interface ILobbyManager

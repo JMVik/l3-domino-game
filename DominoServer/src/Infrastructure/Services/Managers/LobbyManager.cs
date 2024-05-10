@@ -32,6 +32,7 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         {
             Lobby lobby = lobbies.First(l => l.Id == lobbyId);
             lobby.PlayersInLobby.Add(new LobbyPlayer(player.User!));
+            timerManager.UpdateTimerInLobby(lobby);
         }
     }
 

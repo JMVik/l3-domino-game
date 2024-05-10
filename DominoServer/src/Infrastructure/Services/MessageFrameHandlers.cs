@@ -8,7 +8,7 @@ using Application.Messages.Queries;
 
 using Domain;
 using Domain.Game;
-using DominoCommon.com.domino.common.Scripts.Networking;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
@@ -17,6 +17,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
@@ -100,15 +101,28 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         JoinLobbyDto dto = frame.GetObjectFromMessage<JoinLobbyDto>();
         Lobby lobby = await dispatcher.Dispatch(new JoinLobbyCommand(client, dto.LobbyIdToJoin));
 
-        ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby)));
-
         PlayerDto playerDto = DtoBuilder.GetPlayerDto(client.User!);
+        ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
+
+        List<MessageFrame> messageFramesToClientWhoJoined = [MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby)];
+        List<MessageFrame> messageFramesToAllClientsExceptTheClientWhoJoined = [MessageFrameBuilder.PlayerJoinedLobbyFrame(playerDto)];
+        if (lobby.Timer.HasStarted)
+        {
+            messageFramesToClientWhoJoined.Add(MessageFrameBuilder.LobbyTimerUpdatedFrame(DtoBuilder.GetTimerDto(lobby.Timer)));
+            messageFramesToAllClientsExceptTheClientWhoJoined.Add(MessageFrameBuilder.LobbyTimerUpdatedFrame(DtoBuilder.GetTimerDto(lobby.Timer)));
+            foreach (LobbyPlayer player in lobby.PlayersInLobby.Where(p => p.IsReady))
+            {
+                messageFramesToClientWhoJoined.Add(MessageFrameBuilder.PlayerReadyChangedFrame(DtoBuilder.GetPlayerReadyDto(player, lobby)));
+            }
+        }
+
+        await client.SendAsync(new NetworkFrame(messageFramesToClientWhoJoined));
+
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(dto.LobbyIdToJoin));
         foreach (IClient clientInLobby in clients)
         {
             if (clientInLobby.Id == client.Id) continue; // We do not send to the user who joined the lobby
-            await clientInLobby.SendAsync(new NetworkFrame(MessageFrameBuilder.PlayerJoinedLobbyFrame(playerDto)));
+            await clientInLobby.SendAsync(new NetworkFrame(messageFramesToAllClientsExceptTheClientWhoJoined));
         }
     }
 

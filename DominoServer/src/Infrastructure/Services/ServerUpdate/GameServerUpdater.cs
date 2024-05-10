@@ -45,7 +45,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
             game = await dispatcher.Dispatch(new GamePlaceFirstDominoCommand(gameId));
             await SendPlayerActionToPlayers(clientsInGame, game);
             await SendPlayerPlayingToPlayers(clientsInGame, game);
-            await SendPossibleMoves(clientsInGame.First(c => c.Id == game.PlayerPlaying.Id), game);
+            await SendPossibleMoves(clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id), game);
         }
     }
 
@@ -71,7 +71,6 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
     private static async Task SendPlayerActionToPlayers(List<IClient> clientsInGame, Game game)
     {
-        //TODO: préciser quel type de mouvement a été fait
         PlayerPlayDto dto = new()
         {
             IdUserPlayed = game.LastGameMove.PlayerId,

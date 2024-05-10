@@ -1,6 +1,8 @@
 ﻿using Application.Interfaces.Managers;
 
+using CommonTests;
 using CommonTests.Fixtures;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -105,6 +107,15 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.ReadyLobbyFrame(), client);
     }
 
+    [Then("Aucun timer n'est envoyé au client (.*)")]
+    public void ThenAucunTimerNestEnvoyeAuClient(int clientId)
+    {
+        Check.ThatCode(() =>
+        {
+            GetClientWithId(clientId).GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+        }).Throws<MessageFrameNotFoundException>();
+    }
+
     [Then("Le client (.*) rejoint le lobby")]
     public void ThenLeClientRejointLeLobby(int clientId)
     {
@@ -121,7 +132,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         Check.That(dto.Object.Creator.Name).IsEqualTo(client.User!.Login);
     }
 
-    [Then(@"Le client (.*) reçoit les informations du lobby avec la liste des joueurs")]
+    [Then("Le client (.*) reçoit les informations du lobby avec la liste des joueurs")]
     public void ThenLeClientRecoitLesInformationsDuLobbyAvecLaListeDesJoueurs(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
@@ -223,6 +234,17 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
             Check.That(playerReadyDto.IsReady).IsTrue();
         }
+    }
+
+    [Then("Le client (.*) est notifié de l'état prêt du client (.*)")]
+    public void ThenLeClientEstNotifieDeLetatPretDuClient(int clientId, int clientIdReady)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        ClientMock clientReady = GetClientWithId(clientIdReady);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyPlayerReadyChanged);
+        PlayerReadyDto playerReadyDto = frame.GetObjectFromMessage<PlayerReadyDto>();
+        Check.That(playerReadyDto.PlayerId).IsEqualTo(clientReady.User!.Id);
+        Check.That(playerReadyDto.IsReady).IsTrue();
     }
 
     [Then("Tous les clients sont notifiés de l'état non prêt du client (.*)")]

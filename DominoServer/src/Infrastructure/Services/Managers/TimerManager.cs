@@ -23,7 +23,7 @@ public class TimerManager : ITimerManager
         }
         else
         {
-            if (numberOfPlayerReady >= 1 && numberOfPlayerReady < lobby.MaxNumberOfPlayer)
+            if (numberOfPlayerReady >= 1 && numberOfPlayerReady < lobby.MaxNumberOfPlayer && lobby.PlayersInLobby.Count > 1)
             {
                 lobby.Timer.Duration = ITimerManager.LobbyTimerAtLeastOneReady;
                 lobby.Timer.HasStarted = true;

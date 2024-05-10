@@ -8,22 +8,9 @@ using UnityEngine;
 
 public class GameGridPossiblesMoves : MonoBehaviour
 {
-    [SerializeField] private float factorSpacePossibleMove = 4;
-
     public event Action<MoveDto> PossibleMoveSelected;
     private GameGrid gameGrid;
     private readonly List<PossibleMove> possibleMoves = new();
-
-    public void ShowPossiblesMoves(PossibleMovesDto moves, GameGridDto gridIndex, List<DominoBoard> dominoes)
-    {
-        ClearPossibleMoves();
-        foreach (MoveDto move in moves.Moves)
-        {
-            NearestDomino nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
-            Vector3 position = GetPositionOfPossibleMove(move, nearestDomino);
-            CreatePossibleMoveAndPlaceIt(move, position);
-        }
-    }
 
     private void CreatePossibleMoveAndPlaceIt(MoveDto move, Vector3 position)
     {
@@ -57,16 +44,16 @@ public class GameGridPossiblesMoves : MonoBehaviour
         switch (move.Orientation)
         {
             case Orientation.HorizontalLeft:
-                position.x -= gameGrid.Gap * factorSpacePossibleMove;
+                position.x -= gameGrid.Gap * gameGrid.FactorSpacePossibleMove;
                 break;
             case Orientation.HorizontalRight:
-                position.x += gameGrid.Gap * factorSpacePossibleMove;
+                position.x += gameGrid.Gap * gameGrid.FactorSpacePossibleMove;
                 break;
             case Orientation.VerticalDown:
-                position.y -= gameGrid.Gap * factorSpacePossibleMove;
+                position.y -= gameGrid.Gap * gameGrid.FactorSpacePossibleMove;
                 break;
             case Orientation.VerticalUp:
-                position.y += gameGrid.Gap * factorSpacePossibleMove;
+                position.y += gameGrid.Gap * gameGrid.FactorSpacePossibleMove;
                 break;
         }
         return position;
@@ -91,5 +78,16 @@ public class GameGridPossiblesMoves : MonoBehaviour
     private void MoveSelectedEvent(MoveDto move)
     {
         PossibleMoveSelected?.Invoke(move);
+    }
+
+    public void ShowPossiblesMoves(List<MoveDto> moves, GameGridDto gridIndex, List<DominoBoard> dominoes)
+    {
+        ClearPossibleMoves();
+        foreach (MoveDto move in moves)
+        {
+            NearestDomino nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
+            Vector3 position = GetPositionOfPossibleMove(move, nearestDomino);
+            CreatePossibleMoveAndPlaceIt(move, position);
+        }
     }
 }

@@ -1,0 +1,19 @@
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+
+using TMPro;
+
+using UnityEngine;
+
+public class GamePlayerItem : MonoBehaviour
+{
+    [SerializeField] private TMP_Text playerLoginText;
+    [SerializeField] private TMP_Text dominoCountText;
+
+    public PlayerDto Player { get; private set; }
+
+    public void SetUpPlayer(PlayerDto player)
+    {
+        Player = player;
+        playerLoginText.text = player.Name;
+    }
+}
