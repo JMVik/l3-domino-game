@@ -59,12 +59,13 @@ public class Game
         currentPlayerIndex = Players.FindIndex(p => p.Id == playerWithBiggestDomino.Id);
     }
 
-    public void PlaceDomino(GameMove move)
+    public bool PlaceDomino(GameMove move)
     {
-        if (move.PlayerId == currentPlayerIndex)
+        if (move.PlayerId == Players[currentPlayerIndex].Id)
         {
-            placer.PlaceDomino(PlayerPlaying, new GameMove(move.Domino, move.Row, move.Col, move.Orientation, move.PlayerId));
+            return placer.PlaceDomino(PlayerPlaying, new GameMove(move.Domino, move.Row, move.Col, move.Orientation, move.PlayerId));
         }
+        return false;
     }
 
     private (GamePlayer? player, Domino? domino) PlayerWithBiggestDomino(bool focusOnDouble)

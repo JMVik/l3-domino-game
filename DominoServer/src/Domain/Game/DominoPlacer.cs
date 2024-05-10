@@ -14,13 +14,15 @@ public class DominoPlacer(GameGridDto gridDto)
         currentPlayer.Hand.Remove(move.Domino);
     }
 
-    public void PlaceDomino(GamePlayer currentPlayer, GameMove move)
+    public bool PlaceDomino(GamePlayer currentPlayer, GameMove move)
     {
         if (CanPlaceDomino(move) && currentPlayer.Hand.Contains(move.Domino))
         {
             AddDomino(move);
             currentPlayer.Hand.Remove(move.Domino);
+            return true;
         }
+        return false;
     }
 
     private void AddFirstDomino(GameMove move)

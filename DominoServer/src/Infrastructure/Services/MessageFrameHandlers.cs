@@ -18,6 +18,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using DominoCommon.com.domino.common.Scripts.Networking;
 
 using Timer = Domain.Timer;
 
@@ -254,7 +255,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(client));
 
         PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-        await dispatcher.Dispatch(new GamePlaceDominoCommand
+        bool validMovement = await dispatcher.Dispatch(new GamePlaceDominoCommand
         {
             Game = game,
             Move = new MoveDto
@@ -270,6 +271,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 PlayerId = dto.Moves.PlayerId
             }
         });
+
+        if (!validMovement)
+        {
+            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.WrongPositionForDomino), FrameCommandType.PlayerPlays)));
+            return;
+        }
 
         List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
         foreach (IClient clientInGame in clientsInGame)

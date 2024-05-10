@@ -1,6 +1,6 @@
 ﻿using Application.Exceptions;
 using Application.Interfaces.Managers;
-
+using CommonTests;
 using CommonTests.Fixtures;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
@@ -8,7 +8,9 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using Infrastructure.Services;
 using Infrastructure.Services.Managers;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -28,6 +30,7 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.DistributeDominoes();
         game.StartTimer.HasStarted = false;
         game.PlaceFirstDomino();
+        game.NextTurn();
     }
 
     [When("Le client (.*) se met prêt dans la game")]
@@ -43,29 +46,51 @@ public class GameStepsDefinition : BaseStepsDefinition
 
         PlayerPlayDto dto = new()
         {
-            IdUserPlayed = game.LastGameMove.PlayerId,
+            IdUserPlayed = game.PlayerPlaying.Id,
             PlayActionType = PlayActionType.PlaceDomino,
             Moves = new MoveDto
             {
                 Domino = new DominoDto
                 {
-                    Side1 = game.LastGameMove.Domino.Side1,
-                    Side2 = game.LastGameMove.Domino.Side2
+                    Side1 = 5,
+                    Side2 = 6
                 },
-                Col = game.LastGameMove.Col,
-                Row = game.LastGameMove.Row,
-                Orientation = game.LastGameMove.Orientation,
-                PlayerId = game.LastGameMove.PlayerId
+                Col = 29,
+                Row = 30,
+                Orientation = Orientation.HorizontalLeft,
+                PlayerId = game.PlayerPlaying.Id
             }
         };
 
-        foreach (ClientMock client in Clients)
+        await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), Clients.First(c => c.User!.Id == game.PlayerPlaying.Id));
+        await WaitOneCycle();
+        game.NextTurn();
+    }
+
+    [When(@"Le client souhaite placer un mauvais domino")]
+    public async Task WhenLeClientSouhaitePlacerUnMauvaisDomino()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+
+        PlayerPlayDto dto = new()
         {
-            if (game.PlayerPlaying.Id == client.User!.Id)
+            IdUserPlayed = game.PlayerPlaying.Id,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MoveDto
             {
-                await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), client);
+                Domino = new DominoDto
+                {
+                    Side1 = 0,
+                    Side2 = 4
+                },
+                Col = 29,
+                Row = 30,
+                Orientation = Orientation.HorizontalLeft,
+                PlayerId = game.PlayerPlaying.Id
             }
-        }
+        };
+
+        await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), Clients.First(c => c.User!.Id == game.PlayerPlaying.Id));
         await WaitOneCycle();
     }
 
@@ -93,7 +118,7 @@ public class GameStepsDefinition : BaseStepsDefinition
         Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
-            if (client.User!.Id == game.LastGameMove.PlayerId)
+            if (client.User!.Id == game.PlayerPlaying.Id)
             {
                 GamePlayer player = game.Players.First(p => p.Id == client.User!.Id);
                 MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -108,6 +133,27 @@ public class GameStepsDefinition : BaseStepsDefinition
                 PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
                 Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
                 Check.That(dto.IdUserPlayed).IsNotEqualTo(client.User!.Id);
+            }
+        }
+    }
+
+    [Then(@"Le client est informé que le mouvement n'est pas autorisé")]
+    public void ThenLeClientEstInformeQueLeMouvementNestPasAutorise()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        foreach (ClientMock client in Clients)
+        {
+            if (client.User!.Id == game.PlayerPlaying.Id)
+            {
+                ResponseDto dto = client.LastFrameSended!.Frames.First().GetObjectFromMessage<ResponseDto>();
+                Check.That(dto.OkResult).IsFalse();
+                Check.That(dto.ErrorType).IsEqualTo(ErrorTypes.WrongPositionForDomino);
+                GamePlayer player = game.Players.First(p => p.Id == client.User!.Id);
+                Check.That(player.Hand.Count).IsEqualTo(7);
+            }
+            else
+            {
+                Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays)).Throws<MessageFrameNotFoundException>();
             }
         }
     }
