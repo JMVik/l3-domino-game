@@ -63,7 +63,7 @@ public class DominoUI : MonoBehaviour
         listRightR = possibleMoves[1][3];
 
         PlacementButtonsL.transform.localPosition = DominoPlacement.positionLeft+new Vector3(-200,0,0);
-        PlacementButtonsR.transform.localPosition = DominoPlacement.positionLeft + new Vector3(+200, 0, 0);
+        PlacementButtonsR.transform.localPosition = DominoPlacement.positionRight+new Vector3(+200, 0, 0);
         SetActivePlacementButtons(LeftL,RightL,UpL,DownL, 
             listLeftL,listRightL,listUpL,listDownL);
         SetActivePlacementButtons(LeftR, RightR, UpR, DownR,
