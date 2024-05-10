@@ -133,6 +133,30 @@ public class BaseStepsDefinition
         GivenLeClientEstDejaPretDansLaGame(clientId2);
     }
 
+    [Given("Le client (.*) a déjà un lobby")]
+    public void GivenLeClientADejaUnLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
+    }
+
+    [Given("Le client (.*) est connecté au chat global")]
+    public void GivenLeClientEstConnecteAuChatGlobal(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<IChatManager>().ClientJoinChat(client, GetService<IChatManager>().GlobalChatId);
+    }
+
+    [Given("Trois clients d'id (.*), (.*) et (.*) connectés au chat global")]
+    public void GivenTroisClientsDidEtConnectesAuChatGlobal(int clientId1, int clientId2, int clientId3)
+    {
+        GivenLeClientEstConnecteAuChatGlobal(clientId1);
+        GivenLeClientEstConnecteAuChatGlobal(clientId2);
+        GivenLeClientEstConnecteAuChatGlobal(clientId3);
+    }
+
     [Then(@"Le client (.*) reçoit une erreur de type ""([^""]*)""")]
     public void ThenLeClientRecoitUneErreurDeType(int clientId, string error)
     {

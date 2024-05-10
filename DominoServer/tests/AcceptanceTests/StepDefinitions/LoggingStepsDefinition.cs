@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Interfaces.Managers;
+using Application.Interfaces.Repositories;
 
 using CommonTests.Fixtures;
 
@@ -112,5 +113,17 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(cliendId);
         Check.That(client.IsLoggedIn).IsFalse();
         Check.That(client.User).IsNull();
+    }
+
+    [Then("Le client (.*) n'est plus dans aucun lobby")]
+    public void ThenLeClientNestPlusDansAucunLobby(int clientId)
+    {
+        Check.That(GetService<ILobbyManager>().GetLobbyForClient(GetClientWithId(clientId))).IsNull();
+    }
+
+    [Then("Le client (.*) est bien déconnecté de tous les chats")]
+    public void ThenLeClientEstBienDeconnecteDeTousLesChats(int clientId)
+    {
+        Check.That(GetService<IChatManager>().GetChatsForClient(GetClientWithId(clientId))).CountIs(0);
     }
 }

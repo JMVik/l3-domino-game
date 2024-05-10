@@ -9,8 +9,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
-using Infrastructure.Services;
-
 namespace AcceptanceTests.StepDefinitions;
 
 [Binding]
@@ -20,15 +18,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     protected LobbyStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
-    }
-
-    [Given("Le client (.*) a déjà un lobby")]
-    public void GivenLeClientADejaUnLobby(int clientId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
-        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
-        Check.That(Lobby).IsNotNull();
     }
 
     [Given("Le client (.*) a déjà un lobby privé")]

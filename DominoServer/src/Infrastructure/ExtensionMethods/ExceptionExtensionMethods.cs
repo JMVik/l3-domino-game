@@ -1,4 +1,4 @@
-﻿using Application.Exceptions;
+﻿using Application.Exceptions.Chat;
 using Application.Exceptions.Connection;
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;

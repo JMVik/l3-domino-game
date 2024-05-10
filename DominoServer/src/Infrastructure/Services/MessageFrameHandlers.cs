@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands;
+using Application.Messages.Commands.Chat;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
@@ -41,6 +42,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         // Chat
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
         handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
+        handler.RegisterHandler(FrameCommandType.LeaveGlobalChat, LeaveGlobalChatCallback);
 
         // Profile
         handler.RegisterHandler(FrameCommandType.GetInfoProfile, GetInfoProfileCallback);
@@ -210,6 +212,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             if (clientToSend.Id == client.Id) continue; // We don't send message to the client who sends it
             await clientToSend.SendAsync(new NetworkFrame(MessageFrameBuilder.ReceiveMessageFrame(dtoToSend)));
         }
+    }
+
+    private async Task LeaveGlobalChatCallback(MessageFrame frame, IClient client)
+    {
+        await dispatcher.Dispatch(new LeaveGlobalChatCommand(client));
+        await SendOkToClient(client, FrameCommandType.LeaveGlobalChat);
     }
 
     private async Task UpdateProfileCallback(MessageFrame frame, IClient client)

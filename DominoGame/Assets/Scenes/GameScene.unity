@@ -2683,6 +2683,11 @@ MonoBehaviour:
   DominoPrefab: {fileID: -7127508898113587592, guid: 00a880fd8b823be44989880fcc140f96, type: 3}
   PossibleMovePrefab: {fileID: 1441850608733947792, guid: 4146306a91bae444f8f13f7a72f25bd3, type: 3}
   FactorSpacePossibleMove: 4
+  GridMovementSpeed: 200
+  MaxGridScale: 2
+  MinGridScale: 0.3
+  MaxGridX: 320
+  MaxGridY: 380
 --- !u!114 &1879229401
 MonoBehaviour:
   m_ObjectHideFlags: 0

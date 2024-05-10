@@ -14,6 +14,13 @@ public class GameGrid : MonoBehaviour
     public DominoBoard DominoPrefab;
     public PossibleMove PossibleMovePrefab;
     public float FactorSpacePossibleMove = 4;
+    public float GridMovementSpeed = 200;
+    public float MaxGridScale = 2f;
+    public float MinGridScale = 0.3f;
+
+    [Header("Grid max placement")] 
+    public float MaxGridX = 160f;
+    public float MaxGridY = 190f;
 
     public event Action<MoveDto> PossibleMoveSelectedEvent;
     private GameGridPlacer gridPlacer;
@@ -24,6 +31,9 @@ public class GameGrid : MonoBehaviour
     private float dominoWidth, dominoHeight;
     private float halfWidth, halfHeight, halfWidthAndHeight;
     private PossibleMovesDto possibleMoves;
+
+    private readonly Vector3 initialGridPosition = new(0, 0, 0);
+    private readonly Vector3 initialGridScale = new(1, 1, 1);
 
     private void Awake()
     {
@@ -43,38 +53,91 @@ public class GameGrid : MonoBehaviour
 
     private void Start()
     {
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 60 / 2, Col = 60 / 2, Orientation = Orientation.PerpendicularVerticalFromLeft });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 0 }, Row = 30, Col = 27, Orientation = Orientation.PerpendicularVerticalFromRight });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 2 }, Row = 30, Col = 33, Orientation = Orientation.VerticalUp });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 3 }, Row = 28, Col = 33, Orientation = Orientation.HorizontalRight });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 3 }, Row = 28, Col = 35, Orientation = Orientation.VerticalDown });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 2 }, Row = 30, Col = 35, Orientation = Orientation.PerpendicularHorizontalFromTop });
-        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 1 }, Row = 30, Col = 26, Orientation = Orientation.HorizontalLeft });
-        //ShowPossiblesMoves(new PossibleMovesDto
-        //{
-        //    Moves = new List<MoveDto>
-        //    {
-        //        new()
-        //        {
-        //            Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.HorizontalLeft,
-        //        },
-        //        new()
-        //        {
-        //            Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalDown,
-        //        },
-        //        new()
-        //        {
-        //            Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalUp,
-        //        }
-        //    }
-        //});
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 60 / 2, Col = 60 / 2, Orientation = Orientation.PerpendicularVerticalFromLeft });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 0 }, Row = 30, Col = 27, Orientation = Orientation.PerpendicularVerticalFromRight });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 2 }, Row = 30, Col = 33, Orientation = Orientation.VerticalUp });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 3 }, Row = 28, Col = 33, Orientation = Orientation.HorizontalRight });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 3 }, Row = 28, Col = 35, Orientation = Orientation.VerticalDown });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 2 }, Row = 30, Col = 35, Orientation = Orientation.PerpendicularHorizontalFromTop });
+        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 1 }, Row = 30, Col = 26, Orientation = Orientation.HorizontalLeft });
+        CachePossiblesMoves(new PossibleMovesDto
+        {
+            Moves = new List<MoveDto>
+            {
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.HorizontalLeft,
+                },
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalDown,
+                },
+                new()
+                {
+                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalUp,
+                }
+            }
+        });
+        ShowPossiblesMovesForDomino(new DominoDto { Side1 = 1, Side2 = 3 });
     }
 
     private void OnDestroy()
     {
         gridPossiblesMoves.PossibleMoveSelected -= PossibleMoveSelected;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.F))
+        {
+            GridContainer.transform.localPosition = initialGridPosition;
+            GridContainer.transform.localScale = initialGridScale;
+        }
+
+        CheckForMovingGrid();
+        CheckForScroll();
+    }
+
+    private void CheckForMovingGrid()
+    {
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            float newX = Math.Min(MaxGridX, GridContainer.transform.localPosition.x + GridMovementSpeed * Time.deltaTime);
+            GridContainer.transform.localPosition = new Vector3(newX, GridContainer.transform.localPosition.y, 0);
+        }
+
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            float newX = Math.Max(-MaxGridX, GridContainer.transform.localPosition.x - GridMovementSpeed * Time.deltaTime);
+            GridContainer.transform.localPosition = new Vector3(newX, GridContainer.transform.localPosition.y, 0);
+        }
+
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            float newY = Math.Min(MaxGridY, GridContainer.transform.localPosition.y + GridMovementSpeed * Time.deltaTime);
+            GridContainer.transform.localPosition = new Vector3(GridContainer.transform.localPosition.x, newY, 0);
+        }
+
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            float newY = Math.Max(-MaxGridY, GridContainer.transform.localPosition.y - GridMovementSpeed * Time.deltaTime);
+            GridContainer.transform.localPosition = new Vector3(GridContainer.transform.localPosition.x, newY, 0);
+        }
+    }
+
+    private void CheckForScroll()
+    {
+        float scroll = Input.mouseScrollDelta.y;
+        if (scroll != 0)
+        {
+            float scrollFactor = Math.Min( 
+                Math.Max( (1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale), 
+                MaxGridScale
+            ) / GridContainer.transform.localScale.x;
+            GridContainer.transform.localScale *= scrollFactor;
+        }
     }
 
     private void PossibleMoveSelected(MoveDto move)

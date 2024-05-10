@@ -1,11 +1,11 @@
 ﻿using Application.Common;
-using Application.Exceptions;
+using Application.Exceptions.Chat;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
 using MediatR;
 
-namespace Application.Messages.Commands;
+namespace Application.Messages.Commands.Chat;
 
 public class JoinGlobalChatCommand(IClient client) : ICommand
 {

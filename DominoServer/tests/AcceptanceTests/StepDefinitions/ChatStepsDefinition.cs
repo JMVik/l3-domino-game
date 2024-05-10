@@ -20,28 +20,18 @@ public class ChatStepsDefinition : BaseStepsDefinition
         RegisterHandlers();
     }
 
-    [Given("Le client (.*) est connecté au chat global")]
-    public void GivenLeClientEstConnecteAuChatGlobal(int clientId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<IChatManager>().ClientJoinChat(client, GetService<IChatManager>().GlobalChatId);
-        ThenLeClientEstBienConnecteAuChatGlobal(clientId);
-    }
-    
-    [Given("Trois clients d'id (.*), (.*) et (.*) connectés au chat global")]
-    public void GivenTroisClientsDidEtConnectesAuChatGlobal(int clientId1, int clientId2, int clientId3)
-    {
-        GivenLeClientEstConnecteAuChatGlobal(clientId1); 
-        GivenLeClientEstConnecteAuChatGlobal(clientId2);
-        GivenLeClientEstConnecteAuChatGlobal(clientId3);
-    }
-
     [When("Le client d'id (.*) demande à se connecter au chat global")]
     public async Task WhenLeClientDidDemandeASeConnecterAuChatGlobal(int clientId)
     {
         await SendRequest(MessageFrameBuilder.JoinGlobalChatFrame(), GetClientWithId(clientId));
     }
-    
+
+    [When("Le client (.*) demande à se déconnecter du chat global")]
+    public async Task WhenLeClientDemandeASeDeconnecterDuChatGlobal(int clientId)
+    {
+        await SendRequest(MessageFrameBuilder.LeaveGlobalChatFrame(), GetClientWithId(clientId));
+    }
+
     [When("Le client d'id (.*) envoie un message dans le chat global")]
     public async Task WhenLeClientDidEnvoieUnMessageDansLeChatGlobal(int clientId)
     {
@@ -72,5 +62,11 @@ public class ChatStepsDefinition : BaseStepsDefinition
             Check.That(dto.ChatId).IsEqualTo(GetService<IChatManager>().GlobalChatId);
             Check.That(dto.Sender).IsEqualTo(clientSender!.User!.Login);
         }
+    }
+
+    [Then("Le client (.*) est bien déconnecté du chat global")]
+    public void ThenLeClientEstBienDeconnecteDuChatGlobal(int clientId)
+    {
+        Check.That(GetService<IChatManager>().ClientIsInChat(GetClientWithId(clientId), GetService<IChatManager>().GlobalChatId));
     }
 }

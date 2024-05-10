@@ -15,7 +15,7 @@ public class Profil : MonoBehaviour
     [SerializeField] private Button historyButton;
     [SerializeField] private GameObject historyPanel;
 
-    private void Start()
+    private void OnEnable()
     {
         profilButton.onClick.AddListener(InformationButtonCallback);
         statsButton.onClick.AddListener(StatsButtonCallback);

@@ -36,6 +36,7 @@
 
         // Chat Command Type
         JoinGlobalChat,
+        LeaveGlobalChat,
         JoinChat,
         SendChatMessage,
         ReceiveChatMessage,
