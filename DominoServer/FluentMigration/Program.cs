@@ -34,13 +34,14 @@ public class Program
 
     private static IConfiguration GetConfiguration() =>
         new ConfigurationBuilder()
+                .AddUserSecrets<Web.Program>()
                 .AddJsonFile("appsettings.json")
                 .Build();
 
     private static ServiceProvider CreateServices()
     {
         var config = GetConfiguration();
-        var connectionString = config.GetConnectionString("MySqlConnection");
+        var connectionString = config["ConnStr"];
 
         return new ServiceCollection()
             .AddFluentMigratorCore()

@@ -24,6 +24,7 @@ public class Program
         }
 
         var configuration = new ConfigurationBuilder()
+            .AddUserSecrets<Program>()
             .AddJsonFile("appsettings.json")
             .Build();
 
@@ -54,6 +55,7 @@ public class Program
 
     public static IServiceCollection ConfigureServices(IConfiguration configuration)
     {
+
         ServiceCollection services = [];
 
         services.AddLogging(builder => builder.AddConsole());

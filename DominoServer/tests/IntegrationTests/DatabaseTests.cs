@@ -17,6 +17,7 @@ public class DatabaseTests : IDisposable
     public DatabaseTests()
     {
         var configuration = new ConfigurationBuilder()
+            .AddUserSecrets<Web.Program>()
             .AddJsonFile("appsettings.json")
             .Build();
 

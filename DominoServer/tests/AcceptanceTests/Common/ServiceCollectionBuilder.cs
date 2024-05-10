@@ -21,6 +21,7 @@ public static class ServiceCollectionBuilder
     public static IServiceCollection BuildServices(ScenarioContext context)
     {
         var configuration = new ConfigurationBuilder()
+            .AddUserSecrets<Web.Program>()
             .AddJsonFile("appsettings.json")
             .Build();
 

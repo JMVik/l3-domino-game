@@ -32,9 +32,10 @@ public static class DependencyInjection
     }
     private static void ConfigureDatabase(this IServiceCollection services, IConfiguration configuration)
     {
+
         string? param = configuration["UseInMemoryDatabase"];
         bool hasInMemoryDatabase = param?.Equals("True") ?? false;
-        string? mysqlConnectionString = configuration.GetConnectionString("MySqlConnection");
+        string? mysqlConnectionString = configuration["ConnStr"];
 
         if (!hasInMemoryDatabase && !string.IsNullOrWhiteSpace(mysqlConnectionString))
         {
