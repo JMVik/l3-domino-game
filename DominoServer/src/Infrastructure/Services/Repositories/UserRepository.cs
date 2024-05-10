@@ -1,15 +1,15 @@
 ﻿using Application.Interfaces.Repositories;
-
+using Application.Messages.Commands.User;
 using DominoCommon.com.domino.common.Scripts;
 
-using Infrastructure.Database;
-using Infrastructure.Database.Entities;
-
+using Infrastructure.DatabaseDbFirst;
+using Infrastructure.DatabaseDbFirst.Entities;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Services.Repositories;
 
-public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
+public class UserRepository(AppDbContext dbContext) : IUserRepository
 {
     public async Task<User> Create(User user, string password)
     {
@@ -17,6 +17,8 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         {
             Email = user.Email,
             Login = user.Login,
+            UserAvatar = "avatar",//test
+            DateSignup = DateTime.Now,//test
             Password = password // TODO: hash
         };
         await dbContext.Users.AddAsync(entity);
@@ -49,6 +51,14 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task<User> GetById(long id)
     {
-        return (await dbContext.Users.FirstAsync(u => u.Id==id)).ToDomainEntity();
+        return (await dbContext.Users.FirstAsync(u => u.UserId==id)).ToDomainEntity();
+    }
+
+    public async Task<Unit> UpdateProfile(UpdateUserInfoCommand command)
+    {
+        Unit unit;
+        long id = command.Client.User!.Id;
+        //await... pour ecrire les modifs dans la bdd ssi le champ n'est pas null
+        return unit;
     }
 }

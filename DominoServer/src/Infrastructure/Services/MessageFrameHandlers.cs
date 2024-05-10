@@ -11,7 +11,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-
+using Infrastructure.DatabaseDbFirst.Entities;
 using Timer = DominoCommon.com.domino.common.Scripts.Timer;
 
 namespace Infrastructure.Services;
@@ -28,9 +28,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
         handler.RegisterHandler(FrameCommandType.ReadyStateChange, ReadyStateChangeCallback);
-        handler.RegisterHandler(FrameCommandType.InfoProfile, InfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
         handler.RegisterHandler(FrameCommandType.SendChatMessage, SendChatMessageCallback);
+        handler.RegisterHandler(FrameCommandType.GetInfoProfile, GetInfoProfileCallback);
+        handler.RegisterHandler(FrameCommandType.UpdateProfile, UpdateProfileCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -42,7 +43,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Password = dto.Password,
             Email = dto.Email
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.Registration);
     }
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
@@ -58,7 +59,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Object = new TokenAndIdDto(tokenAndId.Item2, tokenAndId.Item1)
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.Connection));
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
@@ -67,7 +68,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Client = client
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.Disconnection);
     }
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
@@ -78,7 +79,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Creator = client,
             MaxNumberOfPlayer = dto.MaxNumberOfPlayer
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.CreationLobby);
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
@@ -89,7 +90,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             JoiningPlayer = client,
             LobbyIdToJoin = dto.LobbyIdToJoin
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.JoinLobby);
         // TODO: envoyer info aux clients
     }
 
@@ -99,7 +100,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             LeavingPlayer = client
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.LeaveLobby);
         // TODO: envoyer info aux clients
     }
 
@@ -110,7 +111,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Object = new LobbiesDto(lobbies)
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetAllLobbies));
     }
 
     private async Task ReadyStateChangeCallback(MessageFrame frame, IClient client)
@@ -119,30 +120,27 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             ReadyStateChangePlayer = client
         });
+        await SendOkToClient(client, FrameCommandType.ReadyStateChange);
+
         Timer timer = await dispatcher.Dispatch(new GetLobbyTimerQuery
         {
             LobbyId = lobbyId
         });
-        ResponseObjectDto<Timer> response = new()
-        {
-            Object = timer
-        };
-        await SendToAllClientsInLobby(lobbyId, response);
-    }
-    
-    private async Task SendToAllClientsInLobby(int lobbyId, ResponseDto response)
-    {
         List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery
         {
             LobbyId = lobbyId
         });
         foreach (IClient clientInLobby in clients)
         {
-            await clientInLobby.SendAsync(MessageFrameHelper.ResponseFrame(response));
+            await clientInLobby.SendAsync(MessageFrameHelper.LobbyTimerUpdatedFrame(new TimerDto
+            {
+                Duration = timer.Duration,
+                HasStarted = timer.HasStarted
+            }));
         }
     }
-
-    private async Task InfoProfileCallback(MessageFrame _, IClient client)
+    
+    private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
     {
         User user = await dispatcher.Dispatch(new GetUserInfoQuery
         {
@@ -152,11 +150,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Object = new InfoProfileDto
             {
-                Pseudo = user.Login,
+                Login = user.Login,
                 Email = user.Email,
             }
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(response));
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(response, FrameCommandType.GetInfoProfile));
     }
 
     private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)
@@ -165,7 +163,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             Client = client
         });
-        await SendOkToClient(client);
+        await SendOkToClient(client, FrameCommandType.JoinGlobalChat);
     }
 
     private async Task SendChatMessageCallback(MessageFrame frame, IClient client)
@@ -188,8 +186,20 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         }
     }
 
-    private static async Task SendOkToClient(IClient client)
+    private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
     {
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(ResponseDto.Ok()));
+        UpdateProfileDto dto = frame.GetObjectFromMessage<UpdateProfileDto>();
+        await dispatcher.Dispatch(new UpdateUserInfoCommand
+        {
+            Pseudo = dto.Pseudo,
+            Email = dto.Email,
+            Client = client
+        });
+        await SendOkToClient(client, FrameCommandType.UpdateProfile);
+    }
+
+    private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)
+    {
+        await client.SendAsync(MessageFrameHelper.ResponseFrame(ResponseDto.Ok(), subCommandType));
     }
 }

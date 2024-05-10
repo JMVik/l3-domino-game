@@ -1,5 +1,5 @@
 ﻿using FluentMigrator.Runner;
-
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FluentMigration;
@@ -31,13 +31,23 @@ public class Program
         return true;
     }
 
+
+    private static IConfiguration GetConfiguration() =>
+        new ConfigurationBuilder()
+                .AddUserSecrets<Web.Program>()
+                .AddJsonFile("appsettings.json")
+                .Build();
+
     private static ServiceProvider CreateServices()
     {
+        var config = GetConfiguration();
+        var connectionString = config["ConnStr"];
+
         return new ServiceCollection()
             .AddFluentMigratorCore()
             .ConfigureRunner(rb => rb
                 .AddMySql8()
-                .WithGlobalConnectionString("Server=localhost;Port=6033;Database=db;Uid=user;Pwd=password;")
+                .WithGlobalConnectionString(connectionString)
                 .ScanIn(typeof(Program).Assembly).For.Migrations())
             .AddLogging(lb => lb.AddFluentMigratorConsole())
             .BuildServiceProvider(false);

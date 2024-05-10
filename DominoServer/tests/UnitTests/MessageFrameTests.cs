@@ -4,7 +4,7 @@ namespace UnitTests;
 
 public class MessageFrameTests
 {
-    private const int MinimalFrameSize = 33;
+    private const int MinimalFrameSize = 37;
 
     [Fact]
     public void ValidateConnexionEncodeDecode()
@@ -23,7 +23,7 @@ public class MessageFrameTests
     [Fact]
     public void ValidateDefaultEncodeDecode()
     {
-        MessageFrame originalFrame = new(FrameCommandType.Default, 9, new Guid(), "Hello Guillaume!");
+        MessageFrame originalFrame = new(FrameCommandType.None, FrameCommandType.None, 9, new Guid(), "Hello Guillaume!");
 
         byte[] frameData = MessageFrameProcess.Encode(originalFrame);
         MessageFrame decodedFrame = MessageFrameProcess.Decode(frameData);
@@ -39,13 +39,13 @@ public class MessageFrameTests
     [Fact]
     public void InvalidEncodeDecode()
     {
-        byte[] invalidFrameData = new byte[28];
+        byte[] invalidFrameData = new byte[MinimalFrameSize - 1];
 
         Check.ThatCode(() => MessageFrameProcess.Decode(invalidFrameData))
             .Throws<FrameFormatException>()
             .WithMessage($"Size of the frame must be higher than {MinimalFrameSize} bytes");
 
-        byte[] validFrameData = new byte[33];
+        byte[] validFrameData = new byte[MinimalFrameSize];
         Check.ThatCode(() => MessageFrameProcess.Decode(validFrameData))
             .DoesNotThrow();
     }

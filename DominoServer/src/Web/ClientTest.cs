@@ -1,6 +1,5 @@
 ﻿using System.Net;
 using System.Net.Sockets;
-using System.Threading;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -85,7 +84,7 @@ public class ClientTest
     public void Send(MessageFrame frame)
     {
         byte[] buffer = MessageFrameProcess.Encode(frame);
-        stream!.WriteAsync(buffer, 0, buffer.Length);
+        stream!.Write(buffer, 0, buffer.Length);
     }
 
     public MessageFrame Receive()

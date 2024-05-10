@@ -1,6 +1,7 @@
-﻿using Infrastructure.Database;
-using Infrastructure.Database.Entities;
+﻿using Infrastructure.DatabaseDbFirst;
+using Infrastructure.DatabaseDbFirst.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using NFluent;
@@ -9,15 +10,20 @@ namespace IntegrationTests;
 
 public class DatabaseTests : IDisposable
 {
-    private readonly ApplicationDbContext dbContext;
+    private readonly AppDbContext dbContext;
 
     private long userId;
 
     public DatabaseTests()
     {
-        IServiceCollection services = Web.Program.ConfigureServices();
+        var configuration = new ConfigurationBuilder()
+            .AddUserSecrets<Web.Program>()
+            .AddJsonFile("appsettings.json")
+            .Build();
+
+        IServiceCollection services = Web.Program.ConfigureServices(configuration);
         IServiceProvider provider = services.BuildServiceProvider();
-        dbContext = provider.GetRequiredService<ApplicationDbContext>();
+        dbContext = provider.GetRequiredService<AppDbContext>();
     }
 
     [Fact]
@@ -28,7 +34,7 @@ public class DatabaseTests : IDisposable
         await dbContext.Users.AddAsync(User(userId));
         await dbContext.SaveChangesAsync();
 
-        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Id == userId);
+        UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.UserId == userId);
         Check.That(user).IsNotNull();
     }
 
@@ -37,13 +43,13 @@ public class DatabaseTests : IDisposable
         Login = "Login",
         Password = "Password",
         Email = "email@gmail.com",
-        Id = id
+        UserId = id
     };
 
     public void Dispose()
     {
         GC.SuppressFinalize(this);
-        UserEntity? user = dbContext.Users.FirstOrDefault(u => u.Id == userId);
+        UserEntity? user = dbContext.Users.FirstOrDefault(u => u.UserId == userId);
         if (user is null) return;
         dbContext.Users.Remove(user);
         dbContext.SaveChanges();

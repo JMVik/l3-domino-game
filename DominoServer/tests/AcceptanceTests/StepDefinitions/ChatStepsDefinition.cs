@@ -66,6 +66,7 @@ public class ChatStepsDefinition : BaseStepsDefinition
         {
             if (client.Id == clientId) continue;
             ReceiveChatMessageDto dto = client.FrameSended!.GetObjectFromMessage<ReceiveChatMessageDto>();
+            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.ReceiveChatMessage);
             Check.That(dto.Message).IsEqualTo(Message);
             Check.That(dto.ChatId).IsEqualTo(GetService<IChatManager>().GlobalChatId);
             Check.That(dto.Sender).IsEqualTo(clientSender!.User!.Login);

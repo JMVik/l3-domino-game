@@ -16,21 +16,21 @@ public class MessageFrameHandlerTests
     public async Task CallHandlerCorrectly()
     {
         bool handleMethodCalled = false;
-        handler.RegisterHandler(FrameCommandType.Default, (_, _) =>
+        handler.RegisterHandler(FrameCommandType.None, (_, _) =>
         {
             handleMethodCalled = true;
             return Task.CompletedTask;
         }, false);
 
-        await handler.HandleAsync(new MessageFrame(FrameCommandType.Default, string.Empty), new ClientMock());
+        await handler.HandleAsync(new MessageFrame(FrameCommandType.None, string.Empty), new ClientMock());
         Check.That(handleMethodCalled).IsTrue();
     }
 
     [Fact]
     public void RegisterHandlerTwice()
     {
-        handler.RegisterHandler(FrameCommandType.Default, (_, _) => Task.CompletedTask);
-        Check.ThatCode(() => handler.RegisterHandler(FrameCommandType.Default, (_, _) => Task.CompletedTask))
+        handler.RegisterHandler(FrameCommandType.None, (_, _) => Task.CompletedTask);
+        Check.ThatCode(() => handler.RegisterHandler(FrameCommandType.None, (_, _) => Task.CompletedTask))
             .Throws<CommandTypeAlreadyHandleException>();
     }
 

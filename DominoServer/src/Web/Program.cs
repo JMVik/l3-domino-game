@@ -1,10 +1,13 @@
 ﻿using Application;
 using Application.Common;
-
 using Infrastructure;
-
+using Infrastructure.DatabaseDbFirst;
+using Infrastructure.DatabaseDbFirst.Entities;
+using Infrastructure.DatabaseDbFirst;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Configuration;
 
 namespace Web;
 
@@ -20,13 +23,19 @@ public class Program
             return;
         }
 
+        var configuration = new ConfigurationBuilder()
+            .AddUserSecrets<Program>()
+            .AddJsonFile("appsettings.json")
+            .Build();
+
         int port = int.Parse(args[1]);
         switch (args[0])
         {
             case "server":
             {
                 int maxClients = int.Parse(args[2]);
-                await StartServerAsync(ConfigureServices().BuildServiceProvider(), port, maxClients, CancellationToken.None);
+                var sp = ConfigureServices(configuration).BuildServiceProvider();
+                await StartServerAsync(sp, port, maxClients, CancellationToken.None);
                 break;
             }
             case "client":
@@ -44,13 +53,14 @@ public class Program
         await server.StartAsync(token);
     }
 
-    public static IServiceCollection ConfigureServices()
+    public static IServiceCollection ConfigureServices(IConfiguration configuration)
     {
+
         ServiceCollection services = [];
 
         services.AddLogging(builder => builder.AddConsole());
         services.AddScoped<IMessageDispatcher, MessageDispatcher>();
-        services.AddInfrastructure();
+        services.AddInfrastructure(configuration);
         services.AddApplication();
 
         return services;

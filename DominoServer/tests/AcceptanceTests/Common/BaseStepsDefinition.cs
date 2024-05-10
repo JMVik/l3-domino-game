@@ -8,7 +8,8 @@ using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
-using Infrastructure.Database;
+using Infrastructure.DatabaseDbFirst;
+using Infrastructure.DatabaseDbFirst.Entities;
 using Infrastructure.Services;
 
 using Web;
@@ -22,7 +23,7 @@ public class BaseStepsDefinition
     protected TestEnvironment TestEnvironment => Context.Get<TestEnvironment>();
     protected Server? Server { get; set; }
     protected List<ClientMock> Clients { get; set; } = [];
-    protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
+    protected AppDbContext DbContext => GetService<AppDbContext>();
     protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     protected Lobby? Lobby { get; set; }
     private Task? ServerTask { get; set; }
@@ -52,6 +53,15 @@ public class BaseStepsDefinition
     public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
+        UserEntity entity = new()
+        {
+            Email = client.User!.Email,
+            Login = client.User!.Login,
+            Password = "GoodPassword!"
+        };
+        DbContext.Users.Add(entity);
+        DbContext.SaveChanges();
+        client.User!.Id = entity.UserId;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
     }
@@ -166,7 +176,6 @@ public class BaseStepsDefinition
             IsLoggedIn = true,
             User = new User
             {
-                Id = clientId,
                 Login = $"Client{clientId}",
                 Email = $"client{clientId}@user.com"
             }

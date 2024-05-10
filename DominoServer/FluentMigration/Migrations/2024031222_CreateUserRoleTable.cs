@@ -6,8 +6,8 @@ public class CreateUserRoleTable : Migration
     public override void Up()
     {
         Create.Table("User_role")
-            .WithColumn("user_id").AsInt32().NotNullable()
-            .WithColumn("role_id").AsInt32().NotNullable()
+            .WithColumn("user_id").AsInt64().NotNullable()
+            .WithColumn("role_id").AsInt64().NotNullable()
             .WithColumn("role_start").AsDateTime().NotNullable().WithDefault(SystemMethods.CurrentDateTime)
             .WithColumn("role_end").AsDateTime().Nullable()
             .WithColumn("role_is_active").AsBoolean().NotNullable().WithDefaultValue(true);

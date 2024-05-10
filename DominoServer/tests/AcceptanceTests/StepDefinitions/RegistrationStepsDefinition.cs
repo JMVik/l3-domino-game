@@ -2,7 +2,7 @@
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 
-using Infrastructure.Database.Entities;
+using Infrastructure.DatabaseDbFirst.Entities;
 
 using Microsoft.EntityFrameworkCore;
 

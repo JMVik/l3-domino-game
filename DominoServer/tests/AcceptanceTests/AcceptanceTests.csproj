@@ -19,6 +19,12 @@
     </PackageReference>
   </ItemGroup>
 
+	<ItemGroup>
+		<Content Include="..\..\src\Web\appsettings.json">
+			<Link>appsettings.json</Link>
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Application\Application.csproj" />
     <ProjectReference Include="..\..\src\Web\Web.csproj" />

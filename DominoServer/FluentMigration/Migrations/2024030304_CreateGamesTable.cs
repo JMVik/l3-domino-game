@@ -6,7 +6,7 @@ public class CreateGamesTable : Migration
     public override void Up()
     {
         Create.Table("Games")
-            .WithColumn("game_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("game_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("start_time").AsDateTime().NotNullable()
             .WithColumn("game_mode").AsString().NotNullable();
     }

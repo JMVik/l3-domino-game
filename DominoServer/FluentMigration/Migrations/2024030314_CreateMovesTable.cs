@@ -6,9 +6,9 @@ public class CreateMovesTable : Migration
     public override void Up()
     {
         Create.Table("Moves")
-            .WithColumn("game_id").AsInt32().NotNullable()
-            .WithColumn("mover_id").AsInt32().NotNullable()
-            .WithColumn("player_id").AsInt32().NotNullable().ForeignKey("Players", "player_id")
+            .WithColumn("game_id").AsInt64().NotNullable()
+            .WithColumn("mover_id").AsInt64().NotNullable()
+            .WithColumn("player_id").AsInt64().NotNullable().ForeignKey("Players", "player_id")
             .WithColumn("dom_type").AsString().NotNullable()
             .WithColumn("move_time").AsDateTime().NotNullable()
             .WithColumn("move_type").AsString().Nullable();

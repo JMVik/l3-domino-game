@@ -6,8 +6,8 @@ public class CreateFriendshipTable : Migration
     public override void Up()
     {
         Create.Table("Friendship")
-            .WithColumn("user_id").AsInt32().NotNullable().PrimaryKey()
-            .WithColumn("friend_id").AsInt32().NotNullable().PrimaryKey()
+            .WithColumn("user_id").AsInt64().NotNullable().PrimaryKey()
+            .WithColumn("friend_id").AsInt64().NotNullable().PrimaryKey()
             .WithColumn("date_start").AsDateTime().NotNullable().WithDefault(SystemMethods.CurrentDateTime)
             .WithColumn("date_end").AsDateTime().Nullable()
             .WithColumn("is_active").AsBoolean().NotNullable().WithDefaultValue(true);

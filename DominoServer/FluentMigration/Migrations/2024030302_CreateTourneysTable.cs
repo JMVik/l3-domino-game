@@ -6,7 +6,7 @@ public class CreateTourneysTable : Migration
     public override void Up()
     {
         Create.Table("Tourneys")
-            .WithColumn("tourney_id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("tourney_id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("tourney_name").AsString().NotNullable()
             .WithColumn("start_date").AsDateTime().NotNullable()
             .WithColumn("end_date").AsDateTime().NotNullable()
