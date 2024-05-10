@@ -32,7 +32,7 @@ namespace NewModels
             }
             else
             {// Temp: need to change exception
-                throw new Exception("Unexpected error on placing first domino");
+                throw new InvalidPieceException("Unexpected error on placing first domino");
             }
         }
 
@@ -93,7 +93,7 @@ namespace NewModels
 
             foreach (var endPos in endPositions)
             {
-                if (domino.Side1 == domino.Side2)
+                if (domino.isDouble())
                 {
                     Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
                     foreach (Orientation orientation in perpendicularOrientations)
@@ -149,6 +149,60 @@ namespace NewModels
             possibleMoves.Add(possibleMovesUp);// indice : 1
             possibleMoves.Add(possibleMovesLeft);// indice : 2
             possibleMoves.Add(possibleMovesRight); // indice : 3
+
+            return possibleMoves;
+        }*/
+        // Refactoring (version eric)
+        public List<List<Move>> GetDominoPossibleMoves(Domino domino)
+        {
+            List<List<Move>> possibleMoves = new List<List<Move>>();
+
+            List<Move> possibleMovesRight = new List<Move>();
+            List<Move> possibleMovesLeft = new List<Move>();
+            List<Move> possibleMovesDown = new List<Move>();
+            List<Move> possibleMovesUp = new List<Move>();
+
+            foreach (var endPos in endPositions)
+            {
+                var orientations = domino.isDouble()
+                    ? new[]
+                    {
+                        Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop,
+                        Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight
+                    }
+                    : new[]
+                    {
+                        Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown,
+                        Orientation.VerticalUp
+                    };
+                foreach (Orientation orientation in orientations)
+                {
+                    var move = new Move(domino, endPos.Row, endPos.Col, orientation);
+                    if (CanPlaceDomino(move))
+                    {
+                        switch (orientation)
+                        {
+                            case Orientation.VerticalDown:
+                                possibleMovesDown.Add(move);
+                                break;
+                            case Orientation.VerticalUp:
+                                possibleMovesUp.Add(move);
+                                break;
+                            case Orientation.HorizontalRight:
+                                possibleMovesRight.Add(move);
+                                break;
+                            case Orientation.HorizontalLeft:
+                                possibleMovesLeft.Add(move);
+                                break;
+                            
+                        }
+                    }
+                }
+            }
+            possibleMoves.Add(possibleMovesDown);
+            possibleMoves.Add(possibleMovesUp);
+            possibleMoves.Add(possibleMovesLeft);
+            possibleMoves.Add(possibleMovesRight);
 
             return possibleMoves;
         }
