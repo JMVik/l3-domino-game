@@ -22,6 +22,7 @@ build_server:
       - DominoServer/tests/IntegrationTests/obj
       - DominoServer/tests/AcceptanceTests/bin
       - DominoServer/tests/AcceptanceTests/obj
+    expire_in: 1 week
 
 .server_tests_base:
   stage: tests
@@ -39,6 +40,7 @@ build_server:
     reports:
       junit:
         - ./**/*test-result.xml
+    expire_in: 1 week
 
 server_unit_tests:
   extends: .server_tests_base

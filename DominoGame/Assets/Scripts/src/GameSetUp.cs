@@ -1,10 +1,11 @@
 using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Models;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,7 +14,9 @@ public class GameSetUp : MonoBehaviour
 {
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
+    public static float[] BordsZoneDeJeu = new float[4] { 0f, 0f, 0f, 0f };
     public static GameObject DisplayMessage;
+    public GameObject EndGame;
 
     public static Game game;
     private Domino DominoV;
@@ -22,6 +25,7 @@ public class GameSetUp : MonoBehaviour
     private readonly Player player1 = new Player("Joan", PlayerAvatar.Avatar1, 30, Role.Player);
     private readonly Player player2 = new Player("Elias", PlayerAvatar.Avatar1, 30, Role.Player);
     public List<TMP_Text> PlayerName;
+    public List<TMP_Text> PlayerNameEndGame;
 
     public Transform ParentElement;
     private Vector3 position;
@@ -33,7 +37,13 @@ public class GameSetUp : MonoBehaviour
     // List of GameObject where it is not allowed to move the game board
     public List<GameObject> NoMouvementGameObject;
 
-    // Start is called before the first frame update
+    //Last player to play
+    public static int lastPlayer;
+
+    public GameTimer gameTimer;
+
+    public List<PlayerTimer> playerTimers;
+
     void Start()
     {
         DisplayMessage = GameObject.Find("Message");
@@ -102,17 +112,36 @@ public class GameSetUp : MonoBehaviour
 
         UpdateDominoesLeft();
         game.SetCurrentPlayer();
+
+        StartPlayerTimerEvent += StartPlayerTimer;
+        CheckEndGameWinnerEvent += CheckEndGameWinner;
+
         if (game.FindWinner() != -1)
         {
+            index = 0;
+            foreach (Player player in game.ListOfPlayer)
+            {
+                PlayerNameEndGame[index++].text = player.Login;
+            }
+            EndGame.SetActive(true);
             StartCoroutine(ShowMessageForDuration("Player " + game.FindWinner() + " won!"));
             game.CurrentPlayer = -1;
             SetInteractable();
         }
-        else if (GameSetUp.game.PlayerBlocked())
+        else if (game.PlayerBlocked())
         {
+            if (game.IsBlocked())
+            {
+                index = 0;
+                foreach (Player player in game.ListOfPlayer)
+                {
+                    PlayerNameEndGame[index++].text = player.Login;
+                }
+                EndGame.SetActive(true);
+            }
             StartCoroutine(ShowMessageForDuration("Player " + (game.CurrentPlayer + 1) + " blocked!"));
-            GameSetUp.game.SetCurrentPlayer();
-            GameSetUp.SetInteractable();
+            game.SetCurrentPlayer();
+            SetInteractable();
         }
 
         //disable opponent dominoes for the current player
@@ -122,8 +151,6 @@ public class GameSetUp : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float Scroll = Input.mouseScrollDelta.y;
-
         if (NoMouvementGameObject.Any(g => g.activeInHierarchy))
         {
             return;
@@ -133,8 +160,17 @@ public class GameSetUp : MonoBehaviour
         {
             ZoneDeJeu.transform.position = defaultPosition;
             ZoneDeJeu.transform.localScale = defaultScale;
+            BordsZoneDeJeu = new float[4] { DominoPlacement.positionRight[0] - 154, 0f, DominoPlacement.positionLeft[0] + 154, 0f };
         }
 
+        ScrollManagement();
+
+        DeplacementZoneDeJeu();
+    }
+
+    public void ScrollManagement()
+    {
+        float Scroll = Input.mouseScrollDelta.y;
         if (Scroll != 0)
         {
             // Calculer le changement d'échelle en fonction de la vitesse de zoom
@@ -147,23 +183,33 @@ public class GameSetUp : MonoBehaviour
 
             //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
         }
+    }
 
-        //Déplacements de la ZoneDeJeu avec les flèches du clavier
-        if (Input.GetKey(KeyCode.LeftArrow))
-        {
-            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
-        }
-        if (Input.GetKey(KeyCode.RightArrow))
+    public void DeplacementZoneDeJeu()
+    {
+        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0] > -740)
         {
             ZoneDeJeu.transform.position += new Vector3(-200 * Time.deltaTime, 0, 0);
+            BordsZoneDeJeu[0] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[2] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1] > -378)
         {
             ZoneDeJeu.transform.position += new Vector3(0, -200 * Time.deltaTime, 0);
+            BordsZoneDeJeu[1] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[3] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.DownArrow))
+        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[2] < 740)
+        {
+            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
+            BordsZoneDeJeu[0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[2] += 200f * Time.deltaTime;
+        }
+        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[3] < 453)
         {
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
+            BordsZoneDeJeu[1] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[3] += 200f * Time.deltaTime;
         }
     }
 
@@ -252,10 +298,10 @@ public class GameSetUp : MonoBehaviour
             //TODO : Add it in a method AddDominoToGameboard
             GameObject.Find(domino.ComponentName).GetComponent<Button>().interactable = false;
         }
+        CheckEndGameWinnerEvent.Invoke(); //affichage fenetre
         ChangePlayerSignal();
-        GameObject.Find("Right").GetComponent<Button>().interactable = false;
-        GameObject.Find("Left").GetComponent<Button>().interactable = false;
-
+        GameObject.Find("Right" + lastPlayer).GetComponent<Button>().interactable = false;
+        GameObject.Find("Left" + lastPlayer).GetComponent<Button>().interactable = false;
     }
 
     public static void ChangePlayerSignal()
@@ -268,6 +314,7 @@ public class GameSetUp : MonoBehaviour
                 Color newColor = signalTurn.GetComponent<Image>().color;
                 newColor.a = 255;
                 signalTurn.GetComponent<Image>().color = newColor;
+                StartPlayerTimerEvent.Invoke();
             }
             else
             {
@@ -277,6 +324,33 @@ public class GameSetUp : MonoBehaviour
                 signalTurn.GetComponent<Image>().color = newColor;
             }
         }
+    }
+
+    public static event Action StartPlayerTimerEvent;
+    public static event Action CheckEndGameWinnerEvent;
+
+    public void StartPlayerTimer()
+    {
+        playerTimers[game.CurrentPlayer].StartTimer();
+    }
+    
+    public void CheckEndGameWinner()
+    {
+        if (game.FindWinner() != -1)
+        {
+            int index = 0;
+            foreach (Player player in game.ListOfPlayer)
+            {
+                PlayerNameEndGame[index++].text = player.Login;
+            }
+            EndGame.SetActive(true);
+        }
+    }
+
+    void UnDisable()
+    {
+        StartPlayerTimerEvent -= StartPlayerTimer;
+        CheckEndGameWinnerEvent -= CheckEndGameWinner;
     }
 
     public void QuitterJeu()

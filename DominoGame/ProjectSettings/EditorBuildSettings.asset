@@ -10,8 +10,11 @@ EditorBuildSettings:
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/MenuPlayScene.unity
-    guid: e4f827fa508c8f8408c9e41a2075105f
+    guid: 90d7f6c0d4e551d4eb7ff7d17fd54008
   - enabled: 1
     path: Assets/Scenes/JeuScene.unity
-    guid: f94befd1db197d545b06ecc7c49841e9
+    guid: cb7a17dfdb1fe2340b8365c22f7a2f7f
+  - enabled: 0
+    path: Assets/Scenes/Empty.unity
+    guid: e42c5f567eabc2c4baa9025e26132116
   m_configObjects: {}

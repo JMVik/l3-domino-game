@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Assets.Scripts.src;
 
 public class MenuPlayScript : MonoBehaviour
 {
@@ -13,8 +14,20 @@ public class MenuPlayScript : MonoBehaviour
     public string AppliedPseudo;
     private float ScrollSpeed = 50.0f;
 
+    public GameObject LoadingScreenPanel;
+    public LoadingScreen LoadScene;
+    public PopupManager PopupMenu;
+    public PopupManager PopupListLobby;
+    public PopupManager PopupLobby;
+
     public void Start()
     {
+        if (MenuPrincipal.ConnexionSuccess)
+        {
+            PopupMenu.ShowMessage("Connexion réussie", Color.green);
+            MenuPrincipal.ConnexionSuccess = false;
+        }
+        
         // Valeur de la vitesse de défilement
         Country.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
 
@@ -32,6 +45,21 @@ public class MenuPlayScript : MonoBehaviour
         AppliedPseudo = PseudoInput.text;
     }
 
+    public void CreateLobbyPopup()
+    {
+        PopupLobby.ShowMessage("Salon créé !", Color.green);
+    }
+
+    public void JoinLobbyPopup()
+    {
+        PopupLobby.ShowMessage("Salon rejoint !", Color.green);
+    }
+
+    public void QuitLobbyPopup()
+    {
+        PopupListLobby.ShowMessage("Salon quitté !", Color.green);
+    }
+
     public void Deconnexion()
     {
         SceneManager.LoadScene(0);
@@ -39,7 +67,8 @@ public class MenuPlayScript : MonoBehaviour
 
     public void Jouer()
     {
-        SceneManager.LoadScene(2);
+        LoadingScreenPanel.SetActive(true);
+        LoadScene.LoadingScreenFunction();
     }
 
     public void Quitter()

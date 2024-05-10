@@ -1,6 +1,9 @@
-using DominoCommon.com.domino.common.Scripts;
+using Assets.Scripts.src;
 using System;
 using System.Text.RegularExpressions;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,75 +12,96 @@ using UnityEngine.UI;
 
 public class MenuPrincipal : MonoBehaviour
 {
+    EventSystem system;
+
+    public GameObject Main;
+    public GameObject Connexion;
+    public GameObject Inscription;
+
     public TMP_InputField PseudoInput;
     public TMP_InputField EmailInputInscription;
-    public TMP_InputField DateDeNaissanceInput;
+    public TMP_InputField BirthDateInput;
     public TMP_InputField LoginInputConnexion;
     public TMP_Text ErrorMessage;
-    public Button SInscrire;
-    public Button SeConnecter;
+    public Button SendInscription;
+    public Button SendConnexion;
     private string previousValue = "";
-    private User UserI;
-    EventSystem system;
     public PasswordInfo PasswordConnexion;
     public PasswordInfo PasswordInscription;
     public PasswordInfo PasswordRepeatInscription;
+
+    public PopupManager Popup;
+
+    public static bool ConnexionSuccess;
 
     // Start is called before the first frame update
     void Start()
     {
         Screen.fullScreen = true;
-        SeConnecter.enabled = false;
-        SInscrire.enabled = false;
+        SendConnexion.interactable = false;
+        SendInscription.interactable = false;
         system = EventSystem.current;
+        Client.EventHandler.RegistrationResponseEvent += RegistrationFeedBack;
+    }
+
+    private void RegistrationFeedBack(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            Debug.Log("Registration successful !");
+        }
+        else
+        {
+            Debug.LogError($"Registration failed :( because of {dto.ErrorType}");
+        }
+    }
+
+    private void OnDisable()
+    {
+        Client.EventHandler.RegistrationResponseEvent -= RegistrationFeedBack;
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        InscriptionValide();
-        ConnexionValide();
+        InscriptionValidation();
+        ConnexionValidation();
         TabOuMajTabPresse();
     }
 
-    private void ConnexionValide()
+    private void ConnexionValidation()
     {
         //Bouton connexion check valide
         if (!String.IsNullOrWhiteSpace(LoginInputConnexion.text) &&
            !String.IsNullOrWhiteSpace(PasswordConnexion.InputPassword.text)
            )
         {
-            SeConnecter.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
-            SeConnecter.enabled = true;
+            SendConnexion.interactable = true;
         }
         else
         {
-            SeConnecter.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
-            SeConnecter.enabled = false;
+            SendConnexion.interactable = false;
         }
     }
 
-    private void InscriptionValide()
+    private void InscriptionValidation()
     {
         //Bouton inscription check valide
         if (!String.IsNullOrWhiteSpace(EmailInputInscription.text) &&
            !String.IsNullOrWhiteSpace(PasswordInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PasswordRepeatInscription.InputPassword.text) &&
            !String.IsNullOrWhiteSpace(PseudoInput.text) &&
-           (DateDeNaissanceInput.text.Length == 10)
+           (BirthDateInput.text.Length == 10)
            )
         {
             //si les mots de passes sont identiques et l'email est valide
             if ((PasswordInscription.InputPassword.text == PasswordRepeatInscription.InputPassword.text) && (Regex.IsMatch(EmailInputInscription.text, @"^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$")))
             {
-                SInscrire.GetComponent<Image>().color = new Color(100f / 255f, 255f / 255f, 142f / 255f);
-                SInscrire.enabled = true;
+                SendInscription.interactable = true;
             }
-
             else
             {
-                SInscrire.GetComponent<Image>().color = new Color(170f / 255f, 170f / 255f, 170f / 255f);
-                SInscrire.enabled = false;
+                SendInscription.interactable = false;
             }
         }
     }
@@ -111,17 +135,30 @@ public class MenuPrincipal : MonoBehaviour
         }
     }
 
-    public void Connexion()
+    public void ConnexionTransition()
     {
+        // TODO : Ajouter les vérifications des informations
+        ConnexionSuccess = true;
         SceneManager.LoadScene(1);
     }
 
-    public void Inscription()
+    public void InscriptionTransition()
     {
+        MessageFrame frame = MessageFrameHelper.RegistrationFrame(new RegistrationDto
+        {
+            Email = EmailInputInscription.text,
+            Login = PseudoInput.text,
+            Password = PasswordInscription.InputPassword.text
+        });
+        Client.Instance.AddToSendQueue(frame);
+        Main.SetActive(false);
+        Inscription.SetActive(false);
+        Connexion.SetActive(true);
+        Popup.ShowMessage("Inscription réussie", Color.green);
         ClearInscription();
     }
 
-    public void Quitter()
+    public void Quit()
     {
         Application.Quit();
     }
@@ -132,12 +169,12 @@ public class MenuPrincipal : MonoBehaviour
         PasswordInscription.InputPassword.text = "";
         PasswordRepeatInscription.InputPassword.text = "";
         PseudoInput.text = "";
-        DateDeNaissanceInput.text = "";
+        BirthDateInput.text = "";
     }
 
     public void DateFormat()
     {
-        string input = DateDeNaissanceInput.text;
+        string input = BirthDateInput.text;
         if (!String.IsNullOrEmpty(input))
         {
             if (input.Length == 2 || input.Length == 5)
@@ -145,14 +182,14 @@ public class MenuPrincipal : MonoBehaviour
                 if (previousValue.Length < input.Length)
                 {
                     input += "/";
-                    DateDeNaissanceInput.text = input;
-                    DateDeNaissanceInput.stringPosition = input.Length;
+                    BirthDateInput.text = input;
+                    BirthDateInput.stringPosition = input.Length;
                 }
                 else
                 {
                     input = input.Remove(input.Length - 1);
-                    DateDeNaissanceInput.text = input;
-                    DateDeNaissanceInput.stringPosition = input.Length;
+                    BirthDateInput.text = input;
+                    BirthDateInput.stringPosition = input.Length;
                 }
             }
         }
