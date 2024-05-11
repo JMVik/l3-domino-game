@@ -23,7 +23,7 @@ namespace Assets.Scripts.src
                 GameSetUp.gameManager.NextTurn();
             }
             //event domino pour rafraichir l'affichage
-            GameSetUp.gameManager.CallDisplayHandMethodEvent();
+            //GameSetUp.gameManager.CallDisplayHandMethodEvent();
 
         }
     }
