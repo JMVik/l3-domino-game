@@ -189,18 +189,21 @@ public class GameSetUp : MonoBehaviour
             Vector3 mousePosition = Input.mousePosition;
             Vector3 newPosition = new Vector3(0.05f * (mousePosition.x - 700f), 0.05f * (mousePosition.y - 400f), ZoneDeJeu.transform.position.z);
 
-            ZoneDeJeu.transform.position += newPosition * Scroll;
+            ZoneDeJeu.transform.position -= newPosition * Scroll;
 
+            float[] PreviousBords = new float[4];
             for (int i = 0; i < 4; i++)
             {
-                BordsZoneDeJeu[i][0] += newPosition[i % 2] * Scroll;
+                PreviousBords[i] = BordsZoneDeJeu[i][0];
+                BordsZoneDeJeu[i][0] -= newPosition[i % 2] * Scroll;
             }
             if (BordsZoneDeJeu[0][0] <= BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] <= BordsZoneDeJeu[1][1]
-             || BordsZoneDeJeu[2][0] >= BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] >= BordsZoneDeJeu[3][1])
+             || BordsZoneDeJeu[2][0] >= BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] >= BordsZoneDeJeu[3][1]
+             || (1f + Scroll * 0.1f) * ZoneDeJeu.transform.localScale.x <= 0.3f || (1f + Scroll * 0.1f) * ZoneDeJeu.transform.localScale.x >= 2f)
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    BordsZoneDeJeu[i][0] -= newPosition[i % 2] * Scroll;
+                    BordsZoneDeJeu[i][0] = PreviousBords[i];
                 }
                 ZoneDeJeu.transform.position = oldPosition;
                 return;
