@@ -35,8 +35,6 @@ namespace NewModels
 
         public void PlaceDomino(Player currentPlayer, Move move, bool Left)
         {
-            if (Left)
-                Debug.Log("Left");
             if (CanPlaceDomino(move) && currentPlayer.Hand.Contains(move.Domino))
             {
                 AddDomino(move, Left);

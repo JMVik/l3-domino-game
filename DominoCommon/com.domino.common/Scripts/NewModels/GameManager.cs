@@ -9,6 +9,7 @@ namespace NewModels
     {
 
         public event EndGameEvent CheckEndGameMethodEvent;
+        public event EndGameEvent DisplayHandMethodEvent;
         public event StartTimerEvent StartPlayerTimerEvent;
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
@@ -202,6 +203,11 @@ namespace NewModels
                 }
                 StartPlayerTimerEvent.Invoke();
             }
+        }
+
+        public void CallDisplayHandMethodEvent()
+        {
+            DisplayHandMethodEvent.Invoke();
         }
 
         //if the call is from IsBlocked we dont change the currentPlayer

@@ -62,6 +62,7 @@ public class GameSetUp : MonoBehaviour
         //use to display the ranking when there is a winner
         gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
+        gameManager.DisplayHandMethodEvent += UpdateHand;
 
     }
 
@@ -71,6 +72,7 @@ public class GameSetUp : MonoBehaviour
         //use to display the ranking when there is a winner
         gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
+        gameManager.DisplayHandMethodEvent -= UpdateHand;
     }
 
     public void PlayerHandInitialization() //TODO : once we can play on multiple client this need to only initialize the player in front of the desktop
@@ -96,6 +98,30 @@ public class GameSetUp : MonoBehaviour
             }
             position = new Vector3(-300, 0, 0);
         }
+    }
+
+    public void UpdateHand() //TODO : once we can play on multiple client this need to only initialize the player in front of the desktop
+    {
+        //use to place the domino of each hand of player correctly on the screen 
+        
+        GameObject obj;
+        int n = gameManager.CurrentPlayerIndex;
+        if (n != 0)
+            obj = GameObject.Find("ZonePocheO" + n);
+        else
+            obj = GameObject.Find("ZonePoche");
+        ParentElement = obj.transform;
+        for (int i = 0; i < gameManager.players[n].Hand.Count; i++)
+        {
+            DominoV = gameManager.players[n].Hand[i];
+
+            DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i, new Vector3(0, 0, 0));
+            position += new Vector3(100, 0, 0);
+
+            gameManager.players[n].Hand[i].ComponentName = "Domino" + n + i;
+        }
+        position = new Vector3(-300, 0, 0);
+        
     }
 
     private void PlayFirstDomino()
