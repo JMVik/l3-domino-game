@@ -157,6 +157,8 @@ public class GameSetUp : MonoBehaviour
         PlayFirstDomino();
         DominoPlacement.positionLeft = new Vector3(0, 0, 0);
         DominoPlacement.positionRight = new Vector3(0, 0, 0);
+        DominoPlacement.CurrentDirectionLeft = "Left";
+        DominoPlacement.CurrentDirectionRight = "Right";
         PlayerHandInitialization();
 
         //display the remaining domino in hand
@@ -277,6 +279,32 @@ public class GameSetUp : MonoBehaviour
         else if (lastMove.Orientation == Orientation.HorizontalLeft)
         {
             if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
+            {
+                number1Image.sprite = number2Sprite;
+                number2Image.sprite = number1Sprite;
+            }
+            else
+            {
+                number1Image.sprite = number1Sprite;
+                number2Image.sprite = number2Sprite;
+            }
+        }
+        else if (lastMove.Orientation == Orientation.VerticalUp)
+        {
+            if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
+            {
+                number1Image.sprite = number2Sprite;
+                number2Image.sprite = number1Sprite;
+            }
+            else
+            {
+                number1Image.sprite = number1Sprite;
+                number2Image.sprite = number2Sprite;
+            }
+        }
+        else if (lastMove.Orientation == Orientation.VerticalDown)
+        {
+            if (lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;

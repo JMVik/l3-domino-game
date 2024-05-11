@@ -232,13 +232,6 @@ namespace NewModels
             possibleMoves.Add(possibleMovesLeftSide);
             possibleMoves.Add(possibleMovesRightSide);
 
-            foreach (var move in possibleMoves)
-            {
-                foreach (var move2 in move)
-                {
-                    Debug.Log("Count : " + move2.Count);
-                }
-            }
             return possibleMoves;
         }
 
