@@ -244,16 +244,6 @@ namespace NewModels
             return possibleMoves;
         }
 
-        /*public List<Move> GetPlayerPossibleMoves(Player player)
-        {
-            List<Move> possibleMoves = new List<Move>();
-
-            foreach (Domino domino in player.Hand)
-                foreach (Move possibleMove in GetDominoPossibleMoves(domino, 1))
-                    possibleMoves.Add(possibleMove);
-            return possibleMoves;
-        }*/
-
         private void AddFirstDomino(Move move)
         {
             bool normalOrientation;
@@ -320,8 +310,6 @@ namespace NewModels
             }
             moveHistory.AddToHistory(move);
             UpdatePlacementPositions(move.Row, move.Col, move.Orientation, Left);
-            /*foreach (var endPos in endPositions)
-                Console.WriteLine(endPos.ToString());*/
         }
 
         private void UpdatePlacementPositions(int row, int col, Orientation orientation, bool Left)

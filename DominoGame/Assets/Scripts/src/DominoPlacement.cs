@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DominoPlacement : MonoBehaviour
+public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
 {
     public static Domino dominoPress;
     public static Vector3 positionLeft;

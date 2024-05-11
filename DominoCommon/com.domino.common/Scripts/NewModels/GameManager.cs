@@ -15,7 +15,7 @@ namespace NewModels
         private const int numberOfRow = 40;
         private const int numberOfCol = 40;
         public readonly List<Player> players;
-        private readonly DominoStack stack;
+        public readonly DominoStack stack;
         public readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
@@ -148,16 +148,15 @@ namespace NewModels
             int isBlocked = 0;
             foreach (Player player in players)
             {
-                /*if (PlayerBlocked(player))
+                if (PlayerBlocked(player))
                 {
                     isBlocked++;
-                }*/
+                }
             }
             //if everyone is blocked and the stack is empty then the game is blocked
             return isBlocked == players.Count;//&& Gameboard.StackIsEmpty(); // TODO put it back
 
         }
-
 
         public int CheckWin() //refactored
         {
@@ -196,11 +195,11 @@ namespace NewModels
             }
             else
             {
-                /*if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
+                if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
                 {
                     gameIsFinish = false;
                     NextTurn();
-                }*/
+                }
                 StartPlayerTimerEvent.Invoke();
             }
         }

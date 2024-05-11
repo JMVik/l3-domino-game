@@ -13,14 +13,10 @@ namespace DominoCommon.com.domino.common.Scripts.Models
         private const double PercentageOfLevelBettedRanked = 0.01;
         private const double PercentageOfLevelBettedTourney = 0.1;
         private const int FlatBet = 10;
+        private const int UnrankedBet = 0;
 
-        /// <summary>
-        /// Calculates the starting bet based on the percentage of level betted and flat bet for each player.
-        /// </summary>
-        /// <param name="percentageOfLevelBetted">The percentage of the player's level to be betted.</param>
-        /// <param name="listOfPlayer">The list of players participating in the game.</param>
-        /// <returns>The total bet.</returns>
-        private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer)
+        //compute the bet and take it from the player level
+        private static int StartingBet(double percentageOfLevelBetted, List<Player> listOfPlayer) 
         {
             int totalBet = 0;
             foreach (Player player in listOfPlayer)
@@ -32,12 +28,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             return totalBet;
         }
 
-        /// <summary>
-        /// Determines the bet based on the game mode.
-        /// </summary>
-        /// <param name="listOfPlayer">The list of players participating in the game.</param>
-        /// <param name="mode">The mode of the game.</param>
-        /// <returns>The total bet.</returns>
+        //get the bet based on the type of game
         public static int GetBet(List<Player> listOfPlayer, GameMode mode)
         {
             switch (mode)
@@ -45,7 +36,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                 case GameMode.Ranked:
                     return StartingBet(PercentageOfLevelBettedRanked, listOfPlayer);
                 case GameMode.UnRanked:
-                    return 0;
+                    return UnrankedBet;
                 case GameMode.Tourney:
                     return StartingBet(PercentageOfLevelBettedTourney, listOfPlayer);
                 default:
@@ -53,13 +44,17 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        /// <summary>
-        /// Distributes the earned score among players based on their rankings.
-        /// </summary>
-        /// <param name="bet">The total bet.</param>
-        /// <param name="listOfPlayer">The list of players participating in the game.</param>
+        // shared the bet once the game is finished
+        //explanation : 
+        //assume that listOfPlayer.Count = 4
+        //sum we'll be 1+2+3=6
+        //so the first player win (4-1)/6 = 50% of total bet
+        //the second win (4-2)/6 = 34% of total bet
+        //the third win (4-3)/6=  16% of total bet
+        //the fourth win (4-4)/6 = 0% of total bet
         private static void ScoreDistributionPlayers(int bet, List<Player> listOfPlayer)
         {
+            //compute the denominator of the shared fraction
             int sum = 0;
             for (int i = 1; i < listOfPlayer.Count; i++)
             {
@@ -68,9 +63,9 @@ namespace DominoCommon.com.domino.common.Scripts.Models
 
             foreach (Player player in listOfPlayer)
             {
-                if (player.PlayerRanking > 0 && player.PlayerRanking <= listOfPlayer.Count)
+                if (player.PlayerRanking > 0 && player.PlayerRanking <= listOfPlayer.Count) //check if the ranking is between 1 and number of player
                 {
-                    double share = listOfPlayer.Count - player.PlayerRanking;
+                    double share = listOfPlayer.Count - player.PlayerRanking; 
                     int pointEarned = (int)((share / sum) * bet);
                     player.Level += pointEarned;
                 }
@@ -81,11 +76,6 @@ namespace DominoCommon.com.domino.common.Scripts.Models
             }
         }
 
-        /// <summary>
-        /// Distributes bets among players and updates their scores.
-        /// </summary>
-        /// <param name="listOfPlayer">The list of players participating in the game.</param>
-        /// <param name="mode">The mode of the game.</param>
         private static void BetDistribution(List<Player> listOfPlayer, GameMode mode)
         {
             int totalBet = GetBet(listOfPlayer, mode);

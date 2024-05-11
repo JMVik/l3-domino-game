@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DominoUI : MonoBehaviour
+public class DominoUI : MonoBehaviour //TODO refactoring once finish
 {
     public Domino DominoV;
     //public DominoPlacer DominoPlacer;

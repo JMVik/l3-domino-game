@@ -62,6 +62,7 @@ public class GameSetUp : MonoBehaviour
         //use to display the ranking when there is a winner
         gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
+
     }
 
     //TODO : Call it
@@ -72,7 +73,7 @@ public class GameSetUp : MonoBehaviour
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
     }
 
-    private void PlayerHandInitialization()
+    public void PlayerHandInitialization() //TODO : once we can play on multiple client this need to only initialize the player in front of the desktop
     {
         //use to place the domino of each hand of player correctly on the screen 
         for (int n = 0; n < gameManager.players.Count; n++)
