@@ -95,6 +95,16 @@ public class Game
         return placer.GetPlayerPossibleMoves(player);
     }
 
+    public Dictionary<long, int> GetNumberOfDominoAllPlayer()
+    {
+        Dictionary<long, int> numberOfDomino = [];
+        foreach (GamePlayer player in Players)
+        {
+            numberOfDomino.Add(player.Id, player.Hand.Count);
+        }
+        return numberOfDomino;
+    }
+
     // Need for test only
     public void DisplayGrid() // Temp: print in the console
     {

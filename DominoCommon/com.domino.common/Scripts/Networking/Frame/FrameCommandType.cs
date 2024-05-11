@@ -33,6 +33,7 @@
         PlayerPoints,
         Draw,
         PossibleMoves,
+        NumberOfDominoPerPlayer,
 
         // Chat Command Type
         JoinGlobalChat,

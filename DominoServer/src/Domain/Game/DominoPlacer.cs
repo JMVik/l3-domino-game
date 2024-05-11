@@ -173,35 +173,35 @@ public class DominoPlacer(GameGridDto gridDto)
         {
             case Orientation.HorizontalLeft:
                 if (col - 2 > 0)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row, col - 2));
                 break;
             case Orientation.HorizontalRight:
                 if (col + 2 < gridDto.Row - 1)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row, col + 2));
                 break;
             case Orientation.VerticalUp:
                 if (row - 2 > 0)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row - 2, col));
                 break;
             case Orientation.VerticalDown:
                 if (row + 2 < gridDto.Col - 1)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row + 2, col));
                 break;
             case Orientation.PerpendicularHorizontalFromBottom:
                 if (row - 1 > 0)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row - 1, col));
                 break;
             case Orientation.PerpendicularHorizontalFromTop:
                 if (row + 1 < gridDto.Row)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row + 1, col));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
                 if (col + 1 < gridDto.Col - 1)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row, col + 1));
                 break;
             case Orientation.PerpendicularVerticalFromRight:
                 if (col - 1 > 0)
-                    newEndPos.Add(new GridCell(row, col));
+                    newEndPos.Add(new GridCell(row, col - 1));
                 break;
         }
 

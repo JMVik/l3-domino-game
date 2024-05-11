@@ -278,12 +278,43 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             return;
         }
 
+        await SendOkToClient(client, FrameCommandType.PlayerPlays);
+
+        Dictionary<long, int> numberOfDomino = await dispatcher.Dispatch(new GameGetNumberOfDominoQuery(game.Id));
+        NumberOfDominoAllPlayerDto dtoNumberDomino = new()
+        {
+            NumberOfDomino = numberOfDomino,
+        };
+
         List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
         foreach (IClient clientInGame in clientsInGame)
         {
-            await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.PlayerPlaysFrame(dto)));
+            await clientInGame.SendAsync(new NetworkFrame([
+                MessageFrameBuilder.PlayerPlaysFrame(dto),
+                MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
+                {
+                    IdUserPlaying = game.PlayerPlaying.Id
+                }),
+                MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
+            ]));
         }
-        await SendOkToClient(client, FrameCommandType.PlayerPlays);
+
+        PossibleMovesDto possibleMovesdto = new()
+        {
+            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MoveDto
+            {
+                Col = p.Col,
+                Row = p.Row,
+                Orientation = p.Orientation,
+                Domino = new DominoDto
+                {
+                    Side1 = p.Domino.Side1,
+                    Side2 = p.Domino.Side2,
+                },
+                PlayerId = p.PlayerId
+            }).ToList()
+        };
+        await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)

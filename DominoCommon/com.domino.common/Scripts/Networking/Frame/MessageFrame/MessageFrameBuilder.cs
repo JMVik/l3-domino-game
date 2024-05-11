@@ -85,6 +85,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame PossibleMovesFrame(PossibleMovesDto dto)
             => new MessageFrame(FrameCommandType.PossibleMoves, dto.ToJson());
 
+        public static MessageFrame NumberOfDominoPerPlayerFrame(NumberOfDominoAllPlayerDto dto)
+            => new MessageFrame(FrameCommandType.NumberOfDominoPerPlayer, dto.ToJson());
+
         public static MessageFrame LeaveGlobalChatFrame()
             => new MessageFrame(FrameCommandType.LeaveGlobalChat, string.Empty);
     }

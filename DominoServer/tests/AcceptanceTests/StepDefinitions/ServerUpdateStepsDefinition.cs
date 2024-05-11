@@ -89,18 +89,21 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Chaque joueur savent qui commence à jouer")]
     public void ThenChaqueJoueurSaventQuiCommenceAJouer()
     {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
             currentPlayerId = dto.IdUserPlaying;
             Check.That(dto.IdUserPlaying).IsStrictlyGreaterThan(0);
+            Check.That(currentPlayerId).IsEqualTo(game.PlayerPlaying.Id);
         }
     }
 
     [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
     public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)
@@ -108,10 +111,12 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
                 MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
                 PossibleMovesDto dto = frame.GetObjectFromMessage<PossibleMovesDto>();
                 Check.That(dto.Moves.Count).IsStrictlyGreaterThan(0);
+                Check.That(client.User!.Id).IsEqualTo(game.PlayerPlaying.Id);
             }
             else
             {
                 Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves)).Throws<MessageFrameNotFoundException>();
+                Check.That(client.User!.Id).IsNotEqualTo(game.PlayerPlaying.Id);
             }
         }
     }

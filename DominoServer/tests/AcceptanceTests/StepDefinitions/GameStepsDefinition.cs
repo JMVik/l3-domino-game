@@ -3,14 +3,13 @@ using Application.Interfaces.Managers;
 using CommonTests;
 using CommonTests.Fixtures;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-using Infrastructure.Services;
 using Infrastructure.Services.Managers;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -18,6 +17,8 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "Game")]
 public class GameStepsDefinition : BaseStepsDefinition
 {
+    private long currentPlayerId;
+
     protected GameStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
@@ -112,30 +113,53 @@ public class GameStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le domino est placé et les autres joueurs reçoivent l'information")]
+    [Then(@"Le domino est placé et les autres joueurs reçoivent les différentes informations")]
     public void ThenLeDominoEstPlaceEtLesAutresJoueursRecoiventLinformation()
     {
         Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
-            if (client.User!.Id == game.PlayerPlaying.Id)
+            MessageFrame frameMove = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+            PlayerPlayDto dtoMove = frameMove.GetObjectFromMessage<PlayerPlayDto>();
+            Check.That(dtoMove.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
+
+            MessageFrame frameChangeTurn = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
+            PlayerTurnDto dtoChangeTurn = frameChangeTurn.GetObjectFromMessage<PlayerTurnDto>();
+            currentPlayerId = dtoChangeTurn.IdUserPlaying;
+            Check.That(dtoChangeTurn.IdUserPlaying).IsStrictlyGreaterThan(0);
+
+            MessageFrame frameDominoPerPlayer = client.GetMessageFrameByCommandType(FrameCommandType.NumberOfDominoPerPlayer);
+            NumberOfDominoAllPlayerDto dtoDominoPerPlayer = frameDominoPerPlayer.GetObjectFromMessage<NumberOfDominoAllPlayerDto>();
+            Check.That(dtoDominoPerPlayer.NumberOfDomino.Count).IsEqualTo(Clients.Count);
+            Check.That(dtoDominoPerPlayer.NumberOfDomino.Values).ContainsOnlyElementsThatMatch(value => value == 6);
+
+            if (client.User!.Id == dtoMove.IdUserPlayed)
             {
                 GamePlayer player = game.Players.First(p => p.Id == client.User!.Id);
-                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
-                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
-                Check.That(dto.IdUserPlayed).IsStrictlyGreaterThan(0);
+                Check.That(dtoMove.IdUserPlayed).IsStrictlyGreaterThan(0);
                 Check.That(player.Hand.Count).IsStrictlyLessThan(7);
+
+                Check.That(dtoChangeTurn.IdUserPlaying).IsNotEqualTo(client.User!.Id);
+            }
+            else if (client.User!.Id == currentPlayerId)
+            {
+                Check.That(dtoMove.IdUserPlayed).IsStrictlyGreaterThan(0);
+
+                Check.That(dtoChangeTurn.IdUserPlaying).IsEqualTo(client.User!.Id);
+
+                MessageFrame framePossibleMoves = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
+                PossibleMovesDto dtoPossibleMoves = framePossibleMoves.GetObjectFromMessage<PossibleMovesDto>();
+                Check.That(dtoPossibleMoves.Moves).IsNotNull();
+                Check.That(dtoPossibleMoves.Moves.Count).IsStrictlyGreaterThan(0);
             }
             else
             {
-                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
-                PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-                Check.That(dto.PlayActionType).IsEqualTo(PlayActionType.PlaceDomino);
-                Check.That(dto.IdUserPlayed).IsNotEqualTo(client.User!.Id);
+                Check.That(dtoMove.IdUserPlayed).IsNotEqualTo(client.User!.Id);
+                Check.That(dtoChangeTurn.IdUserPlaying).IsEqualTo(client.User!.Id);
             }
         }
     }
+
 
     [Then(@"Le client est informé que le mouvement n'est pas autorisé")]
     public void ThenLeClientEstInformeQueLeMouvementNestPasAutorise()

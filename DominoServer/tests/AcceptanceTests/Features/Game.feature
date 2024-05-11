@@ -21,7 +21,7 @@ Scenario: Un joueur place un domino
     And Les clients 1 et 2 sont prêt dans la game
     And La partie a débuté
 	When Le client place un domino
-	Then Le domino est placé et les autres joueurs reçoivent l'information
+	Then Le domino est placé et les autres joueurs reçoivent les différentes informations
 
 Scenario: Un joueur veut placer un domino mais le mouvement n'est pas autorisée
 	Given Le serveur est en écoute sur le port 12000
