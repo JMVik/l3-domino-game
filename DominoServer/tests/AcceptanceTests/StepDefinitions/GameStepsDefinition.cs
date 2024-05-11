@@ -167,7 +167,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             Check.That(dtoChangeTurn.IdUserPlaying).IsStrictlyGreaterThan(0);
 
             MessageFrame frameDominoPerPlayer = client.GetMessageFrameByCommandType(FrameCommandType.NumberOfDominoPerPlayer);
-            NumberOfDominoAllPlayerDto dtoDominoPerPlayer = frameDominoPerPlayer.GetObjectFromMessage<NumberOfDominoAllPlayerDto>();
+            NumberOfDominoPerPlayerDto dtoDominoPerPlayer = frameDominoPerPlayer.GetObjectFromMessage<NumberOfDominoPerPlayerDto>();
             Check.That(dtoDominoPerPlayer.NumberOfDomino.Count).IsEqualTo(Clients.Count);
             Check.That(dtoDominoPerPlayer.NumberOfDomino.Values).ContainsOnlyElementsThatMatch(value => value == 6);
 
@@ -214,7 +214,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             Check.That(dtoChangeTurn.IdUserPlaying).IsStrictlyGreaterThan(0);
 
             MessageFrame frameDominoPerPlayer = client.GetMessageFrameByCommandType(FrameCommandType.NumberOfDominoPerPlayer);
-            NumberOfDominoAllPlayerDto dtoDominoPerPlayer = frameDominoPerPlayer.GetObjectFromMessage<NumberOfDominoAllPlayerDto>();
+            NumberOfDominoPerPlayerDto dtoDominoPerPlayer = frameDominoPerPlayer.GetObjectFromMessage<NumberOfDominoPerPlayerDto>();
             Check.That(dtoDominoPerPlayer.NumberOfDomino.Count).IsEqualTo(Clients.Count);
             Check.That(dtoDominoPerPlayer.NumberOfDomino.Values).ContainsOnlyElementsThatMatch(value => value == 6 || value == 7);
 

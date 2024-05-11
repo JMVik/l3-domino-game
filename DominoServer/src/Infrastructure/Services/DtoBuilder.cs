@@ -131,4 +131,20 @@ public static class DtoBuilder
             }).ToList()
         };
     }
+
+    public static NumberOfDominoPerPlayerDto GetNumberOfDominoPerPlayerDto(Dictionary<long, int> numberOfDomino)
+    {
+        return new NumberOfDominoPerPlayerDto
+        {
+            NumberOfDomino = numberOfDomino,
+        };
+    }
+
+    public static PlayerTurnDto GetPlayerTurnDto(long playerId)
+    {
+        return new PlayerTurnDto
+        {
+            IdUserPlaying = playerId,
+        };
+    }
 }
