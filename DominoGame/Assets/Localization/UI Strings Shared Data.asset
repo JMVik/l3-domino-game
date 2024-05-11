@@ -443,6 +443,18 @@ MonoBehaviour:
     m_Key: Langue
     m_Metadata:
       m_Items: []
+  - m_Id: 6428925843464192
+    m_Key: nom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6429104143327232
+    m_Key: Nombre de joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6439975506665472
+    m_Key: languages
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

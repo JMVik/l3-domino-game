@@ -162,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1938840213250048
-    m_Localized: historial de partidas
+    m_Localized: historial
     m_Metadata:
       m_Items: []
   - m_Id: 2542460336070656
@@ -409,6 +409,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6286592984473600
     m_Localized: lenguaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6428925843464192
+    m_Localized: nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6429104143327232
+    m_Localized: Numero de jugadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6439975506665472
+    m_Localized: "Espa\xF1ol"
     m_Metadata:
       m_Items: []
   references:

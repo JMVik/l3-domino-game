@@ -318,7 +318,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3673455231754240
-    m_Localized: elo-punktzahl
+    m_Localized: elopunktzahl
     m_Metadata:
       m_Items: []
   - m_Id: 4331553990631424
@@ -397,6 +397,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6286592984473600
     m_Localized: sprache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6428925843464192
+    m_Localized: name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6429104143327232
+    m_Localized: Anzahl der Spieler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6439975506665472
+    m_Localized: Deutsch
     m_Metadata:
       m_Items: []
   references:
