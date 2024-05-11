@@ -21,6 +21,7 @@
 
         // InGame
         WrongPositionForDomino,
+        EmptyStack,
 
         Unknown
     }

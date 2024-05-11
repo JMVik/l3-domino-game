@@ -2,6 +2,7 @@
 {
     public enum PlayActionType
     {
-        PlaceDomino
+        PlaceDomino,
+        Draw
     }
 }

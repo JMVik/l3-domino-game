@@ -3,7 +3,7 @@ using Application.Interfaces.Managers;
 
 namespace Application.Messages.Queries;
 
-using Application.Exceptions;
+using Application.Exceptions.Game;
 using Application.Interfaces;
 using Domain.Game;
 

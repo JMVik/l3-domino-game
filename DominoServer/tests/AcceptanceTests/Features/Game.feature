@@ -21,7 +21,7 @@ Scenario: Un joueur place un domino
     And Les clients 1 et 2 sont prêt dans la game
     And La partie a débuté
 	When Le client place un domino
-	Then Le domino est placé et les autres joueurs reçoivent les différentes informations
+	Then Le domino est placé et les informations de jeu sont envoyés aux joueurs
 
 Scenario: Un joueur veut placer un domino mais le mouvement n'est pas autorisée
 	Given Le serveur est en écoute sur le port 12000
@@ -30,4 +30,25 @@ Scenario: Un joueur veut placer un domino mais le mouvement n'est pas autorisée
     And Les clients 1 et 2 sont prêt dans la game
     And La partie a débuté
 	When Le client souhaite placer un mauvais domino
-	Then Le client est informé que le mouvement n'est pas autorisé
+	Then Le client reçoit une erreur de type "WrongPositionForDomino"
+
+Scenario: Un joueur pioche un domino et la pioche n'est pas vide
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+    And La partie a débuté
+    And Un client a déjà placé un domino
+	When Le client pioche un domino
+    Then Un domino est récupéré de la pioche et les informations de jeu sont envoyés aux joueurs
+
+Scenario: Un joueur pioche un domino et la pioche est vide
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+    And La partie a débuté
+    And Un client a déjà placé un domino
+    And La pioche est vide
+	When Le client pioche un domino
+    Then Le client reçoit une erreur de type "EmptyStack"

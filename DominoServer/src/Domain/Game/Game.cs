@@ -61,11 +61,25 @@ public class Game
 
     public bool PlaceDomino(GameMove move)
     {
-        if (move.PlayerId == Players[currentPlayerIndex].Id)
+        if (move.PlayerId == PlayerPlaying.Id)
         {
             return placer.PlaceDomino(PlayerPlaying, new GameMove(move.Domino, move.Row, move.Col, move.Orientation, move.PlayerId));
         }
         return false;
+    }
+
+    public Domino? Draw(long idUser)
+    {
+        if (idUser == PlayerPlaying.Id)
+        {
+            Domino? domino = Stack.Draw();
+            if (domino is not null) 
+            {
+                PlayerPlaying.AddDominoToHand(domino);
+                return domino;
+            }
+        }
+        return null;
     }
 
     private (GamePlayer? player, Domino? domino) PlayerWithBiggestDomino(bool focusOnDouble)

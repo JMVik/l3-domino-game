@@ -255,27 +255,41 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(client));
 
         PlayerPlayDto dto = frame.GetObjectFromMessage<PlayerPlayDto>();
-        bool validMovement = await dispatcher.Dispatch(new GamePlaceDominoCommand
+        PlayerPlayDto dtoPlayerPlaying = dto;
+        if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
-            Game = game,
-            Move = new MoveDto
+            bool validMovement = await dispatcher.Dispatch(new GamePlaceDominoCommand
+            {
+                Game = game,
+                Move = new MoveDto
+                {
+                    Domino = new DominoDto
+                    {
+                        Side1 = dto.Moves.Domino.Side1,
+                        Side2 = dto.Moves.Domino.Side2
+                    },
+                    Col = dto.Moves.Col,
+                    Row = dto.Moves.Row,
+                    Orientation = dto.Moves.Orientation,
+                    PlayerId = dto.Moves.PlayerId
+                }
+            });
+        }
+        else if (dto.PlayActionType == PlayActionType.Draw)
+        {
+            Domino domino = await dispatcher.Dispatch(new GameDrawDominoCommand
+            {
+                Game = game,
+                IdUserPlayed = dto.IdUserPlayed
+            });
+            dtoPlayerPlaying.Moves = new MoveDto
             {
                 Domino = new DominoDto
                 {
-                    Side1 = dto.Moves.Domino.Side1,
-                    Side2 = dto.Moves.Domino.Side2
-                },
-                Col = dto.Moves.Col,
-                Row = dto.Moves.Row,
-                Orientation = dto.Moves.Orientation,
-                PlayerId = dto.Moves.PlayerId
-            }
-        });
-
-        if (!validMovement)
-        {
-            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.WrongPositionForDomino), FrameCommandType.PlayerPlays)));
-            return;
+                    Side1 = domino.Side1,
+                    Side2 = domino.Side2
+                }
+            };
         }
 
         await SendOkToClient(client, FrameCommandType.PlayerPlays);
@@ -289,6 +303,17 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
         foreach (IClient clientInGame in clientsInGame)
         {
+            if (dto.PlayActionType == PlayActionType.Draw && clientInGame.User!.Id == dto.IdUserPlayed)
+            {
+                await clientInGame.SendAsync(new NetworkFrame([
+                    MessageFrameBuilder.PlayerPlaysFrame(dtoPlayerPlaying),
+                    MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
+                    {
+                        IdUserPlaying = game.PlayerPlaying.Id
+                    }),
+                    MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
+                ]));
+            }
             await clientInGame.SendAsync(new NetworkFrame([
                 MessageFrameBuilder.PlayerPlaysFrame(dto),
                 MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
@@ -299,21 +324,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             ]));
         }
 
-        PossibleMovesDto possibleMovesdto = new()
-        {
-            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MoveDto
-            {
-                Col = p.Col,
-                Row = p.Row,
-                Orientation = p.Orientation,
-                Domino = new DominoDto
-                {
-                    Side1 = p.Domino.Side1,
-                    Side2 = p.Domino.Side2,
-                },
-                PlayerId = p.PlayerId
-            }).ToList()
-        };
+        PossibleMovesDto possibleMovesdto = DtoBuilder.GetPlayerPossibleMovesDto(game);
         await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 

@@ -1,6 +1,7 @@
 ﻿using Domain;
-
+using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using Timer = Domain.Timer;
@@ -109,6 +110,25 @@ public static class DtoBuilder
         {
             PlayerId = user.Id,
             IsReady = lobby.PlayersInLobby.First(p => p.Id == user.Id).IsReady
+        };
+    }
+
+    public static PossibleMovesDto GetPlayerPossibleMovesDto(Game game)
+    {
+        return new PossibleMovesDto
+        {
+            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MoveDto
+            {
+                Col = p.Col,
+                Row = p.Row,
+                Orientation = p.Orientation,
+                Domino = new DominoDto
+                {
+                    Side1 = p.Domino.Side1,
+                    Side2 = p.Domino.Side2,
+                },
+                PlayerId = p.PlayerId
+            }).ToList()
         };
     }
 }

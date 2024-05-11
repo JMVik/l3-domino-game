@@ -1,4 +1,5 @@
-﻿using Application.Exceptions.Chat;
+﻿using Application.Exceptions;
+using Application.Exceptions.Chat;
 using Application.Exceptions.Connection;
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
@@ -22,7 +23,9 @@ public static class ExceptionExtensionMethods
         { typeof(ClientAlreadyLoggedInException), ErrorTypes.UserAlreadyLoggedIn },
         { typeof(ClientAlreadyLogoutException), ErrorTypes.UserAlreadyLoggedOut },
         { typeof(ClientNotLoggedInException), ErrorTypes.UserNotLoggedIn },
-        { typeof(ClientAlreadyInChatException), ErrorTypes.UserAlreadyConnectedToChat }
+        { typeof(ClientAlreadyInChatException), ErrorTypes.UserAlreadyConnectedToChat },
+        { typeof(WrongPositionForDominoException), ErrorTypes.WrongPositionForDomino },
+        { typeof(EmptyStackException), ErrorTypes.EmptyStack }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

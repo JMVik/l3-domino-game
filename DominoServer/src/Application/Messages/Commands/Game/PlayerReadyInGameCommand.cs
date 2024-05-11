@@ -1,10 +1,10 @@
 ﻿using Application.Common;
-using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
 namespace Application.Messages.Commands.Game;
 
+using Application.Exceptions.Game;
 using Domain.Game;
 
 public class PlayerReadyInGameCommand(IClient client) : ICommand<int>
