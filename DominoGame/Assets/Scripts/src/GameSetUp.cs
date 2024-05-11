@@ -184,20 +184,31 @@ public class GameSetUp : MonoBehaviour
         float Scroll = Input.mouseScrollDelta.y;
         if (Scroll != 0)
         {
-            // Calculer le changement d'échelle en fonction de la vitesse de zoom
-            float ScaleFactor = Math.Min(Math.Max((1f + Scroll*0.1f)*ZoneDeJeu.transform.localScale[0], 0.3f), 2f) / ZoneDeJeu.transform.localScale[0];
-            
-            ZoneDeJeu.transform.localScale *= ScaleFactor;
-            /*Array.ForEach(BordsZoneDeJeu, x => x[0] *= ScaleFactor);
+            Vector3 oldPosition = ZoneDeJeu.transform.position;
 
-            if (BordsZoneDeJeu[0][0] <= BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] <= BordsZoneDeJeu[1][1] 
+            Vector3 mousePosition = Input.mousePosition;
+            Vector3 newPosition = new Vector3(0.05f * (mousePosition.x - 700f), 0.05f * (mousePosition.y - 400f), ZoneDeJeu.transform.position.z);
+
+            ZoneDeJeu.transform.position += newPosition * Scroll;
+
+            for (int i = 0; i < 4; i++)
+            {
+                BordsZoneDeJeu[i][0] += newPosition[i % 2] * Scroll;
+            }
+            if (BordsZoneDeJeu[0][0] <= BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] <= BordsZoneDeJeu[1][1]
              || BordsZoneDeJeu[2][0] >= BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] >= BordsZoneDeJeu[3][1])
             {
-                ZoneDeJeu.transform.localScale /= ScaleFactor;
-                Array.ForEach(BordsZoneDeJeu, x => x[0] /= ScaleFactor);
-            }*/
+                for (int i = 0; i < 4; i++)
+                {
+                    BordsZoneDeJeu[i][0] -= newPosition[i % 2] * Scroll;
+                }
+                ZoneDeJeu.transform.position = oldPosition;
+                return;
+            }
 
-            //ZoneDeJeu.transform.position += new Vector3(Input.mousePosition[0] - ZoneDeJeu.transform.width/2, Input.mousePosition[1] - ZoneDeJeu.transform.height/2, 0);
+            float ScaleFactor = Math.Min(Math.Max((1f + Scroll*0.1f)*ZoneDeJeu.transform.localScale.x, 0.3f), 2f) / ZoneDeJeu.transform.localScale.x;
+            
+            ZoneDeJeu.transform.localScale *= ScaleFactor;
         }
     }
 
