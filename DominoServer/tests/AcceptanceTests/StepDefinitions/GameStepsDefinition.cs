@@ -83,6 +83,21 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.NextTurn();
     }
 
+    [Given(@"Les joueurs ne peuvent poser aucun domino")]
+    public void GivenLesJoueursNePeuventPoserAucunDomino()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        game.PlayerPlaying.Hand.Clear();
+        game.PlayerPlaying.Hand.Add(new Domino(3, 4));
+        game.NextTurn();
+        game.PlayerPlaying.Hand.Clear();
+        game.PlayerPlaying.Hand.Add(new Domino(6, 4));
+        game.NextTurn();
+        game.PlayerPlaying.Hand.Clear();
+        game.PlayerPlaying.Hand.Add(new Domino(2, 4));
+        game.NextTurn();
+    }
+
     [When("Le client (.*) se met prêt dans la game")]
     public async Task WhenLeClientSeMetPretDansLaGame(int clientId)
     {
@@ -378,4 +393,18 @@ public class GameStepsDefinition : BaseStepsDefinition
             Check.That(dto.IdUserPlayed).IsEqualTo(game.PlayerPlaying.Id);
         }
     }
+
+    [Then(@"La partie est bloquée et le classement est envoyé")]
+    public void ThenLaPartieEstBloqueeEtLeClassementEstEnvoye()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.GameFinished).IsEqualTo(true);
+            Check.That(dto.Classement.Count).IsEqualTo(3);
+        }
+    }
+
 }
