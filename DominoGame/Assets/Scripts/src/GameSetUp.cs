@@ -36,7 +36,7 @@ public class GameSetUp : MonoBehaviour
     // Default position
     private Vector3 defaultPosition;
     private Vector3 defaultScale;
-    public static float[][] defaultBordsZoneDeJeu = new float[][] { new float[] { 0f, -300f, 375f }, new float[] { 0f, -150f, 150f } };
+    public static float[][] defaultBordsZoneDeJeu = new float[][] { new float[] { 0f, -300f }, new float[] { 0f, -150f }, new float[] { 0f, 375f }, new float[] { 0f, 150f } };
 
     private bool isDragging = false;
     private Vector3 oldMousePosition;
@@ -184,7 +184,7 @@ public class GameSetUp : MonoBehaviour
     private bool IsInsideGameZone()
     {
         if (BordsZoneDeJeu[0][0] < BordsZoneDeJeu[0][1] || BordsZoneDeJeu[1][0] < BordsZoneDeJeu[1][1]
-         || BordsZoneDeJeu[0][0] > BordsZoneDeJeu[0][2] || BordsZoneDeJeu[1][0] > BordsZoneDeJeu[1][2])
+         || BordsZoneDeJeu[2][0] > BordsZoneDeJeu[2][1] || BordsZoneDeJeu[3][0] > BordsZoneDeJeu[3][1])
         {
             return false;
         }
@@ -203,15 +203,15 @@ public class GameSetUp : MonoBehaviour
 
             ZoneDeJeu.transform.position -= newPosition * Scroll;
 
-            float[] PreviousBords = new float[2];
-            for (int i = 0; i < 2; i++)
+            float[] PreviousBords = new float[4];
+            for (int i = 0; i < 4; i++)
             {
                 PreviousBords[i] = BordsZoneDeJeu[i][0];
-                BordsZoneDeJeu[i][0] -= newPosition[i] * Scroll;
+                BordsZoneDeJeu[i][0] -= newPosition[i%2] * Scroll;
             }
             if (!IsInsideGameZone() || (1f + Scroll * 0.1f) * ZoneDeJeu.transform.localScale.x <= 0.3f || (1f + Scroll * 0.1f) * ZoneDeJeu.transform.localScale.x >= 2f)
             {
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 4; i++)
                 {
                     BordsZoneDeJeu[i][0] = PreviousBords[i];
                 }
@@ -227,25 +227,28 @@ public class GameSetUp : MonoBehaviour
 
     private void MoveGameZoneArrows()
     {
-        if (Input.GetKey(KeyCode.RightArrow) && BordsZoneDeJeu[0][0] >= BordsZoneDeJeu[0][1])
+        if (Input.GetKey(KeyCode.RightArrow) && IsInsideGameZone())
         {
             ZoneDeJeu.transform.position -= new Vector3(200 * Time.deltaTime, 0, 0);
             BordsZoneDeJeu[0][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow) && BordsZoneDeJeu[1][0] >= BordsZoneDeJeu[1][1])
+        if (Input.GetKey(KeyCode.UpArrow) && IsInsideGameZone())
         {
             ZoneDeJeu.transform.position -= new Vector3(0, 200 * Time.deltaTime, 0);
             BordsZoneDeJeu[1][0] -= 200f * Time.deltaTime;
+            BordsZoneDeJeu[3][0] -= 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.LeftArrow) && BordsZoneDeJeu[0][0] <= BordsZoneDeJeu[0][2])
+        if (Input.GetKey(KeyCode.LeftArrow) && IsInsideGameZone())
         {
             ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
             BordsZoneDeJeu[0][0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[2][0] += 200f * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.DownArrow) && BordsZoneDeJeu[1][0] <= BordsZoneDeJeu[1][2])
+        if (Input.GetKey(KeyCode.DownArrow) && IsInsideGameZone())
         {
             ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
             BordsZoneDeJeu[1][0] += 200f * Time.deltaTime;
+            BordsZoneDeJeu[3][0] += 200f * Time.deltaTime;
         }
     }
 
@@ -262,27 +265,33 @@ public class GameSetUp : MonoBehaviour
             Vector3 oldPosition = ZoneDeJeu.transform.position;
             Vector3 changingPosition = Input.mousePosition - oldMousePosition;
             ZoneDeJeu.transform.position += changingPosition;
-            BordsZoneDeJeu[0][0] += changingPosition[0];
-            BordsZoneDeJeu[1][0] += changingPosition[1];
+            for (int i = 0; i < 4; i++)
+            {
+                BordsZoneDeJeu[i][0] += changingPosition[i % 2];
+            }
 
             if (BordsZoneDeJeu[0][0] < BordsZoneDeJeu[0][1])
             {
                 BordsZoneDeJeu[0][0] -= changingPosition[0];
+                BordsZoneDeJeu[2][0] -= changingPosition[0];
                 ZoneDeJeu.transform.position = new Vector3(oldPosition[0], ZoneDeJeu.transform.position[1], ZoneDeJeu.transform.position[2]);
             }
             if (BordsZoneDeJeu[1][0] < BordsZoneDeJeu[1][1])
             {
                 BordsZoneDeJeu[1][0] -= changingPosition[1];
+                BordsZoneDeJeu[3][0] -= changingPosition[1];
                 ZoneDeJeu.transform.position = new Vector3(ZoneDeJeu.transform.position[0], oldPosition[1], ZoneDeJeu.transform.position[2]);
             }
-            if (BordsZoneDeJeu[0][0] > BordsZoneDeJeu[0][2])
+            if (BordsZoneDeJeu[2][0] > BordsZoneDeJeu[2][1])
             {
                 BordsZoneDeJeu[0][0] -= changingPosition[0];
+                BordsZoneDeJeu[2][0] -= changingPosition[0];
                 ZoneDeJeu.transform.position = new Vector3(oldPosition[0], ZoneDeJeu.transform.position[1], ZoneDeJeu.transform.position[2]);
             }
-            if (BordsZoneDeJeu[1][0] > BordsZoneDeJeu[1][2])
+            if (BordsZoneDeJeu[3][0] > BordsZoneDeJeu[3][1])
             {
                 BordsZoneDeJeu[1][0] -= changingPosition[1];
+                BordsZoneDeJeu[3][0] -= changingPosition[1];
                 ZoneDeJeu.transform.position = new Vector3(ZoneDeJeu.transform.position[0], oldPosition[1], ZoneDeJeu.transform.position[2]);
             }
 
