@@ -1,8 +1,8 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-using Infrastructure.Services;
 using Infrastructure.Services.ServerUpdate;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 

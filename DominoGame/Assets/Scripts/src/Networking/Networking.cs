@@ -7,6 +7,8 @@ public class Networking : MonoBehaviour
     [SerializeField] private int port = 10000;
     [SerializeField] private string host = "127.0.0.1";
     [SerializeField] private bool mock = false;
+    [SerializeField] private string targetHost = "domino6b";
+    [SerializeField] private bool useSsl = false;
 
     private IClient client;
     private bool isActive = true;
@@ -20,7 +22,7 @@ public class Networking : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        client = mock ? new ClientMock() : new Client(port, host);
+        client = mock ? new ClientMock() : new Client(port, host, useSsl, targetHost);
         client.Start();
         Instance = this;
         DontDestroyOnLoad(gameObject);

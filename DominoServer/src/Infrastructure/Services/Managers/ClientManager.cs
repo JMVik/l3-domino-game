@@ -1,7 +1,9 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -50,6 +52,7 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
+
 
         while (client.IsConnected())
         {

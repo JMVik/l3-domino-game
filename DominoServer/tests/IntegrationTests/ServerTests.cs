@@ -1,4 +1,5 @@
 ﻿using CommonTests.Fixtures;
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,7 +18,7 @@ public class ServerTests : IDisposable
     [Fact]
     public void ClientConnectToServer()
     {
-        const int port = 50000;
+        const int port = 50005;
         tokenSource.CancelAfter(new TimeSpan(0, 0, 2));
         Task task = Web.Program.StartServerAsync(provider, port, 1, tokenSource.Token);
         Check.ThatCode(async () => await clientMock.ConnectToServerAsync(Localhost, port)).DoesNotThrow();

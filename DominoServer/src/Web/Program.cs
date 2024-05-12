@@ -15,7 +15,7 @@ public class Program
         if (args.Length < 2)
         {
             Console.WriteLine("Usage :\n" +
-                              "./Program client port addr\n" +
+                              "./Program client port addr [useSsl]\n" +
                               "./Program server port maxClients");
             return;
         }
@@ -32,7 +32,8 @@ public class Program
             case "client":
             {
                 ClientTest clientTest = new();
-                await clientTest.ConnectAsync(args[2], port);
+                bool useSsl = args is [_, _, _, "true"];
+                await clientTest.ConnectAsync(args[2], port, useSsl);
                 break;
             }
         }

@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Security;
 using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
@@ -23,17 +25,23 @@ public class Client : IClient
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
+    private SslStream sslStream;
     private readonly string host;
     private readonly int port;
+    private readonly bool useSsl;
+    private readonly string targetHost;
+
     private readonly Queue<MessageFrame> queue = new();
     private bool running = true;
     private Task sendingLoopTask;
     private Task receivingLoopTask;
 
-    public Client(int port, string host)
+    public Client(int port, string host, bool useSsl, string targetHost)
     {
         this.port = port;
         this.host = host;
+        this.useSsl = useSsl;
+        this.targetHost = targetHost;
     }
 
     public void Start()
@@ -41,7 +49,16 @@ public class Client : IClient
         Debug.Log($"Client trying to connect to {host}:{port}");
         tcpClient.Connect(IPAddress.Parse(host), port);
         Debug.Log("Client connected!");
-        stream = tcpClient.GetStream();
+        if (useSsl)
+        {
+            sslStream = new SslStream(tcpClient.GetStream(), false, ValidateServerCertificate, null);
+            sslStream.AuthenticateAsClient(targetHost);
+        }
+        else
+        {
+            stream = tcpClient.GetStream();
+        }
+        
         sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync(), TaskCreationOptions.LongRunning);
         receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync(), TaskCreationOptions.LongRunning);
     }
@@ -106,7 +123,8 @@ public class Client : IClient
         running = false;
         sendingLoopTask.Wait();
         receivingLoopTask.Wait();
-        stream.Close();
+        if (useSsl) sslStream.Close();
+        else stream.Close();
         tcpClient.Close();
         Debug.Log("Client disconnected!");
     }
@@ -114,14 +132,28 @@ public class Client : IClient
     public async Task<NetworkFrame> ReceiveAsync()
     {
         var buffer = new byte[NetworkFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        if (useSsl)
+        {
+            _ = await sslStream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
+        else
+        {
+            _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
         return NetworkFrameProcess.Decode(buffer);
     }
 
     public async Task SendAsync(NetworkFrame frame)
     {
         byte[] buffer = NetworkFrameProcess.Encode(frame);
-        await stream.WriteAsync(buffer);
+        if (useSsl)
+        {
+            await sslStream.WriteAsync(buffer);
+        }
+        else
+        {
+            await stream.WriteAsync(buffer);
+        }
     }
 
     private void SetUser(MessageFrame frame)
@@ -131,5 +163,12 @@ public class Client : IClient
 
         User = dto.Object.User;
         userToken = new Guid(dto.Object.Token);
+    }
+
+    private static bool ValidateServerCertificate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+        // Here we check for "RemoteCertificateChainErrors" because we have a self-signed certificate so it could be the error
+        // But we only want this error at most, and no others
+        return sslPolicyErrors is SslPolicyErrors.None or SslPolicyErrors.RemoteCertificateChainErrors;
     }
 }
