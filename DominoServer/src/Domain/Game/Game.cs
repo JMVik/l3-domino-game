@@ -19,6 +19,7 @@ public class Game
     private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
+    public List<long> Classement {  get; } = new();
 
     public Game(int id, List<GamePlayer> players, int? seed = null)
     {
@@ -121,6 +122,7 @@ public class Game
 
     public bool CheckEndGame()
     {
+        UpdateClassement();
         GamePlayer lastPlayer = Players.First(p => p.Id == LastGameMove.PlayerId);
         return CheckWin(lastPlayer) || GameBlocked();
     }
@@ -145,6 +147,18 @@ public class Game
     public void NextTurn()
     {
         currentPlayerIndex = (currentPlayerIndex + 1) % Players.Count;
+    }
+
+    public void UpdateClassement()
+    {
+        Classement.Clear();
+
+        IOrderedEnumerable<GamePlayer> orderedPlayers = Players
+            .OrderBy(player => player.Hand.Sum(domino => domino.SumOfSides()))
+            .ThenBy(player => player.Hand.Count);
+
+        foreach (GamePlayer player in orderedPlayers)
+            Classement.Add(player.Id);
     }
 
     // Need for test only

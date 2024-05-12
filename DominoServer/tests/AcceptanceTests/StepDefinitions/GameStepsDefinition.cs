@@ -293,11 +293,13 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"La partie se finit")]
     public void ThenLaPartieSeFinit()
     {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frameEndGame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dtoEndGame = frameEndGame.GetObjectFromMessage<EndGameDto>();
             Check.That(dtoEndGame.GameFinished).IsEqualTo(true);
+            Check.That(dtoEndGame.Classement[0]).IsEqualTo(game.LastGameMove.PlayerId);
         }
     }
 }

@@ -266,10 +266,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         bool gameFinished = await dispatcher.Dispatch(new CheckEndGameQuery(game.Id));
         if (gameFinished)
         {
-            EndGameDto endGameDto = new()
-            {
-                GameFinished = gameFinished
-            };
+            EndGameDto endGameDto = DtoBuilder.GetEndGameDto(gameFinished, game);
             foreach (IClient clientInGame in clientsInGame)
                 await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
         }

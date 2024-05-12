@@ -147,4 +147,13 @@ public static class DtoBuilder
             IdUserPlaying = playerId,
         };
     }
+
+    public static EndGameDto GetEndGameDto(bool gameFinished, Game game)
+    {
+        return new EndGameDto
+        {
+            GameFinished = gameFinished,
+            Classement = game.Classement
+        };
+    }
 }
