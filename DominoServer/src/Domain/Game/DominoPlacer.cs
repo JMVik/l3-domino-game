@@ -50,6 +50,8 @@ public class DominoPlacer(GameGridDto gridDto)
 
     private bool CanPlaceDomino(GameMove move)
     {
+        if (!MovementOnAnEndPos(move)) return false;
+
         if (move.Row < 0 || move.Col < 0 || move.Row > gridDto.Row - 1 || move.Col > gridDto.Col - 1) return false;
 
         return move.Orientation switch
@@ -205,5 +207,17 @@ public class DominoPlacer(GameGridDto gridDto)
 
         EndPositions.Clear();
         EndPositions = newEndPos;
+    }
+
+    private bool MovementOnAnEndPos(GameMove move)
+    {
+        foreach (var cell in EndPositions)
+        {
+            if (cell.Row == move.Row && cell.Col == move.Col)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

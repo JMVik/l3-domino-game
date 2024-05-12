@@ -144,6 +144,11 @@ public class Game
         return gameBlocked;
     }
 
+    public GamePlayer GetNextPlayer()
+    {
+        return Players[(currentPlayerIndex + 1) % Players.Count];
+    }
+
     public void NextTurn()
     {
         currentPlayerIndex = (currentPlayerIndex + 1) % Players.Count;

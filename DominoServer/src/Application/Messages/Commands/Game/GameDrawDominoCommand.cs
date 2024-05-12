@@ -8,7 +8,7 @@ using Domain.Game;
 
 public class GameDrawDominoCommand : ICommand<Domino>
 {
-    public required Game Game { get; set; }
+    public required int GameId { get; set; }
     public required long IdUserPlayed { get; set; }
 }
 
@@ -16,8 +16,9 @@ public class GGameDrawDominoCommandHandler(IGameManager gameManager) : ICommandH
 {
     public Task<Domino> Handle(GameDrawDominoCommand request, CancellationToken cancellationToken)
     {
-        Domino? domino = request.Game.Draw(request.IdUserPlayed) ?? throw new EmptyStackException("The stack is empty");
-        request.Game.NextTurn();
+        Game game = gameManager.GetById(request.GameId);
+        Domino? domino = game.Draw(request.IdUserPlayed) ?? throw new EmptyStackException("The stack is empty");
+        game.NextTurn();
         return Task.FromResult(domino!);
     }
 }
