@@ -10,10 +10,17 @@ public class GamePlayerItem : MonoBehaviour
     [SerializeField] private TMP_Text dominoCountText;
 
     public PlayerDto Player { get; private set; }
+    public bool IsActive { get; private set; }
 
     public void SetUpPlayer(PlayerDto player)
     {
         Player = player;
         playerLoginText.text = player.Name;
+        IsActive = true;
+    }
+
+    public void SetNumberOfDomino(int numberOfDomino)
+    {
+        dominoCountText.text = $"{numberOfDomino}";
     }
 }

@@ -59,12 +59,12 @@ public class GameGridPossiblesMoves : MonoBehaviour
         return position;
     }
 
-    private void ClearPossibleMoves()
+    public void ClearPossibleMoves()
     {
         foreach (PossibleMove possibleMove in possibleMoves)
         {
             possibleMove.MoveSelectedEvent -= MoveSelectedEvent;
-            Destroy(possibleMove);
+            Destroy(possibleMove.gameObject);
         }
 
         possibleMoves.Clear();

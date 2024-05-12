@@ -22,6 +22,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<LobbiesInfoDto>> GetAllLobbiesResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> CreateLobbyResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
+    public event Action<ResponseDto> PlayerPlaysResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -34,6 +35,8 @@ public class MessageFrameEventHandler
     public event Action<PlayerPlayDto> PlayerPlaysEvent;
     public event Action<PlayerTurnDto> ChangePlayerTurnEvent;
     public event Action<PossibleMovesDto> PossiblesMovesEvent;
+    public event Action<NumberOfDominoPerPlayerDto> NumberOfDominoPerPlayerEvent;
+    public event Action<EndGameDto> EndGameEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -57,6 +60,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.JoinLobby:
                 JoinLobbyResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbyDto>>());
+                break;
+            case FrameCommandType.PlayerPlays:
+                PlayerPlaysResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 
@@ -94,6 +100,12 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.PossibleMoves:
                 PossiblesMovesEvent?.Invoke(frame.GetObjectFromMessage<PossibleMovesDto>());
+                break;
+            case FrameCommandType.NumberOfDominoPerPlayer:
+                NumberOfDominoPerPlayerEvent?.Invoke(frame.GetObjectFromMessage<NumberOfDominoPerPlayerDto>());
+                break;
+            case FrameCommandType.EndGame:
+                EndGameEvent?.Invoke(frame.GetObjectFromMessage<EndGameDto>());
                 break;
         }
     }

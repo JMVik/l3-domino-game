@@ -4,9 +4,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto
 {
     public class ResponseDto
     {
+        [JsonProperty(PropertyName = "o")]
         public bool OkResult { get; set; } = true;
 
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore, PropertyName = "e")]
+
         public ErrorTypes? ErrorType { get; set; }
 
         public static ResponseDto Ok() => new ResponseDto { OkResult = true };

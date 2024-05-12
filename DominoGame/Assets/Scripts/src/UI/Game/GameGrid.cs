@@ -53,34 +53,30 @@ public class GameGrid : MonoBehaviour
 
     private void Start()
     {
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 60 / 2, Col = 60 / 2, Orientation = Orientation.PerpendicularVerticalFromLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 0 }, Row = 30, Col = 27, Orientation = Orientation.PerpendicularVerticalFromRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 2 }, Row = 30, Col = 33, Orientation = Orientation.VerticalUp });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 3 }, Row = 28, Col = 33, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 3 }, Row = 28, Col = 35, Orientation = Orientation.VerticalDown });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 2, Side2 = 2 }, Row = 30, Col = 35, Orientation = Orientation.PerpendicularHorizontalFromTop });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 1 }, Row = 30, Col = 26, Orientation = Orientation.HorizontalLeft });
-        CachePossiblesMoves(new PossibleMovesDto
-        {
-            Moves = new List<MoveDto>
-            {
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.HorizontalLeft,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalDown,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 1, Side2 = 3 }, Row = 30, Col = 24, Orientation = Orientation.VerticalUp,
-                }
-            }
-        });
-        ShowPossiblesMovesForDomino(new DominoDto { Side1 = 1, Side2 = 3 });
+        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 30, Col = 30, Orientation = Orientation.PerpendicularVerticalFromLeft });
+        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
+        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
+        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 4 }, Row = 30, Col = 33, Orientation = Orientation.HorizontalRight });
+        //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 5 }, Row = 30, Col = 27, Orientation = Orientation.VerticalDown });
+        //CachePossiblesMoves(new PossibleMovesDto
+        //{
+        //    Moves = new List<MoveDto>
+        //    {
+        //        new()
+        //        {
+        //            Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalLeft,
+        //        },
+        //        new()
+        //        {
+        //            Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalRight,
+        //        },
+        //        new()
+        //        {
+        //            Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.VerticalDown,
+        //        }
+        //    }
+        //});
+        //ShowPossiblesMovesForDomino(new DominoDto { Side1 = 0, Side2 = 5 });
     }
 
     private void OnDestroy()
@@ -173,6 +169,11 @@ public class GameGrid : MonoBehaviour
         possibleMoves = dto;
     }
 
+    public void ClearPossiblesMoves()
+    {
+        gridPossiblesMoves.ClearPossibleMoves();
+    }
+
     public Vector3 GetPositionOfNewDomino(MoveDto move, NearestDomino nearestDomino)
     {
         float x = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.x;
@@ -210,7 +211,7 @@ public class GameGrid : MonoBehaviour
                 else // DominoRelativePosition.Bottom
                 {
                     x -= halfWidth;
-                    y += halfWidthAndHeight + Gap;
+                    y -= halfWidthAndHeight + Gap;
                 }
                 break;
 
@@ -234,7 +235,7 @@ public class GameGrid : MonoBehaviour
             case Orientation.VerticalDown:
                 if (nearestDomino.RelativePosition == DominoRelativePosition.Bottom)
                 {
-                    y += nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                    y -= nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
                 }
                 else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
                 {

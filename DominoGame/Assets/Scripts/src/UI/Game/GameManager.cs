@@ -29,7 +29,10 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent += ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent += PlayerPlaysCallback;
+        client.EventHandlers.PlayerPlaysResponseEvent += PlayerPlaysResponseCallback;
         client.EventHandlers.PossiblesMovesEvent += PossiblesMovesCallback;
+        client.EventHandlers.NumberOfDominoPerPlayerEvent += NumberOfDominoPerPlayerCallback;
+        client.EventHandlers.EndGameEvent += EndGameCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
     }
@@ -40,7 +43,10 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.DominoDistrubitionEvent -= DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent -= ChangePlayerTurnCallback;
         client.EventHandlers.PlayerPlaysEvent -= PlayerPlaysCallback;
+        client.EventHandlers.PlayerPlaysResponseEvent -= PlayerPlaysResponseCallback;
         client.EventHandlers.PossiblesMovesEvent -= PossiblesMovesCallback;
+        client.EventHandlers.NumberOfDominoPerPlayerEvent -= NumberOfDominoPerPlayerCallback;
+        client.EventHandlers.EndGameEvent -= EndGameCallback;
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
@@ -64,6 +70,7 @@ public class GameManager : MonoBehaviour
             if (dto.IdUserPlayed == client.User!.Id)
             {
                 handManager.RemoveDomino(dto.Moves.Domino);
+                gameGrid.ClearPossiblesMoves();
             }
             gameGrid.CachePossiblesMoves(null);
         }
@@ -71,7 +78,7 @@ public class GameManager : MonoBehaviour
 
     private void ChangePlayerTurnCallback(PlayerTurnDto dto)
     {
-
+        Debug.Log($"C'est tour de {dto.IdUserPlaying} de jouer");
     }
 
     private void PossibleMoveSelectedCallback(MoveDto move)
@@ -92,6 +99,29 @@ public class GameManager : MonoBehaviour
     private void DominoSelectedCallback(DominoDto domino)
     {
         gameGrid.ShowPossiblesMovesForDomino(domino);
+    }
+
+    private void NumberOfDominoPerPlayerCallback(NumberOfDominoPerPlayerDto dto)
+    {
+        foreach (GamePlayerItem player in gamePlayers)
+        {
+            if (!player.IsActive || player.Player.Id == client.User!.Id) continue;
+            player.SetNumberOfDomino(dto.NumberOfDomino[player.Player.Id]);
+        }
+    }
+
+    private void EndGameCallback(EndGameDto dto)
+    {
+        long idFirst = dto.Classement[0];
+        Debug.Log($"Fin de partie premier : {idFirst}");
+    }
+
+    private void PlayerPlaysResponseCallback(ResponseDto dto)
+    {
+        if (!dto.OkResult)
+        {
+            Debug.LogError($"Player plays response event error : {dto.ErrorType}");
+        }
     }
 
     private void SetUpGameFromLobby(LobbyDto lobbyDto)

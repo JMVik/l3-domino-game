@@ -87,13 +87,6 @@ public class ClientTest
                 Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
                 Console.WriteLine($"Message : {frame.Message}");
                 Console.WriteLine("");
-
-                if (frame.Message.Contains("Token:"))
-                {
-                    ResponseObjectDto<TokenAndIdDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
-                    userId = dto.Object.UserId;
-                    ClientToken = new Guid(dto.Object.Token);
-                }
             }
             mutex.ReleaseMutex();
         }

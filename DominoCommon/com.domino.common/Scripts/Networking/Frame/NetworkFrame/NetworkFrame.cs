@@ -12,7 +12,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame
     /// </summary>
     public class NetworkFrame
     {
-        public const int BufferSize = 2048;
+        public const int BufferSize = 4096;
         public const int IndexFirstFrame = sizeof(short) + sizeof(long) + 16 + sizeof(int);
 
         public short NumberOfFrames { get; }
