@@ -29,6 +29,16 @@ public class DominoStack
         return domino;
     }
 
+    public int GetDominoInStack()
+    {
+        return dominoes.Count;
+    }
+
+    public void Add(Domino domino)
+    {
+        dominoes.Add(domino);
+    }
+
     public bool IsEmpty()
     {
         return dominoes.Count == 0;

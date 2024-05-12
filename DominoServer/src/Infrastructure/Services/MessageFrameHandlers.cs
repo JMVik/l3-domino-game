@@ -288,7 +288,24 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                     ActionType = PlayActionType.Draw,
                     GameId = game.Id
                 });
-                if (gameAction.Type == GameActionType.PlayerCanDraw) await SendPlayerDrawDomino(gameAction, dto, client);
+                PlayerPlayDto dtoNextPlayer = new()
+                {
+                    IdUserPlayed = game.PlayerPlaying.Id,
+                    PlayActionType = PlayActionType.Draw,
+                    Moves = new()
+                };
+                await SendPlayerDrawDomino(gameAction, dtoNextPlayer, client);
+            }
+            if (gameAction.Type == GameActionType.EndGame)
+            {
+                EndGameDto endGameDto = DtoBuilder.GetEndGameDto(true, game);
+                foreach (IClient clientInGame in clientsInGame)
+                    await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
+            }
+            else if (gameAction.Type == GameActionType.NextPlayerCanPlay)
+            {
+                PossibleMovesDto possibleMovesdto = DtoBuilder.GetPlayerPossibleMovesDto(game);
+                await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
             }
         }
         else if (gameAction.Type == GameActionType.NextPlayerCanPlay)

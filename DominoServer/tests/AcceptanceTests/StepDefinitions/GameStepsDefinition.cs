@@ -9,9 +9,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-using Infrastructure.Services;
 using Infrastructure.Services.Managers;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -97,6 +95,30 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.PlayerPlaying.Hand.Add(new Domino(2, 4));
         game.NextTurn();
     }
+
+    [Given(@"La pioche n'a qu'un domino")]
+    public void GivenLaPiocheNunDomino()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        while (game.Stack.GetDominoInStack() > 0)
+        {
+            game.Stack.Draw();
+        }
+        game.Stack.Add(new Domino(4, 4));
+    }
+
+    [Given(@"La pioche n'a que deux domino")]
+    public void GivenLaPiocheNaQueDeuxDomino()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        while (game.Stack.GetDominoInStack() > 0)
+        {
+            game.Stack.Draw();
+        }
+        game.Stack.Add(new Domino(4, 4));
+        game.Stack.Add(new Domino(2, 3));
+    }
+
 
     [When("Le client (.*) se met prêt dans la game")]
     public async Task WhenLeClientSeMetPretDansLaGame(int clientId)

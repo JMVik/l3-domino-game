@@ -56,10 +56,6 @@ public class NextGameActionCommandHandler(IGameManager gameManager) : ICommandHa
             else
             {
                 gameAction.Type = GameActionType.NextPlayerBlocked;
-                if (!game.Stack.IsEmpty())
-                {
-                    gameAction.Type = GameActionType.PlayerCanDraw;
-                }
             }
         }
         if (game.CheckEndGame())

@@ -141,7 +141,7 @@ public class Game
                 gameBlocked = false;
                 break;
             }
-        return gameBlocked;
+        return gameBlocked && Stack.IsEmpty();
     }
 
     public GamePlayer GetNextPlayer()
