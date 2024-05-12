@@ -260,6 +260,22 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             await PlayerDrawDomino(game, dto, client);
         }
+
+        List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
+        
+        bool gameFinished = await dispatcher.Dispatch(new CheckEndGameQuery(game.Id));
+        if (gameFinished)
+        {
+            EndGameDto endGameDto = new()
+            {
+                GameFinished = gameFinished
+            };
+            foreach (IClient clientInGame in clientsInGame)
+                await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
+        }
+
+        PossibleMovesDto possibleMovesdto = DtoBuilder.GetPlayerPossibleMovesDto(game);
+        await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 
     private async Task PlayerPlaceDomino(Game game, PlayerPlayDto dto, IClient client)
@@ -295,9 +311,6 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
             ]));
         }
-
-        PossibleMovesDto possibleMovesdto = DtoBuilder.GetPlayerPossibleMovesDto(game);
-        await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 
     private async Task PlayerDrawDomino(Game game, PlayerPlayDto dto, IClient client)
@@ -342,9 +355,6 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 ]));
             }
         }
-
-        PossibleMovesDto possibleMovesdto = DtoBuilder.GetPlayerPossibleMovesDto(game);
-        await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)

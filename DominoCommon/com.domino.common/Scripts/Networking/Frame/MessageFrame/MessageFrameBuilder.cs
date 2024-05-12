@@ -88,6 +88,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame NumberOfDominoPerPlayerFrame(NumberOfDominoPerPlayerDto dto)
             => new MessageFrame(FrameCommandType.NumberOfDominoPerPlayer, dto.ToJson());
 
+        public static MessageFrame CheckEndGameFrame(EndGameDto dto)
+            => new MessageFrame(FrameCommandType.EndGame, dto.ToJson());
+
         public static MessageFrame LeaveGlobalChatFrame()
             => new MessageFrame(FrameCommandType.LeaveGlobalChat, string.Empty);
     }

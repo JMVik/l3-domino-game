@@ -34,6 +34,7 @@
         Draw,
         PossibleMoves,
         NumberOfDominoPerPlayer,
+        EndGame,
 
         // Chat Command Type
         JoinGlobalChat,

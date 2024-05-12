@@ -52,3 +52,14 @@ Scenario: Un joueur pioche un domino et la pioche est vide
     And La pioche est vide
 	When Le client pioche un domino
     Then Le client reçoit une erreur de type "EmptyStack"
+
+Scenario: Un joueur place un domino et la partie se finit
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+    And La partie a débuté
+    And La pioche est vide
+    And Un des joueurs n'a plus qu'un domino a posé
+	When Le client place son dernier domino
+    Then La partie se finit

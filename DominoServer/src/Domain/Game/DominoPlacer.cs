@@ -153,8 +153,6 @@ public class DominoPlacer(GameGridDto gridDto)
         }
         MoveHistory.AddToHistory(move);
         UpdatePlacementPositions(move.Row, move.Col, move.Orientation);
-        foreach (GridCell endPos in EndPositions)
-            Console.WriteLine(endPos.ToString());
     }
 
     private void UpdatePlacementPositions(int row, int col, Orientation orientation)

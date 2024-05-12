@@ -11,7 +11,7 @@ public class Game
 
     public int Id { get; }
     public List<GamePlayer> Players { get; }
-    public GamePlayer PlayerPlaying  => Players[currentPlayerIndex];
+    public GamePlayer PlayerPlaying => Players[currentPlayerIndex];
     public Timer StartTimer { get; set; } = new();
     public DominoStack Stack { get; }
     public GameMove LastGameMove => placer.MoveHistory.LastMove();
@@ -53,7 +53,7 @@ public class Game
         {
             (playerWithBiggestDomino, biggestDomino) = PlayerWithBiggestDomino(focusOnDouble: false);
             GameMove move = new(biggestDomino!, NumberOfRows / 2, NumberOfCols / 2, Orientation.HorizontalLeft, playerWithBiggestDomino!.Id);
-            placer.PlaceFirstDomino(playerWithBiggestDomino, move) ;
+            placer.PlaceFirstDomino(playerWithBiggestDomino, move);
         }
 
         currentPlayerIndex = Players.FindIndex(p => p.Id == playerWithBiggestDomino.Id);
@@ -73,7 +73,7 @@ public class Game
         if (idUser == PlayerPlaying.Id)
         {
             Domino? domino = Stack.Draw();
-            if (domino is not null) 
+            if (domino is not null)
             {
                 PlayerPlaying.AddDominoToHand(domino);
                 return domino;
@@ -119,6 +119,34 @@ public class Game
         return numberOfDomino;
     }
 
+    public bool CheckEndGame()
+    {
+        GamePlayer lastPlayer = Players.First(p => p.Id == LastGameMove.PlayerId);
+        return CheckWin(lastPlayer) || GameBlocked();
+    }
+
+    private static bool CheckWin(GamePlayer player)
+    {
+        return player.Hand.Count == 0;
+    }
+
+    private bool GameBlocked()
+    {
+        bool gameBlocked = true;
+        foreach (GamePlayer player in Players)
+            if (placer.GetPlayerPossibleMoves(player).Count != 0)
+            {
+                gameBlocked = false;
+                break;
+            }
+        return gameBlocked;
+    }
+
+    public void NextTurn()
+    {
+        currentPlayerIndex = (currentPlayerIndex + 1) % Players.Count;
+    }
+
     // Need for test only
     public void DisplayGrid() // Temp: print in the console
     {
@@ -134,10 +162,5 @@ public class Game
             }
             Console.WriteLine();
         }
-    }
-
-    public void NextTurn()
-    {
-        currentPlayerIndex = (currentPlayerIndex + 1) % Players.Count;
     }
 }

@@ -1,8 +1,5 @@
-﻿using Application.Exceptions;
-using Application.Exceptions.Game;
-using Application.Interfaces;
+﻿using Application.Exceptions.Game;
 using Application.Interfaces.Managers;
-using CommonTests;
 using CommonTests.Fixtures;
 using Domain.Game;
 
@@ -13,8 +10,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using Infrastructure.Services;
 using Infrastructure.Services.Managers;
-using Microsoft.VisualBasic;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -55,6 +50,14 @@ public class GameStepsDefinition : BaseStepsDefinition
         {
             game.Stack.Draw();
         }
+    }
+
+    [Given(@"Un des joueurs n'a plus qu'un domino a posé")]
+    public void GivenUnDesJoueursNunDominoAPose()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        game.PlayerPlaying.Hand.Clear();
+        game.PlayerPlaying.Hand.Add(new Domino(1, 5));
     }
 
     [When("Le client (.*) se met prêt dans la game")]
@@ -127,6 +130,33 @@ public class GameStepsDefinition : BaseStepsDefinition
             IdUserPlayed = game.PlayerPlaying.Id,
             PlayActionType = PlayActionType.Draw,
             Moves = new MoveDto()
+        };
+
+        await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), Clients.First(c => c.User!.Id == game.PlayerPlaying.Id));
+        await WaitOneCycle();
+    }
+
+    [When(@"Le client place son dernier domino")]
+    public async Task WhenLeClientPlaceSonDernierDomino()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+
+        PlayerPlayDto dto = new()
+        {
+            IdUserPlayed = game.PlayerPlaying.Id,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MoveDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = 1,
+                    Side2 = 5
+                },
+                Col = 29,
+                Row = 30,
+                Orientation = Orientation.HorizontalLeft,
+                PlayerId = game.PlayerPlaying.Id
+            }
         };
 
         await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), Clients.First(c => c.User!.Id == game.PlayerPlaying.Id));
@@ -257,6 +287,17 @@ public class GameStepsDefinition : BaseStepsDefinition
                 Check.That(dto.OkResult).IsFalse();
                 Check.That(dto.ErrorType).IsEqualTo(error);
             }
+        }
+    }
+
+    [Then(@"La partie se finit")]
+    public void ThenLaPartieSeFinit()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frameEndGame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dtoEndGame = frameEndGame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dtoEndGame.GameFinished).IsEqualTo(true);
         }
     }
 }
