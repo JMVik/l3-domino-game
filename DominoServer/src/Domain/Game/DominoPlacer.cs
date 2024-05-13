@@ -4,9 +4,9 @@ namespace Domain.Game;
 
 public class DominoPlacer(GameGridDto gridDto)
 {
-    public List<GridCell> EndPositions = [];
     public MoveRecorder MoveHistory = new();
     private readonly MoveValidator validator = new(gridDto);
+    private List<DominoEndPosition> EndDominoes = [];
 
     public void PlaceFirstDomino(GamePlayer currentPlayer, GameMove move)
     {
@@ -35,17 +35,17 @@ public class DominoPlacer(GameGridDto gridDto)
                     gridDto.Grid[move.Row + 1][move.Col] == move.Domino.Side1;
                 gridDto.Grid[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                 gridDto.Grid[move.Row][move.Col - 1] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
-                EndPositions.Add(new GridCell(move.Row, move.Col + 1));
+                EndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col + 1), move.Domino));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
                 gridDto.Grid[move.Row - 1][move.Col] = move.Domino.Side1;
                 gridDto.Grid[move.Row][move.Col] = move.Domino.Side1;
                 gridDto.Grid[move.Row + 1][move.Col] = move.Domino.Side1;
-                EndPositions.Add(new GridCell(move.Row, move.Col - 1));
+                EndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col - 1), move.Domino));
                 break;
         }
         MoveHistory.AddToHistory(move);
-        UpdatePlacementPositions(move.Row, move.Col, move.Orientation);
+        UpdatePlacementPositions(move);
     }
 
     private bool CanPlaceDomino(GameMove move)
@@ -72,16 +72,17 @@ public class DominoPlacer(GameGridDto gridDto)
     {
         List<GameMove> possibleMoves = [];
 
-        foreach (GridCell endPos in EndPositions)
+        foreach (DominoEndPosition endPos in EndDominoes)
         {
+            if (domino.Side1 != endPos.Domino.Side1 && domino.Side1 != endPos.Domino.Side2 && domino.Side2 != endPos.Domino.Side1 && domino.Side2 != endPos.Domino.Side2) continue;
             if (domino.Side1 == domino.Side2)
             {
                 Orientation[] perpendicularOrientations = [Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight];
                 foreach (Orientation orientation in perpendicularOrientations)
                 {
-                    if (CanPlaceDomino(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId)))
+                    if (CanPlaceDomino(new GameMove(domino, endPos.GridCell.Row, endPos.GridCell.Col, orientation, playerId)))
                     {
-                        possibleMoves.Add(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId));
+                        possibleMoves.Add(new GameMove(domino, endPos.GridCell.Row, endPos.GridCell.Col, orientation, playerId));
                     }
                 }
                 continue;
@@ -90,9 +91,9 @@ public class DominoPlacer(GameGridDto gridDto)
             Orientation[] normalOrientations = [Orientation.HorizontalLeft, Orientation.HorizontalRight, Orientation.VerticalDown, Orientation.VerticalUp];
             foreach (Orientation orientation in normalOrientations)
             {
-                if (CanPlaceDomino(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId)))
+                if (CanPlaceDomino(new GameMove(domino, endPos.GridCell.Row, endPos.GridCell.Col, orientation, playerId)))
                 {
-                    possibleMoves.Add(new GameMove(domino, endPos.Row, endPos.Col, orientation, playerId));
+                    possibleMoves.Add(new GameMove(domino, endPos.GridCell.Row, endPos.GridCell.Col, orientation, playerId));
                 }
             }
         }
@@ -101,17 +102,9 @@ public class DominoPlacer(GameGridDto gridDto)
 
     public List<GameMove> GetPlayerPossibleMoves(GamePlayer player)
     {
-        List<GameMove> possibleMoves = [];
-
-        foreach (Domino domino in player.Hand)
-        {
-            foreach (GameMove possibleMove in GetDominoPossibleMoves(domino, player.Id))
-            {
-                possibleMoves.Add(possibleMove);
-            }
-        }
-
-        return possibleMoves;
+        return player.Hand
+            .SelectMany(domino => GetDominoPossibleMoves(domino, player.Id))
+            .ToList();
     }
 
     private void AddDomino(GameMove move)
@@ -154,70 +147,56 @@ public class DominoPlacer(GameGridDto gridDto)
                 break;
         }
         MoveHistory.AddToHistory(move);
-        UpdatePlacementPositions(move.Row, move.Col, move.Orientation);
+        UpdatePlacementPositions(move);
     }
 
-    private void UpdatePlacementPositions(int row, int col, Orientation orientation)
+    private void UpdatePlacementPositions(GameMove move)
     {
-        List<GridCell> newEndPos = [];
+        List<DominoEndPosition> newEndDominoes = EndDominoes.Where(endPosition =>
+            gridDto.Grid[endPosition.GridCell.Row][endPosition.GridCell.Col] == GameGridDto.EmptySpotValue).ToList();
 
-        foreach (GridCell cell in EndPositions)
-        {
-            if (gridDto.Grid[cell.Row][cell.Col] == GameGridDto.EmptySpotValue)
-            {
-                newEndPos.Add(cell);
-            }
-        }
-
-        switch (orientation)
+        switch (move.Orientation)
         {
             case Orientation.HorizontalLeft:
-                if (col - 2 > 0)
-                    newEndPos.Add(new GridCell(row, col - 2));
+                if (move.Col - 2 > 0)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col - 2), move.Domino)); // newEndPos.Add(new GridCell(row, col - 2));
                 break;
             case Orientation.HorizontalRight:
-                if (col + 2 < gridDto.Row - 1)
-                    newEndPos.Add(new GridCell(row, col + 2));
+                if (move.Col + 2 < gridDto.Row - 1)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col + 2), move.Domino)); //newEndPos.Add(new GridCell(move.Row, move.Col + 2));
                 break;
             case Orientation.VerticalUp:
-                if (row - 2 > 0)
-                    newEndPos.Add(new GridCell(row - 2, col));
+                if (move.Row - 2 > 0)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row - 2, move.Col), move.Domino)); //newEndPos.Add(new GridCell(move.Row - 2, move.Col));
                 break;
             case Orientation.VerticalDown:
-                if (row + 2 < gridDto.Col - 1)
-                    newEndPos.Add(new GridCell(row + 2, col));
+                if (move.Row + 2 < gridDto.Col - 1)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row + 2, move.Col), move.Domino)); //newEndPos.Add(new GridCell(move.Row + 2, move.Col));
                 break;
             case Orientation.PerpendicularHorizontalFromBottom:
-                if (row - 1 > 0)
-                    newEndPos.Add(new GridCell(row - 1, col));
+                if (move.Row - 1 > 0)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row - 1, move.Col), move.Domino)); //newEndPos.Add(new GridCell(move.Row - 1, move.Col));
                 break;
             case Orientation.PerpendicularHorizontalFromTop:
-                if (row + 1 < gridDto.Row)
-                    newEndPos.Add(new GridCell(row + 1, col));
+                if (move.Row + 1 < gridDto.Row)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row + 1, move.Col), move.Domino)); //newEndPos.Add(new GridCell(move.Row + 1, move.Col));
                 break;
             case Orientation.PerpendicularVerticalFromLeft:
-                if (col + 1 < gridDto.Col - 1)
-                    newEndPos.Add(new GridCell(row, col + 1));
+                if (move.Col + 1 < gridDto.Col - 1)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col + 1), move.Domino)); //newEndPos.Add(new GridCell(move.Row, move.Col + 1));
                 break;
             case Orientation.PerpendicularVerticalFromRight:
-                if (col - 1 > 0)
-                    newEndPos.Add(new GridCell(row, col - 1));
+                if (move.Col - 1 > 0)
+                    newEndDominoes.Add(new DominoEndPosition(new GridCell(move.Row, move.Col - 1), move.Domino)); //newEndPos.Add(new GridCell(move.Row, move.Col - 1));
                 break;
         }
 
-        EndPositions.Clear();
-        EndPositions = newEndPos;
+        EndDominoes.Clear();
+        EndDominoes = newEndDominoes;
     }
 
     private bool MovementOnAnEndPos(GameMove move)
     {
-        foreach (var cell in EndPositions)
-        {
-            if (cell.Row == move.Row && cell.Col == move.Col)
-            {
-                return true;
-            }
-        }
-        return false;
+        return EndDominoes.Any(endPos => endPos.GridCell.Row == move.Row && endPos.GridCell.Col == move.Col);
     }
 }
