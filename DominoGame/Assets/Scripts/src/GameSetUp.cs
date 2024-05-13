@@ -113,7 +113,7 @@ public class GameSetUp : MonoBehaviour
         //use to place the domino of each hand of player correctly on the screen 
         
         GameObject obj;
-        int n = (gameManager.CurrentPlayerIndex+ gameManager.players.Count-1) %gameManager.players.Count;
+        int n = (gameManager.CurrentPlayerIndex+ gameManager.players.Count) %gameManager.players.Count;
         if (n != 0)
             obj = GameObject.Find("ZonePocheO" + n);
         else
@@ -132,10 +132,10 @@ public class GameSetUp : MonoBehaviour
         {
             DominoV = gameManager.players[n].Hand[i];
 
-            DisplayDomino(DominoV, position, ParentElement, "Domino" + n + i + totalDominoAlreadyDisplayed, new Vector3(0, 0, 0));
+            DisplayDomino(DominoV, position, ParentElement, "Domino" + n + (i+ totalDominoAlreadyDisplayed) , new Vector3(0, 0, 0));
             position += new Vector3(100, 0, 0);
 
-            gameManager.players[n].Hand[i].ComponentName = "Domino" + n + i+totalDominoAlreadyDisplayed;
+            gameManager.players[n].Hand[i].ComponentName = "Domino" + n + (i + totalDominoAlreadyDisplayed);
             totalDominoAlreadyDisplayed++;
         }
         position = new Vector3(-300, 0, 0);
