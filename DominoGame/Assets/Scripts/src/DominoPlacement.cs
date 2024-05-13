@@ -52,9 +52,9 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                     if (CurrentDirectionLeft == "Left")
                         positionLeft += new Vector3(-150, 0, 0);
                     else if (CurrentDirectionLeft == "Up")
-                        positionLeft += new Vector3(-35, 110, 0);
+                        positionLeft += new Vector3(-36, 114, 0);
                     else if (CurrentDirectionLeft == "Down")
-                        positionLeft += new Vector3(-35, -110, 0);
+                        positionLeft += new Vector3(-36, -114, 0);
                     
                 }
                 else if (Side == "Right")
@@ -62,9 +62,9 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                     if (CurrentDirectionRight == "Left")
                         positionRight += new Vector3(-150, 0, 0);
                     else if (CurrentDirectionRight == "Up")
-                        positionRight += new Vector3(-35, 110, 0);
+                        positionRight += new Vector3(-36, 114, 0);
                     else if (CurrentDirectionRight == "Down")
-                        positionRight += new Vector3(-35, -110, 0);
+                        positionRight += new Vector3(-36, -114, 0);
                     
                 }
                 GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
@@ -130,18 +130,18 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                     if (CurrentDirectionLeft == "Right")
                         positionLeft += new Vector3(150, 0, 0);
                     else if (CurrentDirectionLeft == "Up")
-                        positionLeft += new Vector3(35, 110, 0);
+                        positionLeft += new Vector3(36, 114, 0);
                     else if (CurrentDirectionLeft == "Down")
-                        positionLeft += new Vector3(35, -110, 0);
+                        positionLeft += new Vector3(36, -114, 0);
                 }
                 else if (Side == "Right")
                 {
                     if (CurrentDirectionRight == "Right")
                         positionRight += new Vector3(150, 0, 0);
                     else if (CurrentDirectionRight == "Up")
-                        positionRight += new Vector3(35, 110, 0);
+                        positionRight += new Vector3(36, 114, 0);
                     else if (CurrentDirectionRight == "Down")
-                        positionRight += new Vector3(35, -110, 0);
+                        positionRight += new Vector3(36, -114, 0);
                 }
                 GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
             }
@@ -206,18 +206,18 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                     if (CurrentDirectionLeft == "Up")
                         positionLeft += new Vector3(0, 150, 0);
                     else if (CurrentDirectionLeft == "Left")
-                        positionLeft += new Vector3(-110, 35, 0);
+                        positionLeft += new Vector3(-114, 36, 0);
                     else if (CurrentDirectionLeft == "Right")
-                        positionLeft += new Vector3(110, 35, 0);
+                        positionLeft += new Vector3(114, 36, 0);
                 }
                 else if (Side == "Right")
                 {
                     if (CurrentDirectionRight == "Up")
                         positionRight += new Vector3(0, 150, 0);
                     else if (CurrentDirectionRight == "Left")
-                        positionRight += new Vector3(-110, 35, 0);
+                        positionRight += new Vector3(-114, 36, 0);
                     else if (CurrentDirectionRight == "Right")
-                        positionRight += new Vector3(110, 35, 0);
+                        positionRight += new Vector3(114, 36, 0);
                 }
                 GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
             }
@@ -280,18 +280,18 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                     if (CurrentDirectionLeft == "Down")
                         positionLeft += new Vector3(0, -150, 0);
                     else if (CurrentDirectionLeft == "Left")
-                        positionLeft += new Vector3(-110, -35, 0);
+                        positionLeft += new Vector3(-114, -36, 0);
                     else if (CurrentDirectionLeft == "Right")
-                        positionLeft += new Vector3(110, -35, 0);
+                        positionLeft += new Vector3(114, -36, 0);
                 }
                 else if (Side == "Right")
                 {
                     if (CurrentDirectionRight == "Down")
                         positionRight += new Vector3(0, -150, 0);
                     else if (CurrentDirectionRight == "Left")
-                        positionRight += new Vector3(-110, -35, 0);
+                        positionRight += new Vector3(-114, -36, 0);
                     else if (CurrentDirectionRight == "Right")
-                        positionRight += new Vector3(110, -35, 0);
+                        positionRight += new Vector3(114, -36, 0);
                 }
                 GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
             }
