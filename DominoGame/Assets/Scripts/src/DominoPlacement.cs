@@ -317,6 +317,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
             Place(false, rotation, GameSetUp.gameManager.placer.GetDominoPossibleMoves(dominoPress)[1][0][0]);
         }
     }
+
     public void Place(bool Left, Vector3 rotation, Move move)
     {
         GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
