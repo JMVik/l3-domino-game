@@ -83,3 +83,38 @@ Scenario: Un utilisateur demande à voir ses demandes d'ami avec aucune demande 
 	And Le client 1 n a aucune demande d ami
 	When Le client 1 demande à voir ses demandes d'ami
 	Then Le client 1 reçoit bien ses 0 demandes d'ami
+
+Scenario: Un utilisateur supprime un ami de sa liste d'ami
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Il existe un utilisateur nommé "JM13"
+	And Le client 1 est déjà ami avec l'utilisateur nommé "JM13"
+	When Le client 1 demande à supprimer son amitié avec l'utilisateur "JM13"
+	Then Le client 1 n est plus ami avec l utilisateur "JM13"
+	
+Scenario: Un utilisateur supprime un ami qui n'est pas dans sa liste d'ami
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Il existe un utilisateur nommé "JM14"
+	And Le client 1 n est pas ami avec l utilisateur "JM14"
+	When Le client 1 demande à supprimer son amitié avec l'utilisateur "JM14"
+	Then Le client 1 reçoit une erreur de type "NotInFriendsList"
+
+Scenario: Un utilisateur supprime un ami qui n'est pas existant
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Il n'existe pas un utilisateur nommé "JM15"
+	When Le client 1 demande à supprimer son amitié avec l'utilisateur "JM15"
+	Then Le client 1 reçoit une erreur de type "UserNotFound"
+
+Scenario: Un utilisateur veut récupérer sa liste d'ami avec au moins un ami
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Il existe un utilisateur nommé "JM16"	
+	And Il existe un utilisateur nommé "JM17"
+	And Le client 1 est déjà ami avec l'utilisateur nommé "JM16"
+	And Le client 1 est déjà ami avec l'utilisateur nommé "JM17"
+	When Le client 1 demande sa liste d'ami
+	Then Le client 1 reçoit bien ses 2 amis
+
+Scenario: Un utilisateur veut récupérer sa liste d'ami avec aucun ami
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Le client 1 n'a aucun ami
+	When Le client 1 demande sa liste d'ami
+	Then Le client 1 reçoit bien ses 0 amis

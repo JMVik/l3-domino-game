@@ -5,7 +5,11 @@ using Application.Messages.Commands.Friends;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
-using Application.Messages.Queries;
+using Application.Messages.Queries.Chat;
+using Application.Messages.Queries.Friends;
+using Application.Messages.Queries.Game;
+using Application.Messages.Queries.Lobby;
+using Application.Messages.Queries.User;
 
 using Domain;
 using Domain.Game;
@@ -59,6 +63,8 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.AcceptFriendRequest, AcceptFriendRequestCallback);
         handler.RegisterHandler(FrameCommandType.DeclineFriendRequest, DeclineFriendRequestCallback);
         handler.RegisterHandler(FrameCommandType.GetAllFriendRequests, GetAllFriendRequestsCallback);
+        handler.RegisterHandler(FrameCommandType.RemoveFriend, RemoveFriendCallback);
+        handler.RegisterHandler(FrameCommandType.GetAllFriends, GetAllFriendsCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -70,7 +76,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Password = dto.Password,
             Email = dto.Email
         });
-        await SendOkToClient(client, FrameCommandType.Registration);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task ConnexionCallback(MessageFrame frame, IClient client)
@@ -89,7 +95,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
         await dispatcher.Dispatch(new LogoutUserCommand(client));
-        await SendOkToClient(client, FrameCommandType.Disconnection);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task CreateLobbyCallback(MessageFrame frame, IClient client)
@@ -199,10 +205,10 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
     }
 
-    private async Task JoinGlobalChatCallback(MessageFrame _, IClient client)
+    private async Task JoinGlobalChatCallback(MessageFrame frame, IClient client)
     {
         await dispatcher.Dispatch(new JoinGlobalChatCommand(client));
-        await SendOkToClient(client, FrameCommandType.JoinGlobalChat);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task SendChatMessageCallback(MessageFrame frame, IClient client)
@@ -225,7 +231,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
     private async Task LeaveGlobalChatCallback(MessageFrame frame, IClient client)
     {
         await dispatcher.Dispatch(new LeaveGlobalChatCommand(client));
-        await SendOkToClient(client, FrameCommandType.LeaveGlobalChat);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
@@ -237,7 +243,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             Email = dto.Email,
             Client = client
         });
-        await SendOkToClient(client, FrameCommandType.UpdateProfile);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task ReadyInGameCallback(MessageFrame frame, IClient client)
@@ -402,30 +408,44 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task SendFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
         await dispatcher.Dispatch(new SendFriendRequestCommand(dto.Login, client));
-        await SendOkToClient(client, FrameCommandType.SendFriendRequest);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task DeclineFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
         await dispatcher.Dispatch(new DeclineFriendRequestCommand(dto.Login, client));
-        await SendOkToClient(client, FrameCommandType.DeclineFriendRequest);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task AcceptFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
         await dispatcher.Dispatch(new AcceptFriendRequestCommand(dto.Login, client));
-        await SendOkToClient(client, FrameCommandType.DeclineFriendRequest);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task GetAllFriendRequestsCallback(MessageFrame _, IClient client)
     {
         List<FriendRequest> friendRequests = await dispatcher.Dispatch(new GetAllFriendRequestsQuery(client));
-        ResponseObjectDto<FriendRequestsDto> dto = DtoBuilder.GetFriendRequestsDto(friendRequests);
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(dto, FrameCommandType.GetAllFriendRequests)));
+        ResponseObjectDto<FriendRequestsDto> response = DtoBuilder.GetFriendRequestsDto(friendRequests);
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetAllFriendRequests)));
+    }
+
+    private async Task RemoveFriendCallback(MessageFrame frame, IClient client)
+    {
+        FriendDto friendDto = frame.GetObjectFromMessage<FriendDto>();
+        await dispatcher.Dispatch(new RemoveFriendCommand(friendDto.Login, client));
+        await SendOkToClient(client, frame.CommandType);
+    }
+
+    private async Task GetAllFriendsCallback(MessageFrame _, IClient client)
+    {
+        List<Friend> friends = await dispatcher.Dispatch(new GetAllFriendsQuery(client));
+        ResponseObjectDto<FriendsDto> response = DtoBuilder.GetFriendsDto(friends);
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetAllFriends)));
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)

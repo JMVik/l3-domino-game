@@ -1,11 +1,13 @@
 ﻿using Domain;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
@@ -174,9 +176,24 @@ public static class DtoBuilder
         {
             Object = new FriendRequestsDto
             {
-                FriendRequests = friendRequests.Select(fr => new FriendRequestDto()
+                FriendRequests = friendRequests.Select(fr => new FriendRequestDto
                 {
                     Login = fr.UserApplicantName
+                }).ToList()
+            }
+        };
+    }
+
+    public static ResponseObjectDto<FriendsDto> GetFriendsDto(List<Friend> friends)
+    {
+        return new ResponseObjectDto<FriendsDto>
+        {
+            Object = new FriendsDto
+            {
+                Friends = friends.Select(f => new FriendDto
+                {
+                    FriendSince = f.FriendSince,
+                    Login = f.Name
                 }).ToList()
             }
         };

@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
-using Application.Messages.Queries;
+using Application.Messages.Queries.Lobby;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;

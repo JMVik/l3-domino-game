@@ -2,9 +2,9 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-using Domain.Game;
+namespace Application.Messages.Queries.Game;
 
-namespace Application.Messages.Queries;
+using Domain.Game;
 
 public class GetAllClientsForGameQuery(int gameId) : IQuery<List<IClient>>
 {

@@ -2,9 +2,9 @@
 using Application.Interfaces;
 using Application.Interfaces.Repositories;
 
-using Domain;
+namespace Application.Messages.Queries.User;
 
-namespace Application.Messages.Queries;
+using Domain;
 
 public class GetUserInfoQuery(IClient client) : IQuery<User>
 {

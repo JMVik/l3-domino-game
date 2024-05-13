@@ -1,9 +1,9 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
 
-using Domain;
+namespace Application.Messages.Queries.Lobby;
 
-namespace Application.Messages.Queries;
+using Domain;
 
 public class GetAllLobbiesQuery : IQuery<List<Lobby>>
 {

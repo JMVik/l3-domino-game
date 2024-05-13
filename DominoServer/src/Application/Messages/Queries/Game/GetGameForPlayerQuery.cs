@@ -1,10 +1,11 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
 
-namespace Application.Messages.Queries;
+namespace Application.Messages.Queries.Game;
 
 using Application.Exceptions.Game;
 using Application.Interfaces;
+
 using Domain.Game;
 
 public class GetGameForPlayerQuery(IClient client) : IQuery<Game>

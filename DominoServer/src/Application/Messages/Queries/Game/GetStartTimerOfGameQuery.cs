@@ -1,7 +1,7 @@
 ﻿using Application.Common;
 using Application.Interfaces.Managers;
 
-namespace Application.Messages.Queries;
+namespace Application.Messages.Queries.Game;
 
 using Domain;
 

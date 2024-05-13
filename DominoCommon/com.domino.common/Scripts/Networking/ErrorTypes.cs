@@ -27,7 +27,8 @@
         // Friends
         NoFriendRequest,
         AlreadyFriend,
+        NotInFriendsList,
 
-        Unknown
+        Unknown,
     }
 }

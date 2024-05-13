@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-namespace Application.Messages.Queries;
+namespace Application.Messages.Queries.Lobby;
 
 public class GetAllClientsForLobbyQuery(int lobbyId) : IQuery<List<IClient>>
 {

@@ -28,7 +28,8 @@ public static class ExceptionExtensionMethods
         { typeof(WrongPositionForDominoException), ErrorTypes.WrongPositionForDomino },
         { typeof(EmptyStackException), ErrorTypes.EmptyStack },
         { typeof(FriendRequestNotFoundException), ErrorTypes.NoFriendRequest },
-        { typeof(AlreadyFriendException), ErrorTypes.AlreadyFriend }
+        { typeof(AlreadyFriendException), ErrorTypes.AlreadyFriend },
+        { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

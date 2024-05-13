@@ -50,6 +50,8 @@
         AcceptFriendRequest,
         DeclineFriendRequest,
         GetAllFriendRequests,
+        RemoveFriend,
+        GetAllFriends,
 
         // Other
         Response, // Good or bad result

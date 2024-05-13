@@ -1,10 +1,9 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Interfaces.Repositories;
-
 using Domain;
 
-namespace Application.Messages.Commands.Friends;
+namespace Application.Messages.Queries.Friends;
 
 public class GetAllFriendRequestsQuery(IClient client) : IQuery<List<FriendRequest>>
 {

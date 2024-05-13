@@ -94,16 +94,22 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame LeaveGlobalChatFrame()
             => new MessageFrame(FrameCommandType.LeaveGlobalChat, string.Empty);
 
-        public static MessageFrame FriendRequestFrame(FriendRequestDto dto)
+        public static MessageFrame FriendRequestFrame(FriendDto dto)
             => new MessageFrame(FrameCommandType.SendFriendRequest, dto.ToJson());
 
-        public static MessageFrame AcceptFriendRequestFrame(FriendRequestDto dto)
+        public static MessageFrame AcceptFriendRequestFrame(FriendDto dto)
             => new MessageFrame(FrameCommandType.AcceptFriendRequest, dto.ToJson());
 
-        public static MessageFrame DeclineFriendRequestFrame(FriendRequestDto dto)
+        public static MessageFrame DeclineFriendRequestFrame(FriendDto dto)
             => new MessageFrame(FrameCommandType.DeclineFriendRequest, dto.ToJson());
 
         public static MessageFrame GetAllFriendRequestsFrame()
             => new MessageFrame(FrameCommandType.GetAllFriendRequests, string.Empty);
+
+        public static MessageFrame RemoveFriendFrame(FriendDto dto)
+            => new MessageFrame(FrameCommandType.RemoveFriend, dto.ToJson());
+
+        public static MessageFrame GetAllFriendsFrame()
+            => new MessageFrame(FrameCommandType.GetAllFriends, string.Empty);
     }
 }
