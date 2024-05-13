@@ -9,8 +9,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+public delegate void ChangeTurnEvent(); //TODO modifier ca pour changer 
+
 public class GameSetUp : MonoBehaviour
 {
+    public event ChangeTurnEvent ChangeTurnEvent;
     public GameObject DominoPrefab;
     public static GameObject ZoneDeJeu;
     //Pour chaque tableau, la première valeur est la valeur actuelle et la deuxième est la limite
@@ -63,6 +66,7 @@ public class GameSetUp : MonoBehaviour
         gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
         gameManager.DisplayHandMethodEvent += UpdateHand;
+        //ChangeTurnEvent += SetInteractable;
 
     }
 
@@ -73,6 +77,7 @@ public class GameSetUp : MonoBehaviour
         gameManager.CheckEndGameMethodEvent += CheckEndGameWinner;
         gameManager.StartPlayerTimerEvent += StartPlayerTimer;
         gameManager.DisplayHandMethodEvent -= UpdateHand;
+        //ChangeTurnEvent -= SetInteractable;
     }
 
     public void PlayerHandInitialization() //TODO : once we can play on multiple client this need to only initialize the player in front of the desktop
@@ -111,6 +116,15 @@ public class GameSetUp : MonoBehaviour
         else
             obj = GameObject.Find("ZonePoche");
         ParentElement = obj.transform;
+
+        foreach (Transform child in ParentElement)
+        {
+            if (child.name.Contains("Domino"))
+            {
+                GameObject.Destroy(child.gameObject);
+            }
+        }
+
         for (int i = 0; i < gameManager.players[n].Hand.Count; i++)
         {
             DominoV = gameManager.players[n].Hand[i];

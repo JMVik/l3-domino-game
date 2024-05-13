@@ -86,7 +86,7 @@ public class DominoUI : MonoBehaviour //TODO refactoring once finish
 
         ////used in DominoPlacement 
         DominoPlacement.dominoPress = DominoV;
-        Debug.Log(DominoV.Side1);
+        //Debug.Log(DominoV.Side1);
     }
 
     private void SetActivePlacementButtons(GameObject goL,GameObject goR,GameObject goU,GameObject goD,

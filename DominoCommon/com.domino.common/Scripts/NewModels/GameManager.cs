@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace NewModels
@@ -9,14 +11,14 @@ namespace NewModels
     {
 
         public event EndGameEvent CheckEndGameMethodEvent;
-        public event EndGameEvent DisplayHandMethodEvent;
+        public event EndGameEvent DisplayHandMethodEvent; // TODO change that
         public event StartTimerEvent StartPlayerTimerEvent;
         private const int numberOfDominoPerGame = 7;
         private readonly int numberOfDominoPerPlayer = 2;
         private const int numberOfRow = 40;
         private const int numberOfCol = 40;
         public readonly List<Player> players;
-        public readonly DominoStack stack;
+        public DominoStack stack;
         public readonly Grid grid;
         public DominoPlacer placer;
         public int CurrentPlayerIndex = 0;
@@ -155,7 +157,7 @@ namespace NewModels
                 }
             }
             //if everyone is blocked and the stack is empty then the game is blocked
-            return isBlocked == players.Count;//&& Gameboard.StackIsEmpty(); // TODO put it back
+            return isBlocked == players.Count && stack.IsEmpty(); 
 
         }
 
@@ -199,7 +201,9 @@ namespace NewModels
                 if (PlayerBlocked(CurrentPlayer)) //If the game is not blocked we check if the current player is. If he is we go next turn
                 {
                     gameIsFinish = false;
-                    NextTurn();
+                    //TODO  : Pop up : player blocked please draw
+                    //NextTurn();
+                    Console.WriteLine("BLOQUÉ");
                 }
                 StartPlayerTimerEvent.Invoke();
             }
