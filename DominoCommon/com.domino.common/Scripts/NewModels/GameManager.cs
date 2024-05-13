@@ -209,7 +209,7 @@ namespace NewModels
             }
         }
 
-        public void CallDisplayHandMethodEvent()
+        public void CallDisplayHandMethodEvent() //TODO : pourquoi je lai mis dans une fonction?
         {
             DisplayHandMethodEvent.Invoke();
         }
