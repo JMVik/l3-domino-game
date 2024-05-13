@@ -198,4 +198,37 @@ public static class DtoBuilder
             }
         };
     }
+
+    public static PlayerPlayDto GetPlayerPlayPlaceDominoDto(Game game)
+    {
+       return new PlayerPlayDto
+       {
+            IdUserPlayed = game.LastGameMove.PlayerId,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MoveDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = game.LastGameMove.Domino.Side1,
+                    Side2 = game.LastGameMove.Domino.Side2
+                },
+                Col = game.LastGameMove.Col,
+                Row = game.LastGameMove.Row,
+                Orientation = game.LastGameMove.Orientation,
+                PlayerId = game.LastGameMove.PlayerId
+            }
+       };
+    }
+
+    public static HandDto GetHandDto(GamePlayer player)
+    {
+        return new HandDto
+        {
+            Dominoes = player.Hand.Select(d => new DominoDto
+            {
+                Side1 = d.Side1,
+                Side2 = d.Side2,
+            }).ToList()
+        };
+    }
 }

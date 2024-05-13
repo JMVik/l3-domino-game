@@ -21,3 +21,4 @@ Scenario: La game commence
 	And Un premier domino est placé automatiquement
     And Chaque joueur savent qui commence à jouer
 	And Le client qui commence à jouer reçoit la liste des mouvements possibles
+	And Les clients reçoivent le nombre de domino de chaque joueurs

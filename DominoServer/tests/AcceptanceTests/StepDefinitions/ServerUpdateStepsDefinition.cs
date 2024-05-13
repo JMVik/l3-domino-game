@@ -121,4 +121,15 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
             }
         }
     }
+
+    [Then("Les clients reçoivent le nombre de domino de chaque joueurs")]
+    public void ThenLesClientsRecoiventLeNombreDeDominoDeChaqueJoueurs()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.NumberOfDominoPerPlayer);
+            NumberOfDominoPerPlayerDto dto = frame.GetObjectFromMessage<NumberOfDominoPerPlayerDto>();
+            Check.That(dto.NumberOfDomino.Count).IsEqualTo(Clients.Count);
+        }
+    }
 }

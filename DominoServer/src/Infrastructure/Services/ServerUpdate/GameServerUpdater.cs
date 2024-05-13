@@ -5,8 +5,6 @@ using Application.Messages.Queries.Game;
 
 using Domain.Game;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
@@ -43,54 +41,21 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
             await Task.Delay(1000); // We wait a bit before continuing
 
             game = await dispatcher.Dispatch(new GamePlaceFirstDominoCommand(gameId));
-            await SendPlayerActionToPlayers(clientsInGame, game);
-            await SendPlayerPlayingToPlayers(clientsInGame, game);
-            await SendPossibleMoves(clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id), game);
-        }
-    }
 
-    private static async Task SendPossibleMoves(IClient client, Game game)
-    {
-        PossibleMovesDto dto = new()
-        {
-            Moves = game.GetPlayerPossibleMoves(game.PlayerPlaying).Select(p => new MoveDto
-            {
-                Col = p.Col,
-                Row = p.Row,
-                Orientation = p.Orientation,
-                Domino = new DominoDto
-                {
-                    Side1 = p.Domino.Side1,
-                    Side2 = p.Domino.Side2,
-                },
-                PlayerId = p.PlayerId
-            }).ToList()
-        };
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(dto)));
-    }
+            List<MessageFrame> framesToBeSendedToAllClients =
+            [
+                MessageFrameBuilder.PlayerPlaysFrame(DtoBuilder.GetPlayerPlayPlaceDominoDto(game)),
+                MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(game.GetNumberOfDominoAllPlayer()))
+            ];
 
-    private static async Task SendPlayerActionToPlayers(List<IClient> clientsInGame, Game game)
-    {
-        PlayerPlayDto dto = new()
-        {
-            IdUserPlayed = game.LastGameMove.PlayerId,
-            PlayActionType = PlayActionType.PlaceDomino,
-            Moves = new MoveDto
+            foreach (IClient clientInGame in clientsInGame)
             {
-                Domino = new DominoDto
-                {
-                    Side1 = game.LastGameMove.Domino.Side1,
-                    Side2 = game.LastGameMove.Domino.Side2
-                },
-                Col = game.LastGameMove.Col,
-                Row = game.LastGameMove.Row,
-                Orientation = game.LastGameMove.Orientation,
-                PlayerId = game.LastGameMove.PlayerId
+                await clientInGame.SendAsync(new NetworkFrame(framesToBeSendedToAllClients));
             }
-        };
-        foreach (IClient client in clientsInGame)
-        {
-            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.PlayerPlaysFrame(dto)));
+
+            IClient clientPlaying = clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id);
+            await clientPlaying.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(DtoBuilder.GetPlayerPossibleMovesDto(game))));
         }
     }
 
@@ -99,25 +64,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         foreach (GamePlayer player in game.Players)
         {
             IClient clientForPlayer = clientsInGame.First(c => c.User!.Id == player.Id);
-            await clientForPlayer.SendAsync(new NetworkFrame(MessageFrameBuilder.DominoDistributionFrame(new HandDto
-            {
-                Dominoes = player.Hand.Select(d => new DominoDto
-                {
-                    Side1 = d.Side1,
-                    Side2 = d.Side2,
-                }).ToList()
-            })));
-        }
-    }
-
-    private static async Task SendPlayerPlayingToPlayers(List<IClient> clientsInGame, Game game)
-    {
-        foreach (IClient client in clientsInGame)
-        {
-            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ChangePlayerTurnFrame(new PlayerTurnDto
-            {
-                IdUserPlaying = game.PlayerPlaying.Id
-            })));
+            await clientForPlayer.SendAsync(new NetworkFrame(MessageFrameBuilder.DominoDistributionFrame(DtoBuilder.GetHandDto(player))));
         }
     }
 }

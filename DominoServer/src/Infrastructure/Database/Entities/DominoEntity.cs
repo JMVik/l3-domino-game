@@ -1,6 +1,6 @@
 ﻿namespace Infrastructure.Database.Entities;
 
-public class Domino
+public class DominoEntity
 {
     public long DomId { get; set; }
 

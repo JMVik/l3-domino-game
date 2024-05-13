@@ -1,7 +1,9 @@
 ﻿using Application.Exceptions.Game;
 using Application.Interfaces.Managers;
+
 using CommonTests;
 using CommonTests.Fixtures;
+
 using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
@@ -9,6 +11,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+
 using Infrastructure.Services.Managers;
 
 namespace AcceptanceTests.StepDefinitions;

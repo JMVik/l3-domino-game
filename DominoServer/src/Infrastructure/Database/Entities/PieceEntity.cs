@@ -10,7 +10,7 @@ public class PieceEntity
 
     public long DomId { get; set; }
 
-    public virtual Domino Dom { get; set; } = null!;
+    public virtual DominoEntity Dom { get; set; } = null!;
 
     public virtual GameEntity Game { get; set; } = null!;
 }

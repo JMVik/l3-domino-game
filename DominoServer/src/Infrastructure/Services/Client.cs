@@ -26,7 +26,7 @@ public class Client : IClient
     private readonly SslStream? sslStream;
     private readonly bool useSsl;
 
-    public Client(TcpClient tcpClient, int id, ILogger<ITcpServer> logger, X509Certificate? serverCertificate)
+    public Client(TcpClient tcpClient, int id, ILogger<ITcpServer> logger, X509Certificate2? serverCertificate)
     {
         Id = id;
         this.tcpClient = tcpClient;

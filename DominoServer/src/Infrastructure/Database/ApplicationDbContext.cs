@@ -1,4 +1,5 @@
 ﻿using Infrastructure.Database.Entities;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Database;
@@ -9,7 +10,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     public virtual DbSet<ChatEntity> Chats { get; set; }
 
-    public virtual DbSet<Domino> Dominos { get; set; }
+    public virtual DbSet<DominoEntity> Dominos { get; set; }
 
     public virtual DbSet<FriendshipEntity> Friendships { get; set; }
 
@@ -106,7 +107,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .HasConstraintName("FK_Chat_UserId");
         });
 
-        modelBuilder.Entity<Domino>(entity =>
+        modelBuilder.Entity<DominoEntity>(entity =>
         {
             entity.HasKey(e => e.DomId).HasName("PRIMARY");
 
@@ -503,6 +504,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasOne(f => f.UserAsked)
                 .WithMany(u => u.FriendRequestsAsked)
                 .HasForeignKey(f => f.UserIdAsked);
+
+            entity.Property(f => f.UserIdAsked)
+                .HasColumnName("user_id_asked");
+
+            entity.Property(f => f.UserIdApplicant)
+                .HasColumnName("user_id_applicant");
         });
     }
 }
