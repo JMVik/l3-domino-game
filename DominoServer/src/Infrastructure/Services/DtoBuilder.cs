@@ -161,6 +161,16 @@ public static class DtoBuilder
         };
     }
 
+    public static PlayerPlayDto CopyPlayerPlayDto(PlayerPlayDto dto)
+    {
+        return new PlayerPlayDto
+        {
+            IdUserPlayed = dto.IdUserPlayed,
+            PlayActionType = dto.PlayActionType,
+            Moves = dto.Moves
+        };
+    }
+
     public static EndGameDto GetEndGameDto(bool gameFinished, Game game)
     {
         return new EndGameDto

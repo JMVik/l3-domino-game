@@ -340,7 +340,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task SendPlayerDrawDomino(GameAction gameAction, PlayerPlayDto dto, List<IClient> clientsInGame)
     {
-        PlayerPlayDto dtoPlayerPlaying = dto;
+        PlayerPlayDto dtoPlayerPlaying = DtoBuilder.CopyPlayerPlayDto(dto);
         Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
 
         if (gameAction.DrawDomino is not null)
