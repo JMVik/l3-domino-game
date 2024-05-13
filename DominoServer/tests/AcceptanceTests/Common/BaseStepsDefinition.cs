@@ -119,7 +119,7 @@ public class BaseStepsDefinition
         }, 2002);
     }
 
-    [Given("Il existe une game avec le client (.*), (.*) et (.*) pour (.*) joueurs")]
+    [Given("Il existe une game avec le client (.*) et (.*) et (.*) pour (.*) joueurs")]
     public void GivenIlExisteUneGameAvecLeClientEtEt(int clientId1, int clientId2, int clientId3, int numberOfPlayer)
     {
         GameId = gameIdCounter++;
@@ -144,7 +144,7 @@ public class BaseStepsDefinition
         GivenLeClientEstDejaPretDansLaGame(clientId2);
     }
 
-    [Given("Les clients (.*), (.*) et (.*) sont prêt dans la game")]
+    [Given("Les clients (.*) et (.*) et (.*) sont prêt dans la game")]
     public void GivenLesClientsEtSontPretDansLaGame(int clientId1, int clientId2, int clientId3)
     {
         GivenLeClientEstDejaPretDansLaGame(clientId1);

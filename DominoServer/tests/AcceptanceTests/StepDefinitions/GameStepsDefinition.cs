@@ -96,29 +96,37 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.NextTurn();
     }
 
-    [Given(@"La pioche n'a qu'un domino")]
-    public void GivenLaPiocheNunDomino()
+    [Given(@"La pioche a le domino (.*), (.*)")]
+    public void GivenLaPiocheALeDomino(int side1, int side2)
     {
         Game game = GetService<IGameManager, GameManager>().GetById(GameId);
         while (game.Stack.GetDominoInStack() > 0)
         {
             game.Stack.Draw();
         }
-        game.Stack.Add(new Domino(4, 4));
+        game.Stack.Add(new Domino(side1, side2));
     }
 
-    [Given(@"La pioche n'a que deux domino")]
-    public void GivenLaPiocheNaQueDeuxDomino()
+    [Given(@"La pioche a les domino (.*), (.*) et (.*), (.*)")]
+    public void GivenLaPiocheALesDominoEt(int d1side1, int d1side2, int d2side1, int d2side2)
     {
         Game game = GetService<IGameManager, GameManager>().GetById(GameId);
         while (game.Stack.GetDominoInStack() > 0)
         {
             game.Stack.Draw();
         }
-        game.Stack.Add(new Domino(4, 4));
-        game.Stack.Add(new Domino(2, 3));
+        game.Stack.Add(new Domino(d1side1, d1side2));
+        game.Stack.Add(new Domino(d2side1, d2side2));
     }
 
+    [Given(@"Un joueur a les dominos (.*), (.*) et (.*), (.*) en mains")]
+    public void GivenUnJoueurALesDominosEtEnMains(int p0, int p1, int p2, int p3)
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        game.PlayerPlaying.Hand.Clear();
+        game.PlayerPlaying.Hand.Add(new Domino(1, 5));
+        game.PlayerPlaying.Hand.Add(new Domino(1, 0));
+    }
 
     [When("Le client (.*) se met prêt dans la game")]
     public async Task WhenLeClientSeMetPretDansLaGame(int clientId)
@@ -242,6 +250,33 @@ public class GameStepsDefinition : BaseStepsDefinition
                 },
                 Col = 29,
                 Row = 30,
+                Orientation = Orientation.HorizontalLeft,
+                PlayerId = game.PlayerPlaying.Id
+            }
+        };
+
+        await SendRequest(MessageFrameBuilder.PlayerPlaysFrame(dto), Clients.First(c => c.User!.Id == game.PlayerPlaying.Id));
+        await WaitOneCycle();
+    }
+
+    [When(@"Le client place le domino (.*), (.*) sur l'emplacement (.*), (.*)")]
+    public async Task WhenLeClientPlaceLeDominoSurLemplacement(int side1, int side2, int row, int col)
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+
+        PlayerPlayDto dto = new()
+        {
+            IdUserPlayed = game.PlayerPlaying.Id,
+            PlayActionType = PlayActionType.PlaceDomino,
+            Moves = new MoveDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = side1,
+                    Side2 = side2
+                },
+                Col = col,
+                Row = row,
                 Orientation = Orientation.HorizontalLeft,
                 PlayerId = game.PlayerPlaying.Id
             }
@@ -429,4 +464,16 @@ public class GameStepsDefinition : BaseStepsDefinition
         }
     }
 
+    [Then(@"Un joueur a posé tous ses dominos et le classement est envoyé")]
+    public void ThenUnJoueurAPoseTousSesDominosEtLeClassementEstEnvoye()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.GameFinished).IsEqualTo(true);
+            Check.That(dto.Classement.Count).IsEqualTo(3);
+        }
+    }
 }
