@@ -588,12 +588,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8074503976371756457, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1418149754}
+    - targetCorrespondingSourceObject: {fileID: 8060695087845855317, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1763103932}
     - targetCorrespondingSourceObject: {fileID: 6785491686796986562, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2098489254}
     - targetCorrespondingSourceObject: {fileID: 1067646071676316380, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 112654409}
+    - targetCorrespondingSourceObject: {fileID: 532505285550054185, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 411903657}
     - targetCorrespondingSourceObject: {fileID: 1142474232501274105, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1598243041}
@@ -4728,6 +4734,83 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &411903652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 532505285550054185, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
+  m_PrefabInstance: {fileID: 23342250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &411903657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411903652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5c9a64a18014f22b5736287063e6c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropdownOptions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 5072800397123584
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7277242462756864
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 5082108778242048
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7278062688264192
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7282476870262784
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7282680180760576
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 2543923598712832
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &415672728
 GameObject:
   m_ObjectHideFlags: 0
@@ -7693,6 +7776,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8903918974162840676, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
       insertIndex: -1
       addedObject: {fileID: 717334243}
+    - targetCorrespondingSourceObject: {fileID: 5128729314120849136, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2042657169}
   m_SourcePrefab: {fileID: 100100000, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
 --- !u!4 &717334241 stripped
 Transform:
@@ -18343,6 +18429,51 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &1763103927 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8060695087845855317, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
+  m_PrefabInstance: {fileID: 23342250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1763103932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763103927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5c9a64a18014f22b5736287063e6c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropdownOptions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 5072596264542208
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7291626815741952
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7293227953545216
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1773780030
 GameObject:
   m_ObjectHideFlags: 0
@@ -21633,6 +21764,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2031585822}
   m_CullTransparentMesh: 1
+--- !u!1 &2042657165 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5128729314120849136, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
+  m_PrefabInstance: {fileID: 717334240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2042657167 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3562191281502003839, guid: f7ed910e41a2bb647a3e2a832ba52131, type: 3}
+  m_PrefabInstance: {fileID: 717334240}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042657165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2042657169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042657165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 21945906094080
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042657167}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2049000464
 GameObject:
   m_ObjectHideFlags: 0
@@ -21645,6 +21832,7 @@ GameObject:
   - component: {fileID: 2049000468}
   - component: {fileID: 2049000467}
   - component: {fileID: 2049000466}
+  - component: {fileID: 2049000469}
   m_Layer: 5
   m_Name: LanguageDropdown
   m_TagString: Untagged
@@ -21774,6 +21962,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2049000464}
   m_CullTransparentMesh: 1
+--- !u!114 &2049000469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049000464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5c9a64a18014f22b5736287063e6c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropdownOptions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7284396401876992
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7284638425800704
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7284850192015360
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:506172c9ad2184a77be2f6ea2ec81249
+    m_TableEntryReference:
+      m_KeyId: 7284972892184576
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 1
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2049824401
 GameObject:
   m_ObjectHideFlags: 0

@@ -424,6 +424,50 @@ MonoBehaviour:
     m_Localized: Francais
     m_Metadata:
       m_Items: []
+  - m_Id: 7277242462756864
+    m_Localized: haut contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7278062688264192
+    m_Localized: "daltonisme (deut\xE9ranomalie)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282476870262784
+    m_Localized: "daltonisme (deut\xE9ranopie)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282680180760576
+    m_Localized: daltonisme (protanomalie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543923598712832
+    m_Localized: daltonisme (protanopie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284396401876992
+    m_Localized: francais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284638425800704
+    m_Localized: espagnol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284850192015360
+    m_Localized: anglais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284972892184576
+    m_Localized: allemand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291626815741952
+    m_Localized: "Fen\xEAtr\xE9 sans bordures"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7293227953545216
+    m_Localized: "Fen\xEAtr\xE9"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -14,11 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_TableCollectionName: Image Translate
   m_TableCollectionNameGuidString: d41f99d16623e4d77b116bbd08237934
-  m_Entries:
-  - m_Id: 10207879168
-    m_Key: New Entry
-    m_Metadata:
-      m_Items: []
+  m_Entries: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

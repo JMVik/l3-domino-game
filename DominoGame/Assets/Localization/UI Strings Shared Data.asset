@@ -100,7 +100,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21945906094080
-    m_Key: charger
+    m_Key: loading game...
     m_Metadata:
       m_Items: []
   - m_Id: 27497046466560
@@ -180,7 +180,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2543923598712832
-    m_Key: New Entry 5
+    m_Key: daltonisme (protanopie)
     m_Metadata:
       m_Items: []
   - m_Id: 3005139907502080
@@ -453,6 +453,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6439975506665472
     m_Key: languages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7277237232459776
+    m_Key: New Entry 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7277242462756864
+    m_Key: haut contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7277486726438912
+    m_Key: New Entry 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7278062688264192
+    m_Key: "daltonisme (deut\xE9ranomalie)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282476870262784
+    m_Key: "daltonisme (deut\xE9ranopie)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282680180760576
+    m_Key: daltonisme (protanomalie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284396401876992
+    m_Key: francais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284638425800704
+    m_Key: espagnol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284850192015360
+    m_Key: anglais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284972892184576
+    m_Key: allemand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291547480481792
+    m_Key: New Entry 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291626815741952
+    m_Key: "Fen\xEAtr\xE9 sans bordures"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7293227953545216
+    m_Key: "Fen\xEAtr\xE9"
     m_Metadata:
       m_Items: []
   m_Metadata:

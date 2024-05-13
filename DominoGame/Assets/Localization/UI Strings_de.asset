@@ -392,7 +392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5082108778242048
-    m_Localized: Legasthenie
+    m_Localized: legasthenie
     m_Metadata:
       m_Items: []
   - m_Id: 6286592984473600
@@ -409,6 +409,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6439975506665472
     m_Localized: Deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7277242462756864
+    m_Localized: hoher Kontrast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7278062688264192
+    m_Localized: Farbenblindheit (Deuteranomalie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282476870262784
+    m_Localized: Farbenblindheit (Deuteranopie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282680180760576
+    m_Localized: Farbenblindheit (Protanomalie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543923598712832
+    m_Localized: Farbenblindheit (Protanopie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284396401876992
+    m_Localized: franzoesisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284638425800704
+    m_Localized: spanisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284850192015360
+    m_Localized: englisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284972892184576
+    m_Localized: deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21945906094080
+    m_Localized: Spiel laden...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291626815741952
+    m_Localized: Fenster ohne Rand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7293227953545216
+    m_Localized: mit Fenstern
     m_Metadata:
       m_Items: []
   references:

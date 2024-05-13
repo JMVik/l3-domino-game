@@ -433,6 +433,54 @@ MonoBehaviour:
     m_Localized: English
     m_Metadata:
       m_Items: []
+  - m_Id: 7277242462756864
+    m_Localized: high contrast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082108778242048
+    m_Localized: dyslexia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7278062688264192
+    m_Localized: color blindness (deuteranomaly)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282476870262784
+    m_Localized: color blindness (deuteranopia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282680180760576
+    m_Localized: color blindness (protanomaly)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543923598712832
+    m_Localized: color blindness (protanopia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284396401876992
+    m_Localized: french
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284638425800704
+    m_Localized: spanish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284850192015360
+    m_Localized: english
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284972892184576
+    m_Localized: german
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291626815741952
+    m_Localized: Windowed Borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7293227953545216
+    m_Localized: windowed
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

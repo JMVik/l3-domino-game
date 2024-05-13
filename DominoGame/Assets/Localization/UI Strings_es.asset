@@ -404,7 +404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5072800397123584
-    m_Localized: ninguno
+    m_Localized: ninguna
     m_Metadata:
       m_Items: []
   - m_Id: 6286592984473600
@@ -421,6 +421,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6439975506665472
     m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7277242462756864
+    m_Localized: alto contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5082108778242048
+    m_Localized: dislexia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7278062688264192
+    m_Localized: daltonismo (deuteranomalia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282476870262784
+    m_Localized: daltonismo (deuteranopia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7282680180760576
+    m_Localized: daltonismo (protanomalia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543923598712832
+    m_Localized: daltonismo (protanopia)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284396401876992
+    m_Localized: "franc\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284638425800704
+    m_Localized: espanol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284850192015360
+    m_Localized: "ingl\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7284972892184576
+    m_Localized: aleman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7291626815741952
+    m_Localized: Ventana sin bordes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7293227953545216
+    m_Localized: ventana
     m_Metadata:
       m_Items: []
   references:
