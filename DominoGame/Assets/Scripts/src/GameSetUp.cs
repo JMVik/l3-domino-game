@@ -258,14 +258,15 @@ public class GameSetUp : MonoBehaviour
         Sprite number2Sprite = Resources.Load<Sprite>(number2SpritePath);
         Image number1Image = instance.transform.Find("Numero1").GetComponent<Image>();
         Image number2Image = instance.transform.Find("Numero2").GetComponent<Image>();
-
         //TODO : refactoring de ca
         //inverser les cotes 
         Move lastMove = gameManager.placer.moveHistory.moveHistory[gameManager.placer.moveHistory.moveHistory.Count - 1];
-
+        
         if (lastMove.Orientation == Orientation.HorizontalRight)
         {
-            if (lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col - 1])
+            if (lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col - 1]
+                || lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row + 1][lastMove.Col]
+                || lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row - 1][lastMove.Col])
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
@@ -278,7 +279,9 @@ public class GameSetUp : MonoBehaviour
         }
         else if (lastMove.Orientation == Orientation.HorizontalLeft)
         {
-            if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
+            if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1]
+                || lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row + 1][lastMove.Col]
+                || lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row - 1][lastMove.Col])
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
@@ -291,7 +294,9 @@ public class GameSetUp : MonoBehaviour
         }
         else if (lastMove.Orientation == Orientation.VerticalUp)
         {
-            if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
+            if (lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row + 1][lastMove.Col]
+                || lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1]
+                || lastMove.Domino.Side1 == gameManager.grid.grid[lastMove.Row][lastMove.Col - 1])
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
@@ -304,7 +309,9 @@ public class GameSetUp : MonoBehaviour
         }
         else if (lastMove.Orientation == Orientation.VerticalDown)
         {
-            if (lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1])
+            if (lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row-1][lastMove.Col]
+                || lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col + 1]
+                || lastMove.Domino.Side2 == gameManager.grid.grid[lastMove.Row][lastMove.Col - 1])
             {
                 number1Image.sprite = number2Sprite;
                 number2Image.sprite = number1Sprite;
