@@ -298,12 +298,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             while (gameAction.Type != GameActionType.EndGame && gameAction.Type != GameActionType.NextPlayerCanPlay)
             {
                 await Task.Delay(2000);
+                PlayerPlayDto dtoNextPlayer = DtoBuilder.GetPlayerPlayDto(game.PlayerPlaying.Id, PlayActionType.Draw);
                 gameAction = await dispatcher.Dispatch(new NextGameActionCommand
                 {
                     ActionType = PlayActionType.Draw,
                     GameId = game.Id
                 });
-                PlayerPlayDto dtoNextPlayer = DtoBuilder.GetPlayerPlayDto(game.PlayerPlaying.Id, PlayActionType.Draw);
                 await SendPlayerDrawDomino(gameAction, dtoNextPlayer, clientsInGame);
             }
             if (gameAction.Type == GameActionType.EndGame)
