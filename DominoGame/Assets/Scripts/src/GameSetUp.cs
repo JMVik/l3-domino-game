@@ -227,28 +227,17 @@ public class GameSetUp : MonoBehaviour
 
     private void MoveGameZoneArrows()
     {
-        if (Input.GetKey(KeyCode.RightArrow) && IsInsideGameZone())
+        float offset = 200 * Time.deltaTime;
+        for (int i = 0; i < 4; i++)
         {
-            ZoneDeJeu.transform.position -= new Vector3(200 * Time.deltaTime, 0, 0);
-            BordsZoneDeJeu[0][0] -= 200f * Time.deltaTime;
-        }
-        if (Input.GetKey(KeyCode.UpArrow) && IsInsideGameZone())
-        {
-            ZoneDeJeu.transform.position -= new Vector3(0, 200 * Time.deltaTime, 0);
-            BordsZoneDeJeu[1][0] -= 200f * Time.deltaTime;
-            BordsZoneDeJeu[3][0] -= 200f * Time.deltaTime;
-        }
-        if (Input.GetKey(KeyCode.LeftArrow) && IsInsideGameZone())
-        {
-            ZoneDeJeu.transform.position += new Vector3(200 * Time.deltaTime, 0, 0);
-            BordsZoneDeJeu[0][0] += 200f * Time.deltaTime;
-            BordsZoneDeJeu[2][0] += 200f * Time.deltaTime;
-        }
-        if (Input.GetKey(KeyCode.DownArrow) && IsInsideGameZone())
-        {
-            ZoneDeJeu.transform.position += new Vector3(0, 200 * Time.deltaTime, 0);
-            BordsZoneDeJeu[1][0] += 200f * Time.deltaTime;
-            BordsZoneDeJeu[3][0] += 200f * Time.deltaTime;
+            if (Input.GetKey(i==0 ? KeyCode.RightArrow : i==1 ? KeyCode.UpArrow : i==2 ? KeyCode.LeftArrow : KeyCode.DownArrow) &&
+             ((i <= 1 && BordsZoneDeJeu[i][0] > BordsZoneDeJeu[i][1]) || (i >= 2 && BordsZoneDeJeu[i][0] < BordsZoneDeJeu[i][1])))
+            {
+                Vector3 deplacement = new Vector3(i%2 == 0 ? 200 * Time.deltaTime : 0, i%2 == 0 ? 0 : 200 * Time.deltaTime, 0);
+                ZoneDeJeu.transform.position += (i<=1 ? -deplacement : deplacement);
+                BordsZoneDeJeu[i][0] += (i<=1 ? -offset : offset);
+                BordsZoneDeJeu[(i+2) % 4][0] += (i<=1 ? -offset : offset);
+            }
         }
     }
 
@@ -268,31 +257,12 @@ public class GameSetUp : MonoBehaviour
             for (int i = 0; i < 4; i++)
             {
                 BordsZoneDeJeu[i][0] += changingPosition[i % 2];
-            }
-
-            if (BordsZoneDeJeu[0][0] < BordsZoneDeJeu[0][1])
-            {
-                BordsZoneDeJeu[0][0] -= changingPosition[0];
-                BordsZoneDeJeu[2][0] -= changingPosition[0];
-                ZoneDeJeu.transform.position = new Vector3(oldPosition[0], ZoneDeJeu.transform.position[1], ZoneDeJeu.transform.position[2]);
-            }
-            if (BordsZoneDeJeu[1][0] < BordsZoneDeJeu[1][1])
-            {
-                BordsZoneDeJeu[1][0] -= changingPosition[1];
-                BordsZoneDeJeu[3][0] -= changingPosition[1];
-                ZoneDeJeu.transform.position = new Vector3(ZoneDeJeu.transform.position[0], oldPosition[1], ZoneDeJeu.transform.position[2]);
-            }
-            if (BordsZoneDeJeu[2][0] > BordsZoneDeJeu[2][1])
-            {
-                BordsZoneDeJeu[0][0] -= changingPosition[0];
-                BordsZoneDeJeu[2][0] -= changingPosition[0];
-                ZoneDeJeu.transform.position = new Vector3(oldPosition[0], ZoneDeJeu.transform.position[1], ZoneDeJeu.transform.position[2]);
-            }
-            if (BordsZoneDeJeu[3][0] > BordsZoneDeJeu[3][1])
-            {
-                BordsZoneDeJeu[1][0] -= changingPosition[1];
-                BordsZoneDeJeu[3][0] -= changingPosition[1];
-                ZoneDeJeu.transform.position = new Vector3(ZoneDeJeu.transform.position[0], oldPosition[1], ZoneDeJeu.transform.position[2]);
+                if ((i<= 1 && BordsZoneDeJeu[i][0] < BordsZoneDeJeu[i][1]) || (i >= 2 && BordsZoneDeJeu[i][0] > BordsZoneDeJeu[i][1]))
+                {
+                    BordsZoneDeJeu[i][0] -= changingPosition[i%2];
+                    BordsZoneDeJeu[(i+2)%4][0] -= changingPosition[i%2];
+                    ZoneDeJeu.transform.position = new Vector3(i%2 == 0 ? oldPosition[0] : ZoneDeJeu.transform.position[0], i%2==0 ? ZoneDeJeu.transform.position[1] : oldPosition[1], ZoneDeJeu.transform.position[2]);
+                }
             }
 
             oldMousePosition = Input.mousePosition;
