@@ -2,6 +2,7 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Interfaces.Repositories;
+
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
@@ -10,9 +11,12 @@ using Domain;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+
+using Microsoft.EntityFrameworkCore;
 
 using Web;
 
@@ -38,6 +42,11 @@ public class BaseStepsDefinition
         Context = context;
     }
 
+    protected async Task<long> GetUserIdByLogin(string login)
+    {
+        return (await DbContext.Users.FirstAsync(u => u.Login.Equals(login))).UserId;
+    }
+
     [Given("Le serveur est en écoute sur le port (.*)")]
     public void GivenLeServeurEstEnEcouteSurLePort(int port)
     {
@@ -51,6 +60,18 @@ public class BaseStepsDefinition
         ClientMock client = new(clientId);
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
+    }
+
+    [Given(@"Il existe un utilisateur nommé ""([^""]*)""")]
+    public void GivenIlExisteUnUtilisateurNomme(string name)
+    {
+        DbContext.Users.Add(new UserEntity
+        {
+            Login = name,
+            Email = $"{name}@test.com",
+            Password = name
+        });
+        DbContext.SaveChanges();
     }
 
     [Given("Un client d'id (.*) connecté au serveur et logged in")]

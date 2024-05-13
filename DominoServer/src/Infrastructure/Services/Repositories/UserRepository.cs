@@ -2,7 +2,7 @@
 using Application.Messages.Commands.User;
 
 using Domain;
-using DominoCommon.com.domino.common.Scripts.Networking;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
@@ -51,7 +51,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task<User> GetById(long id)
     {
-        return (await dbContext.Users.FirstAsync(u => u.Id==id)).ToDomainEntity();
+        return (await dbContext.Users.FirstAsync(u => u.UserId == id)).ToDomainEntity();
     }
 
     public async Task<Unit> UpdateProfile(UpdateUserInfoCommand command)
@@ -60,5 +60,10 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         long id = command.Client.User!.Id;
         //await... pour ecrire les modifs dans la bdd ssi le champ n'est pas null
         return unit;
+    }
+
+    public async Task<User> GetByLogin(string login)
+    {
+        return (await dbContext.Users.FirstAsync(u => u.Login.Equals(login))).ToDomainEntity();
     }
 }

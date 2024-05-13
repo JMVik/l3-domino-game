@@ -11,7 +11,7 @@ Scenario: Un client se connecte avec un login inconnu
 	Given Un client d'id 1 connecté au serveur
 	And Un client inscrit avec l'email "test@test.com", le login "test" et le mdp "password"
 	When Le client 1 demande à se connecter avec un login inconnu
-	Then Le client 1 reçoit une erreur de type "WrongLoggingOrPassword"
+	Then Le client 1 reçoit une erreur de type "UserNotFound"
 
 Scenario: Un client se connecte avec un mauvais mot de passe
 	Given Un client d'id 1 connecté au serveur

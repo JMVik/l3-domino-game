@@ -34,7 +34,7 @@ public class DatabaseTests : IDisposable
 
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin));
         Check.That(user).IsNotNull();
-        Check.That(user!.DateSignup != DateTime.MinValue).IsTrue();
+        Check.That(user!.DateSignup).IsNotEqualTo(DateTime.MinValue);
     }
 
     private static UserEntity User() => new()

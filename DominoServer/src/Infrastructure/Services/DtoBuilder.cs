@@ -2,6 +2,7 @@
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
@@ -164,6 +165,20 @@ public static class DtoBuilder
         {
             GameFinished = gameFinished,
             Classement = game.Classement
+        };
+    }
+
+    public static ResponseObjectDto<FriendRequestsDto> GetFriendRequestsDto(List<FriendRequest> friendRequests)
+    {
+        return new ResponseObjectDto<FriendRequestsDto>
+        {
+            Object = new FriendRequestsDto
+            {
+                FriendRequests = friendRequests.Select(fr => new FriendRequestDto()
+                {
+                    Login = fr.UserApplicantName
+                }).ToList()
+            }
         };
     }
 }

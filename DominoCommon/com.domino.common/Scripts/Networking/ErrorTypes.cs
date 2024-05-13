@@ -8,6 +8,7 @@
         UserAlreadyLoggedIn,
         UserAlreadyLoggedOut,
         UserNotLoggedIn,
+        UserNotFound,
 
         // Lobby
         CreationLobbyFailed,
@@ -22,6 +23,10 @@
         // InGame
         WrongPositionForDomino,
         EmptyStack,
+
+        // Friends
+        NoFriendRequest,
+        AlreadyFriend,
 
         Unknown
     }

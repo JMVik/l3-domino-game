@@ -45,6 +45,12 @@
         LeaveChat,
         Report,
 
+        // Friends
+        SendFriendRequest,
+        AcceptFriendRequest,
+        DeclineFriendRequest,
+        GetAllFriendRequests,
+
         // Other
         Response, // Good or bad result
     }

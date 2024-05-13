@@ -1,6 +1,7 @@
 ﻿using Application.Exceptions;
 using Application.Exceptions.Chat;
 using Application.Exceptions.Connection;
+using Application.Exceptions.Friends;
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
 
@@ -13,7 +14,7 @@ public static class ExceptionExtensionMethods
     private static readonly Dictionary<Type, ErrorTypes> TypesDict = new()
     {
         { typeof(UserAlreadyExistException), ErrorTypes.UserAlreadyExist },
-        { typeof(UserNotExistingException), ErrorTypes.WrongLoggingOrPassword },
+        { typeof(UserNotExistingException), ErrorTypes.UserNotFound },
         { typeof(PlayerAlreadyCreatedALobbyException), ErrorTypes.CreationLobbyFailed },
         { typeof(MaxNumberOfPlayerReachedException), ErrorTypes.LobbyFull },
         { typeof(PlayerAlreadyInALobbyException), ErrorTypes.AlreadyInALobby },
@@ -25,7 +26,9 @@ public static class ExceptionExtensionMethods
         { typeof(ClientNotLoggedInException), ErrorTypes.UserNotLoggedIn },
         { typeof(ClientAlreadyInChatException), ErrorTypes.UserAlreadyConnectedToChat },
         { typeof(WrongPositionForDominoException), ErrorTypes.WrongPositionForDomino },
-        { typeof(EmptyStackException), ErrorTypes.EmptyStack }
+        { typeof(EmptyStackException), ErrorTypes.EmptyStack },
+        { typeof(FriendRequestNotFoundException), ErrorTypes.NoFriendRequest },
+        { typeof(AlreadyFriendException), ErrorTypes.AlreadyFriend }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

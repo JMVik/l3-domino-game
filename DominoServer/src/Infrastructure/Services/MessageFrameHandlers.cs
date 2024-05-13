@@ -1,21 +1,26 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.Chat;
+using Application.Messages.Commands.Friends;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Commands.User;
 using Application.Messages.Queries;
+
 using Domain;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
@@ -48,6 +53,12 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         // Game
         handler.RegisterHandler(FrameCommandType.ReadyInGame, ReadyInGameCallback);
         handler.RegisterHandler(FrameCommandType.PlayerPlays, PlayerPlaysCallback);
+
+        // Friend 
+        handler.RegisterHandler(FrameCommandType.SendFriendRequest, SendFriendRequestCallback);
+        handler.RegisterHandler(FrameCommandType.AcceptFriendRequest, AcceptFriendRequestCallback);
+        handler.RegisterHandler(FrameCommandType.DeclineFriendRequest, DeclineFriendRequestCallback);
+        handler.RegisterHandler(FrameCommandType.GetAllFriendRequests, GetAllFriendRequestsCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -387,6 +398,34 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         EndGameDto endGameDto = DtoBuilder.GetEndGameDto(true, game);
         foreach (IClient clientInGame in clientsInGame)
             await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
+    }
+
+    private async Task SendFriendRequestCallback(MessageFrame frame, IClient client)
+    {
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        await dispatcher.Dispatch(new SendFriendRequestCommand(dto.Login, client));
+        await SendOkToClient(client, FrameCommandType.SendFriendRequest);
+    }
+
+    private async Task DeclineFriendRequestCallback(MessageFrame frame, IClient client)
+    {
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        await dispatcher.Dispatch(new DeclineFriendRequestCommand(dto.Login, client));
+        await SendOkToClient(client, FrameCommandType.DeclineFriendRequest);
+    }
+
+    private async Task AcceptFriendRequestCallback(MessageFrame frame, IClient client)
+    {
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
+        await dispatcher.Dispatch(new AcceptFriendRequestCommand(dto.Login, client));
+        await SendOkToClient(client, FrameCommandType.DeclineFriendRequest);
+    }
+
+    private async Task GetAllFriendRequestsCallback(MessageFrame _, IClient client)
+    {
+        List<FriendRequest> friendRequests = await dispatcher.Dispatch(new GetAllFriendRequestsQuery(client));
+        ResponseObjectDto<FriendRequestsDto> dto = DtoBuilder.GetFriendRequestsDto(friendRequests);
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(dto, FrameCommandType.GetAllFriendRequests)));
     }
 
     private static async Task SendOkToClient(IClient client, FrameCommandType subCommandType)
