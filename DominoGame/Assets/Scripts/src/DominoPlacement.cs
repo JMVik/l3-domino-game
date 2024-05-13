@@ -35,7 +35,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
         }
         else
         {
-            if (GameSetUp.LastDominoLeftDouble && Side=="Left")
+            if (GameSetUp.LastDominoLeftDouble && Side == "Left")
             {
                 positionLeft += new Vector3(-110, 0, 0);
                 GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
@@ -55,7 +55,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                         positionLeft += new Vector3(-36, 114, 0);
                     else if (CurrentDirectionLeft == "Down")
                         positionLeft += new Vector3(-36, -114, 0);
-                    
+
                 }
                 else if (Side == "Right")
                 {
@@ -65,13 +65,13 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
                         positionRight += new Vector3(-36, 114, 0);
                     else if (CurrentDirectionRight == "Down")
                         positionRight += new Vector3(-36, -114, 0);
-                    
+
                 }
                 GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 110f;
             }
             if (Side == "Left")
                 GameSetUp.LastDominoLeftDouble = false;
-            else if(Side == "Right")
+            else if (Side == "Right")
                 GameSetUp.LastDominoRightDouble = false;
 
         }
@@ -113,7 +113,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
         }
         else
         {
-            if (GameSetUp.LastDominoLeftDouble && Side=="Left")
+            if (GameSetUp.LastDominoLeftDouble && Side == "Left")
             {
                 positionLeft += new Vector3(110, 0, 0);
                 GameSetUp.BordsZoneDeJeu[0][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 150f;
@@ -166,7 +166,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
             CurrentDirectionRight = "Right";
             Place(false, rotation, GameSetUp.gameManager.placer.GetDominoPossibleMoves(dominoPress)[1][3][0]); //TODO fix this
         }
-        
+
     }
 
     public void PlaceUp()
@@ -322,7 +322,7 @@ public class DominoPlacement : MonoBehaviour //TODO : Refactoring once finish
         GameSetUp.lastPlayer = GameSetUp.gameManager.CurrentPlayerIndex;
         GameSetUp.gameManager.placer.PlaceDomino(GameSetUp.gameManager.CurrentPlayer, move, Left);
         GameSetUp.RefreshDomino(dominoPress);
-        GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName); 
+        GameSetUp.Turn((Left ? positionLeft : positionRight), rotation, dominoPress.ComponentName);
         GameSetUp.gameManager.CallDisplayHandMethodEvent();
         GameObject.Find(dominoPress.ComponentName).GetComponent<Button>().interactable = false;
     }
