@@ -32,7 +32,7 @@ public class TokenManager : ITokenManager
         }
     }
 
-    public void RemoveTokenForClient(IClient client)
+    public void RemoveTokenForClientIfPresent(IClient client)
     {
         lock (tokens)
         {

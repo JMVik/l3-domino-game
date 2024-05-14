@@ -22,7 +22,7 @@ public class Client : IClient
     public User? User { get; set; } = null;
     private readonly TcpClient tcpClient;
     private readonly ILogger logger;
-    private readonly NetworkStream stream;
+    private readonly NetworkStream? stream;
     private readonly SslStream? sslStream;
     private readonly bool useSsl;
 
@@ -31,9 +31,12 @@ public class Client : IClient
         Id = id;
         this.tcpClient = tcpClient;
         this.logger = logger;
-        stream = tcpClient.GetStream();
 
-        if (serverCertificate is null) return;
+        if (serverCertificate is null)
+        {
+            stream = tcpClient.GetStream();
+            return;
+        }
 
         useSsl = true;
         sslStream = new SslStream(tcpClient.GetStream(), false);
@@ -47,8 +50,14 @@ public class Client : IClient
 
     public void CloseConnection()
     {
-        if (useSsl) sslStream!.Close();
-        else stream.Close();
+        if (useSsl)
+        {
+            sslStream!.Close();
+        }
+        else
+        {
+            stream!.Close();
+        }
         tcpClient.Close();
     }
 
@@ -62,7 +71,7 @@ public class Client : IClient
         }
         else
         {
-            _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+            _ = await stream!.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
         }
         return NetworkFrameProcess.Decode(buffer);
     }
@@ -73,6 +82,7 @@ public class Client : IClient
         {
             logger.LogInformation("Sending [{commandType}] to client {clientId} : {message}", messageFrame.CommandType, Id, messageFrame.Message);
         }
+
         byte[] buffer = NetworkFrameProcess.Encode(frame);
 
         if (useSsl)
@@ -81,7 +91,7 @@ public class Client : IClient
         }
         else
         {
-            await stream.WriteAsync(buffer);
+            await stream!.WriteAsync(buffer);
         }
     }
 }

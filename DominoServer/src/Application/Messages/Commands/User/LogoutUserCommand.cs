@@ -29,7 +29,7 @@ public class LogoutUserCommandHandler(ITokenManager tokenManager, ILobbyManager 
             chatManager.ClientLeaveChat(request.Client, chat.Id);
         }
 
-        tokenManager.RemoveTokenForClient(request.Client);
+        tokenManager.RemoveTokenForClientIfPresent(request.Client);
         request.Client.IsLoggedIn = false;
         request.Client.User = null;
         return Task.FromResult(Unit.Value);

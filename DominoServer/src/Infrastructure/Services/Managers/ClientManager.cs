@@ -1,5 +1,7 @@
-﻿using Application.Interfaces;
+﻿using Application.Common;
+using Application.Interfaces;
 using Application.Interfaces.Managers;
+using Application.Messages.Commands.User;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
@@ -49,10 +51,10 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         using IServiceScope scope = serviceScopeFactory.CreateScope();
         ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
         IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
         scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
-
 
         while (client.IsConnected())
         {
@@ -81,6 +83,8 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 break;
             }
         }
+
+        await dispatcher.Dispatch(new LogoutUserCommand(client));
 
         lock (clients)
         {

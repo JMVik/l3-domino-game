@@ -39,7 +39,7 @@ public class TokenManagerTests
         ClientMock client = new();
 
         tm.GenerateTokenForClient(client);
-        Check.ThatCode(() => tm.RemoveTokenForClient(client)).DoesNotThrow();
+        Check.ThatCode(() => tm.RemoveTokenForClientIfPresent(client)).DoesNotThrow();
         Check.ThatCode(() => tm.GetTokenForClient(client)).Throws<Exception>();
     }
 
