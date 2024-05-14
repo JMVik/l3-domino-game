@@ -10,7 +10,9 @@ using Domain;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
@@ -207,6 +209,20 @@ public class BaseStepsDefinition
     public void ThenLeClientRecoitUneConfirmation(int clientId)
     {
         VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
+    }
+
+    [Then("Tous les clients sont notifiés du départ du client excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuDepartDuClientExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.That(clientLeft.FramesSended.Any(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby))).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftLobby);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+        }
     }
 
     protected async Task SendRequest(MessageFrame frame, IClient client)

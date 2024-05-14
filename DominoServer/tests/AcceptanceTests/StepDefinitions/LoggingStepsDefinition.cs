@@ -112,7 +112,6 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(cliendId);
         Check.That(client.IsLoggedIn).IsFalse();
-        Check.That(client.User).IsNull();
     }
 
     [Then("Le client (.*) n'est plus dans aucun lobby")]

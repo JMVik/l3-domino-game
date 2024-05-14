@@ -1,0 +1,9 @@
+﻿using Domain;
+
+namespace Application;
+
+public class DisconnectionResult(User? user)
+{
+    public int? LobbyId { get; set; }
+    public User? UserConcerned { get; } = user;
+}

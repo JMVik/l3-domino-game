@@ -1,6 +1,4 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking;
-
-namespace Domain;
+﻿namespace Domain;
 
 public class Chat(int id)
 {

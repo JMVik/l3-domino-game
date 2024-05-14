@@ -3,8 +3,6 @@ using Application.Interfaces.Managers;
 
 using Domain;
 
-using Timer = Domain.Timer;
-
 namespace Infrastructure.Services.Managers;
 
 public class LobbyManager(ITimerManager timerManager) : ILobbyManager
@@ -142,6 +140,14 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         lock (lobbies)
         {
             lobbies.Remove(lobbies.First(l => l.Id == lobbyId));
+        }
+    }
+
+    public bool ExistById(int lobbyId)
+    {
+        lock (lobbies)
+        {
+            return lobbies.Any(l => l.Id == lobbyId);
         }
     }
 }

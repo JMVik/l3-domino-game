@@ -1,4 +1,5 @@
-﻿using Application.Common;
+﻿using Application;
+using Application.Common;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.User;
@@ -52,6 +53,7 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
         IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
         IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+        ClientDisconnectionManager clientDisconnectionManager = scope.ServiceProvider.GetRequiredService<ClientDisconnectionManager>();
         scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
@@ -84,7 +86,7 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
             }
         }
 
-        await dispatcher.Dispatch(new LogoutUserCommand(client));
+        await clientDisconnectionManager.ProcessDisconnection(await dispatcher.Dispatch(new LogoutUserCommand(client)));
 
         lock (clients)
         {

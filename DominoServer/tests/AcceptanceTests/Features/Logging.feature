@@ -50,9 +50,12 @@ Scenario: Un client se déconnecte sans être logged in
 
 Scenario: Un client se déconnecte de tout
 	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
 	And Le client 1 a déjà un lobby
+	And Le client 2 a rejoint le lobby
 	And Le client 1 est connecté au chat global
 	When Le client 1 demande à se déconnecter
 	Then Le client 1 n'est plus dans aucun lobby
 	And Le client 1 est bien déconnecté de tous les chats
 	And Le client 1 reçoit une confirmation
+	And Tous les clients sont notifiés du départ du client excepté le client 1

@@ -18,4 +18,5 @@ public interface ILobbyManager
     bool MaxNumberOfPlayerReached(int lobbyId);
     void UpdateTimerInLobby(int lobbyId, int newDuration);
     void DeleteLobby(int lobbyId);
+    bool ExistById(int lobbyId);
 }

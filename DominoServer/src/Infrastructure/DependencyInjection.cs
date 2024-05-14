@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<ServerUpdater>();
         services.AddScoped<LobbyServerUpdater>();
         services.AddScoped<GameServerUpdater>();
+        services.AddScoped<ClientDisconnectionManager>();
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IFriendRequestRepository, FriendRequestRepository>();

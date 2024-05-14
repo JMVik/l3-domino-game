@@ -144,21 +144,6 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }   
     }
 
-    [Then("Tous les clients sont notifiés du départ du client excepté le client (.*)")]
-    public void ThenTousLesClientsSontNotifiesDuDepartDuClientExcepteLeClient(int clientId)
-    {
-        ClientMock clientLeft = GetClientWithId(clientId);
-        Check.That(clientLeft.FramesSended.Any(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby))).IsFalse();
-        foreach (ClientMock client in Clients)
-        {
-            if (client.Id == clientId) continue;
-            NetworkFrame networkFrame = client.FramesSended.First(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby));
-            MessageFrame mf = networkFrame.Frames.First(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby);
-            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
-            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
-        }
-    }
-
     [Then("Tous les clients sont notifiés du nouveau créateur du lobby excepté le client (.*)")]
     public void ThenTousLesClientsSontNotifiesDuNouveauCreateurDuLobbyExcepteLeClient(int clientId)
     {

@@ -24,12 +24,12 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
-
+using Infrastructure.Services.Managers;
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
 
-public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher)
+public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatcher dispatcher, ClientDisconnectionManager disconnectionManager)
 {
     public void RegisterHandlers()
     {
@@ -94,7 +94,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        await dispatcher.Dispatch(new LogoutUserCommand(client));
+        await disconnectionManager.ProcessDisconnection(await dispatcher.Dispatch(new LogoutUserCommand(client)));
         await SendOkToClient(client, frame.CommandType);
     }
 
