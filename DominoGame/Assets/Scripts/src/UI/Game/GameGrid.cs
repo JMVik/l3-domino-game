@@ -226,7 +226,7 @@ public class GameGrid : MonoBehaviour
             case Orientation.VerticalUp:
                 if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
                 {
-                    y -= nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
+                    y += nearestDomino.Domino.Alignement == DominoAlignement.Horizontal ? halfWidthAndHeight + Gap : dominoHeight + Gap;
                 }
                 else if (nearestDomino.RelativePosition == DominoRelativePosition.Right)
                 {
