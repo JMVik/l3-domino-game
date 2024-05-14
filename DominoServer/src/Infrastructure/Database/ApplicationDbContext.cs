@@ -422,10 +422,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasIndex(e => e.Login, "IX_Users_login").IsUnique();
 
             entity.Property(e => e.UserId).HasColumnName("user_id");
-            entity.Property(e => e.Birthday).HasColumnName("birthday");
-            entity.Property(e => e.DateDeletion)
-                .HasColumnType("datetime")
-                .HasColumnName("date_deletion");
+            //entity.Property(e => e.Birthday).HasColumnName("birthday");
+            //entity.Property(e => e.DateDeletion)
+            //    .HasColumnType("datetime")
+            //    .HasColumnName("date_deletion");
             entity.Property(e => e.DateSignup)
                 .HasColumnType("datetime")
                 .HasColumnName("date_signup");

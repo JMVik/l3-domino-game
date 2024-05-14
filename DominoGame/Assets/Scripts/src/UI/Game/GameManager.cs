@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
@@ -18,13 +19,13 @@ public class GameManager : MonoBehaviour
     private IClient client;
 
     private LobbyDto lobby;
+    private long userIdPlaying = -1;
     
     private void Start()
     {
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
-
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent += ChangePlayerTurnCallback;
@@ -50,7 +51,7 @@ public class GameManager : MonoBehaviour
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
-
+    
     private void GameStartingTimerCallback(TimerDto dto)
     {
         gameStartTimer.gameObject.SetActive(true);
@@ -66,6 +67,7 @@ public class GameManager : MonoBehaviour
     {
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
+            //TODO: animation pour le placement des domino ?
             gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
             {
@@ -74,11 +76,30 @@ public class GameManager : MonoBehaviour
             }
             gameGrid.CachePossiblesMoves(null);
         }
+        else if (dto.PlayActionType == PlayActionType.Draw)
+        {
+            //TODO: animation si le player qui draw n'est pas nous
+
+            if (dto.IdUserPlayed == client.User!.Id)
+            {
+                handManager.AddDomino(dto.Moves.Domino);
+            }
+        }
     }
 
     private void ChangePlayerTurnCallback(PlayerTurnDto dto)
     {
-        Debug.Log($"C'est tour de {dto.IdUserPlaying} de jouer");
+        if (userIdPlaying == -1) // First time setting userIdPlaying
+        {
+            userIdPlaying = dto.IdUserPlaying;
+            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn();
+        }
+        else
+        {
+            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StopTurn();
+            userIdPlaying = dto.IdUserPlaying;
+            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn();
+        }
     }
 
     private void PossibleMoveSelectedCallback(MoveDto move)
@@ -112,6 +133,15 @@ public class GameManager : MonoBehaviour
 
     private void EndGameCallback(EndGameDto dto)
     {
+        // We stop every timer
+        foreach (GamePlayerItem player in gamePlayers)
+        {
+            if (player.IsActive)
+            {
+                player.StopTurn();
+            }
+        }
+
         long idFirst = dto.Classement[0];
         Debug.Log($"Fin de partie premier : {idFirst}");
     }
@@ -141,5 +171,16 @@ public class GameManager : MonoBehaviour
                 playerIndex++;
             }
         }
+    }
+
+    public void Draw()
+    {
+        if (client.User!.Id != userIdPlaying) return; // We don't want to draw if we are not player playing
+
+        client.AddToSendQueue(MessageFrameBuilder.PlayerPlaysFrame(new PlayerPlayDto
+        {
+            IdUserPlayed = client.User!.Id,
+            PlayActionType = PlayActionType.Draw
+        }));
     }
 }

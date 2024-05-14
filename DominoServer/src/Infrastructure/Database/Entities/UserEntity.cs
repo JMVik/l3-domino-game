@@ -24,12 +24,12 @@ public class UserEntity
 
     public string? UserAvatar { get; set; }
 
-    [DataType(DataType.Date)]
-    [RegularExpression("^((19|20)\\d\\d)-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$", ErrorMessage = "Invalid date format. Date should be in YYYY-MM-DD format.")]
-    [CustomValidation(typeof(UserEntity), "ValidateBirthday")]
-    public DateOnly Birthday { get; set; }
+    //[DataType(DataType.Date)]
+    //[RegularExpression("^((19|20)\\d\\d)-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])$", ErrorMessage = "Invalid date format. Date should be in YYYY-MM-DD format.")]
+    //[CustomValidation(typeof(UserEntity), "ValidateBirthday")]
+    //public DateOnly Birthday { get; set; }
 
-    public DateTime? DateDeletion { get; set; }
+    //public DateTime? DateDeletion { get; set; }
 
     public long? NationalityId { get; set; }
 

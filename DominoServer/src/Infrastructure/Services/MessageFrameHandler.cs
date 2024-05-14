@@ -41,6 +41,7 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
             {
                 throw new ClientNotLoggedInException($"Client is not logged in for the command type {frame.CommandType}");
             }
+            logger.LogInformation("Message frame [{type}] received from {clientId}", frame.CommandType, client.Id);
             await handler(frame, client);
         }
         catch (BaseApplicationException exception)

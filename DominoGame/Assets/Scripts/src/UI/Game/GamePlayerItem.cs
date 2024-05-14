@@ -8,6 +8,7 @@ public class GamePlayerItem : MonoBehaviour
 {
     [SerializeField] private TMP_Text playerLoginText;
     [SerializeField] private TMP_Text dominoCountText;
+    [SerializeField] private PlayerTimer playerTimer;
 
     public PlayerDto Player { get; private set; }
     public bool IsActive { get; private set; }
@@ -22,5 +23,15 @@ public class GamePlayerItem : MonoBehaviour
     public void SetNumberOfDomino(int numberOfDomino)
     {
         dominoCountText.text = $"{numberOfDomino}";
+    }
+
+    public void StartTurn()
+    {
+        playerTimer.StartTimer();
+    }
+
+    public void StopTurn()
+    {
+        playerTimer.StopTimer();
     }
 }

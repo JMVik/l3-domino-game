@@ -73,7 +73,7 @@ public class Client : IClient
                 NetworkFrame networkFrame = await ReceiveAsync();
                 foreach (MessageFrame frame in networkFrame.Frames)
                 {
-                    Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+                    //Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
                     if (frame.SubCommandType == FrameCommandType.Connection)
                     {
                         SetUser(frame);
@@ -100,7 +100,7 @@ public class Client : IClient
                     if (!queue.Any()) continue;
                     frame = queue.Dequeue();
                 }
-                Debug.Log($"Need to send {frame.CommandType}");
+                //Debug.Log($"Need to send {frame.CommandType}");
                 await SendAsync(new NetworkFrame(frame, User?.Id ?? 0, userToken));
             }
         }

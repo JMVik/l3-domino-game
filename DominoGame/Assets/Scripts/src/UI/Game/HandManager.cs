@@ -10,7 +10,7 @@ public class HandManager : MonoBehaviour
 {
     [SerializeField] private GameObject dominoPrefab;
 
-    private List<DominoHand> dominoes = new();
+    private readonly List<DominoHand> dominoes = new();
 
     public event Action<DominoDto> DominoSelectedEvent;
 
@@ -18,11 +18,7 @@ public class HandManager : MonoBehaviour
     {
         foreach (DominoDto domino in hand.Dominoes)
         {
-            GameObject go = Instantiate(dominoPrefab, gameObject.transform);
-            DominoHand item = go.GetComponent<DominoHand>();
-            item.DominoSelectedEvent += DominoSelectedCallback;
-            item.SetUp(domino);
-            dominoes.Add(item);
+            AddDomino(domino);
         }
     }
 
@@ -38,6 +34,15 @@ public class HandManager : MonoBehaviour
                 return;
             }
         }
+    }
+
+    public void AddDomino(DominoDto domino)
+    {
+        GameObject go = Instantiate(dominoPrefab, gameObject.transform);
+        DominoHand item = go.GetComponent<DominoHand>();
+        item.DominoSelectedEvent += DominoSelectedCallback;
+        item.SetUp(domino);
+        dominoes.Add(item);
     }
 
     private void DominoSelectedCallback(DominoDto domino)

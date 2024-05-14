@@ -13,7 +13,7 @@ public class ClientMock : IClient
     {
         Email = "UserTest@test.com",
         Login = "UserTest",
-        Id = 123456
+        Id = 1
     };
 
     public void Start()
