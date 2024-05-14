@@ -10,27 +10,31 @@ public class DominoPlacement : MonoBehaviour
     public static Domino dominoPress;
     public static Vector3 positionLeft;
     public static Vector3 positionRight;
+    private float positionChangeDouble = 114f;
+    private float borderChangeDouble = 60f;
+    private float positionChangeSingle = 154f;
+    private float borderChangeSingle = 100f;
 
     public void PlaceLeft()
     {
         Vector3 rotation = new Vector3(0, 0, 90);
         if (dominoPress.Side1 == dominoPress.Side2) {
             rotation = new Vector3(0, 0, 0);
-            positionLeft += new Vector3(-114, 0, 0);
-            GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
-            GameSetUp.defaultBordsZoneDeJeu[2][0] -= 114f;
+            positionLeft += new Vector3(-positionChangeDouble, 0, 0);
+            GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+            GameSetUp.defaultBordsZoneDeJeu[2][0] -= borderChangeDouble;
             GameSetUp.LastDominoLeftDouble = true;
         }
         else {
             if (GameSetUp.LastDominoLeftDouble) {
-                positionLeft += new Vector3(-114, 0, 0);
-                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 154f;
-                GameSetUp.defaultBordsZoneDeJeu[2][0] -= 154f;
+                positionLeft += new Vector3(-positionChangeDouble, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+                GameSetUp.defaultBordsZoneDeJeu[2][0] -= borderChangeDouble;
             }
             else {
-                positionLeft += new Vector3(-154, 0, 0);
-                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
-                GameSetUp.defaultBordsZoneDeJeu[2][0] -= 114f;
+                positionLeft += new Vector3(-positionChangeSingle, 0, 0);
+                GameSetUp.BordsZoneDeJeu[2][0] -= GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+                GameSetUp.defaultBordsZoneDeJeu[2][0] -= borderChangeDouble;
             }
             GameSetUp.LastDominoLeftDouble = false;
         }
@@ -44,24 +48,24 @@ public class DominoPlacement : MonoBehaviour
         if (dominoPress.Side1 == dominoPress.Side2)
         {
             rotation = new Vector3(0, 0, 0);
-            positionRight += new Vector3(114, 0, 0);
-            GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
-            GameSetUp.defaultBordsZoneDeJeu[0][0] += 114f;
+            positionRight += new Vector3(positionChangeDouble, 0, 0);
+            GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+            GameSetUp.defaultBordsZoneDeJeu[0][0] += borderChangeDouble;
             GameSetUp.LastDominoRightDouble = true;
         }
         else
         {
             if (GameSetUp.LastDominoRightDouble)
             {
-                positionRight += new Vector3(114, 0, 0);
-                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 154f;
-                GameSetUp.defaultBordsZoneDeJeu[0][0] += 154f;
+                positionRight += new Vector3(positionChangeDouble, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+                GameSetUp.defaultBordsZoneDeJeu[0][0] += borderChangeDouble;
             }
             else
             {
-                positionRight += new Vector3(154, 0, 0);
-                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * 114f;
-                GameSetUp.defaultBordsZoneDeJeu[0][0] += 114f;
+                positionRight += new Vector3(positionChangeSingle, 0, 0);
+                GameSetUp.BordsZoneDeJeu[0][0] += GameSetUp.ZoneDeJeu.transform.localScale[0] * borderChangeDouble;
+                GameSetUp.defaultBordsZoneDeJeu[0][0] += borderChangeDouble;
             }
             GameSetUp.LastDominoRightDouble = false;
         }
