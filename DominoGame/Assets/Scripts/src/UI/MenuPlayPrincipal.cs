@@ -16,11 +16,11 @@ public class MenuPlayPrincipal : MonoBehaviour
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
         // Temp
-        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto()
-        {
-            Login = "test",
-            Password = "test"
-        }));
+        //client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto()
+        //{
+        //    Login = "test",
+        //    Password = "test"
+        //}));
     }
 
     public void Disconnect()
