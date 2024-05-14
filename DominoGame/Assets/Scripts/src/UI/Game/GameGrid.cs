@@ -4,7 +4,7 @@ using System.Linq;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-
+using Newtonsoft.Json;
 using UnityEngine;
 
 public class GameGrid : MonoBehaviour
@@ -53,6 +53,14 @@ public class GameGrid : MonoBehaviour
 
     private void Start()
     {
+        //PlayerPlayDto dto1 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":3,\"s2\":4},\"r\":36,\"c\":31,\"o\":1,\"p\":2}}");
+        //PlaceDomino(dto1.Moves);
+
+        //PlayerPlayDto dto2 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":4,\"s2\":5},\"r\":36,\"c\":33,\"o\":2,\"p\":2}}");
+        //PlaceDomino(dto2.Moves);
+
+        //PlayerPlayDto dto3 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":1,\"s2\":5},\"r\":34,\"c\":33,\"o\":0,\"p\":2}}");
+        //PlaceDomino(dto3.Moves);
         //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 30, Col = 30, Orientation = Orientation.PerpendicularVerticalFromLeft });
         //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
         //PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
@@ -206,7 +214,7 @@ public class GameGrid : MonoBehaviour
                 else if (nearestDomino.RelativePosition == DominoRelativePosition.Top)
                 {
                     x -= halfWidth;
-                    y -= halfWidthAndHeight + Gap;
+                    y += halfWidthAndHeight + Gap;
                 }
                 else // DominoRelativePosition.Bottom
                 {

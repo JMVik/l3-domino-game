@@ -39,7 +39,10 @@ public class GameGridPlacer : MonoBehaviour
             case Orientation.HorizontalLeft:
                 newDomino.Alignement = DominoAlignement.Horizontal;
                 newDominoRect.Rotate(new Vector3(0, 0, 90));
-                if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue)) newDominoRect.Rotate(new Vector3(0, 0, 180));
+                if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue))
+                {
+                    newDominoRect.Rotate(new Vector3(0, 0, 180));
+                }
                 break;
 
             case Orientation.PerpendicularHorizontalFromBottom:
@@ -51,7 +54,10 @@ public class GameGridPlacer : MonoBehaviour
             case Orientation.VerticalDown:
             case Orientation.VerticalUp:
                 newDomino.Alignement = DominoAlignement.Vertical;
-                if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue)) newDominoRect.Rotate(new Vector3(0, 0, 180));
+                if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue))
+                {
+                    newDominoRect.Rotate(new Vector3(0, 0, 180));
+                }
                 break;
 
             case Orientation.PerpendicularVerticalFromRight:
