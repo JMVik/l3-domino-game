@@ -1,9 +1,9 @@
-﻿using DominoCommon.com.domino.common.Scripts.Enums;
+﻿using System.Collections.Generic;
+using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Exceptions;
 using NewModels;
-using System.Collections.Generic;
 
-namespace DominoCommon.com.domino.common.Scripts.Models
+namespace DominoCommon.com.domino.common.Scripts.NewModels
 {
     /// <summary>
     /// Handles bet distribution and score update logic.
