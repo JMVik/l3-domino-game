@@ -75,7 +75,8 @@ public class DominoPlacer(GameGridDto gridDto)
         foreach (DominoEndPosition endPos in EndDominoes)
         {
             if (domino.Side1 != endPos.Domino.Side1 && domino.Side1 != endPos.Domino.Side2 && domino.Side2 != endPos.Domino.Side1 && domino.Side2 != endPos.Domino.Side2) continue;
-            if (domino.Side1 == domino.Side2)
+            //if (domino.Side1 == domino.Side2)
+            if(domino.isDouble())
             {
                 Orientation[] perpendicularOrientations = [Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight];
                 foreach (Orientation orientation in perpendicularOrientations)
