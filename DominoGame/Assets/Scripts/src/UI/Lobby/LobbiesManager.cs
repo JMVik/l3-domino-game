@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -29,6 +30,12 @@ public class LobbiesManager : MonoBehaviour
         client = Networking.Instance.GetClient();
         client.AddToSendQueue(MessageFrameBuilder.GetAllLobbyFrame());
         joinButton.interactable = false;
+        StartCoroutine(nameof(UpdateLobbies));
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
     }
 
     private void Start()
@@ -143,5 +150,14 @@ public class LobbiesManager : MonoBehaviour
         {
             LobbyIdToJoin = lobbySelected.Id
         }));
+    }
+
+    private IEnumerator UpdateLobbies()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(5f);
+            client.AddToSendQueue(MessageFrameBuilder.GetAllLobbyFrame());
+        }
     }
 }
