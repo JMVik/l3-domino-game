@@ -146,7 +146,7 @@ namespace NewModels
             return stack.dominos.Count == emptyStack;
         }
 
-        public bool IsBlocked() //refactored
+        /*public bool IsBlocked() //refactored
         {
             int isBlocked = 0;
             foreach (Player player in players)
@@ -159,18 +159,31 @@ namespace NewModels
             //if everyone is blocked and the stack is empty then the game is blocked
             return isBlocked == players.Count && stack.IsEmpty(); 
 
+        }*/
+        public bool IsBlocked()
+        {
+            bool blocked = true;
+            foreach (Player player in players)
+            {
+                if (!PlayerBlocked(player))
+                {
+                    blocked = false;
+                    break;
+                }
+            }
+
+            return blocked && StackIsEmpty();
         }
 
-        public int CheckWin() //refactored
+        public int CheckWin() //refactored 
         {
             if (!IsBlocked()) // if the game is not blocked and a player has an empty hand then there is a winner
             {
                 return PlayerWithEmptyHand();
             }
-            else // if the game is blocked then the player with the lowest amount of point in his hand win
-            {
-                return PlayerWithLowestTotalPointInHand();
-            }
+            // if the game is blocked then the player with the lowest amount of point in his hand win
+            // else erased because it was redundant
+            return PlayerWithLowestTotalPointInHand();
         }
 
         public List<Player> FindClassement()//refactored

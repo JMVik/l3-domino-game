@@ -120,7 +120,7 @@ namespace NewModels
             {
                 if (yo == 0)
                 {
-                    if (domino.Side1 == domino.Side2)
+                    if (domino.isDouble())
                     {
                         Orientation[] perpendicularOrientations = { Orientation.PerpendicularHorizontalFromBottom, Orientation.PerpendicularHorizontalFromTop, Orientation.PerpendicularVerticalFromLeft, Orientation.PerpendicularVerticalFromRight };
                         foreach (Orientation orientation in perpendicularOrientations)
@@ -349,9 +349,7 @@ namespace NewModels
 
             if (Left)
             {
-                GridCell temp = newEndPos[0];
-                newEndPos[0] = newEndPos[1];
-                newEndPos[1] = temp;
+                (newEndPos[0], newEndPos[1]) = (newEndPos[1], newEndPos[0]);
             }
 
             endPositions.Clear();
