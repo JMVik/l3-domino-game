@@ -10,12 +10,12 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
     private int lobbyIdCounter = 1;
     private readonly List<Lobby> lobbies = [];
 
-    public Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name)
+    public Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name, bool ranked)
     {
         lock (lobbies)
         {
             LobbyPlayer lobbyCreator = new(creator.User!);
-            Lobby newLobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name)
+            Lobby newLobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name, ranked)
             {
                 PlayersInLobby = [lobbyCreator]
             };
@@ -75,6 +75,14 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         lock (lobbies)
         {
             return lobbies.FirstOrDefault(l => l.Id.Equals(lobbyId));
+        }
+    }
+
+    public Lobby? GetARankedLobby()
+    {
+        lock (lobbies)
+        {
+            return lobbies.FirstOrDefault(l => !l.IsFull());
         }
     }
 

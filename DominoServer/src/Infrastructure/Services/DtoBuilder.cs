@@ -33,7 +33,8 @@ public static class DtoBuilder
                 Id = lobby.Id,
                 Name = lobby.Name,
                 IsPublic = lobby.IsPublic,
-                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer
+                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
+                Ranked = lobby.Ranked
             }
         };
     }

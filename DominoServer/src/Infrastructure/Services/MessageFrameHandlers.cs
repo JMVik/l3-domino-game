@@ -44,6 +44,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
         handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChanged, ReadyLobbyStateChangeCallback);
+        handler.RegisterHandler(FrameCommandType.JoinRanked, JoinRankedCallback);
 
         // Chat
         handler.RegisterHandler(FrameCommandType.JoinGlobalChat, JoinGlobalChatCallback);
@@ -188,6 +189,43 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 MessageFrameBuilder.PlayerReadyChangedFrame(playerReadyDto),
                 MessageFrameBuilder.LobbyTimerUpdatedFrame(timerDto)
             ]));
+        }
+    }
+
+    private async Task JoinRankedCallback(MessageFrame _, IClient client)
+    {
+        Lobby lobby = await dispatcher.Dispatch(new JoinRankedCommand(client));
+
+        if (lobby.Creator.Id == client.User!.Id)
+        {
+            ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
+            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.CreationLobby)));
+        }
+        else
+        {
+            PlayerDto playerDto = DtoBuilder.GetPlayerDto(client.User!);
+            ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
+
+            List<MessageFrame> messageFramesToClientWhoJoined = [MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby)];
+            List<MessageFrame> messageFramesToAllClientsExceptTheClientWhoJoined = [MessageFrameBuilder.PlayerJoinedLobbyFrame(playerDto)];
+            if (lobby.Timer.HasStarted)
+            {
+                messageFramesToClientWhoJoined.Add(MessageFrameBuilder.LobbyTimerUpdatedFrame(DtoBuilder.GetTimerDto(lobby.Timer)));
+                messageFramesToAllClientsExceptTheClientWhoJoined.Add(MessageFrameBuilder.LobbyTimerUpdatedFrame(DtoBuilder.GetTimerDto(lobby.Timer)));
+                foreach (LobbyPlayer player in lobby.PlayersInLobby.Where(p => p.IsReady))
+                {
+                    messageFramesToClientWhoJoined.Add(MessageFrameBuilder.PlayerReadyChangedFrame(DtoBuilder.GetPlayerReadyDto(player, lobby)));
+                }
+            }
+
+            await client.SendAsync(new NetworkFrame(messageFramesToClientWhoJoined));
+
+            List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobby.Id));
+            foreach (IClient clientInLobby in clients)
+            {
+                if (clientInLobby.Id == client.Id) continue; // We do not send to the user who joined the lobby
+                await clientInLobby.SendAsync(new NetworkFrame(messageFramesToAllClientsExceptTheClientWhoJoined));
+            }
         }
     }
 

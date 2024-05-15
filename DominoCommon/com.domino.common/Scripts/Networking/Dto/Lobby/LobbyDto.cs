@@ -23,5 +23,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 
         [JsonProperty(PropertyName = "ip")]
         public bool IsPublic { get; set; }
+
+        [JsonProperty(PropertyName = "r")]
+        public bool Ranked { get; set; }
     }
 }

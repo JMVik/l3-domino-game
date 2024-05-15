@@ -1,6 +1,6 @@
 ﻿namespace Domain;
 
-public class Lobby(int id, LobbyPlayer creator, int maxNumberOfPlayer, bool isPublic, string name)
+public class Lobby(int id, LobbyPlayer creator, int maxNumberOfPlayer, bool isPublic, string name, bool ranked)
 {
     public int Id { get; } = id;
     public LobbyPlayer Creator { get; set; } = creator;
@@ -9,6 +9,7 @@ public class Lobby(int id, LobbyPlayer creator, int maxNumberOfPlayer, bool isPu
     public Timer Timer { get; set; } = new();
     public bool IsPublic { get; set; } = isPublic;
     public string Name { get; set; } = name;
+    public bool Ranked { get; set; } = ranked;
 
     public bool IsEmpty()
     {

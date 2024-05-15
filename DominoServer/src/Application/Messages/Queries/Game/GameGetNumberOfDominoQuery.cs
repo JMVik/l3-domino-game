@@ -10,7 +10,7 @@ public class GameGetNumberOfDominoQuery(int gameId) : IQuery<Dictionary<long, in
     public int GameId { get; set; } = gameId;
 }
 
-public class GameGetNumberOfDominoQueryHandler(IClientManager clientManager, IGameManager gameManager) : IQueryHandler<GameGetNumberOfDominoQuery, Dictionary<long, int>>
+public class GameGetNumberOfDominoQueryHandler(IGameManager gameManager) : IQueryHandler<GameGetNumberOfDominoQuery, Dictionary<long, int>>
 {
     public Task<Dictionary<long, int>> Handle(GameGetNumberOfDominoQuery request, CancellationToken cancellationToken)
     {

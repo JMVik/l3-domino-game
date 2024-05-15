@@ -37,6 +37,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame ReadyLobbyFrame()
             => new MessageFrame(FrameCommandType.ReadyLobbyStateChanged, string.Empty);
 
+        public static MessageFrame JoinRankedFrame()
+            => new MessageFrame(FrameCommandType.JoinRanked, string.Empty);
+
         public static MessageFrame JoinGlobalChatFrame()
             => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
 

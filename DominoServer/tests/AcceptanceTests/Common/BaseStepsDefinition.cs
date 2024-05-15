@@ -112,7 +112,7 @@ public class BaseStepsDefinition
     public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby");
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby", false);
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -136,7 +136,7 @@ public class BaseStepsDefinition
     {
         GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false)
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         }, 2002);
@@ -147,7 +147,7 @@ public class BaseStepsDefinition
     {
         GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false)
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!), new LobbyPlayer(GetClientWithId(clientId3).User!)]
         }, 2002);
@@ -179,7 +179,7 @@ public class BaseStepsDefinition
     public void GivenLeClientADejaUnLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby", false);
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }

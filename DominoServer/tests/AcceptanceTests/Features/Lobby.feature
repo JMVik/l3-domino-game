@@ -140,3 +140,30 @@ Scenario: Un client tout seul dans un lobby est prêt et un client rejoint
 	When Le client 2 envoie une requête pour rejoindre le lobby
 	Then Un timer est envoyé aux clients
 	And Le client 2 est notifié de l'état prêt du client 1
+
+Scenario: Un client crée une partie classée car aucune partie classée n'existe
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 envoie une requête pour rejoindre une partie classée
+	Then Un nouveau lobby pour le client 1 est créé 
+	And Le client 1 reçoit une confirmation avec le lobby classée créé
+
+Scenario: Un client rejoint une partie classée créé par un autre client
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Le client d'id 1 a déjà un lobby classée
+	When Le client 2 envoie une requête pour rejoindre une partie classée
+	Then Le client 2 reçoit les informations du lobby avec la liste des joueurs
+	And Tous les clients sont notifiés de l'arrivé du client de excepté le client 2
+
+Scenario: Un client créé une partie classée car les parties existantes sont remplies
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Un client d'id 3 connecté au serveur et logged in
+	And Un client d'id 4 connecté au serveur et logged in
+	And Un client d'id 5 connecté au serveur et logged in
+	And Le client d'id 1 a déjà un lobby classée
+	And Le client 2 a rejoint le lobby
+	And Le client 3 a rejoint le lobby
+	And Le client 4 a rejoint le lobby
+	When Le client 5 envoie une requête pour rejoindre une partie classée
+	Then Le client 5 reçoit une confirmation avec le lobby classée créé

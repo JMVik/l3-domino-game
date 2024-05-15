@@ -15,6 +15,7 @@
         CreationLobby,
         JoinLobby,
         LeaveLobby,
+        JoinRanked,
         GetAllLobbies,
         ReadyLobbyStateChanged,
         LobbyTimerUpdated,

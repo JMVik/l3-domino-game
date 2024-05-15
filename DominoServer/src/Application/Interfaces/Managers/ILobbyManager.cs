@@ -4,12 +4,13 @@ namespace Application.Interfaces.Managers;
 
 public interface ILobbyManager
 {
-    Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name);
+    Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name, bool ranked);
     void AddPlayerToLobby(IClient player, int lobbyId);
     void RemovePlayerFromLobby(IClient player, int lobbyId);
     void ReadyPlayerStateChange(IClient player, int lobbyId);
     Lobby? GetLobbyForClient(IClient client);
     Lobby? GetLobbyById(int lobbyId);
+    Lobby? GetARankedLobby();
     List<Lobby> GetAllPublicLobbies();
     List<Lobby> GetLobbiesWithTimerStarted();
     bool PlayerHasAlreadyALobby(IClient player);

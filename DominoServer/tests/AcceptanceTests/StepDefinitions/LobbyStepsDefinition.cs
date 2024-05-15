@@ -8,6 +8,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -24,7 +25,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeClientADejaUnLobbyPrive(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby");
+        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby", false);
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -33,6 +34,15 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeLobbyEstComplet()
     {
         Check.That(Lobby!.IsFull()).IsTrue();
+    }
+
+    [Given(@"Le client d'id (.*) a déjà un lobby classée")]
+    public void GivenLeClientDidADejaUnLobbyClassee(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby", true);
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby public")]
@@ -94,6 +104,13 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         await SendRequest(MessageFrameBuilder.ReadyLobbyFrame(), client);
+    }
+
+    [When(@"Le client (.*) envoie une requête pour rejoindre une partie classée")]
+    public async Task WhenLeClientEnvoieUneRequetePourRejoindreUnePartieClassee(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        await SendRequest(MessageFrameBuilder.JoinRankedFrame(), client);
     }
 
     [Then("Aucun timer n'est envoyé au client (.*)")]
@@ -281,5 +298,15 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
             Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
         }
+    }
+
+    [Then(@"Le client (.*) reçoit une confirmation avec le lobby classée créé")]
+    public void ThenLeClientRecoitUneConfirmationAvecLeLobbyClasseeCree(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(client.LastFrameSended!.Frames.First().SubCommandType).IsEqualTo(FrameCommandType.CreationLobby);
+        ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
+        Check.That(dto.Object.Ranked).IsTrue();
+        Check.That(dto.Object.Players.Count).IsEqualTo(1);
     }
 }
