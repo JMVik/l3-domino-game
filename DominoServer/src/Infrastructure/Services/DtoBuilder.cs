@@ -144,11 +144,12 @@ public static class DtoBuilder
         };
     }
 
-    public static PlayerTurnDto GetPlayerTurnDto(long playerId)
+    public static PlayerTurnDto GetPlayerTurnDto(long playerId, TimerDto timer)
     {
         return new PlayerTurnDto
         {
             IdUserPlaying = playerId,
+            Timer = timer
         };
     }
 

@@ -19,6 +19,29 @@ Scenario: La game commence
     When Le timer du début de partie est arrivé à expiration
     Then Chaque joueur reçoit une liste de ses domino
 	And Un premier domino est placé automatiquement
+	And Le timer de cours de partie débute
     And Chaque joueur savent qui commence à jouer
 	And Le client qui commence à jouer reçoit la liste des mouvements possibles
 	And Les clients reçoivent le nombre de domino de chaque joueurs
+
+Scenario: La timer de cours de partie finit et la partie finit
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+	And Le timer de la game a débuté
+	And Le timer d'avant partie a expiré
+	And Le timer de cours de partie a débuté
+    When Le timer de cours de partie est arrivé à expiration
+    Then Le classement est envoyé aux joueurs
+
+Scenario: La timer de tour d'un joueur expire et nous changeons de joueur
+	Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+	And Le timer de la game a débuté
+	And Le timer d'avant partie a expiré
+	And Le timer de cours de partie a débuté
+    When Le timer de tour d'un joueur est arrivé à expiration
+    Then Le joueur suivant joue

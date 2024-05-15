@@ -282,16 +282,16 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
 
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
-            await SendPlayerPlaceDomino(dto, clientsInGame);
+            await SendPlayerPlaceDomino(game.Id, dto, clientsInGame);
         }
         else if (dto.PlayActionType == PlayActionType.Draw)
         {
-            await SendPlayerDrawDomino(gameAction, dto, clientsInGame);
+            await SendPlayerDrawDomino(game.Id, gameAction, dto, clientsInGame);
         }
 
         if (gameAction.Type == GameActionType.EndGame)
         {
-            await SendEndGame(clientsInGame);
+            await SendEndGame(game.Id, clientsInGame);
         }
         else if (gameAction.Type == GameActionType.NextPlayerBlocked)
         {
@@ -304,11 +304,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                     ActionType = PlayActionType.Draw,
                     GameId = game.Id
                 });
-                await SendPlayerDrawDomino(gameAction, dtoNextPlayer, clientsInGame);
+                await SendPlayerDrawDomino(game.Id, gameAction, dtoNextPlayer, clientsInGame);
             }
             if (gameAction.Type == GameActionType.EndGame)
             {
-                await SendEndGame(clientsInGame);
+                await SendEndGame(game.Id, clientsInGame);
             }
             else if (gameAction.Type == GameActionType.NextPlayerCanPlay)
             {
@@ -321,9 +321,11 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         }
     }
 
-    private async Task SendPlayerPlaceDomino(PlayerPlayDto dto, List<IClient> clientsInGame)
+    private async Task SendPlayerPlaceDomino(int gameId, PlayerPlayDto dto, List<IClient> clientsInGame)
     {
-        Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
+        Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: false));
+
+        Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
 
         Dictionary<long, int> numberOfDomino = await dispatcher.Dispatch(new GameGetNumberOfDominoQuery(game.Id));
         NumberOfDominoPerPlayerDto dtoNumberDomino = DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino);
@@ -332,16 +334,18 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         {
             await clientInGame.SendAsync(new NetworkFrame([
                 MessageFrameBuilder.PlayerPlaysFrame(dto),
-                    MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                    MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                     MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
             ]));
         }
     }
 
-    private async Task SendPlayerDrawDomino(GameAction gameAction, PlayerPlayDto dto, List<IClient> clientsInGame)
+    private async Task SendPlayerDrawDomino(int gameId, GameAction gameAction, PlayerPlayDto dto, List<IClient> clientsInGame)
     {
         PlayerPlayDto dtoPlayerPlaying = DtoBuilder.CopyPlayerPlayDto(dto);
-        Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
+        Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: false));
+
+        Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
 
         if (gameAction.DrawDomino is not null)
         {
@@ -362,7 +366,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 {
                     await clientInGame.SendAsync(new NetworkFrame([
                         MessageFrameBuilder.PlayerPlaysFrame(dtoPlayerPlaying),
-                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                             MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
                     ]));
                 }
@@ -370,7 +374,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
                 {
                     await clientInGame.SendAsync(new NetworkFrame([
                         MessageFrameBuilder.PlayerPlaysFrame(dto),
-                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                             MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
                     ]));
                 }
@@ -384,7 +388,7 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
             foreach (IClient clientInGame in clientsInGame)
             {
                 await clientInGame.SendAsync(new NetworkFrame([
-                    MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                    MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                         MessageFrameBuilder.NumberOfDominoPerPlayerFrame(dtoNumberDomino)
                 ]));
             }
@@ -398,9 +402,9 @@ public class MessageFrameHandlers(IMessageFrameHandler handler, IMessageDispatch
         await clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id).SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(possibleMovesdto)));
     }
 
-    private async Task SendEndGame(List<IClient> clientsInGame)
+    private async Task SendEndGame(int gameId, List<IClient> clientsInGame)
     {
-        Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
+        Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
         EndGameDto endGameDto = DtoBuilder.GetEndGameDto(true, game);
         foreach (IClient clientInGame in clientsInGame)
             await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));

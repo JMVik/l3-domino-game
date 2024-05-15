@@ -13,6 +13,8 @@ public class Game
     public List<GamePlayer> Players { get; }
     public GamePlayer PlayerPlaying => Players[currentPlayerIndex];
     public Timer StartTimer { get; set; } = new();
+    public Timer GeneralTimer { get; set; } = new();
+    public Timer PlayerTurnTimer { get; set; } = new();
     public DominoStack Stack { get; }
     public GameMove LastGameMove => placer.MoveHistory.LastMove();
 

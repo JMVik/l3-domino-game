@@ -27,6 +27,7 @@
         // In Game Command Type
         ReadyInGame,
         GameStartingTimer,
+        GameGeneralTimer,
         DominoDistribution,
         ChangePlayerTurn,
         PlayerPlays,

@@ -6,5 +6,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Game
     {
         [JsonProperty(PropertyName = "i")]
         public long IdUserPlaying { get; set; }
+
+        [JsonProperty(PropertyName = "t")]
+        public TimerDto Timer { get; set; }
     }
 }

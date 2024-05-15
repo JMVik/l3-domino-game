@@ -5,14 +5,14 @@ namespace Application.Messages.Commands.Game;
 
 using Domain.Game;
 
-public class UpdateGameTimerCommand(int timeElapsed) : ICommand<List<int>>
+public class UpdateBeforeGameTimerCommand(int timeElapsed) : ICommand<List<int>>
 {
     public int TimeElapsed { get; set; } = timeElapsed;
 }
 
-public class UpdateGameTimerCommandHandler(IGameManager gameManager) : ICommandHandler<UpdateGameTimerCommand, List<int>>
+public class UpdateBeforeGameTimerCommandHandler(IGameManager gameManager) : ICommandHandler<UpdateBeforeGameTimerCommand, List<int>>
 {
-    public Task<List<int>> Handle(UpdateGameTimerCommand request, CancellationToken cancellationToken)
+    public Task<List<int>> Handle(UpdateBeforeGameTimerCommand request, CancellationToken cancellationToken)
     {
         List<int> gameIdWithTimerExpired = [];
         List<Game> games = gameManager.GetGamesWithTimerStarted();

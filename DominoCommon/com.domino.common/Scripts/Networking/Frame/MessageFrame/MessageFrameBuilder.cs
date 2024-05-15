@@ -61,6 +61,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame GameStartingTimerFrame(TimerDto dto)
             => new MessageFrame(FrameCommandType.GameStartingTimer, dto.ToJson());
 
+        public static MessageFrame GameGeneralTimerFrame(TimerDto dto)
+            => new MessageFrame(FrameCommandType.GameGeneralTimer, dto.ToJson());
+
         public static MessageFrame DominoDistributionFrame(HandDto dto)
             => new MessageFrame(FrameCommandType.DominoDistribution, dto.ToJson());
 

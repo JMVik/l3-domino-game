@@ -8,6 +8,8 @@ namespace Application.Interfaces.Managers;
 public interface IGameManager
 {
     public const int GameTimerStarting = 5;
+    public const int GameTimerGeneral = 600;
+    public const int GameTimerPerPlayer = 30;
 
     Game GetById(int gameId);
     void CreateGameFromLobby(Lobby lobby, int seed);
@@ -17,4 +19,12 @@ public interface IGameManager
     Timer GetStartTimerForGame(int gameId);
     List<Game> GetGamesWithTimerStarted();
     void UpdateStartTimer(int gameId, int newDuration);
+    void StartTimerGeneralGame(int gameId);
+    Timer GetGeneralTimerForGame(int gameId);
+    List<Game> GetGamesWithGeneralTimerStarted();
+    void UpdateGeneralTimer(int gameId, int newDuration);
+    void StartTimerPlayerTurn(int gameId);
+    Timer GetPlayerTurnTimer(int gameId);
+    List<Game> GetGamesWithPlayerTurnTimerStarted();
+    void UpdatePlayerTurnTimer(int gameId, int newDuration);
 }

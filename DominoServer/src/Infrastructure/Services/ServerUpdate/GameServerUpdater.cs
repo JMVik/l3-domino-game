@@ -4,33 +4,37 @@ using Application.Messages.Commands.Game;
 using Application.Messages.Queries.Game;
 
 using Domain.Game;
-
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using Timer = Domain.Timer;
 
 namespace Infrastructure.Services.ServerUpdate;
 
 public class GameServerUpdater(IMessageDispatcher dispatcher)
 {
-    private TimeSpan timeElapsedForGame;
+    private TimeSpan timeElapsedBeforeGame;
+    private TimeSpan timeElapsedGeneralGame;
 
     public async Task UpdateAsync(TimeSpan deltaTime)
     {
-        timeElapsedForGame += deltaTime;
+        timeElapsedBeforeGame += deltaTime;
+        timeElapsedGeneralGame += deltaTime;
 
-        await CheckForTimerInGames();
+        await CheckForTimerBeforeStart();
+        await CheckForGeneralTimerInGames();
+        await CheckForPlayerTurnTimer();
     }
 
-    private async Task CheckForTimerInGames()
+    private async Task CheckForTimerBeforeStart()
     {
-        if (timeElapsedForGame.TotalSeconds < 1)
+        if (timeElapsedBeforeGame.TotalSeconds < 1)
         {
             return;
         }
 
-        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateGameTimerCommand((int)timeElapsedForGame.TotalSeconds));
+        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateBeforeGameTimerCommand((int)timeElapsedBeforeGame.TotalSeconds));
 
-        timeElapsedForGame -= new TimeSpan(0, 0, (int)timeElapsedForGame.TotalSeconds);
+        timeElapsedBeforeGame -= new TimeSpan(0, 0, (int)timeElapsedBeforeGame.TotalSeconds);
 
         foreach (int gameId in gamesWithTimerExpired)
         {
@@ -42,10 +46,15 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
             game = await dispatcher.Dispatch(new GamePlaceFirstDominoCommand(gameId));
 
+            Timer generalTimer = await dispatcher.Dispatch(new GetGeneralTimerOfGameQuery(gameId));
+
+            Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
+
             List<MessageFrame> framesToBeSendedToAllClients =
             [
+                MessageFrameBuilder.GameGeneralTimerFrame(DtoBuilder.GetTimerDto(generalTimer)),
                 MessageFrameBuilder.PlayerPlaysFrame(DtoBuilder.GetPlayerPlayPlaceDominoDto(game)),
-                MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id)),
+                MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                 MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(game.GetNumberOfDominoAllPlayer()))
             ];
 
@@ -56,6 +65,59 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
             IClient clientPlaying = clientsInGame.First(c => c.User!.Id == game.PlayerPlaying.Id);
             await clientPlaying.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(DtoBuilder.GetPlayerPossibleMovesDto(game))));
+        }
+    }
+
+    private async Task CheckForGeneralTimerInGames()
+    {
+        if (timeElapsedGeneralGame.TotalSeconds < 1)
+        {
+            return;
+        }
+
+        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateGeneralGameTimerCommand((int)timeElapsedGeneralGame.TotalSeconds));
+
+        timeElapsedGeneralGame -= new TimeSpan(0, 0, (int)timeElapsedGeneralGame.TotalSeconds);
+
+        foreach (int gameId in gamesWithTimerExpired)
+        {
+            List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
+            Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
+
+            foreach (IClient clientInGame in clientsInGame)
+            {
+                await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game))));
+            }
+        }
+    }
+
+    private async Task CheckForPlayerTurnTimer()
+    {
+        if (timeElapsedGeneralGame.TotalSeconds < 1)
+        {
+            return;
+        }
+
+        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdatePlayerTurnGameTimerCommand((int)timeElapsedGeneralGame.TotalSeconds));
+
+        timeElapsedGeneralGame -= new TimeSpan(0, 0, (int)timeElapsedGeneralGame.TotalSeconds);
+
+        foreach (int gameId in gamesWithTimerExpired)
+        {
+            List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
+            Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
+
+            Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
+
+            Dictionary<long, int> numberOfDomino = await dispatcher.Dispatch(new GameGetNumberOfDominoQuery(game.Id));
+
+            foreach (IClient clientInGame in clientsInGame)
+            {
+                await clientInGame.SendAsync(new NetworkFrame([
+                        MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
+                        MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
+                ]));
+            }
         }
     }
 

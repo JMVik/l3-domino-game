@@ -7,6 +7,7 @@ using CommonTests;
 using CommonTests.Fixtures;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -33,6 +34,19 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         GetService<IGameManager>().StartTimerForGame(GameId);
     }
 
+    [Given(@"Le timer d'avant partie a expiré")]
+    public async Task GivenLeTimerDavantPartieAExpire()
+    {
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
+        await WaitOneCycle();
+    }
+
+    [Given(@"Le timer de cours de partie a débuté")]
+    public void GivenLeTimerDeCoursDePartieADebute()
+    {
+        GetService<IGameManager>().StartTimerGeneralGame(GameId);
+    }
+
     [When("Le timer d'avant partie arrive à terme")]
     public async Task WhenLeTimerDavantPartieArriveATerme()
     {
@@ -46,7 +60,21 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerStarting);
         await WaitOneCycle();
     }
-    
+
+    [When(@"Le timer de cours de partie est arrivé à expiration")]
+    public async Task WhenLeTimerDeCoursDePartieEstArriveAExpiration()
+    {
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerGeneral);
+        await WaitOneCycle();
+    }
+
+    [When(@"Le timer de tour d'un joueur est arrivé à expiration")]
+    public async Task WhenLeTimerDeTourDunJoueurEstArriveAExpiration()
+    {
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerPerPlayer);
+        await WaitOneCycle();
+    }
+
     [Then("Les clients reçoivent l'information du début de partie")]
     public async Task ThenLesClientsRecoiventLinformationDuDebutDePartie()
     {
@@ -130,6 +158,42 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.NumberOfDominoPerPlayer);
             NumberOfDominoPerPlayerDto dto = frame.GetObjectFromMessage<NumberOfDominoPerPlayerDto>();
             Check.That(dto.NumberOfDomino.Count).IsEqualTo(Clients.Count);
+        }
+    }
+
+    [Then(@"Le timer de cours de partie débute")]
+    public void ThenLeTimerDeCoursDePartieDebute()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.GameGeneralTimer);
+            TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
+            Check.That(dto.HasStarted).IsTrue();
+        }
+    }
+
+    [Then(@"Le classement est envoyé aux joueurs")]
+    public async Task ThenLeClassementEstEnvoyeAuxJoueurs()
+    {
+        await Task.Delay(3000);
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.GameFinished).IsTrue();
+        }
+    }
+
+    [Then(@"Le joueur suivant joue")]
+    public async Task ThenLeJoueurSuivantJoue()
+    {
+        await Task.Delay(3000);
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
+            PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
+            Check.That(dto.Timer.HasStarted).IsTrue();
+            Check.That(dto.Timer.Duration).IsLessOrEqualThan(IGameManager.GameTimerPerPlayer);
         }
     }
 }

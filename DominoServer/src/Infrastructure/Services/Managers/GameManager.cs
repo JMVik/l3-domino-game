@@ -79,4 +79,72 @@ public class GameManager : IGameManager
             games.First(g => g.Id == gameId).StartTimer.Duration = newDuration;
         }
     }
+
+    public void StartTimerGeneralGame(int gameId)
+    {
+        lock (games)
+        {
+            Game game = games.First(g => g.Id == gameId);
+            game.GeneralTimer.HasStarted = true;
+            game.GeneralTimer.Duration = IGameManager.GameTimerGeneral;
+        }
+    }
+
+    public Timer GetGeneralTimerForGame(int gameId)
+    {
+        lock (games)
+        {
+            return games.First(g => g.Id == gameId).GeneralTimer;
+        }
+    }
+
+    public List<Game> GetGamesWithGeneralTimerStarted()
+    {
+        lock (games)
+        {
+            return games.Where(g => g.GeneralTimer.HasStarted).ToList();
+        }
+    }
+
+    public void UpdateGeneralTimer(int gameId, int newDuration)
+    {
+        lock (games)
+        {
+            games.First(g => g.Id == gameId).GeneralTimer.Duration = newDuration;
+        }
+    }
+
+    public void StartTimerPlayerTurn(int gameId)
+    {
+        lock (games)
+        {
+            Game game = games.First(g => g.Id == gameId);
+            game.PlayerTurnTimer.HasStarted = true;
+            game.PlayerTurnTimer.Duration = IGameManager.GameTimerPerPlayer;
+        }
+    }
+
+    public Timer GetPlayerTurnTimer(int gameId)
+    {
+        lock (games)
+        {
+            return games.First(g => g.Id == gameId).PlayerTurnTimer;
+        }
+    }
+
+    public List<Game> GetGamesWithPlayerTurnTimerStarted()
+    {
+        lock (games)
+        {
+            return games.Where(g => g.PlayerTurnTimer.HasStarted).ToList();
+        }
+    }
+
+    public void UpdatePlayerTurnTimer(int gameId, int newDuration)
+    {
+        lock (games)
+        {
+            games.First(g => g.Id == gameId).PlayerTurnTimer.Duration = newDuration;
+        }
+    }
 }
