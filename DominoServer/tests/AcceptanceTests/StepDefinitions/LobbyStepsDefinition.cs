@@ -8,7 +8,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
-using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -25,7 +24,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void GivenLeClientADejaUnLobbyPrive(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby", false);
+        GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -43,6 +42,40 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         GetService<ILobbyManager>().CreateLobby(client, 4, false, "Lobby", true);
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
+    }
+    
+    [Given("Le timer d'avant partie a débuté")]
+    public void GivenLeTimerDavantPartieADebute()
+    {
+        GetService<ILobbyManager>().GetLobbyById(Lobby!.Id)!.Timer.HasStarted = true;
+        GetService<ILobbyManager>().GetLobbyById(Lobby!.Id)!.Timer.Duration = ITimerManager.LobbyTimerAllReady;
+    }
+
+    [Given(@"Le client (.*) a déjà un lobby de code ""([^""]*)""")]
+    public void GivenLeClientADejaUnLobbyDeCode(int clientId, string code)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby", code: code);
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
+    }
+
+    [Given(@"Le client (.*) a déjà un lobby de code ""([^""]*)"" avec (.*) places")]
+    public void GivenLeClientADejaUnLobbyDeCodeAvecPlaces(int clientId, string code, int maxNumberOfPlayer)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayer, true, "Lobby", code: code);
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
+    }
+
+    [When(@"Le client (.*) envoie une requête pour rejoindre le lobby avec le code ""([^""]*)""")]
+    public async Task WhenLeClientEnvoieUneRequetePourRejoindreLeLobbyAvecLeCode(int clientId, string code)
+    {
+        await SendRequest(MessageFrameBuilder.JoinLobbyWithCodeFrame(new LobbyCodeDto
+        {
+            Code = code
+        }), GetClientWithId(clientId));
     }
 
     [When("Le client (.*) envoie une requête pour créer un lobby public")]
@@ -144,6 +177,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
         Check.That(dto.Object.Players.Count).IsEqualTo(2);
+        Check.That(dto.Object.Code).IsNotNull();
     }
 
     [Then("Tous les clients sont notifiés de l'arrivé du client de excepté le client (.*)")]
@@ -300,7 +334,7 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le client (.*) reçoit une confirmation avec le lobby classée créé")]
+    [Then("Le client (.*) reçoit une confirmation avec le lobby classée créé")]
     public void ThenLeClientRecoitUneConfirmationAvecLeLobbyClasseeCree(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
@@ -308,5 +342,44 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
         Check.That(dto.Object.Ranked).IsTrue();
         Check.That(dto.Object.Players.Count).IsEqualTo(1);
+
+    }
+    
+    [Then("Le timer annulé est envoyé aux clients sauf au client (.*)")]
+    public void ThenLeTimerAnnuleEstEnvoyeAuxClientsSaufAuClient(int clientId)
+    {
+        Check.That(Lobby!.Timer.HasStarted).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId)
+            {
+                Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated)).Throws<MessageFrameNotFoundException>();
+            }
+            else
+            {
+                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+                TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
+                Check.That(dto.Duration).IsEqualTo(ITimerManager.LobbyTimerCanceled);
+            }
+        }
+    }
+
+    [Then("Un timer est envoyé aux clients sauf au client (.*)")]
+    public void ThenUnTimerEstEnvoyeAuxClientsSaufAuClient(int clientId)
+    {
+        Check.That(Lobby!.Timer.HasStarted).IsTrue();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId)
+            {
+                Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated)).Throws<MessageFrameNotFoundException>();
+            }
+            else
+            {
+                MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
+                TimerDto dto = frame.GetObjectFromMessage<TimerDto>();
+                Check.That(dto.HasStarted).IsTrue();
+            }
+        }
     }
 }

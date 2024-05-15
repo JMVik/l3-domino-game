@@ -12,7 +12,6 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
@@ -108,11 +107,18 @@ public class BaseStepsDefinition
         GetService<ILobbyManager>().AddPlayerToLobby(client, Lobby!.Id);
     }
 
+    [Given("Deux clients (.*) et (.*) ont rejoint le lobby")]
+    public void GivenDeuxClientsEtOntRejointLeLobby(int clientId1, int clientId2)
+    {
+        GivenLeClientARejointLeLobby(clientId1);
+        GivenLeClientARejointLeLobby(clientId2);
+    }
+
     [Given("Le client (.*) a déjà un lobby avec (.*) places")]
     public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby", false);
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -131,12 +137,20 @@ public class BaseStepsDefinition
         GivenLeClientEstDejaPret(clientId2);
     }
 
+    [Given("Les trois clients (.*), (.*) et (.*) sont prêts")]
+    public void GivenLesTroisClientsEtSontPrets(int clientId1, int clientId2, int clientId3)
+    {
+        GivenLeClientEstDejaPret(clientId1);
+        GivenLeClientEstDejaPret(clientId2);
+        GivenLeClientEstDejaPret(clientId3);
+    }
+
     [Given("Il existe une game avec le client (.*) et (.*) pour (.*) joueurs")]
     public void GivenIlExisteUneGameAvecLeClientEt(int clientId1, int clientId2, int numberOfPlayer)
     {
         GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false)
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         }, 2002);
@@ -147,7 +161,7 @@ public class BaseStepsDefinition
     {
         GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false)
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!), new LobbyPlayer(GetClientWithId(clientId3).User!)]
         }, 2002);
@@ -179,7 +193,7 @@ public class BaseStepsDefinition
     public void GivenLeClientADejaUnLobby(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby", false);
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }

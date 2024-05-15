@@ -117,5 +117,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame GetAllFriendsFrame()
             => new MessageFrame(FrameCommandType.GetAllFriends, string.Empty);
+
+        public static MessageFrame JoinLobbyWithCodeFrame(LobbyCodeDto dto)
+            => new MessageFrame(FrameCommandType.JoinLobbyWithCode, dto.ToJson());
     }
 }

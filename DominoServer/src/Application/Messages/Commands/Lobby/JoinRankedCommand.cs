@@ -1,5 +1,4 @@
 ﻿using Application.Common;
-using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
@@ -30,9 +29,9 @@ public class JoinRankedCommandHandler(ILobbyManager lobbyManager) : ICommandHand
         }
         else
         {
-            lobbyManager.AddPlayerToLobby(request.JoiningPlayer, lobby!.Id);
+            lobbyManager.AddPlayerToLobby(request.JoiningPlayer, lobby.Id);
         }
 
-        return Task.FromResult(lobby!);
+        return Task.FromResult(lobby);
     }
 }

@@ -5,23 +5,24 @@ using Domain;
 
 namespace Infrastructure.Services.Managers;
 
-public class LobbyManager(ITimerManager timerManager) : ILobbyManager
+public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerator) : ILobbyManager
 {
     private int lobbyIdCounter = 1;
     private readonly List<Lobby> lobbies = [];
 
-    public Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name, bool ranked)
+    public Lobby CreateLobby(IClient creator, int maxNumberOfPlayer, bool lobbyPublic, string name, bool ranked = false, string? code = null)
     {
+        code ??= codeGenerator.GenerateCodeForLobby();
+        LobbyPlayer lobbyCreator = new(creator.User!);
+        Lobby newLobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name, ranked, code)
+        {
+            PlayersInLobby = [lobbyCreator]
+        };
         lock (lobbies)
         {
-            LobbyPlayer lobbyCreator = new(creator.User!);
-            Lobby newLobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name, ranked)
-            {
-                PlayersInLobby = [lobbyCreator]
-            };
             lobbies.Add(newLobby);
-            return newLobby;
         }
+        return newLobby;
     }
 
     public void AddPlayerToLobby(IClient player, int lobbyId)
@@ -42,11 +43,12 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
             lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.Id == player.User!.Id));
             if (lobby.IsEmpty())
             {
-                lobbies.Remove(lobby);
+                DeleteLobby(lobby.Id);
             }
             else
             {
                 lobby.Creator = lobby.PlayersInLobby[0];
+                timerManager.UpdateTimerInLobby(lobby);
             }
         }
     }
@@ -82,7 +84,7 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
     {
         lock (lobbies)
         {
-            return lobbies.FirstOrDefault(l => !l.IsFull());
+            return lobbies.FirstOrDefault(l =>  l.Ranked && !l.IsFull());
         }
     }
 
@@ -145,10 +147,13 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
 
     public void DeleteLobby(int lobbyId)
     {
+        Lobby lobby;
         lock (lobbies)
         {
-            lobbies.Remove(lobbies.First(l => l.Id == lobbyId));
+            lobby = lobbies.First(l => l.Id == lobbyId);
+            lobbies.Remove(lobby);
         }
+        codeGenerator.FreeLobbyCode(lobby.Code);
     }
 
     public bool ExistById(int lobbyId)
@@ -156,6 +161,14 @@ public class LobbyManager(ITimerManager timerManager) : ILobbyManager
         lock (lobbies)
         {
             return lobbies.Any(l => l.Id == lobbyId);
+        }
+    }
+
+    public Lobby? GetLobbyByCode(string code)
+    {
+        lock (lobbies)
+        {
+            return lobbies.FirstOrDefault(l => l.Code.Equals(code));
         }
     }
 }

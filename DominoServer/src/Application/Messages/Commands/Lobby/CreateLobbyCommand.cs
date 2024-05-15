@@ -22,6 +22,6 @@ public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHan
             throw new PlayerAlreadyCreatedALobbyException("Player already created a lobby");
         }
 
-        return Task.FromResult(lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer, request.LobbyPublic, request.Name, ranked: false));
+        return Task.FromResult(lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer, request.LobbyPublic, request.Name));
     }
 }

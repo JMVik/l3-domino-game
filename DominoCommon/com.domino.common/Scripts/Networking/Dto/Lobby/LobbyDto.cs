@@ -26,5 +26,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby
 
         [JsonProperty(PropertyName = "r")]
         public bool Ranked { get; set; }
+
+        [JsonProperty(PropertyName = "co")]
+        public string Code { get; set; } // Can be null
     }
 }

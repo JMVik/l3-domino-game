@@ -1,5 +1,4 @@
-﻿using Application;
-using Application.Common;
+﻿using Application.Common;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.User;

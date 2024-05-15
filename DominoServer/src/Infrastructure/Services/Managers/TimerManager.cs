@@ -15,7 +15,7 @@ public class TimerManager : ITimerManager
             {
                 lobby.Timer.Duration = ITimerManager.LobbyTimerAllReady;
             }
-            else if (numberOfPlayerReady == 0)
+            else if (numberOfPlayerReady == 0 || (numberOfPlayerReady == 1 && lobby.PlayersInLobby.Count == 1))
             {
                 lobby.Timer.Duration = ITimerManager.LobbyTimerCanceled;
                 lobby.Timer.HasStarted = false;

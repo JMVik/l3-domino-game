@@ -4,6 +4,7 @@ using Application.Interfaces.Repositories;
 
 using Infrastructure.Database;
 using Infrastructure.Services;
+using Infrastructure.Services.FrameHandlers;
 using Infrastructure.Services.Managers;
 using Infrastructure.Services.Repositories;
 using Infrastructure.Services.ServerUpdate;
@@ -25,6 +26,13 @@ public static class DependencyInjection
 
         // Scoped necessary because it consumes scoped service
         services.AddScoped<MessageFrameHandlers>(); 
+        services.AddScoped<LobbyFrameHandlers>();
+        services.AddScoped<ChatFrameHandlers>();
+        services.AddScoped<GameFrameHandlers>();
+        services.AddScoped<FriendFrameHandlers>();
+        services.AddScoped<ProfileFrameHandlers>();
+        services.AddScoped<LoggingFrameHandlers>();
+
         services.AddScoped<ServerUpdater>();
         services.AddScoped<LobbyServerUpdater>();
         services.AddScoped<GameServerUpdater>();
@@ -39,11 +47,13 @@ public static class DependencyInjection
         services.AddSingleton<IClientManager, ClientManager>();
         services.AddSingleton<ITokenManager, TokenManager>();
         services.AddSingleton<IGameManager, GameManager>();
+        services.AddSingleton<ICodeGenerator, CodeGenerator>();
 
         services.AddSingleton<IChronometer, Chronometer>();
         services.AddSingleton<IChatManager, ChatManager>();
 
         services.AddSingleton<ISeedGenerator, SeedGenerator>();
+        services.AddSingleton<IRandomGenerator, RandomGenerator>();
 
         return services;
     }

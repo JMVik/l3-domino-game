@@ -18,13 +18,13 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
 {
     public Task<Lobby> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
     {
-        Lobby lobby = lobbyManager.GetLobbyById(request.LobbyIdToJoin) ?? throw new LobbyNotExistingException($"Lobby with id {request.LobbyIdToJoin} not found");
-
         if (lobbyManager.PlayerIsAlreadyInALobby(request.JoiningPlayer))
         {
             throw new PlayerAlreadyInALobbyException("User is already in a lobby");
         }
 
+        Lobby lobby = lobbyManager.GetLobbyById(request.LobbyIdToJoin) ?? throw new LobbyNotExistingException($"Lobby with id {request.LobbyIdToJoin} not found");
+        
         if (lobbyManager.MaxNumberOfPlayerReached(request.LobbyIdToJoin))
         {
             throw new MaxNumberOfPlayerReachedException("The limit of player in the lobby has been reached");

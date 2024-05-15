@@ -1,5 +1,6 @@
 ﻿Feature: Lobby
 
+# Création
 Scenario: Un client crée un lobby public
 	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 envoie une requête pour créer un lobby public
@@ -18,6 +19,7 @@ Scenario: Un client crée un lobby alors qu'il est dans un lobby
 	When Le client 1 envoie une requête pour créer un lobby public
 	Then Le client 1 reçoit une erreur de type "CreationLobbyFailed"
 
+# Rejoignement
 Scenario: Un client rejoint un lobby créé par un autre client
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 9 connecté au serveur et logged in
@@ -43,6 +45,26 @@ Scenario: Un client essaye de rejoindre un lobby alors qu'il est dans un lobby
 	When Le client 9 envoie une requête pour rejoindre le lobby
 	Then Le client 9 reçoit une erreur de type "AlreadyInALobby"
 
+Scenario: Un client essaye de rejoindre un lobby avec un code valide
+	Given Deux clients d'id 1 et 2 sont connectés et logged in
+	And Le client 1 a déjà un lobby de code "ABCDE"
+	When Le client 2 envoie une requête pour rejoindre le lobby avec le code "ABCDE"
+	Then Le client 2 reçoit les informations du lobby avec la liste des joueurs
+	And Tous les clients sont notifiés de l'arrivé du client de excepté le client 2
+
+Scenario: Un client essaye de rejoindre un lobby avec un code non existant
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 envoie une requête pour rejoindre le lobby avec le code "ABCDE"
+	Then Le client 1 reçoit une erreur de type "LobbyNotFound"
+
+Scenario: Un client essaye de rejoindre un lobby plein avec un code valide
+	Given Trois clients d'id 1, 2 et 3 sont connectés et logged in
+	And Le client 1 a déjà un lobby de code "ABCDEF" avec 2 places
+	And Le client 2 a rejoint le lobby
+	When Le client 3 envoie une requête pour rejoindre le lobby avec le code "ABCDEF"
+	Then Le client 3 reçoit une erreur de type "LobbyFull"
+
+# Quitte
 Scenario: Un client quitte un lobby et il y a au moins un autre client
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 9 connecté au serveur et logged in
@@ -68,6 +90,26 @@ Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
 	When Le client 9 envoie une requête pour quitter le lobby
 	Then Le client 9 reçoit une erreur de type "PlayerNotInALobby"
 
+Scenario: Un client quitte un lobby avec un timer déjà en marche avec 2 personnes
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Le client 1 a déjà un lobby avec 2 places
+	And Le client 2 a rejoint le lobby
+	And Les clients 1 et 2 sont prêts
+	And Le timer d'avant partie a débuté
+	When Le client 1 envoie une requête pour quitter le lobby
+	Then Le timer annulé est envoyé aux clients sauf au client 1
+
+Scenario: Un client quitte un lobby avec un timer déjà en marche avec 3 personnes
+	Given Trois clients d'id 1, 2 et 3 sont connectés et logged in
+	And Le client 1 a déjà un lobby avec 3 places
+	And Deux clients 2 et 3 ont rejoint le lobby
+	And Les trois clients 1, 2 et 3 sont prêts
+	And Le timer d'avant partie a débuté
+	When Le client 1 envoie une requête pour quitter le lobby
+	Then Un timer est envoyé aux clients sauf au client 1
+
+# Obtention de tous les lobby
 Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un lobby
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 9 connecté au serveur et logged in
@@ -87,6 +129,7 @@ Scenario: Un client souhaite obtenir la liste des lobby et il n'existe qu'un lob
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste vide des lobby est retourné au client 1
 
+# Se met prêt
 Scenario: Un client dans un lobby se met prêt pour démarrer la partie
 	Given Un client d'id 1 connecté au serveur et logged in
 	And Un client d'id 2 connecté au serveur et logged in

@@ -14,6 +14,7 @@
         // Lobby Creation Command Type
         CreationLobby,
         JoinLobby,
+        JoinLobbyWithCode,
         LeaveLobby,
         JoinRanked,
         GetAllLobbies,
