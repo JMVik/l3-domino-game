@@ -20410,7 +20410,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1795952947}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1912516897}
+        m_TargetAssemblyTypeName: MenuPlayPrincipal, Assembly-CSharp
+        m_MethodName: GoToRankedGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1795952947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21362,6 +21374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popupMainPanel: {fileID: 2109557144}
   loadingScreenGameObject: {fileID: 1477010139}
+  inLobby: {fileID: 1693768711}
 --- !u!1 &1918259409
 GameObject:
   m_ObjectHideFlags: 0

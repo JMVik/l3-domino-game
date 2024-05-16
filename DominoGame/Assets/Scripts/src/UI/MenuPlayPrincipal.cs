@@ -1,3 +1,5 @@
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
@@ -8,6 +10,7 @@ public class MenuPlayPrincipal : MonoBehaviour
 {
     [SerializeField] private PopupManager popupMainPanel;
     [SerializeField] private GameObject loadingScreenGameObject;
+    [SerializeField] private InLobby inLobby;
 
     private IClient client;
 
@@ -15,12 +18,22 @@ public class MenuPlayPrincipal : MonoBehaviour
     {
         client = Networking.Instance.GetClient();
         popupMainPanel.ShowMessage("Connexion réussie", Color.green);
+
         // Temp
-        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto()
+        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto
         {
             Login = "test",
             Password = "test"
         }));
+
+        client.EventHandlers.CreateLobbyResponseEvent += JoinLobbyCallback;
+        client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
+    }
+
+    private void OnDestroy()
+    {
+        client.EventHandlers.CreateLobbyResponseEvent -= JoinLobbyCallback;
+        client.EventHandlers.JoinLobbyResponseEvent -= JoinLobbyCallback;
     }
 
     public void Disconnect()
@@ -34,9 +47,20 @@ public class MenuPlayPrincipal : MonoBehaviour
         Application.Quit();
     }
 
+    private void JoinLobbyCallback(ResponseObjectDto<LobbyDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            gameObject.SetActive(false);
+            inLobby.gameObject.SetActive(true);
+            inLobby.SetUp(dto.Object);
+        }
+    }
+
     public void GoToRankedGame()
     {
-        loadingScreenGameObject.SetActive(true);
-        loadingScreenGameObject.GetComponent<LoadingScreen>().LoadingScreenFunction();
+        //loadingScreenGameObject.SetActive(true);
+        //loadingScreenGameObject.GetComponent<LoadingScreen>().LoadingScreenFunction();
+        client.AddToSendQueue(MessageFrameBuilder.JoinRankedFrame());
     }
 }
