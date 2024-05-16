@@ -92,7 +92,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3010626078105600
-    m_Localized: 'lobbycode: 12456'
+    m_Localized: lobbycode
     m_Metadata:
       m_Items: []
   - m_Id: 3011878727966720

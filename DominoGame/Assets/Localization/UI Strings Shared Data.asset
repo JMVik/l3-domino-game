@@ -220,7 +220,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3010626078105600
-    m_Key: 'code du salon : 12456'
+    m_Key: code du salon
     m_Metadata:
       m_Items: []
   - m_Id: 3011878727966720

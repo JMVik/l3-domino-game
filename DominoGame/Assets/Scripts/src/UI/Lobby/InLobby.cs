@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
+using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -20,6 +21,7 @@ public class InLobby : MonoBehaviour
     [SerializeField] private TMP_Text lobbyMaxNumberOfPlayerText;
     [SerializeField] private TMP_Text lobbyCreatorText;
     [SerializeField] private TMP_Text lobbyStateText;
+    [SerializeField] private TMP_Text lobbyCodeText;
     [SerializeField] private TMP_Text numberOfPlayerReadyText;
 
     [SerializeField] private GameObject lobbyPlayersContainer;
@@ -71,10 +73,11 @@ public class InLobby : MonoBehaviour
         foreach (LobbyPlayerListItem lpli in playersListItem.ToList())
         {
             if (lpli.PlayerId != dto.Id) continue;
-            playersListItem.Remove(lobbyPlayer);
+            playersListItem.Remove(lpli);
             Lobby.Players.RemoveAll(p => p.Id == dto.Id);
             Destroy(lpli.gameObject);
         }
+
     }
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
@@ -118,10 +121,18 @@ public class InLobby : MonoBehaviour
         lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privé";
         lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
         lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
+        lobbyCodeText.text = lobby.Code;
     }
 
     private void SetPlayerList(LobbyDto lobby)
     {
+        foreach (LobbyPlayerListItem listItem in playersListItem.ToList())
+        {
+            if (listItem == lobbyPlayer) continue;
+            Destroy(listItem.gameObject);
+            playersListItem.Remove(listItem);
+        }
+
         foreach (PlayerDto player in lobby.Players)
         {
             if (player.Id == client.User.Id) continue;

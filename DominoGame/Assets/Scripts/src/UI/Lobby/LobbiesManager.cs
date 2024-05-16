@@ -18,6 +18,7 @@ public class LobbiesManager : MonoBehaviour
     [SerializeField] private TMP_Text lobbyCountText;
     [SerializeField] private PopupManager popupLobbyPanel;
     [SerializeField] private CreateLobbyForm createLobbyForm;
+    [SerializeField] private JoinLobbyWithCodeForm joinLobbyWithCodeForm;
     [SerializeField] private InLobby inLobby;
     [SerializeField] private Button joinButton;
 
@@ -43,7 +44,9 @@ public class LobbiesManager : MonoBehaviour
         client.EventHandlers.GetAllLobbiesResponseEvent += GetAllLobbiesCallback;
         client.EventHandlers.CreateLobbyResponseEvent += CreateLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
+        client.EventHandlers.JoinLobbyWithCodeResponseEvent += JoinLobbyWithCodeCallback;
         createLobbyForm.CreateLobbyButtonClicked += CreateLobbyButtonCallback;
+        joinLobbyWithCodeForm.JoinButtonClicked += JoinLobbyWithCodeButtonCallback;
     }
 
     private void OnDestroy()
@@ -51,7 +54,9 @@ public class LobbiesManager : MonoBehaviour
         client.EventHandlers.GetAllLobbiesResponseEvent -= GetAllLobbiesCallback;
         client.EventHandlers.CreateLobbyResponseEvent -= CreateLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent -= JoinLobbyCallback;
+        client.EventHandlers.JoinLobbyWithCodeResponseEvent -= JoinLobbyWithCodeCallback;
         createLobbyForm.CreateLobbyButtonClicked -= CreateLobbyButtonCallback;
+        joinLobbyWithCodeForm.JoinButtonClicked -= JoinLobbyWithCodeButtonCallback;
     }
 
     private void GetAllLobbiesCallback(ResponseObjectDto<LobbiesInfoDto> dto)
@@ -82,6 +87,14 @@ public class LobbiesManager : MonoBehaviour
         }
     }
 
+    private void JoinLobbyWithCodeCallback(ResponseDto dto)
+    {
+        if (!dto.OkResult)
+        {
+            popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
+        }
+    }
+
     private void CreateLobbyButtonCallback()
     {
         int numberOfPlayer = int.Parse(createLobbyForm.LobbyNumberOfPlayerDropDown.options[createLobbyForm.LobbyNumberOfPlayerDropDown.value].text);
@@ -90,6 +103,14 @@ public class LobbiesManager : MonoBehaviour
             MaxNumberOfPlayer = numberOfPlayer,
             Name = createLobbyForm.LobbyNameInput.text,
             Public = !createLobbyForm.LobbyPrivate.isOn
+        }));
+    }
+
+    private void JoinLobbyWithCodeButtonCallback()
+    {
+        client.AddToSendQueue(MessageFrameBuilder.JoinLobbyWithCodeFrame(new LobbyCodeDto
+        {
+            Code = joinLobbyWithCodeForm.CodeInput.text
         }));
     }
 

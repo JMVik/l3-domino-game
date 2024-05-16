@@ -22,6 +22,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<LobbiesInfoDto>> GetAllLobbiesResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> CreateLobbyResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
+    public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
     public event Action<ResponseDto> PlayerPlaysResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
@@ -63,6 +64,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.PlayerPlays:
                 PlayerPlaysResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.JoinLobbyWithCode:
+                JoinLobbyWithCodeResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 
