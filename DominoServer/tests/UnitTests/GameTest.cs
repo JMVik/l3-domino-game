@@ -106,7 +106,7 @@ public class GameTest
     [Fact]
     public void TwoPlayerTourneyGameScoreUpdate_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player3 = new Player("elias", PlayerAvatar.Avatar1, 10);
         Player player4 = new Player("elias2", PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player3); 
@@ -164,7 +164,7 @@ public class GameTest
     [Fact]
     public void ThreePlayerTourneyGameScoreUpdate_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
@@ -235,7 +235,7 @@ public class GameTest
     [Fact]
     public void FourPlayerTourneyGameScoreUpdate_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias26",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias27",PlayerAvatar.Avatar1, 10);
         Player player3 = new Player("elias28",PlayerAvatar.Avatar1, 10);
@@ -260,7 +260,7 @@ public class GameTest
     [Fact]
     public void Distribution4Players_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
@@ -282,7 +282,7 @@ public class GameTest
     [Fact]
     public void Distribution3Players_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         Player player3 = new Player("elias3",PlayerAvatar.Avatar1, 10);
@@ -301,7 +301,7 @@ public class GameTest
     [Fact]
     public void Distribution2Players_Test()
     {
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 
@@ -318,7 +318,7 @@ public class GameTest
     public void SetCurrentPlayer_Test()
     {
         Game.RegisteredLogins.Clear();
-        Game game1 = new Game(GameMode.Tourney);
+        Game game1 = new Game(GameMode.Tournament);
         Player player1 = new Player("elias",PlayerAvatar.Avatar1, 10);
         Player player2 = new Player("elias2",PlayerAvatar.Avatar1, 10);
         game1.AddPlayerToGame(player1); 

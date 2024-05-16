@@ -20,8 +20,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     public virtual DbSet<GameEntity> Games { get; set; }
 
-    public virtual DbSet<GameModeEntity> GameModes { get; set; }
-
     public virtual DbSet<GameTournamentEntity> GameTournaments { get; set; }
 
     public virtual DbSet<MoveEntity> Moves { get; set; }
@@ -29,8 +27,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public virtual DbSet<NationalityEntity> Nationalities { get; set; }
 
     public virtual DbSet<RankEntity> Ranks { get; set; }
-
-    public virtual DbSet<ReplayEntity> Replays { get; set; }
     
     public virtual DbSet<ReportEntity> Reports { get; set; }
 
@@ -162,37 +158,20 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.GameId).HasColumnName("id");
             entity.Property(e => e.StartTime).HasColumnName("start_time");
             entity.Property(e => e.EndTime).HasColumnName("end_time");
-            entity.Property(e => e.GameModeId).HasColumnName("mode");
+            entity.Property(e => e.GameMode)
+                .HasColumnName("mode")
+                .HasConversion<string>();
             entity.Property(e => e.Bet).HasColumnName("bet");
             entity.Property(e => e.GameDuration).HasColumnName("game_duration");
             entity.Property(e => e.TurnDuration).HasColumnName("turn_duration");
-            entity.Property(e => e.ReplayId).HasColumnName("replay");
 
             entity.HasMany(d => d.UserGames)
                 .WithOne(p => p.Game)
                 .HasForeignKey(d => d.GameId);
 
-            entity.HasOne(d => d.Replay)
-                .WithOne(p => p.Game)
-                .HasForeignKey<GameEntity>(e => e.GameId);
-
-            entity.HasOne(d => d.GameMode)
-                .WithMany(p => p.Games)
-                .HasForeignKey(d => d.GameId);
-        });
-
-        modelBuilder.Entity<GameModeEntity>(entity =>
-        {
-            entity.HasKey(e => e.GameModeId);
-
-            entity.ToTable("GameModes");
-
-            entity.Property(e => e.GameModeId).HasColumnName("id");
-            entity.Property(e => e.Name).HasColumnName("name");
-
-            entity.HasMany(d => d.Games)
-                .WithOne(p => p.GameMode)
-                .HasForeignKey(d => d.GameModeId);
+            entity.HasMany(e => e.Moves)
+                .WithOne(e => e.Game)
+                .HasForeignKey(e => e.GameId);
         });
 
         modelBuilder.Entity<GameTournamentEntity>(entity =>
@@ -225,9 +204,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.Orientation)
                 .HasColumnName("orientation")
                 .HasConversion<string>();
+            entity.Property(e => e.Order).HasColumnName("order");
             entity.Property(e => e.DominoId).HasColumnName("domino_id");
             entity.Property(e => e.UserId).HasColumnName("player_id");
-            entity.Property(e => e.ReplayId).HasColumnName("replay_id");
+            entity.Property(e => e.GameId).HasColumnName("game_id");
 
             entity.HasOne(d => d.Domino)
                 .WithMany()
@@ -260,21 +240,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.MinPoints).HasColumnName("min_points");
             entity.Property(e => e.MaxPoints).HasColumnName("max_points");
-        });
-
-        modelBuilder.Entity<ReplayEntity>(entity =>
-        {
-            entity.HasKey(e => e.ReplayId);
-
-            entity.ToTable("Replays");
-
-            entity.Property(e => e.ReplayId).HasColumnName("id");
-            entity.Property(e => e.Order).HasColumnName("order");
-
-            entity.HasOne(d => d.Game)
-                .WithOne(d => d.Replay)
-                .HasForeignKey<ReplayEntity>(d => d.ReplayId)
-                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<ReportEntity>(entity =>

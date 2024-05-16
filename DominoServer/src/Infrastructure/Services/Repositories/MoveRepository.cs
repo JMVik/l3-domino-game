@@ -3,37 +3,29 @@ using Domain.Game;
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
-using Microsoft.EntityFrameworkCore;
-
 namespace Infrastructure.Services.Repositories;
 
-public class MoveRepository(ApplicationDbContext dbContext) : IMoveRepository
+public class MoveRepository(ApplicationDbContext dbContext, IDominoRepository dominoRepository) : IMoveRepository
 {
-    public async Task<GameMove> Create(GameMove move)
+    public async Task Create(long gameId, MoveRecorder moveRecorder)
     {
-        DominoEntity domEntity = new()
-        {
-            Side1 = move.Domino.Side1,
-            Side2 = move.Domino.Side2
-        };
-        await dbContext.Dominos.AddAsync(domEntity);
-        await dbContext.SaveChangesAsync();
+        List<MoveEntity> moveEntities = [];
 
-        MoveEntity moveEntity = new()
+        for (int i = 0; i < moveRecorder.MoveHistory.Count; i++)
         {
-            Row = move.Row,
-            Col = move.Col,
-            Orientation = move.Orientation,
-            DominoId = domEntity.DomId,
-            UserId = move.PlayerId,
-        };
-        await dbContext.Moves.AddAsync(moveEntity);
+            GameMove move = moveRecorder.MoveHistory[i];
+            moveEntities.Add(new MoveEntity
+            {
+                Row = move.Row,
+                Col = move.Col,
+                Orientation = move.Orientation,
+                DominoId = await dominoRepository.GetBySides((short)move.Domino.Side1, (short)move.Domino.Side2),
+                UserId = move.PlayerId,
+                Order = i,
+                GameId = gameId,
+            });
+        }
+        await dbContext.Moves.AddRangeAsync(moveEntities);
         await dbContext.SaveChangesAsync();
-        return moveEntity.ToDomainEntity();
-    }
-
-    public async Task<GameMove> GetById(long id)
-    {
-        return (await dbContext.Moves.FirstAsync(u => u.MoveId == id)).ToDomainEntity();
     }
 }

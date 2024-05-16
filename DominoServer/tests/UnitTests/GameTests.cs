@@ -1,5 +1,6 @@
 ﻿using Domain;
 using Domain.Game;
+using DominoCommon.com.domino.common.Scripts.Enums;
 
 namespace UnitTests;
 
@@ -8,7 +9,7 @@ public class GameTests
     [Fact]
     public void GetPlayerPossibleMovesSuccess()
     {
-        Game game = new(0, GetPlayersList(), 2002);
+        Game game = new(0, GetPlayersList(), GameMode.UnRanked, 2002);
         game.DistributeDominoes();
         game.PlaceFirstDomino();
         game.NextTurn();
@@ -20,7 +21,7 @@ public class GameTests
     [Fact]
     public void CheckPlaceFirstDominoSuccess()
     {
-        Game game = new Game(0, GetPlayersList(), 2002);
+        Game game = new Game(0, GetPlayersList(), GameMode.UnRanked, 2002);
         game.DistributeDominoes();
         game.PlaceFirstDomino();
         Check.That(game.PlayerPlaying.Hand.Count).IsEqualTo(6);
@@ -29,7 +30,7 @@ public class GameTests
     [Fact]
     public void CheckLargeExampleSuccess()
     {
-        Game game = new Game(0, GetPlayersList(), 2002);
+        Game game = new Game(0, GetPlayersList(), GameMode.UnRanked, 2002);
         game.Players[0].AddDominoToHand(new Domino(5, 5));
         game.Players[0].AddDominoToHand(new Domino(1, 5));
         game.Players[0].AddDominoToHand(new Domino(0, 1));

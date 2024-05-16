@@ -10,9 +10,10 @@ public class CreateMovesTable : Migration
             .WithColumn("row").AsInt16().NotNullable()
             .WithColumn("col").AsInt16().NotNullable()
             .WithColumn("orientation").AsString().NotNullable()
-            .WithColumn("domino_id").AsInt32().NotNullable().ForeignKey("Domino", "id")
+            .WithColumn("order").AsInt16().NotNullable()
+            .WithColumn("domino_id").AsInt16().NotNullable().ForeignKey("Dominos", "id")
             .WithColumn("player_id").AsInt64().NotNullable().ForeignKey("Users", "id")
-            .WithColumn("replay_id").AsInt64().NotNullable().ForeignKey("Replays", "id");
+            .WithColumn("game_id").AsInt64().NotNullable().ForeignKey("Games", "id");
     }
 
     public override void Down()

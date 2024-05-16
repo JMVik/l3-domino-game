@@ -4,6 +4,5 @@ namespace Application.Interfaces.Repositories;
 
 public interface IDominoRepository
 {
-    Task<Domino> Create(Domino domino);
-    Task<Domino> GetById(long id);
+    Task<short> GetBySides(short side1, short side2);
 }

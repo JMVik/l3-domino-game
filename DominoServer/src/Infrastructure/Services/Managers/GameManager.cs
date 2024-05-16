@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
+using DominoCommon.com.domino.common.Scripts.Enums;
 
 using Domain;
 using Domain.Game;
@@ -25,7 +26,7 @@ public class GameManager : IGameManager
         List<GamePlayer> players = lobby.PlayersInLobby.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
         lock (games)
         {
-            games.Add(new Game(lobby.Id, players, seed));
+            games.Add(new Game(lobby.Id, players, lobby.Ranked ? GameMode.Ranked : GameMode.UnRanked, seed));
         }
     }
 

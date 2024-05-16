@@ -7,7 +7,6 @@ using Application.Exceptions;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-using MediatR;
 
 public class NextGameActionCommand : ICommand<GameAction>
 {

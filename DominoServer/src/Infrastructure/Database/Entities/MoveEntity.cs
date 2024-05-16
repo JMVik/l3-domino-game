@@ -13,15 +13,17 @@ public class MoveEntity
 
     public Orientation Orientation { get; set; }
 
-    public long ReplayId { get; set; }
+    public int Order { get; set; }
+
+    public long GameId { get; set; }
 
     public long UserId { get; set; }
 
-    public long DominoId { get; set; }
+    public short DominoId { get; set; }
 
     public virtual DominoEntity Domino { get; set; } = null!;
 
-    public virtual ReplayEntity Replay { get; set; } = null!;
+    public virtual GameEntity Game { get; set; } = null!;
 
     public virtual UserEntity User { get; set; } = null!;
 

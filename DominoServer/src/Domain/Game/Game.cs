@@ -1,5 +1,4 @@
-﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
-using DominoCommon.com.domino.common.Scripts.Models;
+﻿using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Domain.Game;
@@ -12,7 +11,6 @@ public class Game
 
     private const double PercentageOfLevelBettedRanked = 0.01;
     private const int FlatBet = 10;
-    private int TotalBet = 0;
 
     public int Id { get; }
     public List<GamePlayer> Players { get; }
@@ -22,22 +20,29 @@ public class Game
     public Timer PlayerTurnTimer { get; set; } = new();
     public DominoStack Stack { get; }
     public GameMove LastGameMove => placer.MoveHistory.LastMove();
+    public MoveRecorder MoveHistory => placer.MoveHistory;
+    public DateTime StartTime { get; set; }
+    public DateTime EndTime { get; set; }
+    public GameMode Mode { get; set; }
+    public int TotalBet { get; set; } = 0;
 
     private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
-    public List<long> Classement {  get; } = new();
+    public List<long> Classement { get; } = [];
 
-    public Game(int id, List<GamePlayer> players, int? seed = null)
+    public Game(int id, List<GamePlayer> players, GameMode mode, int? seed = null)
     {
         Stack = new DominoStack(seed);
         Id = id;
         Players = players;
         placer = new DominoPlacer(gridDto);
+        Mode = mode;
     }
 
     public void DistributeDominoes()
     {
+        StartTime = DateTime.Now;
         foreach (GamePlayer player in Players)
         {
             for (int i = 0; i < NumberOfDominoesPerPlayer; i++)
@@ -131,7 +136,12 @@ public class Game
     {
         UpdateClassement();
         GamePlayer lastPlayer = Players.First(p => p.Id == LastGameMove.PlayerId);
-        return CheckWin(lastPlayer) || GameBlocked();
+        if (CheckWin(lastPlayer) || GameBlocked())
+        {
+            EndTime = DateTime.Now;
+            return true;
+        }
+        return false;
     }
 
     private static bool CheckWin(GamePlayer player)

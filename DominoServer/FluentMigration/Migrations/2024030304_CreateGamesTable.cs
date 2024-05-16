@@ -9,11 +9,10 @@ public class CreateGamesTable : Migration
             .WithColumn("id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("start_time").AsDateTime().NotNullable()
             .WithColumn("end_time").AsDateTime().NotNullable()
-            .WithColumn("mode").AsInt32().NotNullable().ForeignKey("GameModes", "id")
+            .WithColumn("mode").AsString().NotNullable()
             .WithColumn("bet").AsInt16().Nullable()
             .WithColumn("game_duration").AsInt16().NotNullable()
-            .WithColumn("turn_duration").AsInt16().NotNullable()
-            .WithColumn("replay").AsInt64().NotNullable().ForeignKey("Replays", "id");
+            .WithColumn("turn_duration").AsInt16().NotNullable();
     }
 
     public override void Down()

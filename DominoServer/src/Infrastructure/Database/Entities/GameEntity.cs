@@ -1,4 +1,6 @@
-﻿namespace Infrastructure.Database.Entities;
+﻿using DominoCommon.com.domino.common.Scripts.Enums;
+
+namespace Infrastructure.Database.Entities;
 
 public class GameEntity
 {
@@ -8,7 +10,7 @@ public class GameEntity
 
     public DateTime EndTime { get; set; }
 
-    public int GameModeId { get; set; }
+    public GameMode GameMode { get; set; }
 
     public int Bet { get; set; }
 
@@ -16,11 +18,7 @@ public class GameEntity
 
     public int TurnDuration { get; set; }
 
-    public long ReplayId { get; set; }
-
-    public virtual GameModeEntity GameMode { get; set; } = null!;
-
-    public virtual ReplayEntity Replay { get; set; } = null!;
+    public virtual ICollection<MoveEntity> Moves { get; set; } = [];
 
     public virtual ICollection<UserEntity> Users { get; set; } = [];
 

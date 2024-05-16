@@ -2,15 +2,15 @@
 
 public class MoveRecorder
 {
-    private readonly List<GameMove> moveHistory = [];
+    public List<GameMove> MoveHistory { get; } = [];
 
     public void AddToHistory(GameMove move)
     {
-        moveHistory.Add(move);
+        MoveHistory.Add(move);
     }
 
     public GameMove LastMove()
     {
-        return moveHistory.Last();
+        return MoveHistory.Last();
     }
 }

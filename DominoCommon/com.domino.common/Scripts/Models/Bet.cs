@@ -45,7 +45,7 @@ namespace DominoCommon.com.domino.common.Scripts.Models
                     return StartingBet(PercentageOfLevelBettedRanked, listOfPlayer);
                 case GameMode.UnRanked:
                     return 0;
-                case GameMode.Tourney:
+                case GameMode.Tournament:
                     return StartingBet(PercentageOfLevelBettedTourney, listOfPlayer);
                 default:
                     throw new InvalidTypeGameException("The type of the selected game is unknown");
