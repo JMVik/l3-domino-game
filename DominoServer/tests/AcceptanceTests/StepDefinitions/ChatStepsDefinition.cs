@@ -1,7 +1,7 @@
 ﻿using Application.Interfaces.Managers;
-
+using CommonTests;
 using CommonTests.Fixtures;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -18,6 +18,12 @@ public class ChatStepsDefinition : BaseStepsDefinition
     protected ChatStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
+    }
+
+    [Given("Le client (.*) n'est connecté pas au chat global")]
+    public void GivenLeClientNestConnectePasAuChatGlobal(int clientId)
+    {
+        Check.That(GetService<IChatManager>().ClientIsInChat(GetClientWithId(clientId), GetService<IChatManager>().GlobalChatId)).IsFalse();
     }
 
     [When("Le client d'id (.*) demande à se connecter au chat global")]
@@ -44,6 +50,13 @@ public class ChatStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.SendMessageFrame(dto), clientSender);
     }
 
+    [Then("Le client (.*) reçoit une confirmation avec l'id du chat")]
+    public void ThenLeClientRecoitUneConfirmationAvecLidDuChat(int clientId)
+    {
+        ResponseObjectDto<ChatDto> chatDto = VerifyOkResultForClient<ResponseObjectDto<ChatDto>>(GetClientWithId(clientId));
+        Check.That(chatDto.Object.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
+    }
+
     [Then("Le client (.*) est bien connecté au chat global")]
     public void ThenLeClientEstBienConnecteAuChatGlobal(int clientId)
     {
@@ -53,6 +66,8 @@ public class ChatStepsDefinition : BaseStepsDefinition
     [Then("Tous les clients connectés au chat global le reçoivent sauf le client (.*)")]
     public void ThenTousLesClientsConnecteAuChatGlobalLeRecoivent(int clientId)
     {
+        ClientMock clientException = GetClientWithId(clientId);
+        Check.ThatCode(() => clientException.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage)).Throws<MessageFrameNotFoundException>();
         foreach (ClientMock client in Clients)
         {
             if (client.Id == clientId) continue;

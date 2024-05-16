@@ -19,6 +19,7 @@
 
         // Chat
         UserAlreadyConnectedToChat,
+        UserNotInChat,
 
         // InGame
         WrongPositionForDomino,

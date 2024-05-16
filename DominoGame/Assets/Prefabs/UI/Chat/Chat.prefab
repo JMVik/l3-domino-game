@@ -1112,7 +1112,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6872265151190684180
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1128,10 +1128,10 @@ RectTransform:
   - {fileID: 2439181856982424725}
   m_Father: {fileID: 1201161629415855046}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 515, y: -25}
+  m_SizeDelta: {x: 171.66667, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &3559538936354942076
 CanvasRenderer:

@@ -7,7 +7,7 @@ namespace Infrastructure.Services.Managers;
 
 public class ChatManager : IChatManager
 {
-    public int GlobalChatId => 0;
+    public int GlobalChatId => 1;
     private readonly List<Chat> chats;
 
     public ChatManager()

@@ -3,6 +3,7 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
@@ -46,22 +47,6 @@ public static class DtoBuilder
         {
             Id = user.Id,
             Name = user.Login
-        };
-    }
-
-    public static ResponseObjectDto<LobbyInfoDto> GetLobbyInfoDto(Lobby lobby)
-    {
-        return new ResponseObjectDto<LobbyInfoDto>
-        {
-            Object = new LobbyInfoDto
-            {
-                Creator = lobby.Creator.Login,
-                Id = lobby.Id,
-                MaxNumberOfPlayer = lobby.MaxNumberOfPlayer,
-                Name = lobby.Name,
-                NumberOfPlayer = lobby.PlayersInLobby.Count,
-                IsPublic = lobby.IsPublic
-            }
         };
     }
 
@@ -242,6 +227,17 @@ public static class DtoBuilder
                 Side1 = d.Side1,
                 Side2 = d.Side2,
             }).ToList()
+        };
+    }
+
+    public static ResponseObjectDto<ChatDto> GetResponseChatDto(int chatId)
+    {
+        return new ResponseObjectDto<ChatDto>
+        {
+            Object = new ChatDto
+            {
+                Id = chatId
+            }
         };
     }
 }
