@@ -3,18 +3,16 @@ using Application.Exceptions.Chat;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
-using MediatR;
-
 namespace Application.Messages.Commands.Chat;
 
-public class JoinGlobalChatCommand(IClient client) : ICommand
+public class JoinGlobalChatCommand(IClient client) : ICommand<int>
 {
     public IClient Client { get; set; } = client;
 }
 
-public class JoinGlobalChatCommandHandler(IChatManager chatManager) : ICommandHandler<JoinGlobalChatCommand, Unit>
+public class JoinGlobalChatCommandHandler(IChatManager chatManager) : ICommandHandler<JoinGlobalChatCommand, int>
 {
-    public Task<Unit> Handle(JoinGlobalChatCommand request, CancellationToken cancellationToken)
+    public Task<int> Handle(JoinGlobalChatCommand request, CancellationToken cancellationToken)
     {
         if (chatManager.ClientIsInChat(request.Client, chatManager.GlobalChatId))
         {
@@ -23,6 +21,6 @@ public class JoinGlobalChatCommandHandler(IChatManager chatManager) : ICommandHa
 
         chatManager.ClientJoinChat(request.Client, chatManager.GlobalChatId);
 
-        return Task.FromResult(Unit.Value);
+        return Task.FromResult(chatManager.GlobalChatId);
     }
 }

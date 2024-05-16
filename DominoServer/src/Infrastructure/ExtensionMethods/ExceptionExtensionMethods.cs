@@ -29,7 +29,8 @@ public static class ExceptionExtensionMethods
         { typeof(EmptyStackException), ErrorTypes.EmptyStack },
         { typeof(FriendRequestNotFoundException), ErrorTypes.NoFriendRequest },
         { typeof(AlreadyFriendException), ErrorTypes.AlreadyFriend },
-        { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList }
+        { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList },
+        { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

@@ -1,18 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
+
 using UnityEngine;
 
 public class ChatMessage : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private TMP_Text message;
+    [SerializeField] private TMP_Text playerName;
 
-    // Update is called once per frame
-    void Update()
+    public void SetMessage(string message, string playerName, bool isActualClient)
     {
-        
+
     }
 }
