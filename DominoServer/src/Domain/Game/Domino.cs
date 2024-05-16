@@ -30,7 +30,7 @@ public class Domino
         return obj is Domino domino && domino.Side1 == Side1 && domino.Side2 == Side2;
     }
 
-    public bool isDouble()
+    public bool IsDouble()
     {
         return Side1 == Side2;
     }

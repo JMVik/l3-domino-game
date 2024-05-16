@@ -303,9 +303,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1938629625634816
-    m_Localized: "Si haces clic en \"Revancha\", acceder\xE1s directamente a un nuevo
-      vest\xEDbulo con los dem\xE1s jugadores de la partida que tambi\xE9n hayan
-      hecho clic en \xE9l."
+    m_Localized: "Si haces clic en \"Revancha\", accederas directamente a un nuevo
+      Lobby con los demas jugadores de la partida que tambi\xE9n hayan hecho clic
+      en \xE9l."
     m_Metadata:
       m_Items: []
   - m_Id: 2540024485634048

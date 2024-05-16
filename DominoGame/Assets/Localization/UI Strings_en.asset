@@ -304,7 +304,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1938629625634816
-    m_Localized: Clicking on "Revanche" will take you directly back to a new lobby
+    m_Localized: Clicking on "Rematch" will take you directly back to a new lobby
       with the other players in the game who have also clicked on it.
     m_Metadata:
       m_Items: []
@@ -430,7 +430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6439975506665472
-    m_Localized: English
+    m_Localized: english
     m_Metadata:
       m_Items: []
   - m_Id: 7277242462756864

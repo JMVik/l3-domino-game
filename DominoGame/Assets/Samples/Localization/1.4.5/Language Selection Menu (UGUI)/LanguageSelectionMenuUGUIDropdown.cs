@@ -1,11 +1,13 @@
 #if PACKAGE_UGUI
 
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-namespace UnityEngine.Localization.Samples
+namespace Samples.Localization._1._4._5.Language_Selection_Menu__UGUI_
 {
     /// <summary>
     /// This example shows how a language selection menu can be implemented using UGUI.

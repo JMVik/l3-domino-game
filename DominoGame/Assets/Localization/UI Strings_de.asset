@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1928109891772416
-    m_Localized: benutzername
+    m_Localized: username
     m_Metadata:
       m_Items: []
   - m_Id: 30929710997504
@@ -202,7 +202,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1930987448557568
-    m_Localized: Persoenliche Nachrichten
+    m_Localized: Nachrichten
     m_Metadata:
       m_Items: []
   - m_Id: 1931119090982912
@@ -254,12 +254,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1938629625634816
-    m_Localized: Wenn du auf "Revanche" klickst, kommst du direkt in eine neue Lobby
+    m_Localized: wenn du auf "revanche" klickst, kommst du direkt in eine neue Lobby
       mit den anderen Spielern des Spiels, die ebenfalls darauf geklickt haben.
     m_Metadata:
       m_Items: []
   - m_Id: 2540024485634048
-    m_Localized: "R\xFCckkampf"
+    m_Localized: revanche
     m_Metadata:
       m_Items: []
   - m_Id: 3665296085737472
@@ -408,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6439975506665472
-    m_Localized: Deutsch
+    m_Localized: deutsch
     m_Metadata:
       m_Items: []
   - m_Id: 7277242462756864
@@ -448,7 +448,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21945906094080
-    m_Localized: Spiel laden...
+    m_Localized: es laedt...
     m_Metadata:
       m_Items: []
   - m_Id: 7291626815741952
