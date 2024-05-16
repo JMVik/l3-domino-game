@@ -148,23 +148,25 @@ public class BaseStepsDefinition
     [Given("Il existe une game avec le client (.*) et (.*) pour (.*) joueurs")]
     public void GivenIlExisteUneGameAvecLeClientEt(int clientId1, int clientId2, int numberOfPlayer)
     {
+        int id = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(gameIdCounter++, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         }, 2002);
-        Game = GetService<IGameManager>().GetById(gameIdCounter - 1);
+        Game = GetService<IGameManager>().GetById(id);
     }
 
     [Given("Il existe une game avec trois clients (.*), (.*) et (.*) pour (.*) joueurs")]
     public void GivenIlExisteUneGameAvecTroisClientsEtPourJoueurs(int clientId1, int clientId2, int clientId3, int numberOfPlayer)
     {
+        int id = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(gameIdCounter++, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!), new LobbyPlayer(GetClientWithId(clientId3).User!)]
         }, 2002);
-        Game = GetService<IGameManager>().GetById(gameIdCounter - 1);
+        Game = GetService<IGameManager>().GetById(id);
     }
     
     [Given("Le client (.*) est déjà prêt dans la game")]
