@@ -17,7 +17,7 @@ public class MoveEntity
 
     public long GameId { get; set; }
 
-    public long UserId { get; set; }
+    public long? UserId { get; set; }
 
     public short DominoId { get; set; }
 
@@ -25,10 +25,10 @@ public class MoveEntity
 
     public virtual GameEntity Game { get; set; } = null!;
 
-    public virtual UserEntity User { get; set; } = null!;
+    public virtual UserEntity? User { get; set; } = null!;
 
     public GameMove ToDomainEntity()
     {
-        return new GameMove(Domino.ToDomainEntity(), Row, Col, Orientation, UserId);
+        return new GameMove(Domino.ToDomainEntity(), Row, Col, Orientation, UserId.Value);
     }
 }

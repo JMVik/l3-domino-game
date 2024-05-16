@@ -5,9 +5,9 @@ using Infrastructure.Database.Entities;
 
 namespace Infrastructure.Services.Repositories;
 
-public class GameRepository(ApplicationDbContext dbContext) : IGameRepository
+public class GameRepository(ApplicationDbContext dbContext, IMoveRepository moveRepository) : IGameRepository
 {
-    public async Task Save(Game game)
+    public async Task<long> Save(Game game)
     {
         GameEntity entity = new()
         {
@@ -20,5 +20,9 @@ public class GameRepository(ApplicationDbContext dbContext) : IGameRepository
         };
         await dbContext.Games.AddAsync(entity);
         await dbContext.SaveChangesAsync();
+
+        await moveRepository.Create(entity.GameId, game.MoveHistory);
+
+        return entity.GameId;
     }
 }

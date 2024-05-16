@@ -211,13 +211,17 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
             entity.HasOne(d => d.Domino)
                 .WithMany()
-                .HasForeignKey(d => d.DominoId)
-                .OnDelete(DeleteBehavior.ClientSetNull);
+                .HasForeignKey(d => d.DominoId);
 
             entity.HasOne(d => d.User)
                 .WithMany()
                 .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Game)
+                .WithMany(d => d.Moves)
+                .HasForeignKey(d => d.GameId)
+                .OnDelete(DeleteBehavior.ClientCascade);
         });
 
         modelBuilder.Entity<NationalityEntity>(entity =>
@@ -324,7 +328,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         {
             entity.HasKey(e => new { e.GameId, e.UserId });
 
-            entity.ToTable("Players");
+            entity.ToTable("UserGame");
 
             entity.Property(e => e.GameId).HasColumnName("game_id");
             entity.Property(e => e.UserId).HasColumnName("user_id");

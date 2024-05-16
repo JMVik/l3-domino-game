@@ -4,5 +4,5 @@ namespace Application.Interfaces.Repositories;
 
 public interface IGameRepository
 {
-    Task Save(Game game);
+    Task<long> Save(Game game);
 }

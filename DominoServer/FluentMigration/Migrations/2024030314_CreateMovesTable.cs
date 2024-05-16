@@ -12,8 +12,8 @@ public class CreateMovesTable : Migration
             .WithColumn("orientation").AsString().NotNullable()
             .WithColumn("order").AsInt16().NotNullable()
             .WithColumn("domino_id").AsInt16().NotNullable().ForeignKey("Dominos", "id")
-            .WithColumn("player_id").AsInt64().NotNullable().ForeignKey("Users", "id")
-            .WithColumn("game_id").AsInt64().NotNullable().ForeignKey("Games", "id");
+            .WithColumn("player_id").AsInt64().Nullable().ForeignKey("Users", "id").OnDeleteOrUpdate(System.Data.Rule.SetNull)
+            .WithColumn("game_id").AsInt64().NotNullable().ForeignKey("Games", "id").OnDeleteOrUpdate(System.Data.Rule.Cascade);
     }
 
     public override void Down()
