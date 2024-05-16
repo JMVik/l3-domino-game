@@ -78,8 +78,8 @@ Scenario: Un joueur se trouve bloqué
 Scenario: Deux joueurs se trouvent bloqués et la pioche est vide
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And La pioche est vide
     And Deux des joueurs n'a plus qu'un domino non plaçable a posé
@@ -89,8 +89,8 @@ Scenario: Deux joueurs se trouvent bloqués et la pioche est vide
 Scenario: Deux joueurs se trouvent bloqués et la pioche n'est pas vide
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And Deux des joueurs n'a plus qu'un domino non plaçable a posé
 	When L'autre client place un domino
@@ -99,8 +99,8 @@ Scenario: Deux joueurs se trouvent bloqués et la pioche n'est pas vide
 Scenario: La partie se bloque après qu'un joueur ait posé un domino
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And La pioche est vide
     And Les joueurs ne peuvent poser aucun domino
@@ -110,8 +110,8 @@ Scenario: La partie se bloque après qu'un joueur ait posé un domino
 Scenario: La partie se bloque après qu'un joueur ait pioché le dernier domino 
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And La pioche a le domino 4, 4
     And Les joueurs ne peuvent poser aucun domino
@@ -121,8 +121,8 @@ Scenario: La partie se bloque après qu'un joueur ait pioché le dernier domino
 Scenario: La partie se bloque après que les joueurs aient pioché les deux derniers domino
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And La pioche a les domino 2, 3 et 4, 4
     And Les joueurs ne peuvent poser aucun domino
@@ -132,8 +132,8 @@ Scenario: La partie se bloque après que les joueurs aient pioché les deux dern
 Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et la partie se finit
 	Given Le serveur est en écoute sur le port 12000
 	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 et 3 pour 3 joueurs
-    And Les clients 1 et 2 et 3 sont prêt dans la game
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
     And La partie a débuté
     And La pioche a les domino 2, 3 et 4, 4
     And Deux des joueurs n'a plus qu'un domino non plaçable a posé

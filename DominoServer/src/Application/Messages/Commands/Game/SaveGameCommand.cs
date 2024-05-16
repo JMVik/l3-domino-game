@@ -6,6 +6,7 @@ using MediatR;
 namespace Application.Messages.Commands.Game;
 
 using Application.Interfaces.Repositories;
+
 using Domain.Game;
 
 public class SaveGameCommand(int gameId) : ICommand
@@ -17,8 +18,9 @@ public class SaveGameCommandHandler(IGameManager gameManager, IGameRepository ga
 {
     public Task<Unit> Handle(SaveGameCommand request, CancellationToken cancellationToken)
     {
-        Game game = gameManager.GetById(request.GameId);
-        gameRepository.Save(game);
+        //Game game = gameManager.GetById(request.GameId);
+        //gameRepository.Save(game);
+        gameManager.DeleteGame(request.GameId);
         return Task.FromResult(Unit.Value);
     }
 }

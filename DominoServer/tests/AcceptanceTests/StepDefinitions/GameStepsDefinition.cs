@@ -27,55 +27,55 @@ public class GameStepsDefinition : BaseStepsDefinition
         RegisterHandlers();
     }
 
-    [Given(@"La partie a débuté")]
+    [Given("La partie a débuté")]
     public void GivenLaPartieADebute()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.DistributeDominoes();
         game.StartTimer.HasStarted = false;
         game.PlaceFirstDomino();
         game.NextTurn();
     }
 
-    [Given(@"Un client a déjà placé un domino")]
+    [Given("Un client a déjà placé un domino")]
     public void GivenUnClientADejaPlaceUnDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlaceDomino(new GameMove(new Domino(5, 6), 30, 29, Orientation.HorizontalLeft, game.PlayerPlaying.Id));
         game.NextTurn();
     }
 
-    [Given(@"La pioche est vide")]
+    [Given("La pioche est vide")]
     public void GivenLaPiocheEstVide()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         while (!game.Stack.IsEmpty())
         {
             game.Stack.Draw();
         }
     }
 
-    [Given(@"Un des joueurs n'a plus qu'un domino a posé")]
+    [Given("Un des joueurs n'a plus qu'un domino a posé")]
     public void GivenUnDesJoueursNunDominoAPose()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(1, 5));
     }
 
-    [Given(@"Un des joueurs n'a plus qu'un domino non plaçable a posé")]
+    [Given("Un des joueurs n'a plus qu'un domino non plaçable a posé")]
     public void GivenUnDesJoueursNunDominoNonPlacableAPose()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(3, 4));
         game.NextTurn();
     }
 
-    [Given(@"Deux des joueurs n'a plus qu'un domino non plaçable a posé")]
+    [Given("Deux des joueurs n'a plus qu'un domino non plaçable a posé")]
     public void GivenDeuxDesJoueursNunDominoNonPlacableAPose()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(3, 4));
         game.NextTurn();
@@ -84,10 +84,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.NextTurn();
     }
 
-    [Given(@"Les joueurs ne peuvent poser aucun domino")]
+    [Given("Les joueurs ne peuvent poser aucun domino")]
     public void GivenLesJoueursNePeuventPoserAucunDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(3, 4));
         game.NextTurn();
@@ -99,10 +99,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.NextTurn();
     }
 
-    [Given(@"La pioche a le domino (.*), (.*)")]
+    [Given("La pioche a le domino (.*), (.*)")]
     public void GivenLaPiocheALeDomino(int side1, int side2)
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         while (game.Stack.GetDominoInStack() > 0)
         {
             game.Stack.Draw();
@@ -110,10 +110,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.Stack.Add(new Domino(side1, side2));
     }
 
-    [Given(@"La pioche a les domino (.*), (.*) et (.*), (.*)")]
+    [Given("La pioche a les domino (.*), (.*) et (.*), (.*)")]
     public void GivenLaPiocheALesDominoEt(int d1side1, int d1side2, int d2side1, int d2side2)
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         while (game.Stack.GetDominoInStack() > 0)
         {
             game.Stack.Draw();
@@ -122,10 +122,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.Stack.Add(new Domino(d2side1, d2side2));
     }
 
-    [Given(@"Un joueur a les dominos (.*), (.*) et (.*), (.*) en mains")]
+    [Given("Un joueur a les dominos (.*), (.*) et (.*), (.*) en mains")]
     public void GivenUnJoueurALesDominosEtEnMains(int p0, int p1, int p2, int p3)
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id);
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(1, 5));
         game.PlayerPlaying.Hand.Add(new Domino(1, 0));
@@ -137,10 +137,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.ReadyInGameFrame(), GetClientWithId(clientId));
     }
 
-    [When(@"Le client place un domino")]
+    [When("Le client place un domino")]
     public async Task WhenLeClientPlaceUnDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
         {
@@ -164,10 +164,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
-    [When(@"Le client souhaite placer un mauvais domino")]
+    [When("Le client souhaite placer un mauvais domino")]
     public async Task WhenLeClientSouhaitePlacerUnMauvaisDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
         {
@@ -191,10 +191,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
-    [When(@"Le client pioche un domino")]
+    [When("Le client pioche un domino")]
     public async Task WhenLeClientPiocheUnDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
         {
@@ -210,7 +210,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [When(@"Le client place son dernier domino")]
     public async Task WhenLeClientPlaceSonDernierDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
         {
@@ -237,7 +237,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [When(@"L'autre client place un domino")]
     public async Task WhenLautreClientPlaceUnDomino()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         game.PlayerPlaying.Hand.Add(new Domino(1, 5));
 
         PlayerPlayDto dto = new()
@@ -262,10 +262,10 @@ public class GameStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
-    [When(@"Le client place le domino (.*), (.*) sur l'emplacement (.*), (.*)")]
+    [When("Le client place le domino (.*), (.*) sur l'emplacement (.*), (.*)")]
     public async Task WhenLeClientPlaceLeDominoSurLemplacement(int side1, int side2, int row, int col)
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
 
         PlayerPlayDto dto = new()
         {
@@ -293,7 +293,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     public void ThenLeClientEstPretDansLaGame(int clientId)
     {
         ClientMock mock = GetClientWithId(clientId);
-        Check.That(GetService<IGameManager>().GetById(GameId).Players.First(gp => gp.Id == mock.User!.Id).IsReady).IsTrue();
+        Check.That(GetService<IGameManager>().GetById(Game!.Id).Players.First(gp => gp.Id == mock.User!.Id).IsReady).IsTrue();
     }
 
     [Then("Un timer est envoyé aux clients pour indiquer que la game commence")]
@@ -310,7 +310,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"Le domino est placé et les informations de jeu sont envoyés aux joueurs")]
     public void ThenLeDominoEstPlaceEtLesInformationsDeJeuSontEnvoyesAuxJoueurs()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frameMove = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -357,7 +357,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"Un domino est récupéré de la pioche et les informations de jeu sont envoyés aux joueurs")]
     public void ThenUnDominoEstRecupereDeLaPiocheEtLesInformationsDeJeuSontEnvoyesAuxJoueurs()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frameMove = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -404,7 +404,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"Le client suivant joue")]
     public void ThenLeClientSuivantJoue()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frameChangeTurn = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
@@ -417,7 +417,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"Le client reçoit une erreur de type ""([^""]*)""")]
     public void ThenLeClientRecoitUneErreurDeType(ErrorTypes error)
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == game.PlayerPlaying.Id)
@@ -432,20 +432,19 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"La partie se finit")]
     public void ThenLaPartieSeFinit()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frameEndGame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dtoEndGame = frameEndGame.GetObjectFromMessage<EndGameDto>();
             Check.That(dtoEndGame.GameFinished).IsEqualTo(true);
-            Check.That(dtoEndGame.Classement[0]).IsEqualTo(game.LastGameMove.PlayerId);
+            Check.That(dtoEndGame.Classement[0]).IsEqualTo(Game!.LastGameMove.PlayerId);
         }
     }
 
     [Then(@"Le même client rejoue")]
     public void ThenLeMemeClientRejoue()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -457,7 +456,6 @@ public class GameStepsDefinition : BaseStepsDefinition
     [Then(@"La partie est bloquée et le classement est envoyé")]
     public void ThenLaPartieEstBloqueeEtLeClassementEstEnvoye()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
@@ -467,10 +465,9 @@ public class GameStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Un joueur a posé tous ses dominos et le classement est envoyé")]
+    [Then("Un joueur a posé tous ses dominos et le classement est envoyé")]
     public void ThenUnJoueurAPoseTousSesDominosEtLeClassementEstEnvoye()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);

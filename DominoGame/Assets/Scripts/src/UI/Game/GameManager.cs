@@ -8,6 +8,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private HandManager handManager;
     [SerializeField] private GameStartTimer gameStartTimer;
     [SerializeField] private GameGrid gameGrid;
+    [SerializeField] private PlayerRankings playerRankings;
 
     private IClient client;
 
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     
     private void Start()
     {
+        playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
@@ -142,8 +145,8 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        long idFirst = dto.Classement[0];
-        Debug.Log($"Fin de partie premier : {idFirst}");
+        playerRankings.gameObject.SetActive(true);
+        playerRankings.ShowRankings(lobby, dto);
     }
 
     private void PlayerPlaysResponseCallback(ResponseDto dto)
@@ -182,5 +185,10 @@ public class GameManager : MonoBehaviour
             IdUserPlayed = client.User!.Id,
             PlayActionType = PlayActionType.Draw
         }));
+    }
+
+    public void QuitGame()
+    {
+        SceneManager.LoadScene(1);
     }
 }

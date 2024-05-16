@@ -7,7 +7,7 @@ using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
 using Domain;
-
+using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -33,7 +33,7 @@ public class BaseStepsDefinition
     protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
     protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     protected Lobby? Lobby { get; set; }
-    protected int GameId { get; set; }
+    protected Game? Game { get; set; }
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
     private static int gameIdCounter = 0;
@@ -148,25 +148,25 @@ public class BaseStepsDefinition
     [Given("Il existe une game avec le client (.*) et (.*) pour (.*) joueurs")]
     public void GivenIlExisteUneGameAvecLeClientEt(int clientId1, int clientId2, int numberOfPlayer)
     {
-        GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(gameIdCounter++, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         }, 2002);
+        Game = GetService<IGameManager>().GetById(gameIdCounter - 1);
     }
 
-    [Given("Il existe une game avec le client (.*) et (.*) et (.*) pour (.*) joueurs")]
-    public void GivenIlExisteUneGameAvecLeClientEtEt(int clientId1, int clientId2, int clientId3, int numberOfPlayer)
+    [Given("Il existe une game avec trois clients (.*), (.*) et (.*) pour (.*) joueurs")]
+    public void GivenIlExisteUneGameAvecTroisClientsEtPourJoueurs(int clientId1, int clientId2, int clientId3, int numberOfPlayer)
     {
-        GameId = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
-        GetService<IGameManager>().CreateGameFromLobby(new Lobby(GameId, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(gameIdCounter++, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
         {
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!), new LobbyPlayer(GetClientWithId(clientId3).User!)]
         }, 2002);
+        Game = GetService<IGameManager>().GetById(gameIdCounter - 1);
     }
-
+    
     [Given("Le client (.*) est déjà prêt dans la game")]
     public void GivenLeClientEstDejaPretDansLaGame(int clientId)
     {
@@ -180,9 +180,9 @@ public class BaseStepsDefinition
         GivenLeClientEstDejaPretDansLaGame(clientId1);
         GivenLeClientEstDejaPretDansLaGame(clientId2);
     }
-
-    [Given("Les clients (.*) et (.*) et (.*) sont prêt dans la game")]
-    public void GivenLesClientsEtSontPretDansLaGame(int clientId1, int clientId2, int clientId3)
+    
+    [Given(@"Trois clients (.*), (.*) et (.*) sont prêt dans la game")]
+    public void GivenTroisClientsEtSontPretDansLaGame(int clientId1, int clientId2, int clientId3)
     {
         GivenLeClientEstDejaPretDansLaGame(clientId1);
         GivenLeClientEstDejaPretDansLaGame(clientId2);

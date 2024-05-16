@@ -1,16 +1,18 @@
-﻿using Application.Exceptions;
-using Application.Exceptions.Game;
+﻿using Application.Exceptions.Game;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
 using CommonTests;
 using CommonTests.Fixtures;
+
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+
 using Infrastructure.Services.Managers;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -31,20 +33,20 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Given("Le timer de la game a débuté")]
     public void GivenLeTimerDeLaGameADebute()
     {
-        GetService<IGameManager>().StartTimerForGame(GameId);
+        GetService<IGameManager>().StartTimerForGame(Game!.Id);
     }
 
-    [Given(@"Le timer d'avant partie a expiré")]
+    [Given("Le timer d'avant partie a expiré")]
     public async Task GivenLeTimerDavantPartieAExpire()
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
         await WaitOneCycle();
     }
 
-    [Given(@"Le timer de cours de partie a débuté")]
+    [Given("Le timer de cours de partie a débuté")]
     public void GivenLeTimerDeCoursDePartieADebute()
     {
-        GetService<IGameManager>().StartTimerGeneralGame(GameId);
+        GetService<IGameManager>().StartTimerGeneralGame(Game!.Id);
     }
 
     [When("Le timer d'avant partie arrive à terme")]
@@ -61,14 +63,14 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
-    [When(@"Le timer de cours de partie est arrivé à expiration")]
+    [When("Le timer de cours de partie est arrivé à expiration")]
     public async Task WhenLeTimerDeCoursDePartieEstArriveAExpiration()
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerGeneral);
         await WaitOneCycle();
     }
 
-    [When(@"Le timer de tour d'un joueur est arrivé à expiration")]
+    [When("Le timer de tour d'un joueur est arrivé à expiration")]
     public async Task WhenLeTimerDeTourDunJoueurEstArriveAExpiration()
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerPerPlayer);
@@ -118,7 +120,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Chaque joueur savent qui commence à jouer")]
     public void ThenChaqueJoueurSaventQuiCommenceAJouer()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
@@ -129,10 +131,10 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le client qui commence à jouer reçoit la liste des mouvements possibles")]
+    [Then("Le client qui commence à jouer reçoit la liste des mouvements possibles")]
     public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(GameId) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)
@@ -161,7 +163,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le timer de cours de partie débute")]
+    [Then("Le timer de cours de partie débute")]
     public void ThenLeTimerDeCoursDePartieDebute()
     {
         foreach (ClientMock client in Clients)
@@ -172,7 +174,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le classement est envoyé aux joueurs")]
+    [Then("Le classement est envoyé aux joueurs")]
     public async Task ThenLeClassementEstEnvoyeAuxJoueurs()
     {
         await Task.Delay(3000);
@@ -184,7 +186,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then(@"Le joueur suivant joue")]
+    [Then("Le joueur suivant joue")]
     public async Task ThenLeJoueurSuivantJoue()
     {
         await Task.Delay(3000);

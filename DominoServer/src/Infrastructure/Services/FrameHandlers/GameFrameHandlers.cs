@@ -51,7 +51,7 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         {
             GameId = game.Id,
             ActionType = dto.PlayActionType,
-            Move = (dto.PlayActionType == PlayActionType.PlaceDomino) ? dto.Moves : null
+            Move = dto.PlayActionType == PlayActionType.PlaceDomino ? dto.Moves : null
         });
 
         await SendOkToClient(client, FrameCommandType.PlayerPlays);
@@ -185,6 +185,10 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
         EndGameDto endGameDto = DtoBuilder.GetEndGameDto(true, game);
         foreach (IClient clientInGame in clientsInGame)
+        {
             await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
+        }
+
+        await dispatcher.Dispatch(new SaveGameCommand(gameId));
     }
 }

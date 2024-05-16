@@ -148,4 +148,12 @@ public class GameManager : IGameManager
             games.First(g => g.Id == gameId).PlayerTurnTimer.Duration = newDuration;
         }
     }
+
+    public void DeleteGame(int gameId)
+    {
+        lock (games)
+        {
+            games.Remove(games.First(g => g.Id == gameId));
+        }
+    }
 }

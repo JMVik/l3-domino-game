@@ -27,4 +27,5 @@ public interface IGameManager
     Timer GetPlayerTurnTimer(int gameId);
     List<Game> GetGamesWithPlayerTurnTimerStarted();
     void UpdatePlayerTurnTimer(int gameId, int newDuration);
+    void DeleteGame(int gameId);
 }
