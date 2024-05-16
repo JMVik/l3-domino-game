@@ -5,6 +5,7 @@ public class User(string email, string login)
     public long Id { get; set; }
     public string Email { get; } = email;
     public string Login { get; } = login;
+    public int Score { get; set; } = 10000;
 
     public User(User user) : this(user.Email, user.Login)
     {

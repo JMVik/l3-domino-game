@@ -1,12 +1,12 @@
 ﻿namespace Infrastructure.Database.Entities;
 
-public class TourneysignupEntity
+public class UserTournamentEntity
 {
-    public long TourneyId { get; set; }
+    public long TournamentId { get; set; }
 
     public long UserId { get; set; }
 
-    public virtual TourneyEntity Tourney { get; set; } = null!;
+    public virtual TournamentEntity Tournament { get; set; } = null!;
 
     public virtual UserEntity User { get; set; } = null!;
 }

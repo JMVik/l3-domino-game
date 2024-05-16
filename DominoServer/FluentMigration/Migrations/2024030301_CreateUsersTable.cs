@@ -6,14 +6,17 @@ public class CreateUsersTable : Migration
     public override void Up()
     {
         Create.Table("Users")
-            .WithColumn("user_id").AsInt64().NotNullable().PrimaryKey().Identity()
+            .WithColumn("id").AsInt64().NotNullable().PrimaryKey().Identity()
             .WithColumn("login").AsString().NotNullable().Unique()
             .WithColumn("password").AsString().NotNullable()
             .WithColumn("email").AsString().NotNullable().Unique()
             .WithColumn("date_signup").AsDateTime().NotNullable().WithDefault(SystemMethods.CurrentDateTime)
-            .WithColumn("user_avatar").AsString().Nullable()
+            .WithColumn("date_last_login").AsDateTime().Nullable()
+            .WithColumn("avatar").AsInt64().Nullable().ForeignKey("Avatar", "id")
+            .WithColumn("score").AsInt32().Nullable()
             .WithColumn("birthday").AsDate().Nullable()
-            .WithColumn("date_deletion").AsDateTime().Nullable();
+            .WithColumn("nationality").AsInt64().Nullable().ForeignKey("Nationality", "id")
+            .WithColumn("rank").AsInt32().Nullable().ForeignKey("Ranks", "id");
     }
 
     public override void Down()

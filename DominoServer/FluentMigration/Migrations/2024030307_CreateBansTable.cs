@@ -6,12 +6,11 @@ public class CreateBansTable : Migration
     public override void Up()
     {
         Create.Table("Bans")
-            .WithColumn("ban_id").AsInt64().PrimaryKey().Identity()
-            .WithColumn("start_ban").AsDate().Nullable()
-            .WithColumn("end_ban").AsDate().Nullable()
-            .WithColumn("user_id").AsInt64().NotNullable();
-
-        Create.ForeignKey("FK_Bans_UserId").FromTable("Bans").ForeignColumn("user_id").ToTable("Users").PrimaryColumn("user_id");
+            .WithColumn("id").AsInt64().NotNullable().PrimaryKey().Identity()
+            .WithColumn("user_id").AsInt64().NotNullable().ForeignKey("Users", "id")
+            .WithColumn("start_time").AsDateTime().NotNullable()
+            .WithColumn("end_time").AsDateTime().NotNullable()
+            .WithColumn("reason").AsString().Nullable();
     }
 
     public override void Down()

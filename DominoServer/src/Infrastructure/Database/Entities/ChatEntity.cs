@@ -1,22 +1,23 @@
-﻿namespace Infrastructure.Database.Entities;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Infrastructure.Database.Entities;
 
 public class ChatEntity
 {
     public long MessageId { get; set; }
 
-    public long GameId { get; set; }
+    public long SenderUserId { get; set; }
 
-    public long UserId { get; set; }
+    public long ReceiverUserId { get; set; }
 
-    public string MessageText { get; set; } = null!;
+    public string Content { get; set; }
 
+    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
     public DateTime MessageTime { get; set; }
 
-    public string MessageType { get; set; } = null!;
+    public string Channel { get; set; }
 
-    public long? RecipientId { get; set; }
+    public virtual UserEntity SenderUser { get; set; } = null!;
 
-    public virtual UserEntity? Recipient { get; set; }
-
-    public virtual UserEntity User { get; set; } = null!;
+    public virtual UserEntity ReceiverUser { get; set; } = null!;
 }

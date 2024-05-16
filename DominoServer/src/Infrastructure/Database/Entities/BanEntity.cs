@@ -3,12 +3,14 @@
 public class BanEntity
 {
     public long BanId { get; set; }
-
-    public DateOnly? StartBan { get; set; }
-
-    public DateOnly? EndBan { get; set; }
-
+    
     public long UserId { get; set; }
 
-    public virtual UserEntity User { get; set; } = null!;
+    public DateTime StartBan { get; set; }
+
+    public DateTime EndBan { get; set; }
+
+    public string? Reason { get; set; }
+
+    public virtual UserEntity BannedUser { get; set; } = null!;
 }

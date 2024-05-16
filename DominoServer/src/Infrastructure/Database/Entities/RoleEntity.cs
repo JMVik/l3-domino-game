@@ -4,7 +4,7 @@ public class RoleEntity
 {
     public long RoleId { get; set; }
 
-    public string RoleName { get; set; } = null!;
+    public string Name { get; set; }
 
-    public virtual ICollection<UserRoleEntity> UserRoles { get; set; } = new List<UserRoleEntity>();
+    public virtual ICollection<UserRoleEntity> UserRoles { get; set; } = [];
 }

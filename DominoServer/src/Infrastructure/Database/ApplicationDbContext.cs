@@ -6,489 +6,109 @@ namespace Infrastructure.Database;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
+    public virtual DbSet<AvatarEntity> Avatars { get; set; }
+
     public virtual DbSet<BanEntity> Bans { get; set; }
 
     public virtual DbSet<ChatEntity> Chats { get; set; }
 
     public virtual DbSet<DominoEntity> Dominos { get; set; }
 
+    public virtual DbSet<FriendRequestEntity> FriendRequests { get; set; }
+
     public virtual DbSet<FriendshipEntity> Friendships { get; set; }
 
     public virtual DbSet<GameEntity> Games { get; set; }
 
-    public virtual DbSet<LoginEntity> Logins { get; set; }
+    public virtual DbSet<GameModeEntity> GameModes { get; set; }
+
+    public virtual DbSet<GameTournamentEntity> GameTournaments { get; set; }
 
     public virtual DbSet<MoveEntity> Moves { get; set; }
 
     public virtual DbSet<NationalityEntity> Nationalities { get; set; }
 
-    public virtual DbSet<PieceEntity> Pieces { get; set; }
-
-    public virtual DbSet<PlayerEntity> Players { get; set; }
-
     public virtual DbSet<RankEntity> Ranks { get; set; }
 
+    public virtual DbSet<ReplayEntity> Replays { get; set; }
+    
     public virtual DbSet<ReportEntity> Reports { get; set; }
 
     public virtual DbSet<RoleEntity> Roles { get; set; }
 
-    public virtual DbSet<ScoreEntity> Scores { get; set; }
-
-    public virtual DbSet<TourneyEntity> Tourneys { get; set; }
-
-    public virtual DbSet<TourneysignupEntity> Tourneysignups { get; set; }
+    public virtual DbSet<TournamentEntity> Tournaments { get; set; }
 
     public virtual DbSet<UserEntity> Users { get; set; }
 
+    public virtual DbSet<UserGameEntity> UserGames { get; set; }
+    
     public virtual DbSet<UserRoleEntity> UserRoles { get; set; }
 
-    public virtual DbSet<FriendRequestEntity> FriendRequests { get; set; }
+    public virtual DbSet<UserTournamentEntity> UserTournaments { get; set; }
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder
-            .UseCollation("utf8mb4_0900_ai_ci")
-            .HasCharSet("utf8mb4");
+        modelBuilder.Entity<AvatarEntity>(entity =>
+        {
+            entity.HasKey(e => e.AvatarId);
+
+            entity.ToTable("Avatars");
+
+            entity.Property(e => e.AvatarId).HasColumnName("id");
+            entity.Property(e => e.Image).HasColumnName("image");
+
+            entity.HasOne(d => d.User)
+                .WithOne(p => p.Avatar)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
 
         modelBuilder.Entity<BanEntity>(entity =>
         {
-            entity.HasKey(e => e.BanId).HasName("PRIMARY");
+            entity.HasKey(e => e.BanId);
 
             entity.ToTable("Bans");
 
-            entity.HasIndex(e => e.UserId, "FK_Bans_UserId");
-
-            entity.Property(e => e.BanId).HasColumnName("ban_id");
-            entity.Property(e => e.EndBan).HasColumnName("end_ban");
-            entity.Property(e => e.StartBan).HasColumnName("start_ban");
+            entity.Property(e => e.BanId).HasColumnName("id");
+            entity.Property(e => e.EndBan).HasColumnName("end_time");
+            entity.Property(e => e.StartBan).HasColumnName("start_time");
             entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.Reason).HasColumnName("reason");
 
-            entity.HasOne(d => d.User).WithMany(p => p.Bans)
+            entity.HasOne(d => d.BannedUser)
+                .WithMany(p => p.Bans)
                 .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Bans_UserId");
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<ChatEntity>(entity =>
         {
-            entity.HasKey(e => e.MessageId).HasName("PRIMARY");
+            entity.HasKey(e => e.MessageId);
 
             entity.ToTable("Chat");
 
-            entity.HasIndex(e => e.RecipientId, "FK_Chat_RecipientId");
+            entity.Property(e => e.MessageId).HasColumnName("id");
+            entity.Property(e => e.SenderUserId).HasColumnName("sender_user_id");
+            entity.Property(e => e.ReceiverUserId).HasColumnName("receiver_user_id");
+            entity.Property(e => e.Content).HasColumnName("content");
+            entity.Property(e => e.MessageTime).HasColumnName("send_time");
+            entity.Property(e => e.Channel).HasColumnName("channel");
 
-            entity.HasIndex(e => e.UserId, "FK_Chat_UserId");
-
-            entity.Property(e => e.MessageId).HasColumnName("message_id");
-            entity.Property(e => e.GameId).HasColumnName("game_id");
-            entity.Property(e => e.MessageText)
-                .HasMaxLength(255)
-                .HasColumnName("message_text")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.MessageTime)
-                .HasColumnType("datetime")
-                .HasColumnName("message_time");
-            entity.Property(e => e.MessageType)
-                .HasMaxLength(255)
-                .HasColumnName("message_type")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.RecipientId).HasColumnName("recipient_id");
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-
-            entity.HasOne(d => d.Recipient).WithMany(p => p.ChatRecipients)
-                .HasForeignKey(d => d.RecipientId)
-                .HasConstraintName("FK_Chat_RecipientId");
-
-            entity.HasOne(d => d.User).WithMany(p => p.ChatUsers)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Chat_UserId");
+            entity.HasOne(d => d.SenderUser)
+                .WithMany(p => p.ChatUsers)
+                .HasForeignKey(d => d.SenderUserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<DominoEntity>(entity =>
         {
-            entity.HasKey(e => e.DomId).HasName("PRIMARY");
+            entity.HasKey(e => e.DomId);
 
             entity.ToTable("Dominos");
 
-            entity.Property(e => e.DomId).HasColumnName("dom_id");
-            entity.Property(e => e.DomType)
-                .HasMaxLength(255)
-                .HasColumnName("dom_type")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<FriendshipEntity>(entity =>
-        {
-            entity.HasKey(e => new { e.UserId, e.FriendId })
-                .HasName("PRIMARY")
-                .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0 });
-
-            entity.ToTable("Friendship");
-
-            entity.HasIndex(e => e.FriendId, "FK_Friendship_FriendId");
-
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-            entity.Property(e => e.FriendId).HasColumnName("friend_id");
-            entity.Property(e => e.DateStart)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnType("datetime")
-                .HasColumnName("date_start");
-
-            entity.HasOne(d => d.Friend).WithMany(p => p.FriendshipFriends)
-                .HasForeignKey(d => d.FriendId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Friendship_FriendId");
-
-            entity.HasOne(d => d.User).WithMany(p => p.FriendshipUsers)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Friendship_UserId");
-        });
-
-        modelBuilder.Entity<GameEntity>(entity =>
-        {
-            entity.HasKey(e => e.GameId).HasName("PRIMARY");
-
-            entity.ToTable("Games");
-
-            entity.Property(e => e.GameId).HasColumnName("game_id");
-            entity.Property(e => e.GameMode)
-                .HasMaxLength(255)
-                .HasColumnName("game_mode")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.StartTime)
-                .HasColumnType("datetime")
-                .HasColumnName("start_time");
-        });
-
-        modelBuilder.Entity<LoginEntity>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Logins");
-
-            entity.HasIndex(e => e.UserId, "FK_Logins_user_id_Users_user_id");
-
-            entity.Property(e => e.DateLogin)
-                .HasColumnType("datetime")
-                .HasColumnName("date_login");
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-
-            entity.HasOne(d => d.User).WithMany()
-                .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK_Logins_user_id_Users_user_id");
-        });
-
-        modelBuilder.Entity<MoveEntity>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Moves");
-
-            entity.HasIndex(e => e.GameId, "FK_Moves_GameId");
-
-            entity.HasIndex(e => e.PlayerId, "FK_Moves_player_id_Players_player_id");
-
-            entity.Property(e => e.DomType)
-                .HasMaxLength(255)
-                .HasColumnName("dom_type")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.GameId).HasColumnName("game_id");
-            entity.Property(e => e.MoveTime)
-                .HasColumnType("datetime")
-                .HasColumnName("move_time");
-            entity.Property(e => e.MoveType)
-                .HasMaxLength(255)
-                .HasColumnName("move_type")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.MoverId).HasColumnName("mover_id");
-            entity.Property(e => e.PlayerId).HasColumnName("player_id");
-
-            entity.HasOne(d => d.Game).WithMany()
-                .HasForeignKey(d => d.GameId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Moves_GameId");
-        });
-
-        modelBuilder.Entity<NationalityEntity>(entity =>
-        {
-            entity.HasKey(e => e.NationalityId).HasName("PRIMARY");
-
-            entity.ToTable("Nationality");
-
-            entity.Property(e => e.NationalityId).HasColumnName("nationality_id");
-            entity.Property(e => e.Country)
-                .HasMaxLength(255)
-                .HasColumnName("country")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<PieceEntity>(entity =>
-        {
-            entity.HasKey(e => new { e.GameId, e.PlayerId, e.PieceId })
-                .HasName("PRIMARY")
-                .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0, 0 });
-
-            entity.ToTable("Pieces");
-
-            entity.HasIndex(e => e.DomId, "FK_Pieces_DomId");
-
-            entity.HasIndex(e => e.PlayerId, "FK_Pieces_PlayerId");
-
-            entity.Property(e => e.GameId).HasColumnName("game_id");
-            entity.Property(e => e.PlayerId).HasColumnName("player_id");
-            entity.Property(e => e.PieceId).HasColumnName("piece_id");
-            entity.Property(e => e.DomId).HasColumnName("dom_id");
-
-            entity.HasOne(d => d.Dom).WithMany(p => p.Pieces)
-                .HasForeignKey(d => d.DomId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Pieces_DomId");
-
-            entity.HasOne(d => d.Game).WithMany(p => p.Pieces)
-                .HasForeignKey(d => d.GameId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Pieces_GameId");
-        });
-
-        modelBuilder.Entity<PlayerEntity>(entity =>
-        {
-            entity.HasKey(e => new { e.GameId, e.PlayerId })
-                .HasName("PRIMARY")
-                .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0 });
-
-            entity.ToTable("Players");
-
-            entity.HasIndex(e => e.UserId, "FK_Players_UserId");
-
-            entity.HasIndex(e => e.PlayerId, "IX_Players_player_id");
-
-            entity.Property(e => e.GameId).HasColumnName("game_id");
-            entity.Property(e => e.PlayerId).HasColumnName("player_id");
-            entity.Property(e => e.EndTime)
-                .HasColumnType("datetime")
-                .HasColumnName("end_time");
-            entity.Property(e => e.Points).HasColumnName("points");
-            entity.Property(e => e.Status).HasColumnName("status");
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-
-            entity.HasOne(d => d.Game).WithMany(p => p.Players)
-                .HasForeignKey(d => d.GameId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Players_GameId");
-
-            entity.HasOne(d => d.User).WithMany(p => p.Players)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Players_UserId");
-        });
-
-        modelBuilder.Entity<RankEntity>(entity =>
-        {
-            entity.HasKey(e => e.RankId).HasName("PRIMARY");
-
-            entity.ToTable("Ranks");
-
-            entity.Property(e => e.RankId).HasColumnName("rank_id");
-            entity.Property(e => e.MinPoints).HasColumnName("min_points");
-            entity.Property(e => e.RankName)
-                .HasMaxLength(255)
-                .HasColumnName("rank_name")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<ReportEntity>(entity =>
-        {
-            entity.HasKey(e => e.RepId).HasName("PRIMARY");
-
-            entity.ToTable("Reports");
-
-            entity.Property(e => e.RepId).HasColumnName("rep_id");
-            entity.Property(e => e.CombinantId).HasColumnName("combinant_id");
-            entity.Property(e => e.DateReport)
-                .HasColumnType("datetime")
-                .HasColumnName("date_report");
-            entity.Property(e => e.OffenderId).HasColumnName("offender_id");
-            entity.Property(e => e.Reason)
-                .HasMaxLength(255)
-                .HasColumnName("reason")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<RoleEntity>(entity =>
-        {
-            entity.HasKey(e => e.RoleId).HasName("PRIMARY");
-
-            entity.ToTable("Roles");
-
-            entity.Property(e => e.RoleId).HasColumnName("role_id");
-            entity.Property(e => e.RoleName)
-                .HasMaxLength(255)
-                .HasColumnName("role_name")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<ScoreEntity>(entity =>
-        {
-            entity.HasKey(e => e.UserId).HasName("PRIMARY");
-
-            entity.ToTable("Score");
-
-            entity.HasIndex(e => e.RankId, "FK_Score_rank_id_Ranks_rank_id");
-
-            entity.Property(e => e.UserId)
-                .ValueGeneratedNever()
-                .HasColumnName("user_id");
-            entity.Property(e => e.PointsTotal).HasColumnName("points_total");
-            entity.Property(e => e.RankId).HasColumnName("rank_id");
-
-            entity.HasOne(d => d.Rank).WithMany(p => p.Scores)
-                .HasForeignKey(d => d.RankId)
-                .HasConstraintName("FK_Score_rank_id_Ranks_rank_id");
-
-            entity.HasOne(d => d.User).WithOne(p => p.Score)
-                .HasForeignKey<ScoreEntity>(d => d.UserId)
-                .HasConstraintName("FK_Score_user_id_Users_user_id");
-        });
-
-        modelBuilder.Entity<TourneyEntity>(entity =>
-        {
-            entity.HasKey(e => e.TourneyId).HasName("PRIMARY");
-
-            entity.ToTable("Tourneys");
-
-            entity.Property(e => e.TourneyId).HasColumnName("tourney_id");
-            entity.Property(e => e.EndDate)
-                .HasColumnType("datetime")
-                .HasColumnName("end_date");
-            entity.Property(e => e.OtherDetails)
-                .HasMaxLength(255)
-                .HasColumnName("other_details")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.StartDate)
-                .HasColumnType("datetime")
-                .HasColumnName("start_date");
-            entity.Property(e => e.TourneyName)
-                .HasMaxLength(255)
-                .HasColumnName("tourney_name")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-        });
-
-        modelBuilder.Entity<TourneysignupEntity>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Tourneysignup");
-
-            entity.HasIndex(e => e.TourneyId, "FK_TourneySignup_tourney_id_Tourneys_tourney_id");
-
-            entity.HasIndex(e => e.UserId, "FK_TourneySignup_user_id_Users_user_id");
-
-            entity.Property(e => e.TourneyId).HasColumnName("tourney_id");
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-
-            entity.HasOne(d => d.Tourney).WithMany()
-                .HasForeignKey(d => d.TourneyId)
-                .HasConstraintName("FK_TourneySignup_tourney_id_Tourneys_tourney_id");
-
-            entity.HasOne(d => d.User).WithMany()
-                .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK_TourneySignup_user_id_Users_user_id");
-        });
-
-        modelBuilder.Entity<UserEntity>(entity =>
-        {
-            entity.HasKey(e => e.UserId).HasName("PRIMARY");
-
-            entity.ToTable("Users");
-
-            entity.HasIndex(e => e.NationalityId, "FK_Users_Nationality_Id_Nationality_Id");
-
-            entity.HasIndex(e => e.Email, "IX_Users_email").IsUnique();
-
-            entity.HasIndex(e => e.Login, "IX_Users_login").IsUnique();
-
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-            //entity.Property(e => e.Birthday).HasColumnName("birthday");
-            //entity.Property(e => e.DateDeletion)
-            //    .HasColumnType("datetime")
-            //    .HasColumnName("date_deletion");
-            entity.Property(e => e.DateSignup)
-                .HasColumnType("datetime")
-                .HasColumnName("date_signup");
-            entity.Property(e => e.Email)
-                .HasColumnName("email")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.Login)
-                .HasColumnName("login")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.NationalityId).HasColumnName("nationality_id");
-            entity.Property(e => e.Password)
-                .HasMaxLength(255)
-                .HasColumnName("password")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-            entity.Property(e => e.UserAvatar)
-                .HasMaxLength(255)
-                .HasColumnName("user_avatar")
-                .UseCollation("utf8mb3_general_ci")
-                .HasCharSet("utf8mb3");
-
-            entity.HasOne(d => d.Nationality).WithMany(p => p.Users)
-                .HasForeignKey(d => d.NationalityId)
-                .HasConstraintName("FK_Users_Nationality_Id_Nationality_Id");
-        });
-
-        modelBuilder.Entity<UserRoleEntity>(entity =>
-        {
-            entity.HasKey(e => new { e.UserId, e.RoleId })
-                .HasName("PRIMARY")
-                .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0 });
-
-            entity.ToTable("User_role");
-
-            entity.HasIndex(e => e.RoleId, "FK_User_role_role_id");
-
-            entity.HasIndex(e => new { e.UserId, e.RoleId }, "UC_User_role").IsUnique();
-
-            entity.Property(e => e.UserId).HasColumnName("user_id");
-            entity.Property(e => e.RoleId).HasColumnName("role_id");
-            entity.Property(e => e.RoleEnd)
-                .HasColumnType("datetime")
-                .HasColumnName("role_end");
-            entity.Property(e => e.RoleIsActive)
-                .IsRequired()
-                .HasDefaultValueSql("'1'")
-                .HasColumnName("role_is_active");
-            entity.Property(e => e.RoleStart)
-                .HasDefaultValueSql("CURRENT_TIMESTAMP")
-                .HasColumnType("datetime")
-                .HasColumnName("role_start");
-
-            entity.HasOne(d => d.Role).WithMany(p => p.UserRoles)
-                .HasForeignKey(d => d.RoleId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_User_role_role_id");
-
-            entity.HasOne(d => d.User).WithMany(p => p.UserRoles)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_User_role_user_id");
+            entity.Property(e => e.DomId).HasColumnName("id");
+            entity.Property(e => e.Side1).HasColumnName("side_one");
+            entity.Property(e => e.Side2).HasColumnName("side_two");
         });
 
         modelBuilder.Entity<FriendRequestEntity>(entity =>
@@ -510,6 +130,278 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
             entity.Property(f => f.UserIdApplicant)
                 .HasColumnName("user_id_applicant");
+        });
+
+        modelBuilder.Entity<FriendshipEntity>(entity =>
+        {
+            entity.HasKey(e => new { e.UserId, e.FriendId });
+
+            entity.ToTable("Friendship");
+
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.FriendId).HasColumnName("friend_id");
+            entity.Property(e => e.DateStart).HasColumnName("date_start");
+
+            entity.HasOne(d => d.Friend)
+                .WithMany(p => p.FriendshipFriends)
+                .HasForeignKey(d => d.FriendId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.FriendshipUsers)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<GameEntity>(entity =>
+        {
+            entity.HasKey(e => e.GameId);
+
+            entity.ToTable("Games");
+
+            entity.Property(e => e.GameId).HasColumnName("id");
+            entity.Property(e => e.StartTime).HasColumnName("start_time");
+            entity.Property(e => e.EndTime).HasColumnName("end_time");
+            entity.Property(e => e.GameModeId).HasColumnName("mode");
+            entity.Property(e => e.Bet).HasColumnName("bet");
+            entity.Property(e => e.GameDuration).HasColumnName("game_duration");
+            entity.Property(e => e.TurnDuration).HasColumnName("turn_duration");
+            entity.Property(e => e.ReplayId).HasColumnName("replay");
+
+            entity.HasMany(d => d.UserGames)
+                .WithOne(p => p.Game)
+                .HasForeignKey(d => d.GameId);
+
+            entity.HasOne(d => d.Replay)
+                .WithOne(p => p.Game)
+                .HasForeignKey<GameEntity>(e => e.GameId);
+
+            entity.HasOne(d => d.GameMode)
+                .WithMany(p => p.Games)
+                .HasForeignKey(d => d.GameId);
+        });
+
+        modelBuilder.Entity<GameModeEntity>(entity =>
+        {
+            entity.HasKey(e => e.GameModeId);
+
+            entity.ToTable("GameModes");
+
+            entity.Property(e => e.GameModeId).HasColumnName("id");
+            entity.Property(e => e.Name).HasColumnName("name");
+
+            entity.HasMany(d => d.Games)
+                .WithOne(p => p.GameMode)
+                .HasForeignKey(d => d.GameModeId);
+        });
+
+        modelBuilder.Entity<GameTournamentEntity>(entity =>
+        {
+            entity.HasKey(e => new { e.TournamentId, e.GameId });
+
+            entity.ToTable("GameTournaments");
+
+            entity.Property(e => e.GameId).HasColumnName("game_id");
+            entity.Property(e => e.TournamentId).HasColumnName("tournament_id");
+
+            entity.HasOne(d => d.Game)
+                .WithMany(e => e.GameTournaments)
+                .HasForeignKey(d => d.GameId);
+
+            entity.HasOne(d => d.Tournament)
+                .WithMany(e => e.GameTournaments)
+                .HasForeignKey(d => d.TournamentId);
+        });
+
+        modelBuilder.Entity<MoveEntity>(entity =>
+        {
+            entity.HasKey(e => e.MoveId);
+
+            entity.ToTable("Moves");
+
+            entity.Property(e => e.MoveId).HasColumnName("id");
+            entity.Property(e => e.Row).HasColumnName("row");
+            entity.Property(e => e.Col).HasColumnName("col");
+            entity.Property(e => e.Orientation).HasColumnName("orientation");
+            entity.Property(e => e.UserId).HasColumnName("player_id");
+            entity.Property(e => e.ReplayId).HasColumnName("replay_id");
+
+            entity.HasOne(d => d.User)
+                .WithMany()
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<NationalityEntity>(entity =>
+        {
+            entity.HasKey(e => e.NationalityId);
+
+            entity.ToTable("Nationality");
+
+            entity.Property(e => e.NationalityId).HasColumnName("id");
+            entity.Property(e => e.Name).HasColumnName("name");
+        });
+
+        modelBuilder.Entity<RankEntity>(entity =>
+        {
+            entity.HasKey(e => e.RankId);
+
+            entity.ToTable("Ranks");
+
+            entity.Property(e => e.RankId).HasColumnName("id");
+            entity.Property(e => e.Name).HasColumnName("name");
+            entity.Property(e => e.MinPoints).HasColumnName("min_points");
+            entity.Property(e => e.MaxPoints).HasColumnName("max_points");
+        });
+
+        modelBuilder.Entity<ReplayEntity>(entity =>
+        {
+            entity.HasKey(e => e.ReplayId);
+
+            entity.ToTable("Replays");
+
+            entity.Property(e => e.ReplayId).HasColumnName("id");
+            entity.Property(e => e.Order).HasColumnName("order");
+
+            entity.HasOne(d => d.Game)
+                .WithOne(d => d.Replay)
+                .HasForeignKey<ReplayEntity>(d => d.ReplayId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<ReportEntity>(entity =>
+        {
+            entity.HasKey(e => e.ReportId);
+
+            entity.ToTable("Reports");
+
+            entity.Property(e => e.ReportId).HasColumnName("id");
+            entity.Property(e => e.ReportedUserId).HasColumnName("user_id");
+            entity.Property(e => e.ReporterUserId).HasColumnName("reporter_id");
+            entity.Property(e => e.DateReport).HasColumnName("date_time");
+            entity.Property(e => e.Reason).HasColumnName("reason");
+
+            entity.HasOne(e => e.UserReported)
+                .WithMany(e => e.Reports)
+                .HasForeignKey(e => e.ReportedUserId);
+            /*
+            entity.HasOne(e => e.UserReporter)
+                .WithMany(e => e.Reports)
+                .HasForeignKey(e => e.ReporterUserId);
+            */
+        });
+
+        modelBuilder.Entity<RoleEntity>(entity =>
+        {
+            entity.HasKey(e => e.RoleId);
+
+            entity.ToTable("Roles");
+
+            entity.Property(e => e.RoleId).HasColumnName("id");
+            entity.Property(e => e.Name).HasColumnName("name");
+
+            entity.HasMany(e => e.UserRoles)
+                .WithOne(e => e.Role)
+                .HasForeignKey(e => e.RoleId);
+        });
+
+        modelBuilder.Entity<TournamentEntity>(entity =>
+        {
+            entity.HasKey(e => e.TournamentId);
+
+            entity.ToTable("Tournaments");
+
+            entity.Property(e => e.TournamentId).HasColumnName("id");
+            entity.Property(e => e.Name).HasColumnName("name");
+            entity.Property(e => e.StartDate).HasColumnName("start_date");
+            entity.Property(e => e.EndDate).HasColumnName("end_date");
+        });
+
+        modelBuilder.Entity<UserEntity>(entity =>
+        {
+            entity.HasKey(e => e.UserId);
+
+            entity.ToTable("Users");
+
+            entity.Property(e => e.UserId).HasColumnName("id");
+            entity.Property(e => e.Login).HasColumnName("login");
+            entity.Property(e => e.Password).HasColumnName("password");
+            entity.Property(e => e.Email).HasColumnName("email");
+            entity.Property(e => e.DateSignup).HasColumnName("date_signup");
+            entity.Property(e => e.DateLastLogin).HasColumnName("date_last_login");
+            entity.Property(e => e.AvatarId).HasColumnName("avatar");
+            entity.Property(e => e.Score).HasColumnName("score");
+            entity.Property(e => e.Birthdate).HasColumnName("birthday");
+            entity.Property(e => e.NationalityId).HasColumnName("nationality");
+            entity.Property(e => e.RankId).HasColumnName("rank");
+
+            entity.HasOne(d => d.Avatar)
+                .WithOne(p => p.User);
+
+            entity.HasOne(d => d.Nationality)
+                .WithMany(p => p.Users)
+                .HasForeignKey(d => d.NationalityId);
+
+            entity.HasOne(d => d.Rank)
+                .WithMany(p => p.Users)
+                .HasForeignKey(d => d.RankId);
+        });
+
+        modelBuilder.Entity<UserGameEntity>(entity =>
+        {
+            entity.HasKey(e => new { e.GameId, e.UserId });
+
+            entity.ToTable("Players");
+
+            entity.Property(e => e.GameId).HasColumnName("game_id");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.ScoreUpdate).HasColumnName("score_update");
+
+            entity.HasOne(d => d.Game)
+                .WithMany(d => d.UserGames)
+                .HasForeignKey(d => d.GameId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.UserGames)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<UserRoleEntity>(entity =>
+        {
+            entity.HasKey(e => new { e.UserId, e.RoleId });
+
+            entity.ToTable("UserRole");
+
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.RoleId).HasColumnName("role_id");
+
+            entity.HasOne(d => d.Role)
+                .WithMany(p => p.UserRoles)
+                .HasForeignKey(d => d.RoleId);
+
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.UserRoles)
+                .HasForeignKey(d => d.UserId);
+        });
+
+        modelBuilder.Entity<UserTournamentEntity>(entity =>
+        {
+            entity.HasKey(e => new { e.UserId, e.TournamentId });
+            
+            entity.ToTable("UserTournament");
+
+            entity.Property(e => e.TournamentId).HasColumnName("tournament_id");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+
+            entity.HasOne(d => d.Tournament)
+                .WithMany(d => d.UserTournaments)
+                .HasForeignKey(d => d.TournamentId);
+
+            entity.HasOne(d => d.User)
+                .WithMany(d => d.UserTournaments)
+                .HasForeignKey(d => d.UserId);
         });
     }
 }

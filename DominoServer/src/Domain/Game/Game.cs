@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Models;
+﻿using DominoCommon.com.domino.common.Scripts.Exceptions;
+using DominoCommon.com.domino.common.Scripts.Models;
 using DominoCommon.com.domino.common.Scripts.Networking;
 
 namespace Domain.Game;
@@ -8,6 +9,10 @@ public class Game
     private const int NumberOfDominoesPerPlayer = 7;
     private const int NumberOfRows = 60;
     private const int NumberOfCols = 60;
+
+    private const double PercentageOfLevelBettedRanked = 0.01;
+    private const int FlatBet = 10;
+    private int TotalBet = 0;
 
     public int Id { get; }
     public List<GamePlayer> Players { get; }
@@ -166,6 +171,36 @@ public class Game
 
         foreach (GamePlayer player in orderedPlayers)
             Classement.Add(player.Id);
+    }
+
+    public void GetBet()
+    {
+        foreach (GamePlayer player in Players)
+        {
+            int playerBet = (int)(player.Score * PercentageOfLevelBettedRanked) + FlatBet;
+            TotalBet += playerBet;
+            player.Score -= playerBet;
+        }
+    }
+
+    public void ScoreDistributionPlayers()
+    {
+        double[] distribution = new double[Players.Count];
+        double sum = 0.0;
+
+        for (int i = 0; i < Players.Count; i++)
+        {
+            distribution[i] = 1.0 / (i + 1);
+            sum += distribution[i];
+        }
+
+        for (int i = 0; i < Players.Count; i++)
+        {
+            long playerId = Classement[i];
+            GamePlayer player = Players.First(p => p.Id == playerId);
+            int points = (int)(TotalBet * (distribution[i] / sum));
+            player.Score += points;
+        }
     }
 
     // Need for test only

@@ -2,17 +2,21 @@
 
 public class MoveEntity
 {
-    public long GameId { get; set; }
+    public long MoveId { get; set; }
 
-    public long MoverId { get; set; }
+    public int Row { get; set; }
 
-    public long PlayerId { get; set; }
+    public int Col { get; set; }
 
-    public string DomType { get; set; } = null!;
+    public string Orientation { get; set; }
 
-    public DateTime MoveTime { get; set; }
+    public long ReplayId { get; set; }
 
-    public string? MoveType { get; set; }
+    public long UserId { get; set; }
 
-    public virtual GameEntity Game { get; set; } = null!;
+    public virtual ICollection<DominoEntity> Dominos { get; set; } = [];
+
+    public virtual ReplayEntity Replay { get; set; } = null!;
+
+    public virtual UserEntity User { get; set; } = null!;
 }

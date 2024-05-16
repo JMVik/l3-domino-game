@@ -1,13 +1,13 @@
 using FluentMigrator;
 
-[Migration(2024040901)]
+[Migration(2024030201)]
 public class CreateNationalityTable : Migration
 {
     public override void Up()
     {
         Create.Table("Nationality")
-            .WithColumn("nationality_id").AsInt32().NotNullable().PrimaryKey().Identity()
-            .WithColumn("country").AsString().NotNullable();
+            .WithColumn("id").AsInt64().NotNullable().PrimaryKey().Identity()
+            .WithColumn("name").AsString().NotNullable();
     }
 
     public override void Down()

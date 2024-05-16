@@ -4,7 +4,7 @@ public class DominoEntity
 {
     public long DomId { get; set; }
 
-    public string DomType { get; set; } = null!;
+    public int Side1 { get; set; }
 
-    public virtual ICollection<PieceEntity> Pieces { get; set; } = new List<PieceEntity>();
+    public int Side2 { get; set; }
 }

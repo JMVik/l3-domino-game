@@ -1,10 +1,10 @@
 ﻿namespace Infrastructure.Database.Entities;
 
-public class LoginEntity
+public class AvatarEntity
 {
-    public long UserId { get; set; }
+    public long AvatarId { get; set; }
 
-    public DateTime DateLogin { get; set; }
+    public byte[] Image { get; set; }
 
     public virtual UserEntity User { get; set; } = null!;
 }

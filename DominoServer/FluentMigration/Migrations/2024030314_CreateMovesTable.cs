@@ -6,14 +6,12 @@ public class CreateMovesTable : Migration
     public override void Up()
     {
         Create.Table("Moves")
-            .WithColumn("game_id").AsInt64().NotNullable()
-            .WithColumn("mover_id").AsInt32().NotNullable()
-            .WithColumn("player_id").AsInt64().NotNullable().ForeignKey("Players", "player_id")
-            .WithColumn("dom_type").AsString().NotNullable()
-            .WithColumn("move_time").AsDateTime().NotNullable()
-            .WithColumn("move_type").AsString().Nullable();
-
-        Create.ForeignKey("FK_Moves_GameId").FromTable("Moves").ForeignColumn("game_id").ToTable("Games").PrimaryColumn("game_id");
+            .WithColumn("id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("row").AsInt16().NotNullable()
+            .WithColumn("col").AsInt16().NotNullable()
+            .WithColumn("orientation").AsString().NotNullable()
+            .WithColumn("player_id").AsInt64().NotNullable().ForeignKey("Users", "id")
+            .WithColumn("replay_id").AsInt64().NotNullable().ForeignKey("Replays", "id");
     }
 
     public override void Down()

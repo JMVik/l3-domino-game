@@ -6,8 +6,9 @@ public class CreateDominosTable : Migration
     public override void Up()
     {
         Create.Table("Dominos")
-            .WithColumn("dom_id").AsInt32().NotNullable().PrimaryKey().Identity()
-            .WithColumn("dom_type").AsString().NotNullable();
+            .WithColumn("id").AsInt32().NotNullable().PrimaryKey().Identity()
+            .WithColumn("side_one").AsInt16().NotNullable()
+            .WithColumn("side_two").AsInt16().NotNullable();
     }
 
     public override void Down()
