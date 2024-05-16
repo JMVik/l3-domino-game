@@ -222,9 +222,17 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.MoveId).HasColumnName("id");
             entity.Property(e => e.Row).HasColumnName("row");
             entity.Property(e => e.Col).HasColumnName("col");
-            entity.Property(e => e.Orientation).HasColumnName("orientation");
+            entity.Property(e => e.Orientation)
+                .HasColumnName("orientation")
+                .HasConversion<string>();
+            entity.Property(e => e.DominoId).HasColumnName("domino_id");
             entity.Property(e => e.UserId).HasColumnName("player_id");
             entity.Property(e => e.ReplayId).HasColumnName("replay_id");
+
+            entity.HasOne(d => d.Domino)
+                .WithMany()
+                .HasForeignKey(d => d.DominoId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
 
             entity.HasOne(d => d.User)
                 .WithMany()

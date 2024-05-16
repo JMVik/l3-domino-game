@@ -7,4 +7,9 @@ public class GameModeEntity
     public string Name { get; set; }
 
     public virtual ICollection<GameEntity> Games { get; set; } = [];
+
+    public string ToDomainEntity()
+    {
+        return Name;
+    }
 }

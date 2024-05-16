@@ -1,4 +1,7 @@
-﻿namespace Infrastructure.Database.Entities;
+﻿using Domain.Game;
+using DominoCommon.com.domino.common.Scripts.Networking;
+
+namespace Infrastructure.Database.Entities;
 
 public class MoveEntity
 {
@@ -8,15 +11,22 @@ public class MoveEntity
 
     public int Col { get; set; }
 
-    public string Orientation { get; set; }
+    public Orientation Orientation { get; set; }
 
     public long ReplayId { get; set; }
 
     public long UserId { get; set; }
 
-    public virtual ICollection<DominoEntity> Dominos { get; set; } = [];
+    public long DominoId { get; set; }
+
+    public virtual DominoEntity Domino { get; set; } = null!;
 
     public virtual ReplayEntity Replay { get; set; } = null!;
 
     public virtual UserEntity User { get; set; } = null!;
+
+    public GameMove ToDomainEntity()
+    {
+        return new GameMove(Domino.ToDomainEntity(), Row, Col, Orientation, UserId);
+    }
 }

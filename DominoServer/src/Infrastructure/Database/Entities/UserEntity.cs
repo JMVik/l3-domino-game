@@ -1,7 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Domain;
 using System.ComponentModel.DataAnnotations.Schema;
-
-using Domain;
 
 namespace Infrastructure.Database.Entities;
 
@@ -25,7 +23,7 @@ public class UserEntity
     public long? Score { get; set; }
 
     public DateTime? Birthdate { get; set; }
-    
+
     public long? NationalityId { get; set; }
 
     public long? RankId { get; set; }
