@@ -21,6 +21,8 @@ public class Client : IClient
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
     public UserDto User { get; private set; }
+    public bool HasJoinGlobalChat { get; private set; }
+
     private Guid userToken;
 
     private readonly TcpClient tcpClient = new();
@@ -77,6 +79,11 @@ public class Client : IClient
                     if (frame.SubCommandType == FrameCommandType.Connection)
                     {
                         SetUser(frame);
+                    }
+
+                    if (frame.SubCommandType == FrameCommandType.JoinGlobalChat)
+                    {
+                        HasJoinGlobalChat = true;
                     }
                     MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
                 }

@@ -11,6 +11,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     [SerializeField] private PopupManager popupMainPanel;
     [SerializeField] private GameObject loadingScreenGameObject;
     [SerializeField] private InLobby inLobby;
+    [SerializeField] private ChatManager chatManager;
 
     public static bool ShowSucessfulConnection = true;
 
@@ -24,7 +25,6 @@ public class MenuPlayPrincipal : MonoBehaviour
             popupMainPanel.ShowMessage("Connexion réussie", Color.green);
         }
         client = Networking.Instance.GetClient();
-        //client.AddToSendQueue(MessageFrameBuilder.JoinGlobalChatFrame());
 
         // Temp
         client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto
@@ -32,7 +32,6 @@ public class MenuPlayPrincipal : MonoBehaviour
             Login = "test",
             Password = "test"
         }));
-
 
         client.EventHandlers.CreateLobbyResponseEvent += JoinLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;

@@ -2,6 +2,7 @@
 using Application.Interfaces;
 using Application.Messages.Commands.Chat;
 using Application.Messages.Queries.Chat;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -38,7 +39,6 @@ public class ChatFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         };
         foreach (IClient clientToSend in clients)
         {
-            if (clientToSend.Id == client.Id) continue; // We don't send message to the client who sends it
             await clientToSend.SendAsync(new NetworkFrame(MessageFrameBuilder.ReceiveMessageFrame(dtoToSend)));
         }
     }

@@ -16,6 +16,8 @@ public class ClientMock : IClient
         Id = 1
     };
 
+    public bool HasJoinGlobalChat => false;
+
     public void Start()
     {
         

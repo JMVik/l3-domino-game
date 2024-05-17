@@ -21,7 +21,7 @@ Scenario: Un client envoie un message dans le chat global
 	Given Trois clients d'id 1, 2 et 3 sont connectés et logged in
 	And Trois clients d'id 1, 2 et 3 connectés au chat global
 	When Le client d'id 1 envoie un message dans le chat global
-	Then Tous les clients connectés au chat global le reçoivent sauf le client 1
+	Then Tous les clients connectés au chat global le reçoivent
 
 Scenario: Un client se déconnecte du chat global
 	Given Un client d'id 1 connecté au serveur et logged in

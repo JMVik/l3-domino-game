@@ -1,6 +1,7 @@
 ﻿using System;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -24,6 +25,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
     public event Action<ResponseDto> PlayerPlaysResponseEvent;
+    public event Action<ResponseObjectDto<ChatDto>> JoinGlobalChatResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -38,6 +40,7 @@ public class MessageFrameEventHandler
     public event Action<PossibleMovesDto> PossiblesMovesEvent;
     public event Action<NumberOfDominoPerPlayerDto> NumberOfDominoPerPlayerEvent;
     public event Action<EndGameDto> EndGameEvent;
+    public event Action<ReceiveChatMessageDto> ReceiveChatMessageEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -67,6 +70,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.JoinLobbyWithCode:
                 JoinLobbyWithCodeResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.JoinGlobalChat:
+                JoinGlobalChatResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<ChatDto>>());
                 break;
         }
 
@@ -110,6 +116,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.EndGame:
                 EndGameEvent?.Invoke(frame.GetObjectFromMessage<EndGameDto>());
+                break;
+            case FrameCommandType.ReceiveChatMessage:
+                ReceiveChatMessageEvent?.Invoke(frame.GetObjectFromMessage<ReceiveChatMessageDto>());
                 break;
         }
     }

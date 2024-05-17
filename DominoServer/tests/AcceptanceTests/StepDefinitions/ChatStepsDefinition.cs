@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces.Managers;
-using CommonTests;
+
 using CommonTests.Fixtures;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -63,14 +64,11 @@ public class ChatStepsDefinition : BaseStepsDefinition
         Check.That(GetService<IChatManager>().ClientIsInChat(GetClientWithId(clientId), GetService<IChatManager>().GlobalChatId)).IsTrue();
     }
 
-    [Then("Tous les clients connectés au chat global le reçoivent sauf le client (.*)")]
-    public void ThenTousLesClientsConnecteAuChatGlobalLeRecoivent(int clientId)
+    [Then("Tous les clients connectés au chat global le reçoivent")]
+    public void ThenTousLesClientsConnectesAuChatGlobalLeRecoivent()
     {
-        ClientMock clientException = GetClientWithId(clientId);
-        Check.ThatCode(() => clientException.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage)).Throws<MessageFrameNotFoundException>();
         foreach (ClientMock client in Clients)
         {
-            if (client.Id == clientId) continue;
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage);
             ReceiveChatMessageDto dto = frame.GetObjectFromMessage<ReceiveChatMessageDto>();
             Check.That(dto.Message).IsEqualTo(Message);
