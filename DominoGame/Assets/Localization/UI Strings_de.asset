@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1928109891772416
-    m_Localized: username
+    m_Localized: nutzername
     m_Metadata:
       m_Items: []
   - m_Id: 30929710997504
@@ -457,6 +457,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7293227953545216
     m_Localized: mit Fenstern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27497046466560
+    m_Localized: verbindung
     m_Metadata:
       m_Items: []
   references:
