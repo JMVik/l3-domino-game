@@ -80,11 +80,6 @@ public class Client : IClient
                     {
                         SetUser(frame);
                     }
-
-                    if (frame.SubCommandType == FrameCommandType.JoinGlobalChat)
-                    {
-                        HasJoinGlobalChat = true;
-                    }
                     MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
                 }
             }

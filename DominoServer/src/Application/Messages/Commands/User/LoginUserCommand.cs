@@ -15,7 +15,7 @@ public class LoginUserCommand : ICommand<Tuple<User, Guid>>
     public required IClient Client { get; set; }
 }
 
-public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager, ITokenManager tokenManager) : ICommandHandler<LoginUserCommand, Tuple<User, Guid>>
+public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager, ITokenManager tokenManager, IChatManager chatManager) : ICommandHandler<LoginUserCommand, Tuple<User, Guid>>
 {
     public async Task<Tuple<User, Guid>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
@@ -39,6 +39,8 @@ public class LoginUserCommandHandler(IUserRepository userRepository, IClientMana
         Guid guid = tokenManager.GenerateTokenForClient(request.Client);
         request.Client.User = user;
         request.Client.IsLoggedIn = true;
+
+        chatManager.ClientJoinChat(request.Client, chatManager.GlobalChatId);
 
         return new Tuple<User, Guid>(user, guid);
     }

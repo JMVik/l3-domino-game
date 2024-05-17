@@ -11,17 +11,17 @@ public class ChatContainer : MonoBehaviour
 
     private readonly List<ChatMessage> chatMessages = new();
 
-    public int ChatId { get; private set; }
+    public ChatDto Chat { get; private set; }
     
-    public void SetChatId(int chatId)
-    {
-        ChatId = chatId;
-    }
-
     public void ReceiveChatMessage(ReceiveChatMessageDto dto, bool isActualClient)
     {
         ChatMessage chatMessage = Instantiate(chatMessagePrefab, chatContainer.transform);
         chatMessage.SetMessage(dto.Message, dto.Sender, isActualClient);
         chatMessages.Add(chatMessage);
+    }
+
+    public void SetChat(ChatDto dto)
+    {
+        Chat = dto;
     }
 }

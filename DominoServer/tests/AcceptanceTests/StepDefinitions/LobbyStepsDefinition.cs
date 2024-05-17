@@ -4,6 +4,7 @@ using CommonTests;
 using CommonTests.Fixtures;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -139,20 +140,32 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.ReadyLobbyFrame(), client);
     }
 
-    [When(@"Le client (.*) envoie une requête pour rejoindre une partie classée")]
+    [When("Le client (.*) envoie une requête pour rejoindre une partie classée")]
     public async Task WhenLeClientEnvoieUneRequetePourRejoindreUnePartieClassee(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
         await SendRequest(MessageFrameBuilder.JoinRankedFrame(), client);
     }
 
-    [Then("Aucun timer n'est envoyé au client (.*)")]
-    public void ThenAucunTimerNestEnvoyeAuClient(int clientId)
+    [Then("Il existe un chat associé pour le lobby")]
+    public void ThenIlExisteUnChatAssociePourLeLobby()
     {
-        Check.ThatCode(() =>
-        {
-            GetClientWithId(clientId).GetMessageFrameByCommandType(FrameCommandType.LobbyTimerUpdated);
-        }).Throws<MessageFrameNotFoundException>();
+        Check.That(GetService<IChatManager>().GetById(Lobby!.ChatId)).IsNotNull();
+    }
+
+    [Then("Le client (.*) est informé qu'il a rejoint le chat du lobby")]
+    public void ThenLeClientEstInformeQuilARejointLeChatDuLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.JoinChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(Lobby!.ChatId);
+    }
+
+    [Then("Le client (.*) n'est plus dans le chat du lobby")]
+    public void ThenLeClientNestPlusDansLeChatDuLobby(int clientId)
+    {
+        Check.That(GetService<IChatManager>().ClientIsInChat(GetClientWithId(clientId), Lobby!.ChatId)).IsFalse();
     }
 
     [Then("Le client (.*) rejoint le lobby")]
@@ -160,6 +173,12 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         Check.That(GetService<ILobbyManager>().PlayerIsAlreadyInALobby(client)).IsTrue();
+    }
+
+    [Then("Le chat associé au lobby est supprimé")]
+    public void ThenLeChatAssocieAuLobbyEstSupprime()
+    {
+        Check.That(GetService<IChatManager>().GetById(Lobby!.ChatId)).IsNull();
     }
 
     [Then("Le client (.*) reçoit une confirmation avec le lobby créé")]
@@ -214,7 +233,8 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     public void ThenUnNouveauLobbyPourLeClientEstCree(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(GetService<ILobbyManager>().GetLobbyForClient(client)).IsNotNull();
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
     }
 
     [Then("Le client (.*) quitte le lobby")]
@@ -342,9 +362,16 @@ public class LobbyStepsDefinition : BaseStepsDefinition
         ResponseObjectDto<LobbyDto> dto = VerifyOkResultForClient<ResponseObjectDto<LobbyDto>>(client);
         Check.That(dto.Object.Ranked).IsTrue();
         Check.That(dto.Object.Players.Count).IsEqualTo(1);
-
+        Lobby = GetService<ILobbyManager>().GetLobbyById(dto.Object.Id);
     }
-    
+
+    [Then("Le client (.*) est dans le chat du lobby")]
+    public void ThenLeClientEstDansLeChatDuLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        Check.That(GetService<IChatManager>().ClientIsInChat(client, Lobby!.ChatId)).IsTrue();
+    }
+
     [Then("Le timer annulé est envoyé aux clients sauf au client (.*)")]
     public void ThenLeTimerAnnuleEstEnvoyeAuxClientsSaufAuClient(int clientId)
     {

@@ -13,10 +13,14 @@ using UnityEngine;
 public class ChatManager : MonoBehaviour
 {
     [SerializeField] private GameObject chatsContainer;
-    [SerializeField] private ChatContainer chatContainerPrefab;
+    [SerializeField] private GameObject chatsSelectorContainer;
     [SerializeField] private TMP_InputField messageInput;
+    [SerializeField] private ChatSelector chatSelectorPrefab;
+    [SerializeField] private ChatContainer chatContainerPrefab;
 
+    private ChatContainer actualChatContainer;
     private readonly List<ChatContainer> chats = new();
+    private readonly List<ChatSelector> chatSelectors = new();
     private IClient client;
 
     private void Start()
@@ -24,55 +28,75 @@ public class ChatManager : MonoBehaviour
         client = Networking.Instance.GetClient();
 
         client.EventHandlers.ReceiveChatMessageEvent += ReceiveChatMessageCallback;
-        client.EventHandlers.JoinGlobalChatResponseEvent += JoinGlobalChatResponseCallback;
+        client.EventHandlers.JoinChatEvent += JoinChatCallback;
         messageInput.onSubmit.AddListener(SendMessageStr);
-
-        StartCoroutine(TempCoroutine());
-    }
-
-    // temp
-    private IEnumerator TempCoroutine()
-    {
-        yield return new WaitForSeconds(2);
-        if (!client.HasJoinGlobalChat)
-        {
-            client.AddToSendQueue(MessageFrameBuilder.JoinGlobalChatFrame());
-        }
-    }
-
-    private void JoinGlobalChatResponseCallback(ResponseObjectDto<ChatDto> dto)
-    {
-        if (dto.OkResult)
-        {
-            ChatContainer chatContainer = Instantiate(chatContainerPrefab, chatsContainer.transform);
-            chatContainer.SetChatId(dto.Object.Id);
-            chats.Add(chatContainer);
-        }
     }
 
     private void OnDestroy()
     {
         client.EventHandlers.ReceiveChatMessageEvent -= ReceiveChatMessageCallback;
-        client.EventHandlers.JoinGlobalChatResponseEvent -= JoinGlobalChatResponseCallback;
+        client.EventHandlers.JoinChatEvent -= JoinChatCallback;
         messageInput.onSubmit.RemoveListener(SendMessageStr);
+
+        foreach (ChatSelector chatSelector in chatSelectors)
+        {
+            chatSelector.ChatSelectedEvent -= ChatSelectedButtonCallback;
+        }
+    }
+
+    private void JoinChatCallback(ChatDto dto)
+    {
+        CreateChatAndSetup(dto);
+    }
+
+    private void ChatSelectedButtonCallback(int chatId)
+    {
+        if (actualChatContainer == null)
+        {
+            actualChatContainer = chats.First(c => c.Chat.Id == chatId);
+            actualChatContainer.gameObject.SetActive(true);
+        }
+        else if (actualChatContainer.Chat.Id != chatId)
+        {
+            actualChatContainer.gameObject.SetActive(false);
+            actualChatContainer = chats.First(c => c.Chat.Id == chatId);
+            actualChatContainer.gameObject.SetActive(true);
+        }
+    }
+
+    private void CreateChatAndSetup(ChatDto dto)
+    {
+        ChatContainer chatContainer = Instantiate(chatContainerPrefab, chatsContainer.transform);
+        chatContainer.SetChat(dto);
+        chats.Add(chatContainer);
+        ChatSelector chatSelector = Instantiate(chatSelectorPrefab, chatsSelectorContainer.transform);
+        chatSelector.SetChat(dto);
+        chatSelector.ChatSelectedEvent += ChatSelectedButtonCallback;
+        chatSelectors.Add(chatSelector);
+
+        if (chats.Count == 1)
+        {
+            // Select the first chat which has been added
+            ChatSelectedButtonCallback(dto.Id);
+        }
     }
 
     private void ReceiveChatMessageCallback(ReceiveChatMessageDto dto)
     {
-        ChatContainer chatContainer = chats.First(c => c.ChatId == dto.ChatId);
+        ChatContainer chatContainer = chats.First(c => c.Chat.Id == dto.ChatId);
         chatContainer.ReceiveChatMessage(dto, client.User!.Login.Equals(dto.Sender));
     }
 
     public void SendMessage()
     {
-        if (string.IsNullOrWhiteSpace(messageInput.text))
+        if (string.IsNullOrWhiteSpace(messageInput.text) || actualChatContainer == null)
         {
             return;
         }
 
         client.AddToSendQueue(MessageFrameBuilder.SendMessageFrame(new SendChatMessageDto
         {
-            ChatId = 1, //TODO: récupérer le chat dans lequel on envoie le message
+            ChatId = actualChatContainer.Chat.Id,
             Message = messageInput.text
         }));
 

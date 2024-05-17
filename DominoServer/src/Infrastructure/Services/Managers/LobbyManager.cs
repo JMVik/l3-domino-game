@@ -5,7 +5,7 @@ using Domain;
 
 namespace Infrastructure.Services.Managers;
 
-public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerator) : ILobbyManager
+public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerator, IChatManager chatManager) : ILobbyManager
 {
     private int lobbyIdCounter = 1;
     private readonly List<Lobby> lobbies = [];
@@ -14,42 +14,49 @@ public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerat
     {
         code ??= codeGenerator.GenerateCodeForLobby();
         LobbyPlayer lobbyCreator = new(creator.User!);
-        Lobby newLobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name, ranked, code)
+        Lobby lobby = new(lobbyIdCounter++, lobbyCreator, maxNumberOfPlayer, lobbyPublic, name, ranked, code)
         {
-            PlayersInLobby = [lobbyCreator]
+            PlayersInLobby = [lobbyCreator],
+            ChatId = chatManager.CreateChat("Lobby")
         };
         lock (lobbies)
         {
-            lobbies.Add(newLobby);
+            lobbies.Add(lobby);
         }
-        return newLobby;
+        chatManager.ClientJoinChat(creator, lobby.ChatId);
+        return lobby;
     }
 
     public void AddPlayerToLobby(IClient player, int lobbyId)
     {
+        Lobby lobby;
         lock (lobbies)
         {
-            Lobby lobby = lobbies.First(l => l.Id == lobbyId);
-            lobby.PlayersInLobby.Add(new LobbyPlayer(player.User!));
-            timerManager.UpdateTimerInLobby(lobby);
+            lobby = lobbies.First(l => l.Id == lobbyId);
         }
+        lobby.PlayersInLobby.Add(new LobbyPlayer(player.User!));
+        timerManager.UpdateTimerInLobby(lobby);
+        chatManager.ClientJoinChat(player, lobby.ChatId);
     }
 
     public void RemovePlayerFromLobby(IClient player, int lobbyId)
     {
+        Lobby lobby;
         lock (lobbies)
         {
-            Lobby lobby = lobbies.First(l => l.Id == lobbyId);
-            lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.Id == player.User!.Id));
-            if (lobby.IsEmpty())
-            {
-                DeleteLobby(lobby.Id);
-            }
-            else
-            {
-                lobby.Creator = lobby.PlayersInLobby[0];
-                timerManager.UpdateTimerInLobby(lobby);
-            }
+            lobby = lobbies.First(l => l.Id == lobbyId);
+        }
+
+        lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.Id == player.User!.Id));
+        if (lobby.IsEmpty())
+        {
+            DeleteLobby(lobby.Id);
+        }
+        else
+        {
+            lobby.Creator = lobby.PlayersInLobby[0];
+            timerManager.UpdateTimerInLobby(lobby);
+            chatManager.ClientLeaveChat(player, lobby.ChatId);
         }
     }
 
@@ -154,6 +161,7 @@ public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerat
             lobbies.Remove(lobby);
         }
         codeGenerator.FreeLobbyCode(lobby.Code);
+        chatManager.DeleteChat(lobby.ChatId);
     }
 
     public bool ExistById(int lobbyId)

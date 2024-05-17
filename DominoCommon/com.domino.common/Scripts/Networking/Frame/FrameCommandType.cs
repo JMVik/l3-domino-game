@@ -10,6 +10,7 @@
         Disconnection,
         GetInfoProfile,
         UpdateProfile,
+        ReadyConnected,
 
         // Lobby Creation Command Type
         CreationLobby,
@@ -40,8 +41,6 @@
         EndGame,
 
         // Chat Command Type
-        JoinGlobalChat,
-        LeaveGlobalChat,
         JoinChat,
         SendChatMessage,
         ReceiveChatMessage,

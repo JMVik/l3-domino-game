@@ -1,6 +1,8 @@
-﻿using Application.Common;
+﻿using Application;
+using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.User;
+using Application.Messages.Queries.Chat;
 
 using Domain;
 
@@ -21,6 +23,7 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
         handler.RegisterHandler(FrameCommandType.Registration, RegistrationCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Disconnection, DeconnexionCallback);
+        handler.RegisterHandler(FrameCommandType.ReadyConnected, ReadyConnectedCallback);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -45,12 +48,19 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
             Client = client
         });
         ResponseObjectDto<ConnectionResponseDto> response = DtoBuilder.GetConnectionResponseDto(userAndGuid);
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.Connection)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }
 
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
-        await disconnectionManager.ProcessDisconnection(await dispatcher.Dispatch(new LogoutUserCommand(client)));
+        DisconnectionResult result = await dispatcher.Dispatch(new LogoutUserCommand(client));
+        await disconnectionManager.ProcessDisconnection(result);
         await SendOkToClient(client, frame.CommandType);
+    }
+
+    private async Task ReadyConnectedCallback(MessageFrame frame, IClient client)
+    {
+        Chat chat = await dispatcher.Dispatch(new GetGlobalChatQuery());
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat))));
     }
 }

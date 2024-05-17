@@ -6,11 +6,12 @@ public class Lobby(int id, LobbyPlayer creator, int maxNumberOfPlayer, bool isPu
     public LobbyPlayer Creator { get; set; } = creator;
     public int MaxNumberOfPlayer { get; } = maxNumberOfPlayer;
     public List<LobbyPlayer> PlayersInLobby { get; set; } = [];
-    public Timer Timer { get; set; } = new();
-    public bool IsPublic { get; set; } = isPublic;
-    public string Name { get; set; } = name;
-    public bool Ranked { get; set; } = ranked;
-    public string Code { get; set; } = code;
+    public Timer Timer { get; } = new();
+    public bool IsPublic { get; } = isPublic;
+    public string Name { get; } = name;
+    public bool Ranked { get; } = ranked;
+    public string Code { get; } = code;
+    public int ChatId { get; set; }
 
     public bool IsEmpty()
     {

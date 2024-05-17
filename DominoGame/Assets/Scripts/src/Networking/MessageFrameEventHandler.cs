@@ -25,7 +25,6 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
     public event Action<ResponseDto> PlayerPlaysResponseEvent;
-    public event Action<ResponseObjectDto<ChatDto>> JoinGlobalChatResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -41,6 +40,7 @@ public class MessageFrameEventHandler
     public event Action<NumberOfDominoPerPlayerDto> NumberOfDominoPerPlayerEvent;
     public event Action<EndGameDto> EndGameEvent;
     public event Action<ReceiveChatMessageDto> ReceiveChatMessageEvent;
+    public event Action<ChatDto> JoinChatEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -70,9 +70,6 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.JoinLobbyWithCode:
                 JoinLobbyWithCodeResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
-                break;
-            case FrameCommandType.JoinGlobalChat:
-                JoinGlobalChatResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<ChatDto>>());
                 break;
         }
 
@@ -119,6 +116,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.ReceiveChatMessage:
                 ReceiveChatMessageEvent?.Invoke(frame.GetObjectFromMessage<ReceiveChatMessageDto>());
+                break;
+            case FrameCommandType.JoinChat:
+                JoinChatEvent?.Invoke(frame.GetObjectFromMessage<ChatDto>());
                 break;
         }
     }

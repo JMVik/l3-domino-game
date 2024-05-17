@@ -230,14 +230,24 @@ public static class DtoBuilder
         };
     }
 
-    public static ResponseObjectDto<ChatDto> GetResponseChatDto(int chatId)
+    public static ResponseObjectDto<ChatDto> GetResponseChatDto(Chat chat)
     {
         return new ResponseObjectDto<ChatDto>
         {
             Object = new ChatDto
             {
-                Id = chatId
+                Id = chat.Id,
+                Name = chat.Name
             }
+        };
+    }
+
+    public static ChatDto GetChatDto(Chat chat)
+    {
+        return new ChatDto
+        {
+            Id = chat.Id,
+            Name = chat.Name
         };
     }
 }

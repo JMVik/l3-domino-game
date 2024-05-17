@@ -40,9 +40,6 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame JoinRankedFrame()
             => new MessageFrame(FrameCommandType.JoinRanked, string.Empty);
 
-        public static MessageFrame JoinGlobalChatFrame()
-            => new MessageFrame(FrameCommandType.JoinGlobalChat, string.Empty);
-
         public static MessageFrame SendMessageFrame(SendChatMessageDto dto)
             => new MessageFrame(FrameCommandType.SendChatMessage, dto.ToJson());
 
@@ -97,9 +94,6 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame CheckEndGameFrame(EndGameDto dto)
             => new MessageFrame(FrameCommandType.EndGame, dto.ToJson());
 
-        public static MessageFrame LeaveGlobalChatFrame()
-            => new MessageFrame(FrameCommandType.LeaveGlobalChat, string.Empty);
-
         public static MessageFrame FriendRequestFrame(FriendDto dto)
             => new MessageFrame(FrameCommandType.SendFriendRequest, dto.ToJson());
 
@@ -120,5 +114,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame JoinLobbyWithCodeFrame(LobbyCodeDto dto)
             => new MessageFrame(FrameCommandType.JoinLobbyWithCode, dto.ToJson());
+
+        public static MessageFrame JoinChatFrame(ChatDto dto)
+            => new MessageFrame(FrameCommandType.JoinChat, dto.ToJson());
+
+        public static MessageFrame ReadyConnectedFrame()
+            => new MessageFrame(FrameCommandType.ReadyConnected, string.Empty);
     }
 }

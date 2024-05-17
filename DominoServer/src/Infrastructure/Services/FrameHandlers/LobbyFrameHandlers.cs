@@ -1,6 +1,7 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.Lobby;
+using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Lobby;
 
 using Domain;
@@ -37,7 +38,11 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
             Name = dto.Name
         });
         ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
+        Chat chat = await dispatcher.Dispatch(new GetChatQuery(lobby.ChatId));
+        await client.SendAsync(new NetworkFrame([
+            MessageFrameBuilder.ResponseFrame(response, frame.CommandType),
+            MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat))
+        ]));
     }
 
     private async Task JoinLobbyCallback(MessageFrame frame, IClient client)
@@ -115,7 +120,11 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
         if (lobby.Creator.Id == client.User!.Id)
         {
             ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-            await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.CreationLobby)));
+            Chat chat = await dispatcher.Dispatch(new GetChatQuery(lobby.ChatId));
+            await client.SendAsync(new NetworkFrame([
+                MessageFrameBuilder.ResponseFrame(response, FrameCommandType.CreationLobby),
+                MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat))
+            ]));
         }
         else
         {
@@ -127,8 +136,11 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
     {
         PlayerDto playerDto = DtoBuilder.GetPlayerDto(client.User!);
         ResponseObjectDto<LobbyDto> response = DtoBuilder.GetLobbyDto(lobby);
-
-        List<MessageFrame> messageFramesToClientWhoJoined = [MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby)];
+        Chat chat = await dispatcher.Dispatch(new GetChatQuery(lobby.ChatId));
+        List<MessageFrame> messageFramesToClientWhoJoined = [
+            MessageFrameBuilder.ResponseFrame(response, FrameCommandType.JoinLobby),
+            MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat))
+        ];
         List<MessageFrame> messageFramesToAllClientsExceptTheClientWhoJoined = [MessageFrameBuilder.PlayerJoinedLobbyFrame(playerDto)];
         if (lobby.Timer.HasStarted)
         {

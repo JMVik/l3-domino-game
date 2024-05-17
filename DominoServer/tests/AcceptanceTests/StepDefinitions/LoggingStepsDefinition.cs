@@ -6,8 +6,11 @@ using CommonTests.Fixtures;
 using Domain;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -88,7 +91,13 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     {
         await SendRequest(MessageFrameBuilder.DisconnectionFrame(), GetClientWithId(cliendId));
     }
-    
+
+    [When("Le client (.*) envoie l information qu il est connecté")]
+    public async Task WhenLeClientEnvoieLInformationQuIlEstConnecte(int clientId)
+    {
+        await SendRequest(MessageFrameBuilder.ReadyConnectedFrame(), GetClientWithId(clientId));
+    }
+
     [Then("Le client (.*) reçoit son token et son utilisateur")]
     public void ThenLeClientRecoitSonTokenEtSonUtilisateur(int clientId)
     {
@@ -121,8 +130,27 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     }
 
     [Then("Le client (.*) est bien déconnecté de tous les chats")]
-    public void ThenLeClientEstBienDeconnecteDeTousLesChats(int clientId)
+    public async Task ThenLeClientEstBienDeconnecteDeTousLesChats(int clientId)
     {
-        Check.That(GetService<IChatManager>().GetChatsForClient(GetClientWithId(clientId))).CountIs(0);
+        await WaitOneCycle();
+        List<Chat> chats = GetService<IChatManager>().GetChatsForClient(GetClientWithId(clientId));
+        Check.That(chats).CountIs(0);
+    }
+
+    [Then("Le client (.*) est connecté au chat global")]
+    public void ThenLeClientEstConnecteAuChatGlobal(int clientId)
+    {
+        IChatManager chatManager = GetService<IChatManager>();
+        Check.That(chatManager.ClientIsInChat(GetClientWithId(clientId), chatManager.GlobalChatId)).IsTrue();
+    }
+
+    [Then("Le client (.*) reçoit le chat global")]
+    public void ThenLeClientRecoitLeChatGlobal(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.JoinChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
+        Check.That(chatDto.Name).IsEqualTo("Global");
     }
 }

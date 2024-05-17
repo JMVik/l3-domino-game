@@ -9,4 +9,7 @@ public interface IChatManager
     void ClientJoinChat(IClient client, int chatId);
     void ClientLeaveChat(IClient client, int chatId);
     List<Chat> GetChatsForClient(IClient client);
+    Chat? GetById(int chatId);
+    int CreateChat(string name);
+    void DeleteChat(int chatId);
 }
