@@ -41,6 +41,7 @@ public class MessageFrameEventHandler
     public event Action<EndGameDto> EndGameEvent;
     public event Action<ReceiveChatMessageDto> ReceiveChatMessageEvent;
     public event Action<ChatDto> JoinChatEvent;
+    public event Action<ChatDto> LeaveChatEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -119,6 +120,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.JoinChat:
                 JoinChatEvent?.Invoke(frame.GetObjectFromMessage<ChatDto>());
+                break;
+            case FrameCommandType.LeaveChat:
+                LeaveChatEvent?.Invoke(frame.GetObjectFromMessage<ChatDto>());
                 break;
         }
     }

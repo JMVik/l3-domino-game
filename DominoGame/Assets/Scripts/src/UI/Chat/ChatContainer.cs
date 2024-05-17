@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
@@ -13,11 +14,12 @@ public class ChatContainer : MonoBehaviour
 
     public ChatDto Chat { get; private set; }
     
-    public void ReceiveChatMessage(ReceiveChatMessageDto dto, bool isActualClient)
+    public Tuple<GameObject, GameObject> ReceiveChatMessage(ReceiveChatMessageDto dto, bool isActualClient)
     {
-        ChatMessage chatMessage = Instantiate(chatMessagePrefab, chatContainer.transform);
+        ChatMessage chatMessage = Instantiate(chatMessagePrefab);
         chatMessage.SetMessage(dto.Message, dto.Sender, isActualClient);
         chatMessages.Add(chatMessage);
+        return new Tuple<GameObject, GameObject>(chatMessage.gameObject, chatContainer);
     }
 
     public void SetChat(ChatDto dto)

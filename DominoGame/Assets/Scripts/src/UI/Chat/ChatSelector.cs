@@ -16,13 +16,13 @@ public class ChatSelector : MonoBehaviour
 
     private Button button;
 
-    private void Start()
+    private void OnEnable()
     {
         button = GetComponent<Button>();
         button.onClick.AddListener(ButtonClickCallback);
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         button.onClick.RemoveListener(ButtonClickCallback);
     }
