@@ -66,4 +66,11 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     {
         return (await dbContext.Users.FirstAsync(u => u.Login.Equals(login))).ToDomainEntity();
     }
+
+    public async Task UpdateScore(User user, int newScore)
+    {
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+        entity.Score = newScore;
+        await dbContext.SaveChangesAsync();
+    }
 }

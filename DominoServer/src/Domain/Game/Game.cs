@@ -161,11 +161,6 @@ public class Game
         return gameBlocked && Stack.IsEmpty();
     }
 
-    public GamePlayer GetNextPlayer()
-    {
-        return Players[(currentPlayerIndex + 1) % Players.Count];
-    }
-
     public void NextTurn()
     {
         currentPlayerIndex = (currentPlayerIndex + 1) % Players.Count;
@@ -183,13 +178,13 @@ public class Game
             Classement.Add(player.Id);
     }
 
-    public void GetBet()
+    public void CalculateTotalBet()
     {
         foreach (GamePlayer player in Players)
         {
             int playerBet = (int)(player.Score * PercentageOfLevelBettedRanked) + FlatBet;
             TotalBet += playerBet;
-            player.Score -= playerBet;
+            player.Bet = playerBet;
         }
     }
 

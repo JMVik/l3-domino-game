@@ -141,3 +141,11 @@ Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et l
 	When Le client place le domino 1, 5 sur l'emplacement 30, 29
     And Le client place le domino 1, 0 sur l'emplacement 30, 27
     Then Un joueur a posé tous ses dominos et le classement est envoyé
+
+Scenario: Des joueurs font une partie classée et leur score est mis à jour
+    Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game classée avec deux clients 1 et 2 pour 2 joueurs
+    And Les clients 1 et 2 sont prêt dans la game
+    When La partie débute
+    Then Le score des joueurs est mis à jour

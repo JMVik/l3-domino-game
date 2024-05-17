@@ -15,4 +15,5 @@ public interface IUserRepository
     Task<User> GetById(long id);
     Task<Unit> UpdateProfile(UpdateUserInfoCommand command);
     Task<User> GetByLogin(string login);
+    Task UpdateScore(User user, int newScore);
 }

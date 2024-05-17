@@ -1,6 +1,6 @@
 ﻿using Application.Exceptions.Game;
 using Application.Interfaces.Managers;
-
+using Application.Messages.Commands.Game;
 using CommonTests;
 using CommonTests.Fixtures;
 
@@ -11,8 +11,9 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-
+using Infrastructure.Database.Entities;
 using Infrastructure.Services.Managers;
+using Microsoft.EntityFrameworkCore;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -289,6 +290,12 @@ public class GameStepsDefinition : BaseStepsDefinition
         await WaitOneCycle();
     }
 
+    [When(@"La partie débute")]
+    public async Task WhenLaPartieDebute()
+    {
+        Game game = await Dispatcher.Dispatch(new GameStartingCommand(Game!.Id));
+    }
+
     [Then("Le client (.*) est prêt dans la game")]
     public void ThenLeClientEstPretDansLaGame(int clientId)
     {
@@ -474,6 +481,17 @@ public class GameStepsDefinition : BaseStepsDefinition
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
             Check.That(dto.GameFinished).IsEqualTo(true);
             Check.That(dto.Classement.Count).IsEqualTo(3);
+        }
+    }
+
+    [Then(@"Le score des joueurs est mis à jour")]
+    public async Task ThenLeScoreDesJoueursEstMisAJour()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
+        foreach (GamePlayer player in game.Players)
+        {
+            UserEntity entity = await DbContext.Users.FirstAsync(u => u.UserId == player.Id);
+            Check.That(entity.Score).IsEqualTo(player.Score - player.Bet);
         }
     }
 }

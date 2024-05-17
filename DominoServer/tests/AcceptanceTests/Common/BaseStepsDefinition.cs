@@ -168,7 +168,19 @@ public class BaseStepsDefinition
         }, 2002);
         Game = GetService<IGameManager>().GetById(id);
     }
-    
+
+    [Given(@"Il existe une game classée avec deux clients (.*) et (.*) pour (.*) joueurs")]
+    public void GivenIlExisteUneGameClasseeAvecDeuxClientsEtPourJoueurs(int clientId1, int clientId2, int numberOfPlayer)
+    {
+        int id = gameIdCounter++;
+        LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", true, "abcdef")
+        {
+            PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
+        }, 2002);
+        Game = GetService<IGameManager>().GetById(id);
+    }
+
     [Given("Le client (.*) est déjà prêt dans la game")]
     public void GivenLeClientEstDejaPretDansLaGame(int clientId)
     {

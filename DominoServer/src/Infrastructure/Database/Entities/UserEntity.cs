@@ -20,7 +20,7 @@ public class UserEntity
 
     public long? AvatarId { get; set; }
 
-    public long? Score { get; set; }
+    public int Score { get; set; }
 
     public DateTime? Birthdate { get; set; }
 
@@ -59,7 +59,11 @@ public class UserEntity
     {
         return new User(Email, Login)
         {
-            Id = UserId
+            Id = UserId,
+            Score = Score,
+            DateSignup = DateSignup,
+            Birthdate = Birthdate,
+            Nationality = NationalityId == null ? null : Nationality!.Name,
         };
     }
 }
