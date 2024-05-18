@@ -44,7 +44,7 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
         UpdateProfileDto dto = frame.GetObjectFromMessage<UpdateProfileDto>();
         User user = await dispatcher.Dispatch(new UpdateUserInfoCommand
         {
-            Pseudo = dto.Pseudo,
+            Pseudo = dto.Login,
             Birthdate = dto.Birthdate,
             Nationality = dto.Nationality,
             Client = client

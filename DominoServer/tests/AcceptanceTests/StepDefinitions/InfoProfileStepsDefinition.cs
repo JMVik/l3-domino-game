@@ -30,7 +30,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     {
         UpdateProfileDto dto = new()
         {
-            Pseudo = newPseudo,
+            Login = newPseudo,
             Birthdate = newBirthdate
         };
         await SendRequest(MessageFrameBuilder.UpdateProfileFrame(dto), GetClientWithId(clientId));
