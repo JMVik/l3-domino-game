@@ -374,11 +374,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4463029319098368
-    m_Localized: connection
+    m_Localized: login
     m_Metadata:
       m_Items: []
   - m_Id: 4465502813413376
-    m_Localized: connect
+    m_Localized: login
     m_Metadata:
       m_Items: []
   - m_Id: 4465901163241472
@@ -479,6 +479,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7293227953545216
     m_Localized: windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9030124786671616
+    m_Localized: forgotten password?
     m_Metadata:
       m_Items: []
   references:

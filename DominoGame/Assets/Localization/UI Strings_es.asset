@@ -364,7 +364,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4463029319098368
-    m_Localized: CONEXION
+    m_Localized: conexion
     m_Metadata:
       m_Items: []
   - m_Id: 4465502813413376
@@ -469,6 +469,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7293227953545216
     m_Localized: ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9030124786671616
+    m_Localized: contrasena olvidada ?
     m_Metadata:
       m_Items: []
   references:

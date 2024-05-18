@@ -326,9 +326,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4449678119657472
-    m_Localized: "Um sich zu registrieren, m\xFCssen Sie angeben :\n - einen Nickname,
+    m_Localized: "Um sich zu registrieren, muessen Sie angeben :\n - einen Nickname,
       den andere Spieler sehen k\xF6nnen\n - eine E-Mail-Adresse\n - ein Passwort
-      (geben Sie die Anforderungen des Kennworts an), das Sie zweimal schreiben m\xFCssen.\n
+      (geben Sie die Anforderungen des Kennworts an), das Sie zweimal schreiben muessen.\n
       - Ihr Geburtsdatum"
     m_Metadata:
       m_Items: []
@@ -338,21 +338,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4451182243209216
-    m_Localized: "Um sich einzuloggen, m\xFCssen Sie Folgendes angeben:\n - Den Nickname,
-      den Sie bei der Anmeldung gew\xE4hlt haben, oder Ihre E-Mail-Adresse.\n - Das
+    m_Localized: "Um sich einzuloggen, muessen Sie Folgendes angeben:\n - Den Nickname,
+      den Sie bei der Anmeldung gewaehlt haben, oder Ihre E-Mail-Adresse.\n - Das
       Passwort, das Sie bei der Anmeldung angegeben haben."
     m_Metadata:
       m_Items: []
   - m_Id: 27648725082112
-    m_Localized: Anmeldung
+    m_Localized: anmeldung
     m_Metadata:
       m_Items: []
   - m_Id: 4463029319098368
-    m_Localized: VERBINDUNG
+    m_Localized: einloggen
     m_Metadata:
       m_Items: []
   - m_Id: 4465502813413376
-    m_Localized: sich anmelden
+    m_Localized: sich einloggen
     m_Metadata:
       m_Items: []
   - m_Id: 4465901163241472
@@ -461,6 +461,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 27497046466560
     m_Localized: verbindung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9030124786671616
+    m_Localized: passwort vergessen?
     m_Metadata:
       m_Items: []
   references:

@@ -507,6 +507,10 @@ MonoBehaviour:
     m_Key: "Fen\xEAtr\xE9"
     m_Metadata:
       m_Items: []
+  - m_Id: 9030124786671616
+    m_Key: "Mot de passe oubli\xE9"
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
