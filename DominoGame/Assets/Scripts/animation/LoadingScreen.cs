@@ -32,7 +32,7 @@ public class LoadingScreen : MonoBehaviour
             if (stateName != transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString())
             {
                 stateName = transition.GetCurrentAnimatorStateInfo(0).fullPathHash.ToString();
-                //Quand on arrive à la bonne partie de l'animation, on autorise de chager la scène de jeu
+                //Quand on arrive à la bonne partie de l'animation, on autorise de changer la scène de jeu
                 if (animationStateID == 1) {
                     asyncLoad.allowSceneActivation = true;
                     transition.speed = 0;
