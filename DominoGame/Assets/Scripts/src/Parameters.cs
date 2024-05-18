@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
+using System.Collections.Generic;
+using System.Linq;
 
 public class Parameters : MonoBehaviour
 {
@@ -19,46 +21,36 @@ public class Parameters : MonoBehaviour
     private int FenetrePreviousAppliedValue = 0;
     private int LanguePreviousAppliedValue = 0;
 
-    private Resolution NativeResolution;
+    private Resolution[] SupportedResolutions;
     private const int MaxSliderValue = 100;
     private readonly float ScrollSpeed = 50.0f;
 
     public void Start()
     {
-        // Valeur de la vitesse de défilement
+        SupportedResolutions = Screen.resolutions;
+        // Remove the double resolutions
+        SupportedResolutions = SupportedResolutions.Distinct(new ResolutionComparer()).ToArray();
+        // Keep only the resolutions that are 16:9
+        SupportedResolutions = SupportedResolutions.Where(res => res.width / 16 == res.height / 9).ToArray();
+        // Reverse the resolutions
+        SupportedResolutions = SupportedResolutions.Reverse().ToArray();
+
+        // Pour avoir un défilement plus rapide
         Resolution.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
+        Window.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
+        Langue.transform.Find("Template").GetComponent<ScrollRect>().scrollSensitivity = ScrollSpeed;
 
-        // Initier la résolution à la résolution native de l'écran puis l'ajouter au réglages
-        NativeResolution = Screen.currentResolution;
-        Screen.SetResolution(NativeResolution.width, NativeResolution.height, true);
-        Resolution.options.Insert(0, new TMP_Dropdown.OptionData("Native : " + NativeResolution.width + "x" + NativeResolution.height));
+        foreach (var res in SupportedResolutions)
+            Resolution.options.Add(new TMP_Dropdown.OptionData(res.width + "x" + res.height));
 
-        AppliquerParametres();
+        Resolution.RefreshShownValue();
+
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[0];
     }
 
     public void AppliquerParametres()
     {
-        switch (Resolution.value)
-        {
-            case 0:
-                Screen.SetResolution(NativeResolution.width, NativeResolution.height, true);
-                break;
-            case 1:
-                Screen.SetResolution(3840, 2160, true);
-                break;
-            case 2:
-                Screen.SetResolution(2560, 1440, true);
-                break;
-            case 3:
-                Screen.SetResolution(1920, 1080, true);
-                break;
-            case 4:
-                Screen.SetResolution(1600, 900, true);
-                break;
-            case 5:
-                Screen.SetResolution(1366, 768, true);
-                break;
-        }
+        Screen.SetResolution(SupportedResolutions[Resolution.value].width, SupportedResolutions[Resolution.value].height, true);
         switch (Window.value)
         {
             case 0:
@@ -68,7 +60,7 @@ public class Parameters : MonoBehaviour
             case 2:
                 Screen.fullScreen = false;
                 break;
-        }
+        }   
         switch (Langue.value)
         {
             case 0:
@@ -115,4 +107,19 @@ public class Parameters : MonoBehaviour
         Window.value = FenetrePreviousAppliedValue;
         Langue.value = LanguePreviousAppliedValue;
     }
+
+
+    // Comparateur custom pour comparer les resolutions basé sur la largeur et la hauteur uniquement pour pouvoir retirer les doublons
+    private class ResolutionComparer : IEqualityComparer<Resolution>
+    {
+        public bool Equals(Resolution x, Resolution y)
+        {
+            return x.width == y.width && x.height == y.height;
+        }
+        public int GetHashCode(Resolution obj)
+        {
+            return obj.width.GetHashCode() ^ obj.height.GetHashCode();
+        }
+    }
+
 }

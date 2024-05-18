@@ -450,7 +450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2471008515395553469, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.3618297
+      value: 0.36190695
       objectReference: {fileID: 0}
     - target: {fileID: 3546414869173735522, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       propertyPath: m_AnchorMax.x
@@ -662,6 +662,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8058775677885607772, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8850991382406367437, guid: c486e114d914d9b48b8eeffb260d6bb2, type: 3}
+      propertyPath: m_Options.m_Options.Array.size
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
