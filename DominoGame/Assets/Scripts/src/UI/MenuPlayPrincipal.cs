@@ -21,11 +21,11 @@ public class MenuPlayPrincipal : MonoBehaviour
         client = Networking.Instance.GetClient();
 
         // Temp
-        client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto
-        {
-            Login = "jm",
-            Password = "jm"
-        }));
+        //client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto
+        //{
+        //    Login = "jm",
+        //    Password = "jm"
+        //}));
 
         if (SucessfulConnection)
         {

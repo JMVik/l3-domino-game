@@ -14,7 +14,7 @@ public class GetAllClientForLobbyQueryHandler(ILobbyManager lobbyManager, IClien
     public Task<List<IClient>> Handle(GetAllClientsForLobbyQuery request, CancellationToken cancellationToken)
     {
         List<IClient> clientsInLobby = [];
-        List<IClient> clients = clientManager.GetAllClients();
+        List<IClient> clients = clientManager.GetAllLoggedInClients();
         foreach (IClient client in clients)
         {
             if (lobbyManager.PlayerIsInLobby(client, request.LobbyId))

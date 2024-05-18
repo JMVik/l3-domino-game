@@ -38,7 +38,7 @@ public class ChatManager : MonoBehaviour
         SceneManager.activeSceneChanged += OnActiveSceneChanged;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         client.EventHandlers.ReceiveChatMessageEvent -= ReceiveChatMessageCallback;
         client.EventHandlers.JoinChatEvent -= JoinChatCallback;

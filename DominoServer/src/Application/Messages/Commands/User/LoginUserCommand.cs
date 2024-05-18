@@ -6,6 +6,7 @@ using Application.Interfaces.Repositories;
 namespace Application.Messages.Commands.User;
 
 using Application.Interfaces.Managers;
+
 using Domain;
 
 public class LoginUserCommand : ICommand<Tuple<User, Guid>>

@@ -1,4 +1,5 @@
 ﻿using Application.Common;
+using Application.Exceptions.Game;
 using Application.Interfaces.Managers;
 
 namespace Application.Messages.Queries.Game;
@@ -14,7 +15,7 @@ public class GameGetNumberOfDominoQueryHandler(IGameManager gameManager) : IQuer
 {
     public Task<Dictionary<long, int>> Handle(GameGetNumberOfDominoQuery request, CancellationToken cancellationToken)
     {
-        Game game = gameManager.GetById(request.GameId);
+        Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
 
         return Task.FromResult(game.GetNumberOfDominoAllPlayer());
     }

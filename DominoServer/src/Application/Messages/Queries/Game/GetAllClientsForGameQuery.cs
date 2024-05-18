@@ -17,12 +17,12 @@ public class GetAllClientsForGameQueryHandler(IClientManager clientManager, IGam
     public Task<List<IClient>> Handle(GetAllClientsForGameQuery request, CancellationToken cancellationToken)
     {
         Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
-        List<IClient> allClients = clientManager.GetAllClients();
+        List<IClient> allClients = clientManager.GetAllLoggedInClients();
         List<IClient> clientsInGame = [];
 
         foreach (IClient client in allClients)
         {
-            if (client.IsLoggedIn && game.Players.Any(gp => gp.Id == client.User!.Id))
+            if (game.Players.Any(gp => gp.Id == client.User!.Id))
             {
                 clientsInGame.Add(client);
             }

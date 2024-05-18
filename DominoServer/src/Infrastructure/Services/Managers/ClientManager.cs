@@ -38,6 +38,14 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         Task.Factory.StartNew(async() => await HandleClientAsync(newClient), TaskCreationOptions.LongRunning);
     }
 
+    public List<IClient> GetAllLoggedInClients()
+    {
+        lock (clients)
+        {
+            return clients.Where(c => c.IsLoggedIn).ToList();
+        }
+    }
+
     public List<IClient> GetAllClients()
     {
         lock (clients)

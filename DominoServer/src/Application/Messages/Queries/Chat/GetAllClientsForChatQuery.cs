@@ -13,7 +13,7 @@ public class GetAllClientsForChatQueryHandler(IChatManager chatManager, IClientM
 {
     public Task<List<IClient>> Handle(GetAllClientsForChatQuery request, CancellationToken cancellationToken)
     {
-        List<IClient> clients = clientManager.GetAllClients();
+        List<IClient> clients = clientManager.GetAllLoggedInClients();
         List<IClient> clientInChat = [];
         foreach (IClient client in clients)
         {

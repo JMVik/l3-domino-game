@@ -8016,6 +8016,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Networking
       objectReference: {fileID: 0}
+    - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
+      propertyPath: host
+      value: 185.155.93.105
+      objectReference: {fileID: 0}
+    - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
+      propertyPath: port
+      value: 21009
+      objectReference: {fileID: 0}
     - target: {fileID: 4607031184556199062, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

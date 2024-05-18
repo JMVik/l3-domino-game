@@ -22,6 +22,11 @@ public class ClientManagerMock : IClientManager
         clients.Add(newClient);
     }
 
+    public List<IClient> GetAllLoggedInClients()
+    {
+        return clients.Where(c => c.IsLoggedIn).ToList();
+    }
+
     public List<IClient> GetAllClients()
     {
         return clients;

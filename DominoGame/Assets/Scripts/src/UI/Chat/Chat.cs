@@ -17,13 +17,16 @@ public class Chat : MonoBehaviour
     [SerializeField] private TMP_InputField messageInput;
     [SerializeField] private ChatSelector chatSelectorPrefab;
     [SerializeField] private ChatContainer chatContainerPrefab;
+    [SerializeField] private bool isOpen;
 
+    private Animator animator;
     private ChatContainer actualChatContainer;
     private readonly List<ChatContainer> chats = new();
     private readonly List<ChatSelector> chatSelectors = new();
 
     private void Start()
     {
+        animator = GetComponent<Animator>();
         messageInput.onSubmit.AddListener(SendMessageStr);
     }
 
@@ -104,5 +107,12 @@ public class Chat : MonoBehaviour
 
         messageInput.text = string.Empty;
         messageInput.Select();
+    }
+
+    public void OpenCloseChat()
+    {
+        //animator.Play(isOpen ? "ChatCloseAnimation" : "ChatOpenAnimation");
+        isOpen = !isOpen;
+        animator.SetBool("open", isOpen);
     }
 }
