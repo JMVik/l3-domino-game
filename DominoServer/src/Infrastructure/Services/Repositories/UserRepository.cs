@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Interfaces;
+using Application.Interfaces.Repositories;
 using Application.Messages.Commands.User;
 
 using Domain;
@@ -54,12 +55,19 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         return (await dbContext.Users.FirstAsync(u => u.UserId == id)).ToDomainEntity();
     }
 
-    public async Task<Unit> UpdateProfile(UpdateUserInfoCommand command)
+    public async Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality)
     {
-        Unit unit;
-        long id = command.Client.User!.Id;
-        //await... pour ecrire les modifs dans la bdd ssi le champ n'est pas null
-        return unit;
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+
+        user.Login = pseudo;
+        user.Birthdate = birthdate;
+        //user.Nationality = nationality;
+
+        entity.Login = pseudo;
+        entity.Birthdate = birthdate;
+        //entity.Nationality = nationality; // TODO: sauvegarder la nationalité
+        await dbContext.SaveChangesAsync();
+        return entity.ToDomainEntity();
     }
 
     public async Task<User> GetByLogin(string login)

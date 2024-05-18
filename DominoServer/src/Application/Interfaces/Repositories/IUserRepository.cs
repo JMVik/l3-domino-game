@@ -13,7 +13,7 @@ public interface IUserRepository
     Task<bool> ExistsByLogin(string login);
     Task<User?> Login(string login, string password);
     Task<User> GetById(long id);
-    Task<Unit> UpdateProfile(UpdateUserInfoCommand command);
+    Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality);
     Task<User> GetByLogin(string login);
     Task UpdateScore(User user, int newScore);
 }

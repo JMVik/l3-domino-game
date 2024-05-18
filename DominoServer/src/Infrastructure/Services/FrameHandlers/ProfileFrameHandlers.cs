@@ -30,6 +30,10 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
             {
                 Login = user.Login,
                 Email = user.Email,
+                Score = user.Score,
+                DateSignup = user.DateSignup,
+                Birthdate = user.Birthdate,
+                Nationality = user.Nationality
             }
         };
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
@@ -38,12 +42,26 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
     private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
     {
         UpdateProfileDto dto = frame.GetObjectFromMessage<UpdateProfileDto>();
-        await dispatcher.Dispatch(new UpdateUserInfoCommand
+        User user = await dispatcher.Dispatch(new UpdateUserInfoCommand
         {
             Pseudo = dto.Pseudo,
-            Email = dto.Email,
+            Birthdate = dto.Birthdate,
+            Nationality = dto.Nationality,
             Client = client
         });
-        await SendOkToClient(client, frame.CommandType);
+
+        ResponseObjectDto<InfoProfileDto> response = new()
+        {
+            Object = new InfoProfileDto
+            {
+                Login = user.Login,
+                Email = user.Email,
+                Score = user.Score,
+                DateSignup = user.DateSignup,
+                Birthdate = user.Birthdate,
+                Nationality = user.Nationality
+            }
+        };
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
     }
 }

@@ -4,7 +4,7 @@ public class User(string email, string login)
 {
     public long Id { get; set; }
     public string Email { get; } = email;
-    public string Login { get; } = login;
+    public string Login { get; set; } = login;
     public int Score { get; set; }
     public DateTime DateSignup { get; set; }
     public DateTime? Birthdate { get; set; }
