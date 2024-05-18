@@ -13,11 +13,11 @@ public class GameManager : IGameManager
 {
     private readonly List<Game> games = [];
 
-    public Game GetById(int gameId)
+    public Game? GetById(int gameId)
     {
         lock (games)
         {
-            return games.First(g => g.Id == gameId);
+            return games.FirstOrDefault(g => g.Id == gameId);
         }
     }
 
@@ -154,6 +154,15 @@ public class GameManager : IGameManager
         lock (games)
         {
             games.Remove(games.First(g => g.Id == gameId));
+        }
+    }
+
+    public bool PlayerLeave(int gameId, IClient playerLeaving)
+    {
+        lock (games)
+        {
+            Game game = games.First(g => g.Players.Any(p => p.Id == playerLeaving.User!.Id));
+            return game.PlayerLeave(game.Players.First(p => p.Id == playerLeaving.User!.Id));
         }
     }
 }

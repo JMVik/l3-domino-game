@@ -120,5 +120,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame ReadyConnectedFrame()
             => new MessageFrame(FrameCommandType.ReadyConnected, string.Empty);
+
+        public static MessageFrame LeaveGameFrame()
+            => new MessageFrame(FrameCommandType.LeaveGame, string.Empty);
+
+        public static MessageFrame PlayerLeftGameFrame(PlayerDto dto)
+            => new MessageFrame(FrameCommandType.PlayerLeftGame, dto.ToJson());
     }
 }

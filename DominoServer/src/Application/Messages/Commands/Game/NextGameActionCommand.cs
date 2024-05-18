@@ -4,6 +4,7 @@ using Application.Interfaces.Managers;
 namespace Application.Messages.Commands.Game;
 
 using Application.Exceptions;
+using Application.Exceptions.Game;
 
 using Domain.Game;
 
@@ -21,7 +22,7 @@ public class NextGameActionCommandHandler(IGameManager gameManager) : ICommandHa
 {
     public Task<GameAction> Handle(NextGameActionCommand request, CancellationToken cancellationToken)
     {
-        Game game = gameManager.GetById(request.GameId);
+        Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found"); ;
         GameAction gameAction = new(GameActionType.Default);
         if (request.ActionType == PlayActionType.PlaceDomino)
         {

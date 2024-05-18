@@ -149,3 +149,22 @@ Scenario: Des joueurs font une partie classée et leur score est mis à jour
     And Les clients 1 et 2 sont prêt dans la game
     When La partie débute
     Then Le score des joueurs est mis à jour
+
+Scenario: Un client quitte en pleine game et il reste 2 joueurs
+    Given Le serveur est en écoute sur le port 12000
+	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And La partie a débuté
+    When Le client d'id 2 quitte la partie
+    Then Tous les clients sont informés du départ du client 2 excepté le client 2
+    And Les dominos du client 2 sont remis dans la pioche
+    And Le client 2 ne fait plus parti de la game
+
+Scenario: Un client quitte en pleine game et il ne reste plus qu'un joueur
+    Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Il existe une game avec le client 1 et 2 pour 2 joueurs
+    And La partie a débuté
+    When Le client d'id 1 quitte la partie
+    Then La game n'existe plus
+    And Tous les clients sont informés que la game est finie sauf le client 1

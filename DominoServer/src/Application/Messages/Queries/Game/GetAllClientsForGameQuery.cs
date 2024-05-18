@@ -1,4 +1,5 @@
 ﻿using Application.Common;
+using Application.Exceptions.Game;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 
@@ -15,7 +16,7 @@ public class GetAllClientsForGameQueryHandler(IClientManager clientManager, IGam
 {
     public Task<List<IClient>> Handle(GetAllClientsForGameQuery request, CancellationToken cancellationToken)
     {
-        Game game = gameManager.GetById(request.GameId);
+        Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
         List<IClient> allClients = clientManager.GetAllClients();
         List<IClient> clientsInGame = [];
 

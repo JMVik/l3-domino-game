@@ -18,7 +18,7 @@ public class SaveGameCommandHandler(IGameManager gameManager, IGameRepository ga
 {
     public Task<Unit> Handle(SaveGameCommand request, CancellationToken cancellationToken)
     {
-        //Game game = gameManager.GetById(request.GameId);
+        //Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
         //gameRepository.Save(game);
         gameManager.DeleteGame(request.GameId);
         return Task.FromResult(Unit.Value);

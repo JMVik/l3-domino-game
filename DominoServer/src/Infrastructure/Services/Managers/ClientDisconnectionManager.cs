@@ -16,6 +16,32 @@ public class ClientDisconnectionManager(IMessageDispatcher dispatcher)
         {
             await SendPlayerLeftToAllClientsInLobby(disconnectionResult);
         }
+
+        if (disconnectionResult.LeaveGameResult is not null)
+        {
+            await SendPlayerGameLeftToAllClientsInGame(disconnectionResult);
+        }
+    }
+
+    private async Task SendPlayerGameLeftToAllClientsInGame(DisconnectionResult disconnectionResult)
+    {
+        LeaveGameResult result = disconnectionResult.LeaveGameResult!;
+        if (result.Game is null) // The game has been deleted
+        {
+            NetworkFrame networkFrame = new(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)));
+            foreach (IClient clientInGame in result.ClientsInGame)
+            {
+                await clientInGame.SendAsync(networkFrame);
+            }
+        }
+        else
+        {
+            NetworkFrame networkFrame = new(MessageFrameBuilder.PlayerLeftGameFrame(DtoBuilder.GetPlayerDto(disconnectionResult.UserConcerned!)));
+            foreach (IClient clientInGame in result.ClientsInGame)
+            {
+                await clientInGame.SendAsync(networkFrame);
+            }
+        }
     }
 
     private async Task SendPlayerLeftToAllClientsInLobby(DisconnectionResult disconnectionResult)

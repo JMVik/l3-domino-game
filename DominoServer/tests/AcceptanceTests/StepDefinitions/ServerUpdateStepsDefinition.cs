@@ -182,7 +182,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
-            Check.That(dto.GameFinished).IsTrue();
+            Check.That(dto.NormalFinish).IsTrue();
         }
     }
 

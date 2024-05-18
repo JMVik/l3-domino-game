@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces.Managers;
 using Application.Interfaces.Repositories;
-
+using CommonTests;
 using CommonTests.Fixtures;
 
 using Domain;
@@ -152,5 +152,20 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
         Check.That(chatDto.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
         Check.That(chatDto.Name).IsEqualTo("Global");
+    }
+
+    [Then("Tous les clients sont notifiés du départ de la game du client excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuDepartDeLaGameDuClientExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.ThatCode(() => clientLeft.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftGame)).Throws<MessageFrameNotFoundException>();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftGame);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+            Check.That(player.Id).IsEqualTo(clientLeft.User!.Id);
+        }
     }
 }

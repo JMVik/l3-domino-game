@@ -3,19 +3,23 @@ using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Interfaces.Repositories;
 
+using CommonTests;
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
 using Domain;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+using Infrastructure.Services.Managers;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -212,6 +216,16 @@ public class BaseStepsDefinition
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
+    
+    [Given("La partie a débuté")]
+    public void GivenLaPartieADebute()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id)!;
+        game.DistributeDominoes();
+        game.StartTimer.HasStarted = false;
+        game.PlaceFirstDomino();
+        game.NextTurn();
+    }
 
     [Then(@"Le client (.*) reçoit une erreur de type ""([^""]*)""")]
     public void ThenLeClientRecoitUneErreurDeType(int clientId, string error)
@@ -236,6 +250,20 @@ public class BaseStepsDefinition
             MessageFrame mf = client.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftLobby);
             PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
             Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+        }
+    }
+
+    [Then("Tous les clients sont informés que la game est finie sauf le client (.*)")]
+    public void ThenTousLesClientsSontInformesQueLaGameEstFinieSaufLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.ThatCode(() => clientLeft.GetMessageFrameByCommandType(FrameCommandType.EndGame)).Throws<MessageFrameNotFoundException>();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.NormalFinish).IsFalse();
         }
     }
 

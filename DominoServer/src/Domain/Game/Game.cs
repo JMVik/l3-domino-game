@@ -24,7 +24,7 @@ public class Game
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
     public GameMode Mode { get; set; }
-    public int TotalBet { get; set; } = 0;
+    public int TotalBet { get; set; }
 
     private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
@@ -153,11 +153,13 @@ public class Game
     {
         bool gameBlocked = true;
         foreach (GamePlayer player in Players)
+        {
             if (placer.GetPlayerPossibleMoves(player).Count != 0)
             {
                 gameBlocked = false;
                 break;
             }
+        }
         return gameBlocked && Stack.IsEmpty();
     }
 
@@ -175,7 +177,9 @@ public class Game
             .ThenBy(player => player.Hand.Count);
 
         foreach (GamePlayer player in orderedPlayers)
+        {
             Classement.Add(player.Id);
+        }
     }
 
     public void CalculateTotalBet()
@@ -188,24 +192,22 @@ public class Game
         }
     }
 
-    public void ScoreDistributionPlayers()
+    public bool PlayerLeave(GamePlayer player)
     {
-        double[] distribution = new double[Players.Count];
-        double sum = 0.0;
-
-        for (int i = 0; i < Players.Count; i++)
+        bool res = false;
+        GamePlayer playerPlaying = Players[currentPlayerIndex];
+        Players.Remove(player);
+        if (playerPlaying.Id == player.Id)
         {
-            distribution[i] = 1.0 / (i + 1);
-            sum += distribution[i];
+            NextTurn();
+            res = true;
         }
-
-        for (int i = 0; i < Players.Count; i++)
+        currentPlayerIndex = Players.IndexOf(playerPlaying);
+        foreach (Domino domino in player.Hand)
         {
-            long playerId = Classement[i];
-            GamePlayer player = Players.First(p => p.Id == playerId);
-            int points = (int)(TotalBet * (distribution[i] / sum));
-            player.Score += points;
+            Stack.Add(domino);
         }
+        return res;
     }
 
     // Need for test only

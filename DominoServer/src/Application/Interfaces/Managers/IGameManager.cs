@@ -11,7 +11,7 @@ public interface IGameManager
     public const int GameTimerGeneral = 600;
     public const int GameTimerPerPlayer = 30;
 
-    Game GetById(int gameId);
+    Game? GetById(int gameId);
     void CreateGameFromLobby(Lobby lobby, int seed);
     Game? GetForClient(IClient client);
     bool AllPlayersReadyForGame(int gameId);
@@ -28,4 +28,5 @@ public interface IGameManager
     List<Game> GetGamesWithPlayerTurnTimerStarted();
     void UpdatePlayerTurnTimer(int gameId, int newDuration);
     void DeleteGame(int gameId);
+    bool PlayerLeave(int gameId, IClient playerLeaving);
 }

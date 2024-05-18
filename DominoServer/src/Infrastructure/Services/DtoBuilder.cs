@@ -159,12 +159,20 @@ public static class DtoBuilder
         };
     }
 
-    public static EndGameDto GetEndGameDto(bool gameFinished, Game game)
+    public static EndGameDto GetEndGameDto(bool normalFinish, Game game)
     {
         return new EndGameDto
         {
-            GameFinished = gameFinished,
+            NormalFinish = normalFinish,
             Classement = game.Classement
+        };
+    }
+
+    public static EndGameDto GetEndGameDto(bool normalFinish)
+    {
+        return new EndGameDto
+        {
+            NormalFinish = normalFinish
         };
     }
 
@@ -227,18 +235,6 @@ public static class DtoBuilder
                 Side1 = d.Side1,
                 Side2 = d.Side2,
             }).ToList()
-        };
-    }
-
-    public static ResponseObjectDto<ChatDto> GetResponseChatDto(Chat chat)
-    {
-        return new ResponseObjectDto<ChatDto>
-        {
-            Object = new ChatDto
-            {
-                Id = chat.Id,
-                Name = chat.Name
-            }
         };
     }
 

@@ -34,18 +34,17 @@
         DominoDistribution,
         ChangePlayerTurn,
         PlayerPlays,
-        PlayerPoints,
-        Draw,
         PossibleMoves,
         NumberOfDominoPerPlayer,
         EndGame,
+        LeaveGame,
+        PlayerLeftGame,
 
         // Chat Command Type
         JoinChat,
         SendChatMessage,
         ReceiveChatMessage,
         LeaveChat,
-        Report,
 
         // Friends
         SendFriendRequest,

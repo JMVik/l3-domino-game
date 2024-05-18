@@ -1,4 +1,5 @@
-﻿using Application.Common;
+﻿using Application;
+using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.Game;
 using Application.Messages.Queries.Game;
@@ -22,6 +23,7 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
     {
         handler.RegisterHandler(FrameCommandType.ReadyInGame, ReadyInGameCallback);
         handler.RegisterHandler(FrameCommandType.PlayerPlays, PlayerPlaysCallback);
+        handler.RegisterHandler(FrameCommandType.LeaveGame, LeaveGameCallback);
     }
 
     private async Task ReadyInGameCallback(MessageFrame frame, IClient client)
@@ -96,6 +98,29 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         else if (gameAction.Type == GameActionType.NextPlayerCanPlay)
         {
             await SendPlayerPossibleMoves(clientsInGame);
+        }
+    }
+
+    private async Task LeaveGameCallback(MessageFrame frame, IClient client)
+    {
+        LeaveGameResult result = await dispatcher.Dispatch(new LeaveGameCommand(client));
+        await SendOkToClient(client, frame.CommandType);
+
+        if (result.Game is null) // The game has been deleted
+        {
+            NetworkFrame networkFrame = new(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)));
+            foreach (IClient clientInGame in result.ClientsInGame)
+            {
+                await clientInGame.SendAsync(networkFrame);
+            }
+        }
+        else
+        {
+            NetworkFrame networkFrame = new(MessageFrameBuilder.PlayerLeftGameFrame(DtoBuilder.GetPlayerDto(client.User!)));
+            foreach (IClient clientInGame in result.ClientsInGame)
+            {
+                await clientInGame.SendAsync(networkFrame);
+            }
         }
     }
 
