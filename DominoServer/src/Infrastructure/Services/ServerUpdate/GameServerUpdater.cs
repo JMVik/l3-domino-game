@@ -14,11 +14,13 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 {
     private TimeSpan timeElapsedBeforeGame;
     private TimeSpan timeElapsedGeneralGame;
+    private TimeSpan timeElapsedTurnPerPlayer;
 
     public async Task UpdateAsync(TimeSpan deltaTime)
     {
         timeElapsedBeforeGame += deltaTime;
         timeElapsedGeneralGame += deltaTime;
+        timeElapsedTurnPerPlayer += deltaTime;
 
         await CheckForTimerBeforeStart();
         await CheckForGeneralTimerInGames();
@@ -93,14 +95,14 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
     private async Task CheckForPlayerTurnTimer()
     {
-        if (timeElapsedGeneralGame.TotalSeconds < 1)
+        if (timeElapsedTurnPerPlayer.TotalSeconds < 1)
         {
             return;
         }
 
-        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdatePlayerTurnGameTimerCommand((int)timeElapsedGeneralGame.TotalSeconds));
+        List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdatePlayerTurnGameTimerCommand((int)timeElapsedTurnPerPlayer.TotalSeconds));
 
-        timeElapsedGeneralGame -= new TimeSpan(0, 0, (int)timeElapsedGeneralGame.TotalSeconds);
+        timeElapsedTurnPerPlayer -= new TimeSpan(0, 0, (int)timeElapsedTurnPerPlayer.TotalSeconds);
 
         foreach (int gameId in gamesWithTimerExpired)
         {

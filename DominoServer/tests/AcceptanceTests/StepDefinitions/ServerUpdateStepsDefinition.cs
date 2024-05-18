@@ -125,9 +125,9 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
-            currentPlayerId = dto.IdUserPlaying;
             Check.That(dto.IdUserPlaying).IsStrictlyGreaterThan(0);
-            Check.That(currentPlayerId).IsEqualTo(game.PlayerPlaying.Id);
+            currentPlayerId = dto.IdUserPlaying;
+            Check.That(dto.IdUserPlaying).IsNotEqualTo(game.LastGameMove.PlayerId);
         }
     }
 
@@ -142,12 +142,12 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
                 MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
                 PossibleMovesDto dto = frame.GetObjectFromMessage<PossibleMovesDto>();
                 Check.That(dto.Moves.Count).IsStrictlyGreaterThan(0);
-                Check.That(client.User!.Id).IsEqualTo(game.PlayerPlaying.Id);
+                Check.That(client.User!.Id).IsEqualTo(currentPlayerId);
             }
             else
             {
                 Check.ThatCode(() => client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves)).Throws<MessageFrameNotFoundException>();
-                Check.That(client.User!.Id).IsNotEqualTo(game.PlayerPlaying.Id);
+                Check.That(client.User!.Id).IsNotEqualTo(currentPlayerId);
             }
         }
     }
@@ -190,10 +190,12 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     public async Task ThenLeJoueurSuivantJoue()
     {
         await Task.Delay(3000);
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
+            Check.That(dto.IdUserPlaying).IsNotEqualTo(game.LastGameMove.PlayerId);
             Check.That(dto.Timer.HasStarted).IsTrue();
             Check.That(dto.Timer.Duration).IsLessOrEqualThan(IGameManager.GameTimerPerPlayer);
         }
