@@ -8,6 +8,8 @@ using UnityEngine;
 
 public class PlayerRankings : MonoBehaviour
 {
+    [SerializeField] private GameObject panelRankings;
+    [SerializeField] private GameObject panelError;
     [SerializeField] private List<PlayerRank> playerRanks = new();
 
     public void ShowRankings(LobbyDto lobby, EndGameDto dto)
@@ -19,7 +21,8 @@ public class PlayerRankings : MonoBehaviour
 
         if (!dto.NormalFinish)
         {
-            //TODO:
+            panelRankings.SetActive(false);
+            panelError.SetActive(true);
             return;
         }
 

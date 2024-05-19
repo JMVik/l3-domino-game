@@ -14,7 +14,7 @@ public class ChatManager : MonoBehaviour
 
     private IClient client;
     private List<Chat> chats = new();
-
+    private static readonly List<ChatDto> ChatsConnected = new();
 
     private void Awake()
     {
@@ -57,8 +57,14 @@ public class ChatManager : MonoBehaviour
 
     private void OnActiveSceneChanged(Scene oldScene, Scene newScene)
     {
-        //Debug.Log("Scene changed!");
         FindChatsInScene();
+        lock (ChatsConnected)
+        {
+            foreach (ChatDto chatConnected in ChatsConnected.ToList())
+            {
+                JoinChatCallback(chatConnected);
+            }
+        }
     }
 
     private void ReceiveChatMessageCallback(ReceiveChatMessageDto dto)
@@ -73,6 +79,10 @@ public class ChatManager : MonoBehaviour
 
     private void JoinChatCallback(ChatDto dto)
     {
+        lock (ChatsConnected)
+        {
+            ChatsConnected.Add(dto);
+        }
         foreach (Chat chat in chats)
         {
             List<Tuple<GameObject, GameObject>> objsAndContainers = chat.JoinChat(dto);
@@ -85,6 +95,10 @@ public class ChatManager : MonoBehaviour
 
     private void LeaveChatCallback(ChatDto dto)
     {
+        lock (ChatsConnected)
+        {
+            ChatsConnected.Remove(ChatsConnected.First(c => c.Id == dto.Id));
+        }
         foreach (Chat chat in chats)
         {
             chat.LeaveChat(dto);

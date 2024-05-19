@@ -7,11 +7,12 @@ using Domain;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using Microsoft.Extensions.Logging;
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services.ServerUpdate;
 
-public class GameServerUpdater(IMessageDispatcher dispatcher)
+public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServerUpdater> logger)
 {
     private TimeSpan timeElapsedBeforeGame;
     private TimeSpan timeElapsedGeneralGame;
@@ -41,6 +42,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
         foreach (int gameId in gamesWithTimerExpired)
         {
+            logger.LogInformation("Game {gameId} has timer expired", gameId);
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
             Game game = await dispatcher.Dispatch(new GameStartingCommand(gameId));
             Chat chat = await dispatcher.Dispatch(new ClientsInGameJoinChatCommand(game.Id));
@@ -85,6 +87,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
         foreach (int gameId in gamesWithTimerExpired)
         {
+            logger.LogInformation("Game {gameId} has general timer expired", gameId);
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
             Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
             Chat chat = await dispatcher.Dispatch(new GetChatQuery(game.ChatId));
@@ -115,6 +118,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
 
         foreach (int gameId in gamesWithTimerExpired)
         {
+            logger.LogInformation("Game {gameId} has player timer expired", gameId);
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
             Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
 
