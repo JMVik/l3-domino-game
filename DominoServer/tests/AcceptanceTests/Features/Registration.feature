@@ -30,5 +30,5 @@ Scenario: Un client veut s'inscrire avec un login trop long
 
 Scenario: Un client veut s'inscrire avec un mot de passe incorrect
 	Given Un client d'id 1 connecté au serveur
-	When Le client 1 demande à s inscrire avec l email "user@user.fr", le login "login2" et le mdp "pass"
+	When Le client 1 demande à s inscrire avec l email "user@user.fr", le login "login" et le mdp "pass"
 	Then Le client 1 reçoit une erreur de type "InvalidRegexPassword"
