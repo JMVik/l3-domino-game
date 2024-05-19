@@ -11,7 +11,7 @@ public class GamePlayerItem : MonoBehaviour
     [SerializeField] private PlayerTimer playerTimer;
 
     public PlayerDto Player { get; private set; }
-    public bool IsActive { get; private set; }
+    public bool IsActive { get; set; }
 
     public void SetUpPlayer(PlayerDto player)
     {

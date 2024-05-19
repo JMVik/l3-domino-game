@@ -40,13 +40,9 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.NumberOfDominoPerPlayerEvent += NumberOfDominoPerPlayerCallback;
         client.EventHandlers.EndGameEvent += EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
+        client.EventHandlers.LeaveGameResponseEvent += LeaveGameCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
-    }
-
-    private void GameGeneralTimerCallback(TimerDto dto)
-    {
-        gameTimer.StartTimer(dto.Duration);
     }
 
     private void OnDestroy()
@@ -61,14 +57,36 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.NumberOfDominoPerPlayerEvent -= NumberOfDominoPerPlayerCallback;
         client.EventHandlers.EndGameEvent -= EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
+        client.EventHandlers.PlayerLeftGameEvent -= PlayerLeftGameCallback;
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
 
+    private void LeaveGameCallback(ResponseDto dto)
+    {
+        if (!dto.OkResult)
+        {
+            Debug.LogError($"LeaveGameCallback failed : {dto.ErrorType}");
+        }
+        SceneManager.LoadScene(1);
+    }
+
+    private void GameGeneralTimerCallback(TimerDto dto)
+    {
+        gameTimer.StartTimer(dto.Duration);
+    }
+
     private void PlayerLeftGameCallback(PlayerDto dto)
     {
-        //TODO
-        Debug.Log($"Player {dto.Name} left");
+        lobby.Players.Remove(lobby.Players.First(p => p.Id == dto.Id));
+
+        foreach (GamePlayerItem player in gamePlayers)
+        {
+            if (player.Player == null || player.Player.Id == client.User!.Id) continue;
+            player.gameObject.SetActive(false);
+            player.IsActive = false;
+        }
+        SetUpGameFromLobby(lobby);
     }
 
     private void GameStartingTimerCallback(TimerDto dto)
@@ -206,6 +224,10 @@ public class GameManager : MonoBehaviour
     public void QuitGame()
     {
         client.AddToSendQueue(MessageFrameBuilder.LeaveGameFrame());
+    }
+
+    public void QuitScene()
+    {
         SceneManager.LoadScene(1);
     }
 }

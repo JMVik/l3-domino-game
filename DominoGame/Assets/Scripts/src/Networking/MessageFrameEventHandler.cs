@@ -25,6 +25,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
     public event Action<ResponseDto> PlayerPlaysResponseEvent;
+    public event Action<ResponseDto> LeaveGameResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -73,6 +74,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.JoinLobbyWithCode:
                 JoinLobbyWithCodeResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.LeaveGame:
+                LeaveGameResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 

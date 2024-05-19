@@ -23,7 +23,22 @@ public class LeaveGameCommandHandler(IGameManager gameManager, IMessageDispatche
         Game game = gameManager.GetForClient(request.PlayerLeaving) ?? throw new GameNotFoundForPlayerException("Game was not found");
         res.Game = game;
         res.Chat = chatManager.GetById(game.ChatId) ?? throw new ChatNotFoundException($"Chat with id {game.ChatId} not found");
-        bool playerWhoLeftWasThePlayerWhoIsPlaying = gameManager.PlayerLeave(game.Id, request.PlayerLeaving);
+        bool playerWhoLeftWasThePlayerWhoIsPlaying;
+
+        /*
+         * Here it's a bit tricky, because depending on a combination of circumstances,
+         * there may be a forced player change at the same time as a player quits.
+         */
+        try
+        {
+            playerWhoLeftWasThePlayerWhoIsPlaying = gameManager.PlayerLeave(game.Id, request.PlayerLeaving);
+        }
+        catch
+        {
+            await Task.Delay(1000, cancellationToken);
+            playerWhoLeftWasThePlayerWhoIsPlaying = gameManager.PlayerLeave(game.Id, request.PlayerLeaving);
+        }
+
         res.PlayerTurnChanged = playerWhoLeftWasThePlayerWhoIsPlaying;
         res.ClientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));
 

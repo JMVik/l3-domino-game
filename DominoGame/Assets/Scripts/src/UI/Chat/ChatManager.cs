@@ -62,7 +62,14 @@ public class ChatManager : MonoBehaviour
         {
             foreach (ChatDto chatConnected in ChatsConnected.ToList())
             {
-                JoinChatCallback(chatConnected);
+                foreach (Chat chat in chats)
+                {
+                    List<Tuple<GameObject, GameObject>> objsAndContainers = chat.JoinChat(chatConnected);
+                    foreach (Tuple<GameObject, GameObject> objAndContainer in objsAndContainers)
+                    {
+                        objAndContainer.Item1.transform.SetParent(objAndContainer.Item2.transform, false);
+                    }
+                }
             }
         }
     }
