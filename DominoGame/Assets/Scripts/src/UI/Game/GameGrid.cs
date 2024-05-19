@@ -151,7 +151,6 @@ public class GameGrid : MonoBehaviour
     {
         if (Input.GetMouseButton(1))
         {
-            Debug.Log("Right click");
             if (!IsDragging)
             {
                 IsDragging = true;
