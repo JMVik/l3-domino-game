@@ -13,7 +13,6 @@ public class DominoPlacement : MonoBehaviour
     private float positionChangeDouble = 114f;
     private float borderChangeDouble = 60f;
     private float positionChangeSingle = 154f;
-    private float borderChangeSingle = 100f;
 
     public void PlaceLeft()
     {

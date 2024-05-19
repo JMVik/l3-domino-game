@@ -205,6 +205,7 @@ public class GameManager : MonoBehaviour
 
     public void QuitGame()
     {
+        client.AddToSendQueue(MessageFrameBuilder.LeaveGameFrame());
         SceneManager.LoadScene(1);
     }
 }

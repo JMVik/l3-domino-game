@@ -98,7 +98,7 @@ public class FriendshipStepsDefinition : BaseStepsDefinition
     [When(@"Le client (.*) envoie une demande d'ami à ""([^""]*)""")]
     public async Task WhenLeClientEnvoieUneDemandeDamiA(int clientId, string login)
     {
-        await SendRequest(MessageFrameBuilder.FriendRequestFrame(new FriendDto
+        await SendRequest(MessageFrameBuilder.FriendRequestFrame(new FriendRequestDto
         {
             Login = login
         }), GetClientWithId(clientId));
@@ -107,7 +107,7 @@ public class FriendshipStepsDefinition : BaseStepsDefinition
     [When(@"Le client (.*) accepte la demande d'ami de ""([^""]*)""")]
     public async Task WhenLeClientAccepteLaDemandeDamiDe(int clientId, string login)
     {
-        await SendRequest(MessageFrameBuilder.AcceptFriendRequestFrame(new FriendDto
+        await SendRequest(MessageFrameBuilder.AcceptFriendRequestFrame(new FriendRequestDto
         {
             Login = login
         }), GetClientWithId(clientId));
@@ -116,7 +116,7 @@ public class FriendshipStepsDefinition : BaseStepsDefinition
     [When(@"Le client (.*) refuse la demande d'ami de ""([^""]*)""")]
     public async Task WhenLeClientRefuseLaDemandeDamiDe(int clientId, string login)
     {
-        await SendRequest(MessageFrameBuilder.DeclineFriendRequestFrame(new FriendDto
+        await SendRequest(MessageFrameBuilder.DeclineFriendRequestFrame(new FriendRequestDto
         {
             Login = login
         }), GetClientWithId(clientId));

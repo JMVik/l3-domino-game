@@ -66,16 +66,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: -375
-        inSlope: -1500
-        outSlope: -1500
+        value: -300
+        inSlope: -1200
+        outSlope: -1200
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: -750
+        value: -600
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -153,16 +153,16 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: -375
-        inSlope: -1500
-        outSlope: -1500
+        value: -300
+        inSlope: -1200
+        outSlope: -1200
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.5
-        value: -750
+        value: -600
         inSlope: 0
         outSlope: 0
         tangentMode: 136

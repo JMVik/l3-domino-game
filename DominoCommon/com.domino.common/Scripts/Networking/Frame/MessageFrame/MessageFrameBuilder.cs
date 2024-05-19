@@ -97,13 +97,13 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame CheckEndGameFrame(EndGameDto dto)
             => new MessageFrame(FrameCommandType.EndGame, dto.ToJson());
 
-        public static MessageFrame FriendRequestFrame(FriendDto dto)
+        public static MessageFrame FriendRequestFrame(FriendRequestDto dto)
             => new MessageFrame(FrameCommandType.SendFriendRequest, dto.ToJson());
 
-        public static MessageFrame AcceptFriendRequestFrame(FriendDto dto)
+        public static MessageFrame AcceptFriendRequestFrame(FriendRequestDto dto)
             => new MessageFrame(FrameCommandType.AcceptFriendRequest, dto.ToJson());
 
-        public static MessageFrame DeclineFriendRequestFrame(FriendDto dto)
+        public static MessageFrame DeclineFriendRequestFrame(FriendRequestDto dto)
             => new MessageFrame(FrameCommandType.DeclineFriendRequest, dto.ToJson());
 
         public static MessageFrame GetAllFriendRequestsFrame()

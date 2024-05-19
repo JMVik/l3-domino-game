@@ -12,15 +12,15 @@ public class PlayerRankings : MonoBehaviour
 
     public void ShowRankings(LobbyDto lobby, EndGameDto dto)
     {
+        foreach (PlayerRank rank in playerRanks)
+        {
+            rank.gameObject.SetActive(false);
+        }
+
         if (!dto.NormalFinish)
         {
             //TODO:
             return;
-        }
-
-        foreach (PlayerRank rank in playerRanks)
-        {
-            rank.gameObject.SetActive(false);
         }
 
         for (int i = 0; i < dto.Classement.Count && i < 3; i++)

@@ -27,21 +27,21 @@ public class FriendFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandl
 
     private async Task SendFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
         await dispatcher.Dispatch(new SendFriendRequestCommand(dto.Login, client));
         await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task DeclineFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
         await dispatcher.Dispatch(new DeclineFriendRequestCommand(dto.Login, client));
         await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task AcceptFriendRequestCallback(MessageFrame frame, IClient client)
     {
-        FriendDto dto = frame.GetObjectFromMessage<FriendDto>();
+        FriendRequestDto dto = frame.GetObjectFromMessage<FriendRequestDto>();
         await dispatcher.Dispatch(new AcceptFriendRequestCommand(dto.Login, client));
         await SendOkToClient(client, frame.CommandType);
     }
