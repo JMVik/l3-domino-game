@@ -17,6 +17,8 @@ public class GameGrid : MonoBehaviour
     public float GridMovementSpeed = 200;
     public float MaxGridScale = 2f;
     public float MinGridScale = 0.3f;
+    private bool IsDragging = false;
+    private Vector3 oldMousePosition;
 
     [Header("Grid max placement")] 
     public float MaxGridX = 160f;
@@ -100,11 +102,12 @@ public class GameGrid : MonoBehaviour
             GridContainer.transform.localScale = initialGridScale;
         }
 
-        CheckForMovingGrid();
+        CheckForMovingGridArrows();
         CheckForScroll();
+        CheckForMovingGridClick();
     }
 
-    private void CheckForMovingGrid()
+    private void CheckForMovingGridArrows()
     {
         if (Input.GetKey(KeyCode.RightArrow))
         {
@@ -141,6 +144,34 @@ public class GameGrid : MonoBehaviour
                 MaxGridScale
             ) / GridContainer.transform.localScale.x;
             GridContainer.transform.localScale *= scrollFactor;
+        }
+    }
+
+    private void CheckForMovingGridClick()
+    {
+        if (Input.GetMouseButton(1))
+        {
+            Debug.Log("Right click");
+            if (!IsDragging)
+            {
+                IsDragging = true;
+                oldMousePosition = Input.mousePosition;
+                return;
+            }
+            Vector3 oldPosition = GridContainer.transform.localPosition;
+            Vector3 changingPosition = Input.mousePosition - oldMousePosition;
+            GridContainer.transform.localPosition += changingPosition;
+            // Check if the grid is out of the screen
+            GridContainer.transform.localPosition = new Vector3(
+                Mathf.Clamp(GridContainer.transform.localPosition.x, -MaxGridX, MaxGridX),
+                Mathf.Clamp(GridContainer.transform.localPosition.y, -MaxGridY, MaxGridY),
+                0
+            );
+            oldMousePosition = Input.mousePosition;
+        }
+        else if (IsDragging)
+        {
+            IsDragging = false;
         }
     }
 
