@@ -5,18 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/MenuScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/MenuPlayScene.unity
-    guid: fcdc968adf22c0d4ebc352e4ada8ea25
-  - enabled: 1
-    path: Assets/Scenes/JeuScene.unity
-    guid: 8999962bd63d76645a2f8a5fedf084cb
+    guid: f45b621cc1621334495b49596fc9f73b
   - enabled: 0
+    path: Assets/Scenes/JeuScene.unity
+    guid: 06a6a4da02737724b832182a8125f30a
+  - enabled: 1
     path: Assets/Scenes/GameScene.unity
-    guid: c604de2482668e548b8b044e63b225dd
+    guid: 8f47adce964adbb4c9eade8fa30f70c6
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 97e4ed92ae03b4943b109a0964332547, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 267f0deac63304fccb3b9761d446dc8f, type: 2}

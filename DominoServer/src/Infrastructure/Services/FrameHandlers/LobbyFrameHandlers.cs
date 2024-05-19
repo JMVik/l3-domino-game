@@ -61,8 +61,12 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
 
     private async Task LeaveLobbyCallback(MessageFrame frame, IClient client)
     {
-        Lobby? lobby = await dispatcher.Dispatch(new LeaveLobbyCommand(client));
-        await SendOkToClient(client, frame.CommandType);
+        (Lobby? lobby, Chat? item2) = await dispatcher.Dispatch(new LeaveLobbyCommand(client));
+        NetworkFrame networkFrame = new([
+            MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), frame.CommandType),
+            MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(item2))
+        ]);
+        await client.SendAsync(networkFrame);
 
         if (lobby is null) return; // The lobby has been deleted
 

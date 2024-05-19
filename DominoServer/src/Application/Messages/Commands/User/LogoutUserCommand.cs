@@ -1,4 +1,5 @@
 ﻿using Application.Common;
+using Application.Exceptions.Chat;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.Game;
@@ -45,6 +46,8 @@ public class LogoutUserCommandHandler(IMessageDispatcher dispatcher, ITokenManag
         {
             result.LeaveGameResult = await dispatcher.Dispatch(new LeaveGameCommand(request.Client));
         }
+
+        result.GlobalChat = chatManager.GetById(chatManager.GlobalChatId) ?? throw new ChatNotFoundException($"Chat with id {chatManager.GlobalChatId} not found");
 
         tokenManager.RemoveTokenForClientIfPresent(request.Client);
         request.Client.IsLoggedIn = false;

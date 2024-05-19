@@ -9,7 +9,7 @@ using Timer = Domain.Timer;
 
 namespace Infrastructure.Services.Managers;
 
-public class GameManager : IGameManager
+public class GameManager(IChatManager chatManager) : IGameManager
 {
     private readonly List<Game> games = [];
 
@@ -24,9 +24,13 @@ public class GameManager : IGameManager
     public void CreateGameFromLobby(Lobby lobby, int seed)
     {
         List<GamePlayer> players = lobby.PlayersInLobby.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
+        Game game = new(lobby.Id, players, lobby.Ranked ? GameMode.Ranked : GameMode.UnRanked, seed)
+        {
+            ChatId = chatManager.CreateChat("Game")
+        };
         lock (games)
         {
-            games.Add(new Game(lobby.Id, players, lobby.Ranked ? GameMode.Ranked : GameMode.UnRanked, seed));
+            games.Add(game);
         }
     }
 
@@ -151,10 +155,13 @@ public class GameManager : IGameManager
 
     public void DeleteGame(int gameId)
     {
+        Game game;
         lock (games)
         {
-            games.Remove(games.First(g => g.Id == gameId));
+            game = games.First(g => g.Id == gameId);
+            games.Remove(game);
         }
+        chatManager.DeleteChat(game.ChatId);
     }
 
     public bool PlayerLeave(int gameId, IClient playerLeaving)

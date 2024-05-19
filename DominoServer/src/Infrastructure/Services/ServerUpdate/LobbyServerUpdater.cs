@@ -2,8 +2,9 @@
 using Application.Interfaces;
 using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
+using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Lobby;
-
+using Domain;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
@@ -34,17 +35,20 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher, ISeedGenerator se
         foreach (int lobbyId in lobbiesWithTimerExpired)
         {
             List<IClient> clients = await dispatcher.Dispatch(new GetAllClientsForLobbyQuery(lobbyId));
-            await SendTimerExpiredToAllClientInLobby(clients);
+            Lobby lobby = await dispatcher.Dispatch(new GetLobbyQuery(lobbyId));
+            Chat chat = await dispatcher.Dispatch(new GetChatQuery(lobby.ChatId));
+
+            NetworkFrame frame = new([
+                MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat)),
+                MessageFrameBuilder.LobbyTimerExpiredFrame()
+            ]);
+            foreach (IClient clientInLobby in clients)
+            {
+                await clientInLobby.SendAsync(frame);
+            }
+
             await dispatcher.Dispatch(new CreateGameCommand(lobbyId, seedGenerator.GetNewSeed()));
             await dispatcher.Dispatch(new DeleteLobbyCommand(lobbyId));
-        }
-    }
-
-    private static async Task SendTimerExpiredToAllClientInLobby(List<IClient> clients)
-    {
-        foreach (IClient clientInLobby in clients)
-        {
-            await clientInLobby.SendAsync(new NetworkFrame(MessageFrameBuilder.LobbyTimerExpiredFrame()));
         }
     }
 }

@@ -5,16 +5,16 @@ using UnityEngine.UI;
 
 public class PlayerTimer : MonoBehaviour
 {
-    [SerializeField] private float timerPerTurn = 60f;
-
     public Image PlayerTimerIndicator;
 
     private Coroutine autoClose;
+    private float timerPerTurn;
 
-    public void StartTimer()
+    public void StartTimer(int timerDuration)
     {
+        timerPerTurn = timerDuration;
         PlayerTimerIndicator.enabled = true;
-        autoClose = StartCoroutine(AutoClosePopup(timerPerTurn));
+        autoClose = StartCoroutine(AutoClosePopup(timerDuration));
         PlayerTimerIndicator.fillAmount = 1f;
     }
 

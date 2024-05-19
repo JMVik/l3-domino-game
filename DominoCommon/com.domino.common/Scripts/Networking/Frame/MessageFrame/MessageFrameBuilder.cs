@@ -129,5 +129,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame PlayerLeftGameFrame(PlayerDto dto)
             => new MessageFrame(FrameCommandType.PlayerLeftGame, dto.ToJson());
+
+        public static MessageFrame LeaveChatFrame(ChatDto dto)
+            => new MessageFrame(FrameCommandType.LeaveChat, dto.ToJson());
     }
 }

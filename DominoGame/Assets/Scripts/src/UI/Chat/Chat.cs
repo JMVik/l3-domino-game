@@ -6,8 +6,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 
 using TMPro;
 
-using Unity.VisualScripting;
-
 using UnityEngine;
 
 public class Chat : MonoBehaviour

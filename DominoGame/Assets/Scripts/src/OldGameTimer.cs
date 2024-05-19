@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class GameTimer : MonoBehaviour
+public class OldGameTimer : MonoBehaviour
 {
     private float TimeLeft = 600f;
     private bool TimerOn = false;

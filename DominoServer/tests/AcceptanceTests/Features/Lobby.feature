@@ -86,6 +86,7 @@ Scenario: Un client quitte un lobby et il y a au moins un autre client
 	And Tous les clients sont notifiés du départ du client excepté le client 9
 	And Tous les clients sont notifiés du nouveau créateur du lobby excepté le client 9
 	And Le client 9 n'est plus dans le chat du lobby
+	And Le client 9 reçoit l information qu il a quitté le chat du lobby
 
 Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -94,6 +95,7 @@ Scenario: Un client quitte un lobby et il n'y avait que lui dans ce lobby
 	Then Le lobby est supprimé
 	And Le client 1 reçoit une confirmation
 	And Le chat associé au lobby est supprimé
+	And Le client 1 reçoit l information qu il a quitté le chat du lobby
 
 Scenario: Un client souhaite quitter un lobby mais il n'est pas dans un lobby
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -112,6 +114,7 @@ Scenario: Un client quitte un lobby avec un timer déjà en marche avec 2 person
 	When Le client 1 envoie une requête pour quitter le lobby
 	Then Le timer annulé est envoyé aux clients sauf au client 1
 	And Le client 1 n'est plus dans le chat du lobby
+	And Le client 1 reçoit l information qu il a quitté le chat du lobby
 
 Scenario: Un client quitte un lobby avec un timer déjà en marche avec 3 personnes
 	Given Trois clients d'id 1, 2 et 3 sont connectés et logged in
@@ -122,6 +125,7 @@ Scenario: Un client quitte un lobby avec un timer déjà en marche avec 3 person
 	When Le client 1 envoie une requête pour quitter le lobby
 	Then Un timer est envoyé aux clients sauf au client 1
 	And Le client 1 n'est plus dans le chat du lobby
+	And Le client 1 reçoit l information qu il a quitté le chat du lobby
 
 # Obtention de tous les lobby
 Scenario: Un client souhaite obtenir la liste des lobby et il existe au moins un lobby

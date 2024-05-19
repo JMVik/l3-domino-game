@@ -33,6 +33,7 @@ public class MessageFrameEventHandler
     public event Action<PlayerReadyDto> LobbyPlayerReadyStateChangedEvent;
     public event Action LobbyTimerExpiredEvent;
     public event Action<TimerDto> GameStartingTimerEvent;
+    public event Action<TimerDto> GameGeneralTimerEvent;
     public event Action<HandDto> DominoDistrubitionEvent;
     public event Action<PlayerPlayDto> PlayerPlaysEvent;
     public event Action<PlayerTurnDto> ChangePlayerTurnEvent;
@@ -42,6 +43,7 @@ public class MessageFrameEventHandler
     public event Action<ReceiveChatMessageDto> ReceiveChatMessageEvent;
     public event Action<ChatDto> JoinChatEvent;
     public event Action<ChatDto> LeaveChatEvent;
+    public event Action<PlayerDto> PlayerLeftGameEvent;
 
     public void MessageFrameReceive(MessageFrame frame)
     {
@@ -115,6 +117,9 @@ public class MessageFrameEventHandler
             case FrameCommandType.EndGame:
                 EndGameEvent?.Invoke(frame.GetObjectFromMessage<EndGameDto>());
                 break;
+            case FrameCommandType.GameGeneralTimer:
+                GameGeneralTimerEvent?.Invoke(frame.GetObjectFromMessage<TimerDto>());
+                break;
             case FrameCommandType.ReceiveChatMessage:
                 ReceiveChatMessageEvent?.Invoke(frame.GetObjectFromMessage<ReceiveChatMessageDto>());
                 break;
@@ -123,6 +128,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.LeaveChat:
                 LeaveChatEvent?.Invoke(frame.GetObjectFromMessage<ChatDto>());
+                break;
+            case FrameCommandType.PlayerLeftGame:
+                PlayerLeftGameEvent?.Invoke(frame.GetObjectFromMessage<PlayerDto>());
                 break;
         }
     }

@@ -25,9 +25,9 @@ public class GamePlayerItem : MonoBehaviour
         dominoCountText.text = $"{numberOfDomino}";
     }
 
-    public void StartTurn()
+    public void StartTurn(int timerDuration)
     {
-        playerTimer.StartTimer();
+        playerTimer.StartTimer(timerDuration);
     }
 
     public void StopTurn()

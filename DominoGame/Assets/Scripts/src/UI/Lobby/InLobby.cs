@@ -111,7 +111,7 @@ public class InLobby : MonoBehaviour
 
     private void LobbyTimerExpiredCallback()
     {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(2);
     }
 
     private void SetTextInfo(LobbyDto lobby)

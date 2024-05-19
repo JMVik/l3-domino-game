@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces.Managers;
 using Application.Interfaces.Repositories;
+
 using CommonTests;
 using CommonTests.Fixtures;
 
@@ -10,6 +11,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+
 using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -167,5 +169,14 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
             Check.That(player.Id).IsEqualTo(clientLeft.User!.Id);
         }
+    }
+
+    [Then("Le client (.*) est informé qu il n est plus dans le chat global")]
+    public void ThenLeClientEstInformeQuIlNEstPlusDansLeChatGlobal(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
     }
 }

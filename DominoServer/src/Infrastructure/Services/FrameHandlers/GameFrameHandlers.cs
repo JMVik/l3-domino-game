@@ -2,8 +2,9 @@
 using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.Game;
+using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Game;
-
+using Domain;
 using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
@@ -104,11 +105,19 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
     private async Task LeaveGameCallback(MessageFrame frame, IClient client)
     {
         LeaveGameResult result = await dispatcher.Dispatch(new LeaveGameCommand(client));
-        await SendOkToClient(client, frame.CommandType);
+
+        NetworkFrame nframe = new([
+            MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(result.Chat)),
+            MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), frame.CommandType)
+        ]);
+        await client.SendAsync(nframe);
 
         if (result.Game is null) // The game has been deleted
         {
-            NetworkFrame networkFrame = new(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)));
+            NetworkFrame networkFrame = new([
+                MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)),
+                MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(result.Chat))
+            ]);
             foreach (IClient clientInGame in result.ClientsInGame)
             {
                 await clientInGame.SendAsync(networkFrame);
@@ -208,12 +217,16 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
     private async Task SendEndGame(int gameId, List<IClient> clientsInGame)
     {
         Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
-        EndGameDto endGameDto = DtoBuilder.GetEndGameDto(true, game);
+        Chat chat = await dispatcher.Dispatch(new GetChatQuery(game.ChatId));
+        NetworkFrame networkFrame = new([
+            MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game)),
+            MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat))
+        ]);
+
         foreach (IClient clientInGame in clientsInGame)
         {
-            await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(endGameDto)));
+            await clientInGame.SendAsync(networkFrame);
         }
-
         await dispatcher.Dispatch(new SaveGameCommand(gameId));
     }
 }

@@ -46,7 +46,7 @@ public class GameSetUp : MonoBehaviour
     //Last player to play
     public static int lastPlayer;
 
-    public GameTimer gameTimer;
+    public OldGameTimer OldGameTimer;
 
     public List<PlayerTimer> playerTimers;
     public GameObject LoadingScreenPanel;
@@ -391,7 +391,7 @@ public class GameSetUp : MonoBehaviour
 
     public void StartPlayerTimer()
     {
-        playerTimers[game.CurrentPlayer].StartTimer();
+        playerTimers[game.CurrentPlayer].StartTimer(1);
     }
     
     public void CheckEndGameWinner()

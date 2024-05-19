@@ -63,6 +63,7 @@ Scenario: Un joueur place un domino et la partie se finit
     And Un des joueurs n'a plus qu'un domino a posé
 	When Le client place son dernier domino
     Then La partie se finit
+    And Les clients sont déconnectés du chat de la game
 
 Scenario: Un joueur se trouve bloqué
 	Given Le serveur est en écoute sur le port 12000
@@ -106,6 +107,7 @@ Scenario: La partie se bloque après qu'un joueur ait posé un domino
     And Les joueurs ne peuvent poser aucun domino
 	When L'autre client place un domino
     Then La partie est bloquée et le classement est envoyé
+    And Les clients sont déconnectés du chat de la game
 
 Scenario: La partie se bloque après qu'un joueur ait pioché le dernier domino 
 	Given Le serveur est en écoute sur le port 12000
@@ -117,6 +119,7 @@ Scenario: La partie se bloque après qu'un joueur ait pioché le dernier domino
     And Les joueurs ne peuvent poser aucun domino
 	When Le client pioche un domino
     Then La partie est bloquée et le classement est envoyé
+    And Les clients sont déconnectés du chat de la game
 
 Scenario: La partie se bloque après que les joueurs aient pioché les deux derniers domino
 	Given Le serveur est en écoute sur le port 12000
@@ -128,6 +131,7 @@ Scenario: La partie se bloque après que les joueurs aient pioché les deux dern
     And Les joueurs ne peuvent poser aucun domino
 	When Le client pioche un domino
     Then La partie est bloquée et le classement est envoyé
+    And Les clients sont déconnectés du chat de la game
 
 Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et la partie se finit
 	Given Le serveur est en écoute sur le port 12000
@@ -141,6 +145,7 @@ Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et l
 	When Le client place le domino 1, 5 sur l'emplacement 30, 29
     And Le client place le domino 1, 0 sur l'emplacement 30, 27
     Then Un joueur a posé tous ses dominos et le classement est envoyé
+    And Les clients sont déconnectés du chat de la game
 
 Scenario: Des joueurs font une partie classée et leur score est mis à jour
     Given Le serveur est en écoute sur le port 12000
@@ -168,3 +173,4 @@ Scenario: Un client quitte en pleine game et il ne reste plus qu'un joueur
     When Le client d'id 1 quitte la partie
     Then La game n'existe plus
     And Tous les clients sont informés que la game est finie sauf le client 1
+    And Les clients sont déconnectés du chat de la game

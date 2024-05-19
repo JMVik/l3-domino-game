@@ -1,8 +1,9 @@
 ﻿using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.Game;
+using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Game;
-
+using Domain;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
@@ -26,7 +27,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         await CheckForGeneralTimerInGames();
         await CheckForPlayerTurnTimer();
     }
-
+    
     private async Task CheckForTimerBeforeStart()
     {
         if (timeElapsedBeforeGame.TotalSeconds < 1)
@@ -42,6 +43,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         {
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
             Game game = await dispatcher.Dispatch(new GameStartingCommand(gameId));
+            Chat chat = await dispatcher.Dispatch(new ClientsInGameJoinChatCommand(game.Id));
             await SendHandsToPlayers(clientsInGame, game);
 
             await Task.Delay(1000); // We wait a bit before continuing
@@ -49,11 +51,11 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
             game = await dispatcher.Dispatch(new GamePlaceFirstDominoCommand(gameId));
 
             Timer generalTimer = await dispatcher.Dispatch(new GetGeneralTimerOfGameQuery(gameId));
-
             Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
 
             List<MessageFrame> framesToBeSendedToAllClients =
             [
+                MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat)),
                 MessageFrameBuilder.GameGeneralTimerFrame(DtoBuilder.GetTimerDto(generalTimer)),
                 MessageFrameBuilder.PlayerPlaysFrame(DtoBuilder.GetPlayerPlayPlaceDominoDto(game)),
                 MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
@@ -85,11 +87,18 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
         {
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
             Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
+            Chat chat = await dispatcher.Dispatch(new GetChatQuery(game.ChatId));
 
+            NetworkFrame frame = new([
+                MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat)),
+                MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game))
+            ]);
             foreach (IClient clientInGame in clientsInGame)
             {
-                await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game))));
+                await clientInGame.SendAsync(frame);
             }
+
+            await dispatcher.Dispatch(new SaveGameCommand(game.Id));
         }
     }
 

@@ -36,12 +36,11 @@ public class ChatManager : IChatManager
 
     public void ClientLeaveChat(IClient client, int chatId)
     {
-        Chat chat;
         lock (chats)
         {
-            chat = chats.First(c => c.Id == chatId);
+            Chat chat = chats.First(c => c.Id == chatId);
+            chat.Users.Remove(client.User!);
         }
-        chat.Users.Remove(client.User!);
     }
 
     public List<Chat> GetChatsForClient(IClient client)

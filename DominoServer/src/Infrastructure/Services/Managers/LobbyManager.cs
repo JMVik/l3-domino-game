@@ -45,9 +45,9 @@ public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerat
         lock (lobbies)
         {
             lobby = lobbies.First(l => l.Id == lobbyId);
+            lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.Id == player.User!.Id));
         }
 
-        lobby.PlayersInLobby.Remove(lobby.PlayersInLobby.First(p => p.Id == player.User!.Id));
         if (lobby.IsEmpty())
         {
             DeleteLobby(lobby.Id);
@@ -83,7 +83,7 @@ public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerat
     {
         lock (lobbies)
         {
-            return lobbies.FirstOrDefault(l => l.Id.Equals(lobbyId));
+            return lobbies.FirstOrDefault(l => l.Id == lobbyId);
         }
     }
 

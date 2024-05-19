@@ -1,4 +1,5 @@
 ﻿using Application.Common;
+using Application.Exceptions.Chat;
 using Application.Exceptions.Game;
 using Application.Interfaces;
 using Application.Interfaces.Managers;
@@ -13,7 +14,7 @@ public class LeaveGameCommand(IClient playerLeaving) : ICommand<LeaveGameResult>
     public IClient PlayerLeaving { get; set; } = playerLeaving;
 }
 
-public class LeaveGameCommandHandler(IGameManager gameManager, IMessageDispatcher dispatcher) : ICommandHandler<LeaveGameCommand, LeaveGameResult>
+public class LeaveGameCommandHandler(IGameManager gameManager, IMessageDispatcher dispatcher, IChatManager chatManager) : ICommandHandler<LeaveGameCommand, LeaveGameResult>
 {
     public async Task<LeaveGameResult> Handle(LeaveGameCommand request, CancellationToken cancellationToken)
     {
@@ -21,6 +22,7 @@ public class LeaveGameCommandHandler(IGameManager gameManager, IMessageDispatche
         
         Game game = gameManager.GetForClient(request.PlayerLeaving) ?? throw new GameNotFoundForPlayerException("Game was not found");
         res.Game = game;
+        res.Chat = chatManager.GetById(game.ChatId) ?? throw new ChatNotFoundException($"Chat with id {game.ChatId} not found");
         bool playerWhoLeftWasThePlayerWhoIsPlaying = gameManager.PlayerLeave(game.Id, request.PlayerLeaving);
         res.PlayerTurnChanged = playerWhoLeftWasThePlayerWhoIsPlaying;
         res.ClientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(game.Id));

@@ -12,6 +12,7 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -40,7 +41,7 @@ public class BaseStepsDefinition
     protected Game? Game { get; set; }
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
-    private static int gameIdCounter = 0;
+    private static int gameIdCounter;
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
@@ -264,6 +265,18 @@ public class BaseStepsDefinition
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
             Check.That(dto.NormalFinish).IsFalse();
+        }
+    }
+
+    [Then("Les clients sont déconnectés du chat de la game")]
+    public void ThenLesClientsSontDeconnectesDuChatDeLaGame()
+    {
+        Check.That(GetService<IChatManager>().GetById(Game!.ChatId)).IsNull();
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+            ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+            Check.That(chatDto.Id).IsEqualTo(Game!.ChatId);
         }
     }
 

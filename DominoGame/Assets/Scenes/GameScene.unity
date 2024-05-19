@@ -1140,6 +1140,7 @@ MonoBehaviour:
   gameStartTimer: {fileID: 1208877853}
   gameGrid: {fileID: 1879229400}
   playerRankings: {fileID: 1091311159}
+  gameTimer: {fileID: 1814751581}
 --- !u!1 &299863781
 GameObject:
   m_ObjectHideFlags: 0
@@ -1740,7 +1741,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b94305eefd6ff84b8a6470a4f02b6c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timerPerTurn: 60
   PlayerTimerIndicator: {fileID: 523668749}
 --- !u!1 &531420317
 GameObject:
@@ -5494,7 +5494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 06:25
+  m_text: 10:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
@@ -6541,6 +6541,7 @@ GameObject:
   - component: {fileID: 1814751578}
   - component: {fileID: 1814751580}
   - component: {fileID: 1814751579}
+  - component: {fileID: 1814751581}
   m_Layer: 5
   m_Name: PanelTimer
   m_TagString: Untagged
@@ -6606,6 +6607,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814751577}
   m_CullTransparentMesh: 1
+--- !u!114 &1814751581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814751577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64fb9757dbd17704c9829da4da9b2a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timerText: {fileID: 1427036407}
 --- !u!1001 &1838607724
 PrefabInstance:
   m_ObjectHideFlags: 0

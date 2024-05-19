@@ -9,6 +9,7 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -61,6 +62,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerStarting);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [When("Le timer de cours de partie est arrivé à expiration")]
@@ -94,8 +96,9 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     }
 
     [Then("Chaque joueur reçoit une liste de ses domino")]
-    public void ThenChaqueJoueurRecoitUneListeDeSesDomino()
+    public async Task ThenChaqueJoueurRecoitUneListeDeSesDomino()
     {
+        await Task.Delay(10000);
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.DominoDistribution);
@@ -104,10 +107,23 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
         }
     }
 
-    [Then("Un premier domino est placé automatiquement")]
-    public async Task ThenUnPremierDominoEstPlaceAutomatiquement()
+    [Then("Tous les clients sont connectés au chat de la partie")]
+    public void ThenTousLesClientsSontConnectesAuChatDeLaPartie()
     {
-        await Task.Delay(10000);
+        Check.That(GetService<IChatManager>().GetById(Game!.ChatId)).IsNotNull();
+        foreach (ClientMock client in Clients)
+        {
+            Check.That(GetService<IChatManager>().ClientIsInChat(client, Game!.ChatId)).IsTrue();
+
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.JoinChat);
+            ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+            Check.That(chatDto.Id).IsEqualTo(Game!.ChatId);
+        }
+    }
+
+    [Then("Un premier domino est placé automatiquement")]
+    public void ThenUnPremierDominoEstPlaceAutomatiquement()
+    {
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
@@ -190,14 +206,25 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     public async Task ThenLeJoueurSuivantJoue()
     {
         await Task.Delay(3000);
-        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
-            Check.That(dto.IdUserPlaying).IsNotEqualTo(game.LastGameMove.PlayerId);
+            Check.That(dto.IdUserPlaying).IsNotEqualTo(Game!.LastGameMove.PlayerId);
             Check.That(dto.Timer.HasStarted).IsTrue();
             Check.That(dto.Timer.Duration).IsLessOrEqualThan(IGameManager.GameTimerPerPlayer);
+        }
+    }
+
+    [Then("Les clients sont déconnectés du chat du lobby")]
+    public void ThenLesClientsSontDeconnectesDuChatDuLobby()
+    {
+        Check.That(GetService<IChatManager>().GetById(Lobby!.ChatId)).IsNull();
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+            ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+            Check.That(chatDto.Id).IsEqualTo(Lobby!.ChatId);
         }
     }
 }

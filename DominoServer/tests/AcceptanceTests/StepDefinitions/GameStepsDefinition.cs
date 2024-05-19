@@ -1,4 +1,5 @@
 ﻿using Application.Exceptions.Game;
+using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.Game;
 
@@ -9,11 +10,13 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using Infrastructure.Database.Entities;
+using Infrastructure.Services;
 using Infrastructure.Services.Managers;
 
 using Microsoft.EntityFrameworkCore;

@@ -25,11 +25,13 @@ public class Game
     public DateTime EndTime { get; set; }
     public GameMode Mode { get; set; }
     public int TotalBet { get; set; }
+    public int ChatId { get; set; }
 
     private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
     public List<long> Classement { get; } = [];
+
 
     public Game(int id, List<GamePlayer> players, GameMode mode, int? seed = null)
     {

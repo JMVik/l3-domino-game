@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameStartTimer gameStartTimer;
     [SerializeField] private GameGrid gameGrid;
     [SerializeField] private PlayerRankings playerRankings;
+    [SerializeField] private GameTimer gameTimer;
 
     private IClient client;
 
@@ -32,13 +33,20 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent += ChangePlayerTurnCallback;
+        client.EventHandlers.GameGeneralTimerEvent += GameGeneralTimerCallback;
         client.EventHandlers.PlayerPlaysEvent += PlayerPlaysCallback;
         client.EventHandlers.PlayerPlaysResponseEvent += PlayerPlaysResponseCallback;
         client.EventHandlers.PossiblesMovesEvent += PossiblesMovesCallback;
         client.EventHandlers.NumberOfDominoPerPlayerEvent += NumberOfDominoPerPlayerCallback;
         client.EventHandlers.EndGameEvent += EndGameCallback;
+        client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
+    }
+
+    private void GameGeneralTimerCallback(TimerDto dto)
+    {
+        gameTimer.StartTimer(dto.Duration);
     }
 
     private void OnDestroy()
@@ -46,15 +54,23 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.GameStartingTimerEvent -= GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent -= DominoDistrubitionCallback;
         client.EventHandlers.ChangePlayerTurnEvent -= ChangePlayerTurnCallback;
+        client.EventHandlers.GameGeneralTimerEvent -= GameGeneralTimerCallback;
         client.EventHandlers.PlayerPlaysEvent -= PlayerPlaysCallback;
         client.EventHandlers.PlayerPlaysResponseEvent -= PlayerPlaysResponseCallback;
         client.EventHandlers.PossiblesMovesEvent -= PossiblesMovesCallback;
         client.EventHandlers.NumberOfDominoPerPlayerEvent -= NumberOfDominoPerPlayerCallback;
         client.EventHandlers.EndGameEvent -= EndGameCallback;
+        client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
-    
+
+    private void PlayerLeftGameCallback(PlayerDto dto)
+    {
+        //TODO
+        Debug.Log($"Player {dto.Name} left");
+    }
+
     private void GameStartingTimerCallback(TimerDto dto)
     {
         gameStartTimer.gameObject.SetActive(true);
@@ -95,13 +111,13 @@ public class GameManager : MonoBehaviour
         if (userIdPlaying == -1) // First time setting userIdPlaying
         {
             userIdPlaying = dto.IdUserPlaying;
-            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn();
+            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn(dto.Timer.Duration);
         }
         else
         {
             gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StopTurn();
             userIdPlaying = dto.IdUserPlaying;
-            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn();
+            gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn(dto.Timer.Duration);
         }
     }
 

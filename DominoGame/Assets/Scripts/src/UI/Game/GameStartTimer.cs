@@ -16,7 +16,7 @@ public class GameStartTimer : MonoBehaviour
 
     public void StartTimer(TimerDto timerDto)
     {
-        timer = timerDto.Duration - 1; // We start at Duration - 1 because the server may be a little bit early
+        timer = timerDto.Duration;
         timerValueText.text = $"{timer}";
         timerText.gameObject.SetActive(true);
         timerValueText.gameObject.SetActive(true);

@@ -11,9 +11,10 @@ using UnityEngine.SceneManagement;
 public class ChatManager : MonoBehaviour
 {
     public static ChatManager Instance { get; private set; }
-    
+
     private IClient client;
     private List<Chat> chats = new();
+
 
     private void Awake()
     {
@@ -38,8 +39,10 @@ public class ChatManager : MonoBehaviour
         SceneManager.activeSceneChanged += OnActiveSceneChanged;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
+        if (Instance != null)
+            return;
         client.EventHandlers.ReceiveChatMessageEvent -= ReceiveChatMessageCallback;
         client.EventHandlers.JoinChatEvent -= JoinChatCallback;
         client.EventHandlers.LeaveChatEvent -= LeaveChatCallback;
@@ -54,8 +57,8 @@ public class ChatManager : MonoBehaviour
 
     private void OnActiveSceneChanged(Scene oldScene, Scene newScene)
     {
-        Debug.Log("Scene changed!");
-        //FindChatsInScene();
+        //Debug.Log("Scene changed!");
+        FindChatsInScene();
     }
 
     private void ReceiveChatMessageCallback(ReceiveChatMessageDto dto)

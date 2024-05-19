@@ -409,4 +409,13 @@ public class LobbyStepsDefinition : BaseStepsDefinition
             }
         }
     }
+
+    [Then("Le client (.*) reçoit l information qu il a quitté le chat du lobby")]
+    public void ThenLeClientRecoitLInformationQuIlAQuitteLeChatDuLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(Lobby!.ChatId);
+    }
 }

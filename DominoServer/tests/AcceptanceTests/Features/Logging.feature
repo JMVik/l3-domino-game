@@ -41,6 +41,7 @@ Scenario: Un client se déconnecte
 	When Le client 1 demande à se déconnecter
 	Then Le client 1 est déconnecté
 	And Le client 1 reçoit une confirmation
+	And Le client 1 est informé qu il n est plus dans le chat global
 
 Scenario: Un client se déconnecte sans être logged in
 	Given Un client d'id 1 connecté au serveur
@@ -57,6 +58,7 @@ Scenario: Un client se déconnecte de tout
 	And Le client 1 est bien déconnecté de tous les chats
 	And Le client 1 reçoit une confirmation
 	And Tous les clients sont notifiés du départ du client excepté le client 1
+	And Le client 1 est informé qu il n est plus dans le chat global
 
 Scenario: Un client envoie qu'il est connecté
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -71,6 +73,7 @@ Scenario: Un client se déconnecte en pleine game avec 3 joueurs
 	And La partie a débuté
 	When Le client 1 demande à se déconnecter
 	Then Tous les clients sont notifiés du départ de la game du client excepté le client 1
+	And Le client 1 est informé qu il n est plus dans le chat global
 
 Scenario: Un client se déconnecte en pleine game avec 2 joueurs
 	Given Le serveur est en écoute sur le port 12000
@@ -79,3 +82,4 @@ Scenario: Un client se déconnecte en pleine game avec 2 joueurs
 	And La partie a débuté
 	When Le client 1 demande à se déconnecter
     Then Tous les clients sont informés que la game est finie sauf le client 1
+	And Le client 1 est informé qu il n est plus dans le chat global

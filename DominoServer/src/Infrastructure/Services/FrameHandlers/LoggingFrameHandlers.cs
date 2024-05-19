@@ -54,8 +54,12 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
     private async Task DeconnexionCallback(MessageFrame frame, IClient client)
     {
         DisconnectionResult result = await dispatcher.Dispatch(new LogoutUserCommand(client));
+        NetworkFrame networkFrame = new([
+            MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(result.GlobalChat)),
+            MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), frame.CommandType)
+        ]);
+        await client.SendAsync(networkFrame);
         await disconnectionManager.ProcessDisconnection(result);
-        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task ReadyConnectedCallback(MessageFrame frame, IClient client)
