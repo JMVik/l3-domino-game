@@ -148,7 +148,7 @@ public class GameGrid : MonoBehaviour
                 MaxGridScale
             ) / GridContainer.transform.localScale.x;
             GridContainer.transform.localScale *= scrollFactor;
-            GridContainer.transform.localPosition *= scrollFactor;
+            GridContainer.transform.localPosition /= scrollFactor;
             GridContainer.transform.localPosition -= move;
             GridContainer.transform.localPosition = new Vector3(
                 Mathf.Clamp(GridContainer.transform.localPosition.x, -MaxGridX, MaxGridX),
