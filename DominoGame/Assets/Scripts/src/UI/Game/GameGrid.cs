@@ -139,11 +139,14 @@ public class GameGrid : MonoBehaviour
         float scroll = Input.mouseScrollDelta.y;
         if (scroll != 0)
         {
+            float Vector3 oldPosition = GridContainer.transform.localPosition;
+            GridContainer.transform.localPosition = new Vector3(0, 0, 0);
             float scrollFactor = Math.Min( 
                 Math.Max( (1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale), 
                 MaxGridScale
             ) / GridContainer.transform.localScale.x;
             GridContainer.transform.localScale *= scrollFactor;
+            GridContainer.transform.localPosition = oldPosition;
         }
     }
 
