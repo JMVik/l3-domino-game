@@ -213,6 +213,13 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
             Check.That(dto.IdUserPlaying).IsNotEqualTo(Game!.LastGameMove.PlayerId);
             Check.That(dto.Timer.HasStarted).IsTrue();
             Check.That(dto.Timer.Duration).IsLessOrEqualThan(IGameManager.GameTimerPerPlayer);
+            
+            if (client.User!.Id == Game!.PlayerPlaying.Id)
+            {
+                MessageFrame movesFrame = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
+                PossibleMovesDto movesDto = movesFrame.GetObjectFromMessage<PossibleMovesDto>();
+                Check.That(movesDto.Moves).IsNotNull();
+            }
         }
     }
 

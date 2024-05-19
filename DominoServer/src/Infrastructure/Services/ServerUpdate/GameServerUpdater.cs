@@ -128,6 +128,10 @@ public class GameServerUpdater(IMessageDispatcher dispatcher)
                         MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
                         MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
                 ]));
+                if (clientInGame.User!.Id == game.PlayerPlaying.Id)
+                {
+                    await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(DtoBuilder.GetPlayerPossibleMovesDto(game))));
+                }
             }
         }
     }
