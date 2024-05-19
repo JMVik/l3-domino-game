@@ -18,7 +18,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         public DateTime DateSignup { get; set; }
 
         [JsonProperty(PropertyName = "b")]
-        public DateTime? Birthdate { get; set; }
+        public DateTime Birthdate { get; set; }
 
         [JsonProperty(PropertyName = "n")]
         public string Nationality { get; set; }

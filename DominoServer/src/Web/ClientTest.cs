@@ -157,7 +157,8 @@ public static class ChoiceLogic
         {
             Email = $"{client.ClientLogin}@test.com",
             Login = client.ClientLogin,
-            Password = client.ClientPassword
+            Password = client.ClientPassword,
+            Birthdate = DateTime.MinValue
         };
         client.Send(new NetworkFrame(MessageFrameBuilder.RegistrationFrame(dto)));
     }

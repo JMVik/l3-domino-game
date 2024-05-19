@@ -33,7 +33,8 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
         {
             Login = dto.Login,
             Password = dto.Password,
-            Email = dto.Email
+            Email = dto.Email,
+            Birthdate = dto.Birthdate
         });
         await SendOkToClient(client, frame.CommandType);
     }

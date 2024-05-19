@@ -9,6 +9,9 @@
         UserAlreadyLoggedOut,
         UserNotLoggedIn,
         UserNotFound,
+        InvalidRegexPassword,
+        LoginTooLong,
+        InvalidRegexEmail,
 
         // Lobby
         CreationLobbyFailed,

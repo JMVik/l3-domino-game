@@ -8,7 +8,7 @@ namespace Application.Interfaces.Repositories;
 
 public interface IUserRepository
 {
-    Task<User> Create(User user, string password);
+    Task<User> Create(User user, string password, DateTime birthdate);
     Task<bool> ExistsByEmail(string email);
     Task<bool> ExistsByLogin(string login);
     Task<User?> Login(string login, string password);

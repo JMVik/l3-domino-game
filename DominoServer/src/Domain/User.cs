@@ -7,7 +7,7 @@ public class User(string email, string login)
     public string Login { get; set; } = login;
     public int Score { get; set; }
     public DateTime DateSignup { get; set; }
-    public DateTime? Birthdate { get; set; }
+    public DateTime Birthdate { get; set; }
     public string? Nationality { get; set; }
 
     public User(User user) : this(user.Email, user.Login)

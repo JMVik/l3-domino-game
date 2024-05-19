@@ -15,13 +15,14 @@ namespace Infrastructure.Services.Repositories;
 
 public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 {
-    public async Task<User> Create(User user, string password)
+    public async Task<User> Create(User user, string password, DateTime birthdate)
     {
         UserEntity entity = new()
         {
             Email = user.Email,
             Login = user.Login,
-            Password = PasswordHasher.Hash(password)
+            Password = PasswordHasher.Hash(password),
+            Birthdate = birthdate
         };
         await dbContext.Users.AddAsync(entity);
         await dbContext.SaveChangesAsync();

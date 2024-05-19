@@ -84,7 +84,7 @@ public class BaseStepsDefinition
     public async Task GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
-        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword!");
+        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword!", DateTime.MinValue);
         client.User!.Id = user.Id;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);

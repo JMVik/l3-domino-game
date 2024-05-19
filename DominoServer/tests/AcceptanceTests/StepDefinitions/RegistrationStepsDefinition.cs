@@ -25,7 +25,19 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         {
             Email = email,
             Login = "login",
-            Password = "password"
+            Password = "password8"
+        });
+        await DbContext.SaveChangesAsync();
+    }
+
+    [Given(@"Un client déjà inscrit avec le login ""([^""]*)""")]
+    public async Task GivenUnClientDejaInscritAvecLeLogin(string login)
+    {
+        await DbContext.Users.AddAsync(new UserEntity
+        {
+            Email = "user@user.fr",
+            Login = login,
+            Password = "password8"
         });
         await DbContext.SaveChangesAsync();
     }
@@ -38,7 +50,8 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         {
             Email = email,
             Login = login,
-            Password = password
+            Password = password,
+            Birthdate = DateTime.MinValue
         };
         await SendRequest(MessageFrameBuilder.RegistrationFrame(dto), GetClientWithId(clientId));
     }

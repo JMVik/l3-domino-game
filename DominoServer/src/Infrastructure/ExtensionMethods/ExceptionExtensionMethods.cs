@@ -30,7 +30,10 @@ public static class ExceptionExtensionMethods
         { typeof(FriendRequestNotFoundException), ErrorTypes.NoFriendRequest },
         { typeof(AlreadyFriendException), ErrorTypes.AlreadyFriend },
         { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList },
-        { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat }
+        { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat },
+        { typeof(LoginTooLongException), ErrorTypes.LoginTooLong },
+        { typeof(InvalidRegexPasswordException), ErrorTypes.InvalidRegexPassword },
+        { typeof(InvalidRegexEmailException), ErrorTypes.InvalidRegexEmail },
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

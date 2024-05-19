@@ -34,7 +34,7 @@ public class DatabaseTests : IDisposable
     {
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin)))
         {
-            UserEntity userEntity = User(UserLogin, "Password", "email@gmail.com");
+            UserEntity userEntity = User(UserLogin, "Password", "email@gmail.com", DateTime.MinValue);
             await dbContext.Users.AddAsync(userEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -42,6 +42,7 @@ public class DatabaseTests : IDisposable
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin));
         Check.That(user).IsNotNull();
         Check.That(user!.DateSignup).IsNotEqualTo(DateTime.MinValue);
+        Check.That(user.Birthdate).IsEqualTo(DateTime.MinValue);
     }
 
     [Fact]
@@ -60,7 +61,7 @@ public class DatabaseTests : IDisposable
 
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin3)))
         {
-            UserEntity uEntity = User(UserLogin3, "password", "email3@gmail.com", NationalityId);
+            UserEntity uEntity = User(UserLogin3, "password", "email3@gmail.com", DateTime.MinValue, NationalityId);
             await dbContext.Users.AddAsync(uEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -68,6 +69,7 @@ public class DatabaseTests : IDisposable
         UserEntity? userEntity = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin3));
         Check.That(userEntity).IsNotNull();
         Check.That(userEntity!.DateSignup).IsNotEqualTo(DateTime.MinValue);
+        Check.That(userEntity.Birthdate).IsEqualTo(DateTime.MinValue);
         User user = userEntity.ToDomainEntity();
         Check.That(user.Nationality).IsEqualTo("GuillaumeLand");
     }
@@ -99,19 +101,20 @@ public class DatabaseTests : IDisposable
         Check.That(gameEntity!.Moves.Count).IsStrictlyGreaterThan(0);
     }
 
-    private static UserEntity User(string login, string password, string email, long? nationalityId = null) => new()
+    private static UserEntity User(string login, string password, string email, DateTime birthdate, long? nationalityId = null) => new()
     {
         Login = login,
         Password = password,
         Email = email,
+        Birthdate = birthdate,
         NationalityId = nationalityId
     };
 
     private static List<UserEntity> Users()
     {
         return [
-            User(UserLogin1, "Password", "email1@gmail.com"),
-            User(UserLogin2, "Password", "email2@gmail.com")
+            User(UserLogin1, "Password", "email1@gmail.com", DateTime.MinValue),
+            User(UserLogin2, "Password", "email2@gmail.com", DateTime.MinValue)
             ];
     }
 

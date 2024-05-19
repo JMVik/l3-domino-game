@@ -35,7 +35,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
         email = emailClient;
         login = loginClient;
         password = passwordClient;
-        await GetService<IUserRepository>().Create(new User(email, login), password);
+        await GetService<IUserRepository>().Create(new User(email, login), password, DateTime.MinValue);
     }
 
     [Given("Le client (.*) est logged in")]
