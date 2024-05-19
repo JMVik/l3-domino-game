@@ -8,7 +8,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
@@ -161,10 +160,21 @@ public static class DtoBuilder
 
     public static EndGameDto GetEndGameDto(bool normalFinish, Game game)
     {
+        List<PlayerClassementDto> playerClassement = [];
+        foreach (GamePlayer player in game.Classement)
+        {
+            PlayerClassementDto newPlayerClassement = new()
+            {
+                Id = player.Id,
+                Classement = game.Classement.IndexOf(player) + 1,
+                Gain = player.Gain
+            };
+            playerClassement.Add(newPlayerClassement);
+        }
         return new EndGameDto
         {
             NormalFinish = normalFinish,
-            Classement = game.Classement
+            Classement = playerClassement
         };
     }
 
@@ -207,8 +217,8 @@ public static class DtoBuilder
 
     public static PlayerPlayDto GetPlayerPlayPlaceDominoDto(Game game)
     {
-       return new PlayerPlayDto
-       {
+        return new PlayerPlayDto
+        {
             IdUserPlayed = game.LastGameMove.PlayerId,
             PlayActionType = PlayActionType.PlaceDomino,
             Moves = new MoveDto
@@ -223,7 +233,7 @@ public static class DtoBuilder
                 Orientation = game.LastGameMove.Orientation,
                 PlayerId = game.LastGameMove.PlayerId
             }
-       };
+        };
     }
 
     public static HandDto GetHandDto(GamePlayer player)

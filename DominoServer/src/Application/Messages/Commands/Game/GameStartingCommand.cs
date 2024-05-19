@@ -25,7 +25,8 @@ public class GameStartingCommandHandler(IGameManager gameManager, IUserRepositor
             game.CalculateTotalBet();
             foreach (GamePlayer player in game.Players)
             {
-                userRepository.UpdateScore(player, player.Score - player.Bet);
+                int newPlayerScore = player.Score - player.Bet;
+                if (newPlayerScore >= 100) userRepository.UpdateScore(player, newPlayerScore);
             }
         }
         game.DistributeDominoes();

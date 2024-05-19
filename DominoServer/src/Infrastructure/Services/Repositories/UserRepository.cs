@@ -78,6 +78,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     public async Task UpdateScore(User user, int newScore)
     {
         UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+        user.Score = newScore;
         entity.Score = newScore;
         await dbContext.SaveChangesAsync();
     }

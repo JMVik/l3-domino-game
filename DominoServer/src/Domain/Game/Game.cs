@@ -30,7 +30,7 @@ public class Game
     private readonly GameGridDto gridDto = new(NumberOfRows, NumberOfCols);
     private readonly DominoPlacer placer;
     private int currentPlayerIndex;
-    public List<long> Classement { get; } = [];
+    public List<GamePlayer> Classement { get; } = [];
 
 
     public Game(int id, List<GamePlayer> players, GameMode mode, int? seed = null)
@@ -180,7 +180,7 @@ public class Game
 
         foreach (GamePlayer player in orderedPlayers)
         {
-            Classement.Add(player.Id);
+            Classement.Add(player);
         }
     }
 
@@ -188,9 +188,31 @@ public class Game
     {
         foreach (GamePlayer player in Players)
         {
-            int playerBet = (int)(player.Score * PercentageOfLevelBettedRanked) + FlatBet;
+            int playerBet = FlatBet;
+            if (player.Score - (int)(player.Score * PercentageOfLevelBettedRanked) + FlatBet >= 100)
+            {
+                playerBet = (int)(player.Score * PercentageOfLevelBettedRanked) + FlatBet;
+            }
             TotalBet += playerBet;
             player.Bet = playerBet;
+        }
+    }
+
+    public void DistributeScore()
+    {
+        int sum = 0;
+        for (int i = 1; i < Players.Count + 1; i++)
+        {
+            sum += i;
+        }
+
+        foreach (GamePlayer player in Players)
+        {
+            if (Classement.IndexOf(player) <= Players.Count)
+            {
+                double share = Players.Count - Classement.IndexOf(player);
+                player.Gain = (int)(share / sum * TotalBet);
+            }
         }
     }
 

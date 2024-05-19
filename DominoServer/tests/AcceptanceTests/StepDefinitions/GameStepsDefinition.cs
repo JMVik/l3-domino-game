@@ -1,5 +1,4 @@
 ﻿using Application.Exceptions.Game;
-using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.Game;
 
@@ -10,7 +9,6 @@ using Domain.Game;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -127,6 +125,19 @@ public class GameStepsDefinition : BaseStepsDefinition
         game.PlayerPlaying.Hand.Clear();
         game.PlayerPlaying.Hand.Add(new Domino(1, 5));
         game.PlayerPlaying.Hand.Add(new Domino(1, 0));
+    }
+
+    [Given(@"Les deux clients d'id (.*) et (.*) ont un score de classée égale à (.*)")]
+    public async Task GivenLesDeuxClientsDidEtOntUnScoreDeClasseeEgaleA(int clientId1, int clientId2, int score)
+    {
+        ClientMock client1 = GetClientWithId(clientId1);
+        UserEntity entity1 = await DbContext.Users.FirstAsync(u => u.UserId == client1.User!.Id);
+        entity1.Score = score;
+        await DbContext.SaveChangesAsync();
+        ClientMock client2 = GetClientWithId(clientId2);
+        UserEntity entity2 = await DbContext.Users.FirstAsync(u => u.UserId == client2.User!.Id);
+        entity2.Score = score;
+        await DbContext.SaveChangesAsync();
     }
 
     [When("La partie débute")]
@@ -485,7 +496,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             MessageFrame frameEndGame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dtoEndGame = frameEndGame.GetObjectFromMessage<EndGameDto>();
             Check.That(dtoEndGame.NormalFinish).IsEqualTo(true);
-            Check.That(dtoEndGame.Classement[0]).IsEqualTo(Game!.LastGameMove.PlayerId);
+            Check.That(dtoEndGame.Classement[0].Id).IsEqualTo(Game!.LastGameMove.PlayerId);
         }
     }
 
@@ -532,7 +543,22 @@ public class GameStepsDefinition : BaseStepsDefinition
         foreach (GamePlayer player in game.Players)
         {
             UserEntity entity = await DbContext.Users.FirstAsync(u => u.UserId == player.Id);
-            Check.That(entity.Score).IsEqualTo(player.Score - player.Bet);
+            Check.That(entity.Score).IsEqualTo(9890); // both players have 9890 of score at the start of the game
+        }
+    }
+
+    [Then(@"Le score des clients est mis à jour après la partie")]
+    public async Task ThenLeScoreDesClientsEstMisAJourApresLaPartie()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            UserEntity entity = await DbContext.Users.FirstAsync(u => u.UserId == client.User!.Id);
+            Check.That(entity.Score).IsStrictlyGreaterThan(9890); // both players have 9890 of score at the start of the game
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.Classement.Count).IsEqualTo(2);
+            Check.That(dto.Classement[0].Gain).IsStrictlyGreaterThan(1 / 3 * 220); // minimum distribution for a ranked game for 2 players
+            Check.That(dto.Classement[1].Gain).IsStrictlyGreaterThan(1 / 3 * 220);
         }
     }
 }

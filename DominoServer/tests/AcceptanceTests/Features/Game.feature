@@ -150,10 +150,24 @@ Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et l
 Scenario: Des joueurs font une partie classée et leur score est mis à jour
     Given Le serveur est en écoute sur le port 12000
 	And Deux clients d'id 1 et 2 sont connectés et logged in
-    And Il existe une game classée avec deux clients 1 et 2 pour 2 joueurs
+    And Les deux clients d'id 1 et 2 ont un score de classée égale à 10000
+    And Il existe une game classée avec deux clients 1 et 2 pour 2 joueurs avec chaque joueur ayant un score classée de 10000
     And Les clients 1 et 2 sont prêt dans la game
     When La partie débute
     Then Le score des joueurs est mis à jour
+
+Scenario: Deux joueurs finissent une partie classée et leur score est mis à jour
+    Given Le serveur est en écoute sur le port 12000
+	And Deux clients d'id 1 et 2 sont connectés et logged in
+    And Les deux clients d'id 1 et 2 ont un score de classée égale à 10000
+    And Il existe une game classée avec deux clients 1 et 2 pour 2 joueurs avec chaque joueur ayant un score classée de 10000
+    And Les clients 1 et 2 sont prêt dans la game
+    And La partie a débuté
+    And La pioche est vide
+    And Un joueur a les dominos 1, 5 et 0, 0 en mains
+    And Un des joueurs n'a plus qu'un domino non plaçable a posé
+    When Le client place son dernier domino
+    Then Le score des clients est mis à jour après la partie
 
 Scenario: Un client quitte en pleine game et il reste 2 joueurs
     Given Le serveur est en écoute sur le port 12000

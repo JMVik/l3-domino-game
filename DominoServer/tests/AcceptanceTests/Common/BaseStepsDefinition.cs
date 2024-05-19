@@ -2,7 +2,7 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Interfaces.Repositories;
-
+using Application.Messages.Commands.Game;
 using CommonTests;
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
@@ -175,8 +175,8 @@ public class BaseStepsDefinition
         Game = GetService<IGameManager>().GetById(id);
     }
 
-    [Given(@"Il existe une game classée avec deux clients (.*) et (.*) pour (.*) joueurs")]
-    public void GivenIlExisteUneGameClasseeAvecDeuxClientsEtPourJoueurs(int clientId1, int clientId2, int numberOfPlayer)
+    [Given(@"Il existe une game classée avec deux clients (.*) et (.*) pour (.*) joueurs avec chaque joueur ayant un score classée de (.*)")]
+    public void GivenIlExisteUneGameClasseeAvecDeuxClientsEtPourJoueursAvecChaqueJoueurAyantUnScoreClasseeDe(int clientId1, int clientId2, int numberOfPlayer, int score)
     {
         int id = gameIdCounter++;
         LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
@@ -185,7 +185,12 @@ public class BaseStepsDefinition
             PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
         }, 2002);
         Game = GetService<IGameManager>().GetById(id);
+        foreach (GamePlayer player in Game!.Players)
+        {
+            player.Score = score;
+        }
     }
+
 
     [Given("Le client (.*) est déjà prêt dans la game")]
     public void GivenLeClientEstDejaPretDansLaGame(int clientId)
@@ -219,11 +224,10 @@ public class BaseStepsDefinition
     }
     
     [Given("La partie a débuté")]
-    public void GivenLaPartieADebute()
+    public async Task GivenLaPartieADebute()
     {
         Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id)!;
-        game.DistributeDominoes();
-        game.StartTimer.HasStarted = false;
+        _ = await Dispatcher.Dispatch(new GameStartingCommand(Game!.Id));
         game.PlaceFirstDomino();
         game.NextTurn();
     }
