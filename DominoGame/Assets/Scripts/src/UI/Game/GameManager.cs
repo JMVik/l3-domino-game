@@ -104,7 +104,10 @@ public class GameManager : MonoBehaviour
     {
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
-            //TODO: animation pour le placement des domino ?
+            //TODO: animation pour le placement des domino
+            Vector3 newPostition = gameGrid.GetPositionOfNewDomino(dto.Moves, NearestDomino.GetNearestDomino(dto.Moves, gameGrid.gridIndex, gameGrid.dominoes));
+            Debug.Log(newPostition);
+
             gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
             {

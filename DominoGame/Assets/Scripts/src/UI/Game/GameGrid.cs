@@ -27,9 +27,9 @@ public class GameGrid : MonoBehaviour
     public event Action<MoveDto> PossibleMoveSelectedEvent;
     private GameGridPlacer gridPlacer;
     private GameGridPossiblesMoves gridPossiblesMoves;
-    private readonly GameGridDto gridIndex = new(60, 60);
+    public readonly GameGridDto gridIndex = new(60, 60);
     private readonly GameGridDto gridValue = new(60, 60);
-    private readonly List<DominoBoard> dominoes = new();
+    public readonly List<DominoBoard> dominoes = new();
     private float dominoWidth, dominoHeight;
     private float halfWidth, halfHeight, halfWidthAndHeight;
     private PossibleMovesDto possibleMoves;
@@ -105,6 +105,17 @@ public class GameGrid : MonoBehaviour
         CheckForMovingGridArrows();
         CheckForScroll();
         CheckForMovingGridClick();
+
+        /*if (Input.GetKey(KeyCode.T))
+        {
+            PlaceDomino(new()
+            {
+                Domino = new DominoDto { Side1 = 0, Side2 = 5 },
+                Row = 32,
+                Col = 27,
+                Orientation = Orientation.HorizontalLeft,
+            });
+        }*/
     }
 
     private void CheckForMovingGridArrows()
