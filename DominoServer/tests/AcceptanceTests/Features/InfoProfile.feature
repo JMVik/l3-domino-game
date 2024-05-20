@@ -32,11 +32,11 @@ Scenario: Un client veut modifier son mot de passe en renseignant un mauvais nou
 
 Scenario: Un client veut accéder aux informations d'un autre joueur et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
-	And Un client d'id 8 connecté au serveur et logged in
-	When Le client 1 demande à accéder aux informations du client d'id 8
-	Then Le client 1 reçoit bien les informations du client 8
+	And Un client d'id 2 connecté au serveur et logged in
+	When Le client 1 demande à accéder aux informations du client "Client2"
+	Then Le client 1 reçoit bien les informations du client 2
 
 Scenario: Un client veut accéder aux informations d'un joueur inexistant et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
-	When Le client 1 demande à accéder aux informations du client d'id 20
+	When Le client 1 demande à accéder aux informations du client "Client20"
 	Then Le client 1 reçoit une erreur de type "UserNotFound"

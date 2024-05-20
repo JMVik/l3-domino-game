@@ -22,5 +22,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
 
         [JsonProperty(PropertyName = "n")]
         public string Nationality { get; set; }
+
+        [JsonProperty(PropertyName = "st")]
+        public StatisticDto Statistic { get; set; }
     }
 }

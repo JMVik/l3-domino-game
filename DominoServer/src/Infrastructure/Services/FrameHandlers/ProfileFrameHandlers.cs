@@ -35,7 +35,11 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 Score = user.Score,
                 DateSignup = user.DateSignup,
                 Birthdate = user.Birthdate,
-                Nationality = user.Nationality
+                Nationality = user.Nationality,
+                Statistic = new StatisticDto
+                {
+                    NumberOfGamePlayed = user.NumberOfGamePlayed
+                }
             }
         };
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
@@ -61,7 +65,11 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 Score = user.Score,
                 DateSignup = user.DateSignup,
                 Birthdate = user.Birthdate,
-                Nationality = user.Nationality
+                Nationality = user.Nationality,
+                Statistic = new StatisticDto
+                {
+                    NumberOfGamePlayed = user.NumberOfGamePlayed
+                }
             }
         };
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
@@ -82,7 +90,7 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
     private async Task GetOtherUserInfoCallback(MessageFrame frame, IClient client)
     {
         GetOtherUserInfoDto dto = frame.GetObjectFromMessage<GetOtherUserInfoDto>();
-        User user = await dispatcher.Dispatch(new GetUserInfoByIdQuery(dto.Id));
+        User user = await dispatcher.Dispatch(new GetUserInfoByLoginQuery(dto.Login));
         ResponseObjectDto<OtherUserInfoDto> response = new()
         {
             Object = new OtherUserInfoDto

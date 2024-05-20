@@ -55,11 +55,6 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         return await dbContext.Users.AnyAsync(u => u.Login.Equals(login));
     }
 
-    public async Task<bool> ExistsById(long id)
-    {
-        return await dbContext.Users.AnyAsync(u => u.UserId == id);
-    }
-
     public async Task<User?> Login(string login, string password)
     {
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(login));
@@ -74,7 +69,9 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task<User> GetById(long id)
     {
-        return (await dbContext.Users.FirstAsync(u => u.UserId == id)).ToDomainEntity();
+        User user = (await dbContext.Users.FirstAsync(u => u.UserId == id)).ToDomainEntity();
+        user.NumberOfGamePlayed = await GetNumberOfGamePlayedByUser(user.Id);
+        return user;
     }
 
     public async Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality)
@@ -121,5 +118,10 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         user.Score = newScore;
         entity.Score = newScore;
         await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<int> GetNumberOfGamePlayedByUser(long id)
+    {
+        return await dbContext.UserGames.CountAsync(ug => ug.UserId == id);
     }
 }

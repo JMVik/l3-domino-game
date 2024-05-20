@@ -4,7 +4,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
 {
     public class GetOtherUserInfoDto
     {
-        [JsonProperty(PropertyName = "i")]
-        public long Id { get; set; }
+        [JsonProperty(PropertyName = "l")]
+        public string Login { get; set; }
     }
 }

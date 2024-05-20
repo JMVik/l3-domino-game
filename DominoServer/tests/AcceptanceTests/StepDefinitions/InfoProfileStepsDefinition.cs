@@ -1,5 +1,6 @@
 ﻿using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -50,12 +51,12 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.UpdatePasswordFrame(dto), GetClientWithId(clientId));
     }
 
-    [When(@"Le client (.*) demande à accéder aux informations du client d'id (.*)")]
-    public async Task WhenLeClientDemandeAAccederAuxInformationsDuClientDid(int clientId1, int clientId2)
+    [When(@"Le client (.*) demande à accéder aux informations du client ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAAccederAuxInformationsDuClient(int clientId1, string login2)
     {
         GetOtherUserInfoDto dto = new()
         {
-            Id = clientId2
+            Login = login2
         };
         await SendRequest(MessageFrameBuilder.GetOtherUserInfoFrame(dto), GetClientWithId(clientId1));
     }
@@ -75,6 +76,9 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         Check.That(dto.Object.DateSignup).IsEqualTo(client.User!.DateSignup);
         Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
         Check.That(dto.Object.Nationality).IsEqualTo(client.User!.Nationality);
+
+        StatisticDto statisticDto = dto.Object.Statistic;
+        Check.That(statisticDto.NumberOfGamePlayed).IsEqualTo(0);
     }
 
     [Then(@"Le client (.*) a bien modifié ses informations")]
