@@ -26,10 +26,10 @@ public class PlayerRankings : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < dto.Classement.Count && i < 3; i++)
+        for (int i = 0; i < dto.Rankings.Count && i < 3; i++)
         {
             playerRanks[i].gameObject.SetActive(true);
-            playerRanks[i].SetPlayer(lobby.Players.First(p => p.Id == dto.Classement[i]));
+            playerRanks[i].SetPlayer(lobby.Players.First(p => p.Id == dto.Rankings[i].Id));
         }
     }
 }

@@ -496,7 +496,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             MessageFrame frameEndGame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dtoEndGame = frameEndGame.GetObjectFromMessage<EndGameDto>();
             Check.That(dtoEndGame.NormalFinish).IsEqualTo(true);
-            Check.That(dtoEndGame.Classement[0].Id).IsEqualTo(Game!.LastGameMove.PlayerId);
+            Check.That(dtoEndGame.Rankings[0].Id).IsEqualTo(Game!.LastGameMove.PlayerId);
         }
     }
 
@@ -520,7 +520,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
             Check.That(dto.NormalFinish).IsEqualTo(true);
-            Check.That(dto.Classement.Count).IsEqualTo(3);
+            Check.That(dto.Rankings.Count).IsEqualTo(3);
         }
     }
 
@@ -532,7 +532,7 @@ public class GameStepsDefinition : BaseStepsDefinition
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
             Check.That(dto.NormalFinish).IsEqualTo(true);
-            Check.That(dto.Classement.Count).IsEqualTo(3);
+            Check.That(dto.Rankings.Count).IsEqualTo(3);
         }
     }
 
@@ -556,9 +556,9 @@ public class GameStepsDefinition : BaseStepsDefinition
             Check.That(entity.Score).IsStrictlyGreaterThan(9890); // both players have 9890 of score at the start of the game
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
-            Check.That(dto.Classement.Count).IsEqualTo(2);
-            Check.That(dto.Classement[0].Gain).IsStrictlyGreaterThan(1 / 3 * 220); // minimum distribution for a ranked game for 2 players
-            Check.That(dto.Classement[1].Gain).IsStrictlyGreaterThan(1 / 3 * 220);
+            Check.That(dto.Rankings.Count).IsEqualTo(2);
+            Check.That(dto.Rankings[0].Gain).IsStrictlyGreaterThan(1 / 3 * 220); // minimum distribution for a ranked game for 2 players
+            Check.That(dto.Rankings[1].Gain).IsStrictlyGreaterThan(1 / 3 * 220);
         }
     }
 }

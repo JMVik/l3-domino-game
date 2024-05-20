@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -21,7 +22,7 @@ public class Client : IClient
     public MessageFrameEventHandler EventHandlers { get; } = new();
 
     public UserDto User { get; private set; }
-    public bool HasJoinGlobalChat { get; private set; }
+    public List<FriendDto> Friends { get; private set; } = new();
 
     private Guid userToken;
 
@@ -33,7 +34,7 @@ public class Client : IClient
     private readonly bool useSsl;
     private readonly string targetHost;
 
-    private readonly Queue<MessageFrame> queue = new();
+    private readonly Queue<NetworkFrame> queue = new();
     private bool running = true;
     private Task sendingLoopTask;
     private Task receivingLoopTask;
@@ -76,10 +77,7 @@ public class Client : IClient
                 foreach (MessageFrame frame in networkFrame.Frames)
                 {
                     Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
-                    if (frame.SubCommandType == FrameCommandType.Connection)
-                    {
-                        SetUser(frame);
-                    }
+                    CacheResults(frame);
                     MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
                 }
             }
@@ -90,20 +88,36 @@ public class Client : IClient
         }
     }
 
+    private void CacheResults(MessageFrame frame)
+    {
+        if (frame.SubCommandType == FrameCommandType.Connection)
+        {
+            SetUser(frame);
+        }
+
+        if (frame.SubCommandType == FrameCommandType.GetAllFriends)
+        {
+            Friends = frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>().Object.Friends;
+        }
+    }
+
     private async Task StartSendingLoopAsync()
     {
         try
         {
             while (running)
             {
-                MessageFrame frame;
+                NetworkFrame frame;
                 lock (queue)
                 {
                     if (!queue.Any()) continue;
                     frame = queue.Dequeue();
                 }
-                Debug.Log($"Need to send {frame.CommandType}");
-                await SendAsync(new NetworkFrame(frame, User?.Id ?? 0, userToken));
+
+                List<string> commandTypes = frame.Frames.Select(f => f.CommandType.ToString()).ToList();
+                Debug.Log($"Need to seend [{string.Join(", " , commandTypes)}]");
+
+                await SendAsync(frame);
             }
         }
         catch (Exception ex)
@@ -116,7 +130,15 @@ public class Client : IClient
     {
         lock (queue)
         {
-            queue.Enqueue(frame);
+            queue.Enqueue(new NetworkFrame(frame, User?.Id ?? 0, userToken));
+        }
+    }
+
+    public void AddToSendQueue(List<MessageFrame> frames)
+    {
+        lock (queue)
+        {
+            queue.Enqueue(new NetworkFrame(frames, User?.Id ?? 0, userToken));
         }
     }
 

@@ -9,5 +9,8 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto
 
         [JsonProperty(PropertyName = "n")]
         public string Name { get; set; }
+
+        [JsonProperty(PropertyName = "e")]
+        public int Elo { get; set; }
     }
 }

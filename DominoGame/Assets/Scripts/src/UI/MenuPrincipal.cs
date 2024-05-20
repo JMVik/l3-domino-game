@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+﻿using System;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
@@ -46,7 +47,8 @@ public class MenuPrincipal : MonoBehaviour
             {
                 Email = registrationForm.EmailInput.text,
                 Login = registrationForm.LoginInput.text,
-                Password = registrationForm.PasswordInput.InputPassword.text
+                Password = registrationForm.PasswordInput.InputPassword.text,
+                Birthdate = DateTime.ParseExact(registrationForm.BirthdayInput.text, "dd/MM/yyyy", null)
             }
         ));
     }

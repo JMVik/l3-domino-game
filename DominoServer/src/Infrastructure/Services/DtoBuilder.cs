@@ -8,6 +8,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services;
@@ -23,12 +24,14 @@ public static class DtoBuilder
                 Creator = new PlayerDto
                 {
                     Id = lobby.Creator.Id,
-                    Name = lobby.Creator.Login
+                    Name = lobby.Creator.Login,
+                    Elo = lobby.Creator.Score
                 },
                 Players = lobby.PlayersInLobby.Select(p => new PlayerDto
                 {
                     Id = p.Id,
-                    Name = p.Login
+                    Name = p.Login,
+                    Elo = p.Score
                 }).ToList(),
                 Id = lobby.Id,
                 Name = lobby.Name,
@@ -45,7 +48,8 @@ public static class DtoBuilder
         return new PlayerDto
         {
             Id = user.Id,
-            Name = user.Login
+            Name = user.Login,
+            Elo = user.Score
         };
     }
 
@@ -87,7 +91,9 @@ public static class DtoBuilder
                 {
                     Email = userAndGuid.Item1.Email,
                     Id = userAndGuid.Item1.Id,
-                    Login = userAndGuid.Item1.Login
+                    Login = userAndGuid.Item1.Login,
+                    DateSignup = userAndGuid.Item1.DateSignup.ToString("d"),
+                    Nationality = userAndGuid.Item1.Nationality
                 },
                 Token = userAndGuid.Item2.ToString()
             }
@@ -160,13 +166,13 @@ public static class DtoBuilder
 
     public static EndGameDto GetEndGameDto(bool normalFinish, Game game)
     {
-        List<PlayerClassementDto> playerClassement = [];
+        List<PlayerRankingsDto> playerClassement = [];
         foreach (GamePlayer player in game.Classement)
         {
-            PlayerClassementDto newPlayerClassement = new()
+            PlayerRankingsDto newPlayerClassement = new()
             {
                 Id = player.Id,
-                Classement = game.Classement.IndexOf(player) + 1,
+                Rank = game.Classement.IndexOf(player) + 1,
                 Gain = player.Gain
             };
             playerClassement.Add(newPlayerClassement);
@@ -174,7 +180,7 @@ public static class DtoBuilder
         return new EndGameDto
         {
             NormalFinish = normalFinish,
-            Classement = playerClassement
+            Rankings = playerClassement
         };
     }
 

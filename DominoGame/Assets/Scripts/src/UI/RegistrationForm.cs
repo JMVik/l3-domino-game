@@ -6,9 +6,9 @@ using System.Text.RegularExpressions;
 using TMPro;
 
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+
 public class RegistrationForm : MonoBehaviour
 {
     private static readonly DateTime MinimumDateOfBirth = new(1900, 1, 1);
@@ -28,40 +28,40 @@ public class RegistrationForm : MonoBehaviour
 
     private string previousBirthdayValue = string.Empty;
 
-    private Dictionary<string, Dictionary<string, string>> messages =
-        new Dictionary<string, Dictionary<string, string>>()
+    private readonly Dictionary<string, Dictionary<string, string>> messages =
+        new()
         {
-            { "en", new Dictionary<string, string>()
+            { "en", new Dictionary<string, string>
                 {
                     { "email_format_error", "Must be in the format +@+.##(#)" },
                     { "password_match_error", "Passwords must match" },
-                    {"birthday_format_error", "Birthday must be in the format dd/mm/yyyy"},
-                    {"birthday_age_error", "Must be at least 7 years old"}
+                    { "birthday_format_error", "Birthday must be in the format dd/mm/yyyy" },
+                    { "birthday_age_error", "Must be at least 7 years old" }
                 }
             },
-            { "es", new Dictionary<string, string>()
+            { "es", new Dictionary<string, string>
                 {
                     { "email_format_error", "Debe estar en el formato +@+.##(#)" },
                     { "password_match_error", "Las contraseñas deben coincidir" },
-                    {"birthday_format_error", "La fecha de naicmiento debe estar en el formato dd/mm/aaaa"},
-                    {"birthday_age_error", "Debe tener al menos 7 años"}
+                    { "birthday_format_error", "La fecha de naicmiento debe estar en el formato dd/mm/aaaa" },
+                    { "birthday_age_error", "Debe tener al menos 7 años" }
                 }
                 
             },
-            { "fr-FR", new Dictionary<string, string>()
+            { "fr-FR", new Dictionary<string, string>
                 {
                     { "email_format_error", "Doit être au format +@+.##(#)" },
                     { "password_match_error", "Les mots de passe doivent être identiques" },
-                    {"birthday_format_error", "La date de naissance doit être au format jj/mm/aaaa"},
-                    {"birthday_age_error", "Il faut avoir au moins 7 ans"}
+                    { "birthday_format_error", "La date de naissance doit être au format jj/mm/aaaa" },
+                    { "birthday_age_error", "Il faut avoir au moins 7 ans" }
                 }
             },
-            { "de", new Dictionary<string, string>()
+            { "de", new Dictionary<string, string>
                 {
                     { "email_format_error", "Muss im Format +@+.##(#) sein" },
                     { "password_match_error", "Passwörter müssen übereinstimmen" },
-                    {"birthday_format_error", "Geburtsdatum muss im Format tt/mm/jjjj sein"},
-                    {"birthday_age_error", "Muss mindestens 7 Jahre alt sein"}
+                    { "birthday_format_error", "Geburtsdatum muss im Format tt/mm/jjjj sein" },
+                    { "birthday_age_error", "Muss mindestens 7 Jahre alt sein" }
                 }
             }
         };

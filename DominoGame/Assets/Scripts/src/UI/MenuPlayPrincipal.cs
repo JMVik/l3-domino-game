@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
@@ -24,14 +25,18 @@ public class MenuPlayPrincipal : MonoBehaviour
         {
             SucessfulConnection = false;
             popupMainPanel.ShowMessage("Connexion réussie", Color.green);
-            //// Temp
-            //client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(new LoggingDto
-            //{
-            //    Login = "jm",
-            //    Password = "jm"
-            //}));
 
-            client.AddToSendQueue(MessageFrameBuilder.ReadyConnectedFrame());
+            client.AddToSendQueue(new List<MessageFrame>
+            {
+                // Temp
+                MessageFrameBuilder.ConnectionFrame(new LoggingDto
+                {
+                    Login = "jm",
+                    Password = "jmjmjmjm1"
+                }),
+                MessageFrameBuilder.ReadyConnectedFrame(),
+                MessageFrameBuilder.GetAllFriendsFrame()
+            });
         }
 
         client.EventHandlers.CreateLobbyResponseEvent += JoinLobbyCallback;

@@ -1,6 +1,8 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -11,12 +13,14 @@ public class ClientMock : IClient
 
     public UserDto User { get; } = new()
     {
+        Id = 1,
         Email = "UserTest@test.com",
         Login = "UserTest",
-        Id = 1
+        DateSignup = "21/10/2023",
+        Nationality = "France"
     };
 
-    public bool HasJoinGlobalChat => false;
+    public List<FriendDto> Friends { get; } = new();
 
     public void Start()
     {
@@ -52,5 +56,10 @@ public class ClientMock : IClient
                 }
             });
         });
+    }
+
+    public void AddToSendQueue(List<MessageFrame> frames)
+    {
+        
     }
 }

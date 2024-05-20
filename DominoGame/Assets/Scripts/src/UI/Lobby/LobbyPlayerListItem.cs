@@ -1,3 +1,5 @@
+using System;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using TMPro;
@@ -9,20 +11,33 @@ public class LobbyPlayerListItem : MonoBehaviour
     [SerializeField] private TMP_Text playerNameText;
     [SerializeField] private TMP_Text playerEloText;
     [SerializeField] private GameObject playerReadyGameObject;
+    [SerializeField] private GameObject addFriendButton;
 
-    public long PlayerId { get; private set; }
+    public event Action<PlayerDto> AddFriendEvent;
+
+    public PlayerDto PlayerDto { get; private set; }
     public bool IsReady { get; private set; }
 
     public void SetUpPlayer(PlayerDto playerDto)
     {
-        PlayerId = playerDto.Id;
+        PlayerDto = playerDto;
         playerNameText.text = playerDto.Name;
-        playerEloText.text = string.Empty;
+        playerEloText.text = $"Elo : {playerDto.Elo}";
     }
 
     public void PlayerReadyChanged(bool isReady)
     {
         playerReadyGameObject.SetActive(isReady);
         IsReady = isReady;
+    }
+
+    public void AddFriend()
+    {
+        AddFriendEvent?.Invoke(PlayerDto);
+    }
+
+    public void DisableAddFriend()
+    {
+        addFriendButton.SetActive(false);
     }
 }

@@ -9,7 +9,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Game
         [JsonProperty(PropertyName = "n")]
         public bool NormalFinish { get; set; }
 
-        [JsonProperty(PropertyName = "c")]
-        public List<PlayerClassementDto> Classement { get; set; }
+        [JsonProperty(PropertyName = "r")]
+        public List<PlayerRankingsDto> Rankings { get; set; }
     }
 }

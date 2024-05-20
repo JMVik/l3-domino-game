@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
@@ -27,6 +28,7 @@ public class InLobby : MonoBehaviour
     [SerializeField] private LobbyPlayerListItem lobbyPlayer;
     [SerializeField] private GameObject lobbyPlayerPrefab;
     [SerializeField] private Button readyButton;
+    [SerializeField] private PopupManager popupManager;
 
     public static LobbyDto Lobby { get; private set; }
 
@@ -69,14 +71,14 @@ public class InLobby : MonoBehaviour
 
     private void PlayerLeftLobbyCallback(PlayerDto dto)
     {
-        foreach (LobbyPlayerListItem lpli in playersListItem.ToList())
+        foreach (LobbyPlayerListItem lobbyPlayerListItem in playersListItem.ToList())
         {
-            if (lpli.PlayerId != dto.Id) continue;
-            playersListItem.Remove(lpli);
-            Lobby.Players.RemoveAll(p => p.Id == dto.Id);
-            Destroy(lpli.gameObject);
+            if (lobbyPlayerListItem.PlayerDto.Id != dto.Id) continue;
+            playersListItem.Remove(lobbyPlayerListItem);
+            lobbyPlayerListItem.AddFriendEvent -= AddFriendCallback;
+            Lobby.Players.Remove(Lobby.Players.First(p => p.Id == dto.Id));
+            Destroy(lobbyPlayerListItem.gameObject);
         }
-
     }
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
@@ -101,10 +103,10 @@ public class InLobby : MonoBehaviour
 
     private void LobbyPlayerReadyStateChangedCallback(PlayerReadyDto dto)
     {
-        foreach (LobbyPlayerListItem lpli in playersListItem)
+        foreach (LobbyPlayerListItem lobbyPlayerListItem in playersListItem)
         {
-            if (lpli.PlayerId != dto.PlayerId) continue;
-            lpli.PlayerReadyChanged(dto.IsReady);
+            if (lobbyPlayerListItem.PlayerDto.Id != dto.PlayerId) continue;
+            lobbyPlayerListItem.PlayerReadyChanged(dto.IsReady);
             numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
         }
     }
@@ -130,6 +132,7 @@ public class InLobby : MonoBehaviour
             if (listItem == lobbyPlayer) continue;
             Destroy(listItem.gameObject);
             playersListItem.Remove(listItem);
+            listItem.AddFriendEvent -= AddFriendCallback;
         }
 
         foreach (PlayerDto player in lobby.Players)
@@ -151,9 +154,22 @@ public class InLobby : MonoBehaviour
     private LobbyPlayerListItem CreateLobbyPlayerListItem(PlayerDto player)
     {
         GameObject lobbyPlayerPanel = Instantiate(lobbyPlayerPrefab, lobbyPlayersContainer.transform);
-        LobbyPlayerListItem lpli = lobbyPlayerPanel.GetComponent<LobbyPlayerListItem>();
-        lpli.SetUpPlayer(player);
-        return lpli;
+        LobbyPlayerListItem newItem = lobbyPlayerPanel.GetComponent<LobbyPlayerListItem>();
+        newItem.AddFriendEvent += AddFriendCallback;
+        newItem.SetUpPlayer(player);
+        if (client.Friends.Any(f => f.Login.Equals(player.Name)))
+        {
+            newItem.DisableAddFriend();
+        }
+        return newItem;
+    }
+
+    private void AddFriendCallback(PlayerDto dto)
+    {
+        client.AddToSendQueue(MessageFrameBuilder.FriendRequestFrame(new FriendRequestDto
+        {
+            Login = dto.Name
+        }));
     }
 
     public void SetUp(LobbyDto lobby)

@@ -307,7 +307,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.DateSignup).HasColumnName("date_signup");
             entity.Property(e => e.DateLastLogin).HasColumnName("date_last_login");
             entity.Property(e => e.AvatarId).HasColumnName("avatar");
-            entity.Property(e => e.Score).HasColumnName("score");
+            entity.Property(e => e.Score).HasDefaultValue(10000).HasColumnName("score");
             entity.Property(e => e.Birthdate).HasColumnName("birthday");
             entity.Property(e => e.NationalityId).HasColumnName("nationality");
             entity.Property(e => e.RankId).HasColumnName("rank");

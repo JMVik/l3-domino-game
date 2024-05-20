@@ -2,6 +2,7 @@
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
@@ -26,6 +27,8 @@ public class MessageFrameEventHandler
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
     public event Action<ResponseDto> PlayerPlaysResponseEvent;
     public event Action<ResponseDto> LeaveGameResponseEvent;
+    public event Action<ResponseObjectDto<FriendsDto>> GetAllFriendsResponseEvent;
+    public event Action<ResponseObjectDto<FriendRequestsDto>> GetAllFriendRequestsResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -77,6 +80,12 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.LeaveGame:
                 LeaveGameResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.GetAllFriendRequests:
+                GetAllFriendRequestsResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<FriendRequestsDto>>());
+                break;
+            case FrameCommandType.GetAllFriends:
+                GetAllFriendsResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>());
                 break;
         }
 

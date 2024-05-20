@@ -1,75 +1,45 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Profil : MonoBehaviour
 {
-    [SerializeField] private Button profilButton;
-    [SerializeField] private GameObject profilPanel;
+    [SerializeField] private List<Button> navigationButtons;
+    [SerializeField] private List<GameObject> navigationPanels;
 
-    [SerializeField] private Button statsButton;
-    [SerializeField] private GameObject statsPanel;
+    private IClient client;
 
-    [SerializeField] private Button friendsButton;
-    [SerializeField] private GameObject friendsPanel;
-
-    [SerializeField] private Button historyButton;
-    [SerializeField] private GameObject historyPanel;
-
-    private void OnEnable()
+    private void Start()
     {
-        profilButton.onClick.AddListener(InformationButtonCallback);
-        statsButton.onClick.AddListener(StatsButtonCallback);
-        friendsButton.onClick.AddListener(FriendsButtonCallback);
-        historyButton.onClick.AddListener(HistoryButtonCallback);
+        client = Networking.Instance.GetClient();
+
+        for (int i = 0; i < navigationButtons.Count; i++)
+        {
+            Button button = navigationButtons[i];
+            GameObject panel = navigationPanels[i];
+            button.onClick.AddListener(() => ButtonNavigationClicked(button, panel));
+        }
     }
-
-    private void OnDisable()
+    
+    private void ButtonNavigationClicked(Button buttonClicked, GameObject panelAssociated)
     {
-        profilButton.onClick.RemoveListener(InformationButtonCallback);
-        statsButton.onClick.RemoveListener(StatsButtonCallback);
-        friendsButton.onClick.RemoveListener(FriendsButtonCallback);
-        historyButton.onClick.RemoveListener(HistoryButtonCallback);
-    }
+        buttonClicked.interactable = false;
+        foreach (Button button in navigationButtons)
+        {
+            if (button != buttonClicked)
+            {
+                button.interactable = true;
+            }
+        }
 
-    public void InformationButtonCallback()
-    {
-        SetNotInteractable(profilButton);
-        SetActive(profilPanel);
-    }
-
-    public void StatsButtonCallback()
-    {
-        SetNotInteractable(statsButton);
-        SetActive(statsPanel);
-    }
-
-    public void FriendsButtonCallback()
-    {
-        SetNotInteractable(friendsButton);
-        SetActive(friendsPanel);
-    }
-
-    public void HistoryButtonCallback()
-    {
-        SetNotInteractable(historyButton);
-        SetActive(historyPanel);
-    }
-
-    private void SetNotInteractable(Button button)
-    {
-        button.interactable = false;
-        if (button != profilButton) profilButton.interactable = true;
-        if (button != statsButton) statsButton.interactable = true;
-        if (button != friendsButton) friendsButton.interactable = true;
-        if (button != historyButton) historyButton.interactable = true;
-    }
-
-    private void SetActive(GameObject go)
-    {
-        go.SetActive(true);
-        if (go != profilPanel) profilPanel.SetActive(false);
-        if (go != statsPanel) statsPanel.SetActive(false);
-        if (go != friendsPanel) friendsPanel.SetActive(false);
-        if (go != historyPanel) historyPanel.SetActive(false);
+        panelAssociated.SetActive(true);
+        foreach (GameObject panel in navigationPanels)
+        {
+            if (panel != panelAssociated)
+            {
+                panel.SetActive(false);
+            }
+        }
     }
 }

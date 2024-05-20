@@ -83,9 +83,15 @@ public class Chat : MonoBehaviour
         ChatContainer chatContainer = chats.First(c => c.Chat.Id == dto.Id);
         ChatSelector chatSelector = chatSelectors.First(c => c.Chat.Id == dto.Id);
         chatSelector.ChatSelectedEvent -= ChatSelectedButtonCallback;
-        Destroy(chatContainer);
-        Destroy(chatSelector);
-        //TODO: si le chat qui est supprimé est l'actif il faut sélectionner un autre chat container
+        chats.Remove(chatContainer);
+        Destroy(chatContainer.gameObject);
+        Destroy(chatSelector.gameObject);
+
+        if (actualChatContainer == chatContainer && chats.Count > 0)
+        {
+            actualChatContainer = null;
+            ChatSelectedButtonCallback(chats.First().Chat.Id);
+        }
     }
 
     public Tuple<GameObject, GameObject> ReceiveChatMessage(ReceiveChatMessageDto dto, bool isActualClient)

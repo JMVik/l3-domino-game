@@ -58,6 +58,14 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame
             TokenClient = tokenClient;
         }
 
+        public NetworkFrame(List<MessageFrame> frames, long userId, Guid tokenClient)
+        {
+            NumberOfFrames = (short)frames.Count;
+            Frames = frames;
+            UserId = userId;
+            TokenClient = tokenClient;
+        }
+
         private int CalculateNetworkFrameSize()
         {
             return sizeof(short) + sizeof(long) + 16 + sizeof(int) + Frames.Sum(mf => mf.FrameSize);
