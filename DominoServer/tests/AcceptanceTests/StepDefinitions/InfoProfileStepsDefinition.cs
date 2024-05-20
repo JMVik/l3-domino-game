@@ -108,7 +108,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         ClientMock client2 = GetClientWithId(clientId2);
         MessageFrame frame = client1.GetMessageFrameByCommandType(FrameCommandType.Response);
         Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
-        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetOtherUserInfo);
 
         ResponseObjectDto<OtherUserInfoDto> dto = VerifyOkResultForClient<ResponseObjectDto<OtherUserInfoDto>>(client1);
         Check.That(dto.Object.Login).IsEqualTo(client2.User!.Login);

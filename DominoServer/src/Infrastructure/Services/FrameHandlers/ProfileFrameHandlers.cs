@@ -92,6 +92,6 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 Nationality = user.Nationality
             }
         };
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetOtherUserInfo)));
     }
 }
