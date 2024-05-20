@@ -18,4 +18,6 @@ public interface IUserRepository
     Task<User> GetByLogin(string login);
     Task UpdateScore(User user, int newScore);
     Task<int> GetNumberOfGamePlayedByUser(long id);
+    Task<int> GetNumberOfGameWonByUser(long id);
+    Task<int> GetNumberOfGameLostByUser(long id);
 }

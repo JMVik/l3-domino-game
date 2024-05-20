@@ -50,7 +50,7 @@ public class BaseStepsDefinition
 
     protected async Task<long> GetUserIdByLogin(string login)
     {
-        return (await DbContext.Users.FirstAsync(u => u.Login.Equals(login))).UserId;
+        return (await DbContext.Users.FirstAsync(u => u.Login.Equals(login))).Id;
     }
 
     [Given("Le serveur est en écoute sur le port (.*)")]

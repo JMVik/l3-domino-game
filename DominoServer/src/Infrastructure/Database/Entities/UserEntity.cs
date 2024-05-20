@@ -5,7 +5,7 @@ namespace Infrastructure.Database.Entities;
 
 public class UserEntity
 {
-    public long UserId { get; set; }
+    public long Id { get; set; }
 
     public string Login { get; set; }
 
@@ -59,7 +59,7 @@ public class UserEntity
     {
         return new User(Email, Login)
         {
-            Id = UserId,
+            Id = Id,
             Score = Score,
             DateSignup = DateSignup,
             Birthdate = Birthdate,

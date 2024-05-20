@@ -131,11 +131,11 @@ public class GameStepsDefinition : BaseStepsDefinition
     public async Task GivenLesDeuxClientsDidEtOntUnScoreDeClasseeEgaleA(int clientId1, int clientId2, int score)
     {
         ClientMock client1 = GetClientWithId(clientId1);
-        UserEntity entity1 = await DbContext.Users.FirstAsync(u => u.UserId == client1.User!.Id);
+        UserEntity entity1 = await DbContext.Users.FirstAsync(u => u.Id == client1.User!.Id);
         entity1.Score = score;
         await DbContext.SaveChangesAsync();
         ClientMock client2 = GetClientWithId(clientId2);
-        UserEntity entity2 = await DbContext.Users.FirstAsync(u => u.UserId == client2.User!.Id);
+        UserEntity entity2 = await DbContext.Users.FirstAsync(u => u.Id == client2.User!.Id);
         entity2.Score = score;
         await DbContext.SaveChangesAsync();
     }
@@ -542,7 +542,7 @@ public class GameStepsDefinition : BaseStepsDefinition
         Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (GamePlayer player in game.Players)
         {
-            UserEntity entity = await DbContext.Users.FirstAsync(u => u.UserId == player.Id);
+            UserEntity entity = await DbContext.Users.FirstAsync(u => u.Id == player.Id);
             Check.That(entity.Score).IsEqualTo(9890); // both players have 9890 of score at the start of the game
         }
     }
@@ -552,7 +552,7 @@ public class GameStepsDefinition : BaseStepsDefinition
     {
         foreach (ClientMock client in Clients)
         {
-            UserEntity entity = await DbContext.Users.FirstAsync(u => u.UserId == client.User!.Id);
+            UserEntity entity = await DbContext.Users.FirstAsync(u => u.Id == client.User!.Id);
             Check.That(entity.Score).IsStrictlyGreaterThan(9890); // both players have 9890 of score at the start of the game
             MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
             EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();

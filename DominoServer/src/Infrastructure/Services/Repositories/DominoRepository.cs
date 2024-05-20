@@ -11,6 +11,6 @@ public class DominoRepository(ApplicationDbContext dbContext) : IDominoRepositor
 {
     public async Task<short> GetBySides(short side1, short side2)
     {
-        return (await dbContext.Dominos.FirstAsync(u => u.Side1 == side1 && u.Side2 == side2)).DomId;
+        return (await dbContext.Dominos.FirstAsync(u => u.Side1 == side1 && u.Side2 == side2)).Id;
     }
 }

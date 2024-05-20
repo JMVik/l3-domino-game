@@ -47,7 +47,7 @@ public class FriendshipStepsDefinition : BaseStepsDefinition
         DbContext.FriendRequests.Add(new FriendRequestEntity
         {
             UserIdAsked = client.User!.Id,
-            UserIdApplicant = DbContext.Users.First(u => u.Login.Equals(login)).UserId
+            UserIdApplicant = DbContext.Users.First(u => u.Login.Equals(login)).Id
         });
         DbContext.SaveChanges();
     }
@@ -156,7 +156,7 @@ public class FriendshipStepsDefinition : BaseStepsDefinition
         ClientMock client = GetClientWithId(clientId);
         FriendshipEntity friendship = await DbContext.Friendships.FirstAsync(f => f.UserId == client.User!.Id);
         UserEntity userFriend = await DbContext.Users.FirstAsync(u => u.Login.Equals(login));
-        Check.That(friendship.FriendId).IsEqualTo(userFriend.UserId);
+        Check.That(friendship.FriendId).IsEqualTo(userFriend.Id);
     }
 
     [Then(@"Il n existe plus de demande d ami entre le client (.*) et ""([^""]*)""")]

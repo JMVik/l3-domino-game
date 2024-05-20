@@ -69,14 +69,16 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task<User> GetById(long id)
     {
-        User user = (await dbContext.Users.FirstAsync(u => u.UserId == id)).ToDomainEntity();
+        User user = (await dbContext.Users.FirstAsync(u => u.Id == id)).ToDomainEntity();
         user.NumberOfGamePlayed = await GetNumberOfGamePlayedByUser(user.Id);
+        user.NumberOfGameWon = await GetNumberOfGameWonByUser(user.Id);
+        user.NumberOfGameLost = await GetNumberOfGameLostByUser(user.Id);
         return user;
     }
 
     public async Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality)
     {
-        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
 
         user.Login = pseudo;
         user.Birthdate = birthdate;
@@ -91,7 +93,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task UpdatePassword(User user, string actualPassword, string newPassword)
     {
-        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
 
         if (!VerifyPassword(entity, actualPassword))
         {
@@ -114,7 +116,7 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task UpdateScore(User user, int newScore)
     {
-        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
         user.Score = newScore;
         entity.Score = newScore;
         await dbContext.SaveChangesAsync();
@@ -123,5 +125,15 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     public async Task<int> GetNumberOfGamePlayedByUser(long id)
     {
         return await dbContext.UserGames.CountAsync(ug => ug.UserId == id);
+    }
+
+    public async Task<int> GetNumberOfGameWonByUser(long id)
+    {
+        return await dbContext.UserGames.CountAsync(ug => ug.UserId == id && ug.Game.WinnerId == id);
+    }
+
+    public async Task<int> GetNumberOfGameLostByUser(long id)
+    {
+        return await dbContext.UserGames.CountAsync(ug => ug.UserId == id && ug.Game.WinnerId != id);
     }
 }

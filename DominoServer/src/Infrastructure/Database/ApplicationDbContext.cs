@@ -47,11 +47,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         modelBuilder.Entity<AvatarEntity>(entity =>
         {
-            entity.HasKey(e => e.AvatarId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Avatars");
 
-            entity.Property(e => e.AvatarId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Image).HasColumnName("image");
 
             entity.HasOne(d => d.User)
@@ -61,11 +61,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<BanEntity>(entity =>
         {
-            entity.HasKey(e => e.BanId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Bans");
 
-            entity.Property(e => e.BanId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.EndBan).HasColumnName("end_time");
             entity.Property(e => e.StartBan).HasColumnName("start_time");
             entity.Property(e => e.UserId).HasColumnName("user_id");
@@ -79,11 +79,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<ChatEntity>(entity =>
         {
-            entity.HasKey(e => e.MessageId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Chat");
 
-            entity.Property(e => e.MessageId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.SenderUserId).HasColumnName("sender_user_id");
             entity.Property(e => e.ReceiverUserId).HasColumnName("receiver_user_id");
             entity.Property(e => e.Content).HasColumnName("content");
@@ -98,11 +98,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<DominoEntity>(entity =>
         {
-            entity.HasKey(e => e.DomId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Dominos");
 
-            entity.Property(e => e.DomId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Side1).HasColumnName("side_one");
             entity.Property(e => e.Side2).HasColumnName("side_two");
         });
@@ -151,17 +151,18 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<GameEntity>(entity =>
         {
-            entity.HasKey(e => e.GameId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Games");
 
-            entity.Property(e => e.GameId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.StartTime).HasColumnName("start_time");
             entity.Property(e => e.EndTime).HasColumnName("end_time");
             entity.Property(e => e.GameMode)
                 .HasColumnName("mode")
                 .HasConversion<string>();
             entity.Property(e => e.Bet).HasColumnName("bet");
+            entity.Property(e => e.WinnerId).HasColumnName("winner_id");
             entity.Property(e => e.GameDuration).HasColumnName("game_duration");
             entity.Property(e => e.TurnDuration).HasColumnName("turn_duration");
 
@@ -194,11 +195,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<MoveEntity>(entity =>
         {
-            entity.HasKey(e => e.MoveId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Moves");
 
-            entity.Property(e => e.MoveId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Row).HasColumnName("row");
             entity.Property(e => e.Col).HasColumnName("col");
             entity.Property(e => e.Orientation)
@@ -226,21 +227,21 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<NationalityEntity>(entity =>
         {
-            entity.HasKey(e => e.NationalityId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Nationality");
 
-            entity.Property(e => e.NationalityId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Name).HasColumnName("name");
         });
 
         modelBuilder.Entity<RankEntity>(entity =>
         {
-            entity.HasKey(e => e.RankId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Ranks");
 
-            entity.Property(e => e.RankId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.MinPoints).HasColumnName("min_points");
             entity.Property(e => e.MaxPoints).HasColumnName("max_points");
@@ -248,11 +249,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<ReportEntity>(entity =>
         {
-            entity.HasKey(e => e.ReportId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Reports");
 
-            entity.Property(e => e.ReportId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.ReportedUserId).HasColumnName("user_id");
             entity.Property(e => e.ReporterUserId).HasColumnName("reporter_id");
             entity.Property(e => e.DateReport).HasColumnName("date_time");
@@ -270,11 +271,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<RoleEntity>(entity =>
         {
-            entity.HasKey(e => e.RoleId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Roles");
 
-            entity.Property(e => e.RoleId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Name).HasColumnName("name");
 
             entity.HasMany(e => e.UserRoles)
@@ -284,11 +285,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<TournamentEntity>(entity =>
         {
-            entity.HasKey(e => e.TournamentId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Tournaments");
 
-            entity.Property(e => e.TournamentId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.StartDate).HasColumnName("start_date");
             entity.Property(e => e.EndDate).HasColumnName("end_date");
@@ -296,11 +297,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<UserEntity>(entity =>
         {
-            entity.HasKey(e => e.UserId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("Users");
 
-            entity.Property(e => e.UserId).HasColumnName("id");
+            entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Login).HasColumnName("login");
             entity.Property(e => e.Password).HasColumnName("password");
             entity.Property(e => e.Email).HasColumnName("email");

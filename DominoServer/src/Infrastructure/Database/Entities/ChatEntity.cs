@@ -4,7 +4,7 @@ namespace Infrastructure.Database.Entities;
 
 public class ChatEntity
 {
-    public long MessageId { get; set; }
+    public long Id { get; set; }
 
     public long SenderUserId { get; set; }
 
