@@ -1,4 +1,6 @@
-﻿using Domain;
+﻿using System.Xml.Linq;
+
+using Domain;
 using Domain.Game;
 using DominoCommon.com.domino.common.Scripts.Enums;
 using Infrastructure.Database;
@@ -19,8 +21,8 @@ public class DatabaseTests : IDisposable
     private const string UserLogin1 = "Login1";
     private const string UserLogin2 = "Login2";
     private const string UserLogin3 = "Login3";
-    private long GameId = 0;
-    private readonly long NationalityId = long.MaxValue;
+    private const string NationalityName = "GuillaumeLand";
+    private long GameId;
 
     public DatabaseTests()
     {
@@ -48,20 +50,21 @@ public class DatabaseTests : IDisposable
     [Fact]
     public async Task CanGetUserInfoFromDatabase()
     {
-        if (!await dbContext.Nationalities.AnyAsync(u => u.Id.Equals(NationalityId)))
+        if (!await dbContext.Nationalities.AnyAsync(u => u.Name.Equals(NationalityName)))
         {
             NationalityEntity natioEntity = new()
             {
-                Id = NationalityId,
-                Name = "GuillaumeLand",
+               Name = NationalityName
             };
             await dbContext.Nationalities.AddAsync(natioEntity);
             await dbContext.SaveChangesAsync();
         }
 
+        long nationalityId = (await dbContext.Nationalities.FirstAsync(n => n.Name.Equals(NationalityName))).Id;
+
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin3)))
         {
-            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateTime.MinValue, NationalityId);
+            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateTime.MinValue, nationalityId);
             await dbContext.Users.AddAsync(uEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -116,7 +119,7 @@ public class DatabaseTests : IDisposable
         return [
             User(UserLogin1, "Password8", "email1@gmail.com", DateTime.MinValue),
             User(UserLogin2, "Password8", "email2@gmail.com", DateTime.MinValue)
-            ];
+        ];
     }
 
     public void Dispose()
@@ -130,7 +133,7 @@ public class DatabaseTests : IDisposable
 
         CheckAndRemoveGame(GameId);
 
-        CheckAndRemoveNationality(NationalityId);
+        CheckAndRemoveNationality(NationalityName);
     }
 
     private void CheckAndRemoveUser(string login)
@@ -153,9 +156,9 @@ public class DatabaseTests : IDisposable
         }
     }
 
-    private void CheckAndRemoveNationality(long nationalityId)
+    private void CheckAndRemoveNationality(string nationalityName)
     {
-        NationalityEntity? nationality = dbContext.Nationalities.FirstOrDefault(n => n.Id == nationalityId);
+        NationalityEntity? nationality = dbContext.Nationalities.FirstOrDefault(n => n.Name.Equals(nationalityName));
         if (nationality is not null)
         {
             dbContext.Nationalities.Remove(nationality);

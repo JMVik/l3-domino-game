@@ -20068,7 +20068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: mock
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: useSsl
