@@ -103,6 +103,19 @@ public class LobbyManager(ITimerManager timerManager, ICodeGenerator codeGenerat
         }
     }
 
+    public List<Lobby> GetPublicLobbiesWithName(string name)
+    {
+        lock (lobbies)
+        {
+            IEnumerable<Lobby> resultLobbies = lobbies.Where(l => l.IsPublic);
+            if (!string.IsNullOrEmpty(name))
+            {
+                resultLobbies = resultLobbies.Where(l => l.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+            }
+            return resultLobbies.ToList();
+        }
+    }
+
     public List<Lobby> GetLobbiesWithTimerStarted()
     {
         lock (lobbies)

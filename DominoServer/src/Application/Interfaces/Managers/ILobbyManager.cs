@@ -13,6 +13,7 @@ public interface ILobbyManager
     Lobby? GetARankedLobby();
     Lobby? GetLobbyByCode(string code);
     List<Lobby> GetAllPublicLobbies();
+    List<Lobby> GetPublicLobbiesWithName(string name);
     List<Lobby> GetLobbiesWithTimerStarted();
     bool PlayerHasAlreadyALobby(IClient player);
     bool PlayerIsAlreadyInALobby(IClient player);

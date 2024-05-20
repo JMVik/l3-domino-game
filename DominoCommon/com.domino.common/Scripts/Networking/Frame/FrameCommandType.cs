@@ -21,6 +21,7 @@
         LeaveLobby,
         JoinRanked,
         GetAllLobbies,
+        GetLobbiesWithName,
         ReadyLobbyStateChanged,
         LobbyTimerUpdated,
         LobbyTimerExpired,

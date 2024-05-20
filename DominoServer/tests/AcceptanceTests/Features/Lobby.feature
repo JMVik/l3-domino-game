@@ -147,6 +147,33 @@ Scenario: Un client souhaite obtenir la liste des lobby et il n'existe qu'un lob
 	When Le client 1 envoie une requête pour obtenir la liste des lobby
 	Then La liste vide des lobby est retourné au client 1
 
+# Obtention de tous les lobby avec un nom spécifié
+Scenario: Un client souhaite obtenir la liste des lobby avec un nom spécifique et il existe au moins un lobby
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
+	And Le client 9 a déjà un lobby
+	When Le client 1 envoie une requête pour obtenir la liste des lobby avec un nom spécifique
+	Then La liste des lobby est retourné au client 1
+
+Scenario: Un client souhaite obtenir la liste des lobby avec un nom spécifique et il n'existe aucun lobby
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 envoie une requête pour obtenir la liste des lobby avec un nom spécifique
+	Then La liste vide des lobby est retourné au client 1
+
+Scenario: Un client souhaite obtenir la liste des lobby avec un nom spécifique et il n'existe qu'un lobby privé
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Le client 2 a déjà un lobby privé
+	When Le client 1 envoie une requête pour obtenir la liste des lobby avec un nom spécifique
+	Then La liste vide des lobby est retourné au client 1
+
+Scenario: Un client souhaite obtenir la liste des lobby avec un nom spécifique et il existe au moins un lobby mais le nom est différent du nom spécifié par l'utilisateur
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 9 connecté au serveur et logged in
+	And Le client 9 a déjà un lobby
+	When Le client 1 envoie une requête pour obtenir la liste des lobby avec un nom différent du lobby existant
+	Then La liste vide des lobby est retourné au client 1
+
 # Se met prêt
 Scenario: Un client dans un lobby se met prêt pour démarrer la partie
 	Given Un client d'id 1 connecté au serveur et logged in

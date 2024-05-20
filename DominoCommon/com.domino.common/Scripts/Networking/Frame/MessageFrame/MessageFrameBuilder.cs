@@ -28,6 +28,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame GetAllLobbyFrame()
             => new MessageFrame(FrameCommandType.GetAllLobbies, string.Empty);
 
+        public static MessageFrame GetLobbiesWithNameFrame(LobbyNameDto dto)
+            => new MessageFrame(FrameCommandType.GetLobbiesWithName, dto.ToJson());
+
         public static MessageFrame JoinLobbyFrame(JoinLobbyDto dto)
             => new MessageFrame(FrameCommandType.JoinLobby, dto.ToJson());
 

@@ -22,6 +22,7 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
         handler.RegisterHandler(FrameCommandType.JoinLobby, JoinLobbyCallback);
         handler.RegisterHandler(FrameCommandType.LeaveLobby, LeaveLobbyCallback);
         handler.RegisterHandler(FrameCommandType.GetAllLobbies, GetAllLobbiesCallback);
+        handler.RegisterHandler(FrameCommandType.GetLobbiesWithName, GetLobbiesWithNameCallback);
         handler.RegisterHandler(FrameCommandType.ReadyLobbyStateChanged, ReadyLobbyStateChangeCallback);
         handler.RegisterHandler(FrameCommandType.JoinRanked, JoinRankedCallback);
         handler.RegisterHandler(FrameCommandType.JoinLobbyWithCode, JoinLobbyWithCodeCallback);
@@ -90,6 +91,14 @@ public class LobbyFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandle
     private async Task GetAllLobbiesCallback(MessageFrame frame, IClient client)
     {
         List<Lobby> lobbies = await dispatcher.Dispatch(new GetAllLobbiesQuery());
+        ResponseObjectDto<LobbiesInfoDto> response = DtoBuilder.GetLobbiesInfoDto(lobbies);
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
+    }
+
+    private async Task GetLobbiesWithNameCallback(MessageFrame frame, IClient client)
+    {
+        LobbyNameDto dto = frame.GetObjectFromMessage<LobbyNameDto>();
+        List<Lobby> lobbies = await dispatcher.Dispatch(new GetLobbiesWithNameQuery(dto.Name));
         ResponseObjectDto<LobbiesInfoDto> response = DtoBuilder.GetLobbiesInfoDto(lobbies);
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }

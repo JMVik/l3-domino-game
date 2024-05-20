@@ -9,6 +9,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -131,6 +132,28 @@ public class LobbyStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         await SendRequest(MessageFrameBuilder.GetAllLobbyFrame(), client);
+    }
+
+    [When(@"Le client (.*) envoie une requête pour obtenir la liste des lobby avec un nom spécifique")]
+    public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobbyAvecUnNomSpecifique(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        LobbyNameDto dto = new LobbyNameDto
+        {
+            Name = Lobby is null ? "test" : Lobby.Name,
+        };
+        await SendRequest(MessageFrameBuilder.GetLobbiesWithNameFrame(dto), client);
+    }
+
+    [When(@"Le client (.*) envoie une requête pour obtenir la liste des lobby avec un nom différent du lobby existant")]
+    public async Task WhenLeClientEnvoieUneRequetePourObtenirLaListeDesLobbyAvecUnNomDifferentDuLobbyExistant(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        LobbyNameDto dto = new LobbyNameDto
+        {
+            Name = "Guigs",
+        };
+        await SendRequest(MessageFrameBuilder.GetLobbiesWithNameFrame(dto), client);
     }
 
     [When("Le client (.*) envoie une requête pour changer son état de préparation")]
