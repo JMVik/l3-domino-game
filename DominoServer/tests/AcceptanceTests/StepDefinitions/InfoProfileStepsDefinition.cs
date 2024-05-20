@@ -79,6 +79,8 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
 
         StatisticDto statisticDto = dto.Object.Statistic;
         Check.That(statisticDto.NumberOfGamePlayed).IsEqualTo(0);
+        Check.That(statisticDto.NumberOfGameWon).IsEqualTo(0);
+        Check.That(statisticDto.NumberOfGameLost).IsEqualTo(0);
     }
 
     [Then(@"Le client (.*) a bien modifié ses informations")]
@@ -100,7 +102,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     public async Task ThenLeClientABienModifieSonMotDePasse(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        UserEntity user = await DbContext.Users.FirstAsync(u => u.UserId == client.User!.Id);
+        UserEntity user = await DbContext.Users.FirstAsync(u => u.Id == client.User!.Id);
         UserRepository userRepository = new(DbContext);
         Check.ThatCode(() => VerifyPassword(user, "GuigsLeGuigs1")).WhichResult().IsEqualTo(true);
     }

@@ -11,6 +11,7 @@ public class CreateGamesTable : Migration
             .WithColumn("end_time").AsDateTime().NotNullable()
             .WithColumn("mode").AsString().NotNullable()
             .WithColumn("bet").AsInt16().Nullable()
+            .WithColumn("winner_id").AsInt64().NotNullable()
             .WithColumn("game_duration").AsInt16().NotNullable()
             .WithColumn("turn_duration").AsInt16().NotNullable();
     }

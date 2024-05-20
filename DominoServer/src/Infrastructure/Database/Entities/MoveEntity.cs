@@ -5,7 +5,7 @@ namespace Infrastructure.Database.Entities;
 
 public class MoveEntity
 {
-    public long MoveId { get; set; }
+    public long Id { get; set; }
 
     public int Row { get; set; }
 

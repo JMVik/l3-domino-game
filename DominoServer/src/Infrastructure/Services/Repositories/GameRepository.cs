@@ -15,14 +15,15 @@ public class GameRepository(ApplicationDbContext dbContext, IMoveRepository move
             EndTime = game.EndTime,
             GameMode = game.Mode,
             Bet = game.TotalBet,
+            WinnerId = game.Classement[0].Id,
             GameDuration = 600,
             TurnDuration = 30
         };
         await dbContext.Games.AddAsync(entity);
         await dbContext.SaveChangesAsync();
 
-        await moveRepository.Create(entity.GameId, game.MoveHistory);
+        await moveRepository.Create(entity.Id, game.MoveHistory);
 
-        return entity.GameId;
+        return entity.Id;
     }
 }

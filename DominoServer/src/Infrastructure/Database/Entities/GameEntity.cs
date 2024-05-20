@@ -4,7 +4,7 @@ namespace Infrastructure.Database.Entities;
 
 public class GameEntity
 {
-    public long GameId { get; set; }
+    public long Id { get; set; }
 
     public DateTime StartTime { get; set; }
 
@@ -13,6 +13,8 @@ public class GameEntity
     public GameMode GameMode { get; set; }
 
     public int Bet { get; set; }
+
+    public long WinnerId { get; set; }
 
     public int GameDuration { get; set; }
 

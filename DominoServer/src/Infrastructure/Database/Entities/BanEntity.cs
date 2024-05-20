@@ -2,7 +2,7 @@
 
 public class BanEntity
 {
-    public long BanId { get; set; }
+    public long Id { get; set; }
     
     public long UserId { get; set; }
 

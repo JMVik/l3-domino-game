@@ -4,7 +4,7 @@ namespace Infrastructure.Database.Entities;
 
 public class ReportEntity
 {
-    public long ReportId { get; set; }
+    public long Id { get; set; }
 
     public long ReportedUserId { get; set; }
 

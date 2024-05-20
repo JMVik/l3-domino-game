@@ -10,6 +10,8 @@ public class User(string email, string login)
     public DateTime Birthdate { get; set; }
     public string? Nationality { get; set; }
     public int NumberOfGamePlayed { get; set; }
+    public int NumberOfGameWon { get; set; }
+    public int NumberOfGameLost { get; set; }
 
     public User(User user) : this(user.Email, user.Login)
     {
@@ -19,6 +21,8 @@ public class User(string email, string login)
         Birthdate = user.Birthdate;
         Nationality = user.Nationality;
         NumberOfGamePlayed = user.NumberOfGamePlayed;
+        NumberOfGameWon = user.NumberOfGameWon;
+        NumberOfGameLost = user.NumberOfGameLost;
     }
 
     public override bool Equals(object? obj)

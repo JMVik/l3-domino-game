@@ -4,7 +4,7 @@ namespace Infrastructure.Database.Entities;
 
 public class DominoEntity
 {
-    public short DomId { get; set; }
+    public short Id { get; set; }
 
     public short Side1 { get; set; }
 

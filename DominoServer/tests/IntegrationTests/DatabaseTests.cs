@@ -48,11 +48,11 @@ public class DatabaseTests : IDisposable
     [Fact]
     public async Task CanGetUserInfoFromDatabase()
     {
-        if (!await dbContext.Nationalities.AnyAsync(u => u.NationalityId.Equals(NationalityId)))
+        if (!await dbContext.Nationalities.AnyAsync(u => u.Id.Equals(NationalityId)))
         {
             NationalityEntity natioEntity = new()
             {
-                NationalityId = NationalityId,
+                Id = NationalityId,
                 Name = "GuillaumeLand",
             };
             await dbContext.Nationalities.AddAsync(natioEntity);
@@ -93,10 +93,11 @@ public class DatabaseTests : IDisposable
 
         game.DistributeDominoes();
         game.PlaceFirstDomino();
+        game.UpdateClassement();
 
         GameId = await gameRepository.Save(game);
 
-        GameEntity? gameEntity = await dbContext.Games.Include(g => g.Moves).FirstOrDefaultAsync(g => g.GameId == GameId);
+        GameEntity? gameEntity = await dbContext.Games.Include(g => g.Moves).FirstOrDefaultAsync(g => g.Id == GameId);
         Check.That(gameEntity).IsNotNull();
         Check.That(gameEntity!.Moves.Count).IsStrictlyGreaterThan(0);
     }
@@ -144,7 +145,7 @@ public class DatabaseTests : IDisposable
 
     private void CheckAndRemoveGame(long gameId)
     {
-        GameEntity? game = dbContext.Games.FirstOrDefault(g => g.GameId == gameId);
+        GameEntity? game = dbContext.Games.FirstOrDefault(g => g.Id == gameId);
         if (game is not null)
         {
             dbContext.Games.Remove(game);
@@ -154,7 +155,7 @@ public class DatabaseTests : IDisposable
 
     private void CheckAndRemoveNationality(long nationalityId)
     {
-        NationalityEntity? nationality = dbContext.Nationalities.FirstOrDefault(n => n.NationalityId == nationalityId);
+        NationalityEntity? nationality = dbContext.Nationalities.FirstOrDefault(n => n.Id == nationalityId);
         if (nationality is not null)
         {
             dbContext.Nationalities.Remove(nationality);

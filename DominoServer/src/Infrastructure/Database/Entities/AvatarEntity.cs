@@ -2,7 +2,7 @@
 
 public class AvatarEntity
 {
-    public long AvatarId { get; set; }
+    public long Id { get; set; }
 
     public byte[] Image { get; set; }
 
