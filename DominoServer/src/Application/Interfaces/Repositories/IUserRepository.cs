@@ -14,6 +14,7 @@ public interface IUserRepository
     Task<User?> Login(string login, string password);
     Task<User> GetById(long id);
     Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality);
+    Task UpdatePassword(User user, string actualPassword, string newPassword);
     Task<User> GetByLogin(string login);
     Task UpdateScore(User user, int newScore);
 }

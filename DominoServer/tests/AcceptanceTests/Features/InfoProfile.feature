@@ -14,3 +14,18 @@ Scenario: Un client veut modifier informations et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 demande à modifier ses informations
 	Then Le client 1 a bien modifié ses informations
+
+Scenario: Un client veut modifier son mot de passe en renseignant son mot de passe actuel et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier son mot de passe "GoodPassword8" par "GuigsLeGuigs1"
+	Then Le client 1 a bien modifié son mot de passe
+
+Scenario: Un client veut modifier son mot de passe en renseignant un mauvais mot de passe actuel et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier son mot de passe "BadPassword8" par "GuigsLeGuigs1"
+	Then Le client 1 reçoit une erreur de type "WrongLoggingOrPassword"
+
+Scenario: Un client veut modifier son mot de passe en renseignant un mauvais nouveau mot de passe et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier son mot de passe "GoodPassword8" par "Guigs"
+	Then Le client 1 reçoit une erreur de type "InvalidRegexPassword"

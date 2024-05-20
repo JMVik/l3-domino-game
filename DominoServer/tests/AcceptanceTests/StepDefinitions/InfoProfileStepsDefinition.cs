@@ -3,7 +3,10 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+using Infrastructure.Services.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -36,6 +39,18 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         await SendRequest(MessageFrameBuilder.UpdateProfileFrame(dto), GetClientWithId(clientId));
     }
 
+    [When(@"Le client (.*) demande à modifier son mot de passe ""([^""]*)"" par ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAModifierSonMotDePassePar(int clientId, string actualPassword, string newPassword)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        PasswordChangeDto dto = new()
+        {
+            ActualPassword = actualPassword,
+            NewPassword = newPassword
+        };
+        await SendRequest(MessageFrameBuilder.UpdatePasswordFrame(dto), GetClientWithId(clientId));
+    }
+
     [Then("Le client (.*) reçoit bien ses informations")]
     public void ThenLeClientRecoitBienSesInformations(int clientId)
     {
@@ -66,5 +81,19 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         Check.That(dto.Object.Login).IsEqualTo(newPseudo);
         Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
         Check.That(dto.Object.Birthdate).IsEqualTo(newBirthdate);
+    }
+
+    [Then(@"Le client (.*) a bien modifié son mot de passe")]
+    public async Task ThenLeClientABienModifieSonMotDePasse(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        UserEntity user = await DbContext.Users.FirstAsync(u => u.UserId == client.User!.Id);
+        UserRepository userRepository = new(DbContext);
+        Check.ThatCode(() => VerifyPassword(user, "GuigsLeGuigs1")).WhichResult().IsEqualTo(true);
+    }
+
+    public static bool VerifyPassword(UserEntity user, string password)
+    {
+        return PasswordHasher.Verify(password, user.Password);
     }
 }

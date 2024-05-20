@@ -19,6 +19,7 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
     {
         handler.RegisterHandler(FrameCommandType.GetInfoProfile, GetInfoProfileCallback);
         handler.RegisterHandler(FrameCommandType.UpdateProfile, UpdateProfileCallback);
+        handler.RegisterHandler(FrameCommandType.UpdatePassword, UpdatePasswordCallback);
     }
 
     private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
@@ -63,5 +64,17 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
             }
         };
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
+    }
+
+    private async Task UpdatePasswordCallback(MessageFrame frame, IClient client)
+    {
+        PasswordChangeDto dto = frame.GetObjectFromMessage<PasswordChangeDto>();
+        await dispatcher.Dispatch(new UpdateUserPasswordCommand
+        {
+            ActualPassword = dto.ActualPassword,
+            NewPassword = dto.NewPassword,
+            Client = client
+        });
+        await SendOkToClient(client, FrameCommandType.UpdatePassword);
     }
 }

@@ -10,6 +10,7 @@
         Disconnection,
         GetInfoProfile,
         UpdateProfile,
+        UpdatePassword,
         ReadyConnected,
 
         // Lobby Creation Command Type

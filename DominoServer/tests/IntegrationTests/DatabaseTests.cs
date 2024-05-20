@@ -34,7 +34,7 @@ public class DatabaseTests : IDisposable
     {
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin)))
         {
-            UserEntity userEntity = User(UserLogin, "Password", "email@gmail.com", DateTime.MinValue);
+            UserEntity userEntity = User(UserLogin, "Password8", "email@gmail.com", DateTime.MinValue);
             await dbContext.Users.AddAsync(userEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -61,7 +61,7 @@ public class DatabaseTests : IDisposable
 
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin3)))
         {
-            UserEntity uEntity = User(UserLogin3, "password", "email3@gmail.com", DateTime.MinValue, NationalityId);
+            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateTime.MinValue, NationalityId);
             await dbContext.Users.AddAsync(uEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -113,8 +113,8 @@ public class DatabaseTests : IDisposable
     private static List<UserEntity> Users()
     {
         return [
-            User(UserLogin1, "Password", "email1@gmail.com", DateTime.MinValue),
-            User(UserLogin2, "Password", "email2@gmail.com", DateTime.MinValue)
+            User(UserLogin1, "Password8", "email1@gmail.com", DateTime.MinValue),
+            User(UserLogin2, "Password8", "email2@gmail.com", DateTime.MinValue)
             ];
     }
 

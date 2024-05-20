@@ -1,22 +1,38 @@
-﻿using Application.Interfaces;
+﻿using Application.Exceptions.Connection;
 using Application.Interfaces.Repositories;
-using Application.Messages.Commands.User;
 
 using Domain;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
-using MediatR;
-
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace Infrastructure.Services.Repositories;
 
 public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 {
+    private const string passwordPattern = @"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"; // at least one letter, one number, and 8 characters
+    private const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
     public async Task<User> Create(User user, string password, DateTime birthdate)
     {
+        if (!Regex.IsMatch(user.Email, emailPattern))
+        {
+            throw new InvalidRegexEmailException("Email format is invalid.");
+        }
+
+        if (user.Login.Length < 2 || user.Login.Length > 20)
+        {
+            throw new LoginTooLongException("Login is too long. It must be between 2 and 20 characters");
+        }
+
+        if (!Regex.IsMatch(password, passwordPattern))
+        {
+            throw new InvalidRegexPasswordException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+        }
+
         UserEntity entity = new()
         {
             Email = user.Email,
@@ -69,6 +85,24 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         //entity.Nationality = nationality; // TODO: sauvegarder la nationalité
         await dbContext.SaveChangesAsync();
         return entity.ToDomainEntity();
+    }
+
+    public async Task UpdatePassword(User user, string actualPassword, string newPassword)
+    {
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.UserId == user.Id);
+
+        if (!VerifyPassword(entity, actualPassword))
+        {
+            throw new WrongPasswordException("The password for the user is not correct");
+        }
+
+        if (!Regex.IsMatch(newPassword, passwordPattern))
+        {
+            throw new InvalidRegexPasswordException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+        }
+
+        entity.Password = PasswordHasher.Hash(newPassword);
+        await dbContext.SaveChangesAsync();
     }
 
     public async Task<User> GetByLogin(string login)
