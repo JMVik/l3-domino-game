@@ -9,6 +9,7 @@
         Connection,
         Disconnection,
         GetInfoProfile,
+        GetOtherUserInfo,
         UpdateProfile,
         UpdatePassword,
         ReadyConnected,

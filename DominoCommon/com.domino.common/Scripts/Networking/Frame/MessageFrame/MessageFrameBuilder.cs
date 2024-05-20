@@ -55,6 +55,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame InfoProfileFrame()
             => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
 
+        public static MessageFrame GetOtherUserInfoFrame(GetOtherUserInfoDto dto)
+            => new MessageFrame(FrameCommandType.GetOtherUserInfo, dto.ToJson());
+
         public static MessageFrame UpdateProfileFrame(UpdateProfileDto dto)
             => new MessageFrame(FrameCommandType.UpdateProfile, dto.ToJson());
 

@@ -55,6 +55,11 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
         return await dbContext.Users.AnyAsync(u => u.Login.Equals(login));
     }
 
+    public async Task<bool> ExistsById(long id)
+    {
+        return await dbContext.Users.AnyAsync(u => u.UserId == id);
+    }
+
     public async Task<User?> Login(string login, string password)
     {
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(login));
