@@ -1,16 +1,28 @@
 ﻿using Application.Common;
 using Application.Interfaces;
-
+using Application.Interfaces.Managers;
+using Application.Interfaces.Repositories;
+using Application.Messages.Commands.Game;
+using CommonTests;
 using CommonTests.ExtensionMethods;
 using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
+using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+using Infrastructure.Services.Managers;
+
+using Microsoft.EntityFrameworkCore;
 
 using Web;
 
@@ -26,12 +38,19 @@ public class BaseStepsDefinition
     protected ApplicationDbContext DbContext => GetService<ApplicationDbContext>();
     protected IMessageDispatcher Dispatcher => GetService<IMessageDispatcher>();
     protected Lobby? Lobby { get; set; }
+    protected Game? Game { get; set; }
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
+    private static int gameIdCounter;
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
         Context = context;
+    }
+
+    protected async Task<long> GetUserIdByLogin(string login)
+    {
+        return (await DbContext.Users.FirstAsync(u => u.Login.Equals(login))).Id;
     }
 
     [Given("Le serveur est en écoute sur le port (.*)")]
@@ -49,36 +68,42 @@ public class BaseStepsDefinition
         GetService<IClientManager>().HandleNewClient(client);
     }
 
+    [Given(@"Il existe un utilisateur nommé ""([^""]*)""")]
+    public void GivenIlExisteUnUtilisateurNomme(string name)
+    {
+        DbContext.Users.Add(new UserEntity
+        {
+            Login = name,
+            Email = $"{name}@test.com",
+            Password = name
+        });
+        DbContext.SaveChanges();
+    }
+
     [Given("Un client d'id (.*) connecté au serveur et logged in")]
-    public void GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
+    public async Task GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
-        UserEntity entity = new()
-        {
-            Email = client.User!.Email,
-            Login = client.User!.Login,
-            Password = "GoodPassword!"
-        };
-        DbContext.Users.Add(entity);
-        DbContext.SaveChanges();
-        client.User!.Id = entity.Id;
+        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword8", DateTime.MinValue);
+        client.User!.Id = user.Id;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);
+        GetService<IChatManager>().ClientJoinChat(client, GetService<IChatManager>().GlobalChatId);
     }
 
     [Given("Deux clients d'id (.*) et (.*) sont connectés et logged in")]
-    public void GivenDeuxClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2)
+    public async Task GivenDeuxClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2)
     {
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
     }
     
-    [Given(@"Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
-    public void GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
+    [Given("Trois clients d'id (.*), (.*) et (.*) sont connectés et logged in")]
+    public async Task GivenTroisClientsDidEtSontConnectesEtLoggedIn(int clientId1, int clientId2, int clientId3)
     {
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
-        GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId3);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId1);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId2);
+        await GivenUnClientDidConnecteAuServeurEtLoggedIn(clientId3);
     }
 
     [Given("Le client (.*) a rejoint le lobby")]
@@ -88,11 +113,18 @@ public class BaseStepsDefinition
         GetService<ILobbyManager>().AddPlayerToLobby(client, Lobby!.Id);
     }
 
+    [Given("Deux clients (.*) et (.*) ont rejoint le lobby")]
+    public void GivenDeuxClientsEtOntRejointLeLobby(int clientId1, int clientId2)
+    {
+        GivenLeClientARejointLeLobby(clientId1);
+        GivenLeClientARejointLeLobby(clientId2);
+    }
+
     [Given("Le client (.*) a déjà un lobby avec (.*) places")]
     public void GivenLeClientADejaUnLobbyAvecPlaces(int clientId, int maxNumberOfPlayers)
     {
         ClientMock client = GetClientWithId(clientId);
-        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers);
+        GetService<ILobbyManager>().CreateLobby(client, maxNumberOfPlayers, true, "Lobby");
         Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
         Check.That(Lobby).IsNotNull();
     }
@@ -111,6 +143,95 @@ public class BaseStepsDefinition
         GivenLeClientEstDejaPret(clientId2);
     }
 
+    [Given("Les trois clients (.*), (.*) et (.*) sont prêts")]
+    public void GivenLesTroisClientsEtSontPrets(int clientId1, int clientId2, int clientId3)
+    {
+        GivenLeClientEstDejaPret(clientId1);
+        GivenLeClientEstDejaPret(clientId2);
+        GivenLeClientEstDejaPret(clientId3);
+    }
+
+    [Given("Il existe une game avec le client (.*) et (.*) pour (.*) joueurs")]
+    public void GivenIlExisteUneGameAvecLeClientEt(int clientId1, int clientId2, int numberOfPlayer)
+    {
+        int id = gameIdCounter++;
+        LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        {
+            PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
+        }, 2002);
+        Game = GetService<IGameManager>().GetById(id);
+    }
+
+    [Given("Il existe une game avec trois clients (.*), (.*) et (.*) pour (.*) joueurs")]
+    public void GivenIlExisteUneGameAvecTroisClientsEtPourJoueurs(int clientId1, int clientId2, int clientId3, int numberOfPlayer)
+    {
+        int id = gameIdCounter++;
+        LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", false, "abcdef")
+        {
+            PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!), new LobbyPlayer(GetClientWithId(clientId3).User!)]
+        }, 2002);
+        Game = GetService<IGameManager>().GetById(id);
+    }
+
+    [Given(@"Il existe une game classée avec deux clients (.*) et (.*) pour (.*) joueurs avec chaque joueur ayant un score classée de (.*)")]
+    public void GivenIlExisteUneGameClasseeAvecDeuxClientsEtPourJoueursAvecChaqueJoueurAyantUnScoreClasseeDe(int clientId1, int clientId2, int numberOfPlayer, int score)
+    {
+        int id = gameIdCounter++;
+        LobbyPlayer player1 = new(GetClientWithId(clientId1).User!);
+        GetService<IGameManager>().CreateGameFromLobby(new Lobby(id, player1, numberOfPlayer, true, "Lobby", true, "abcdef")
+        {
+            PlayersInLobby = [player1, new LobbyPlayer(GetClientWithId(clientId2).User!)]
+        }, 2002);
+        Game = GetService<IGameManager>().GetById(id);
+        foreach (GamePlayer player in Game!.Players)
+        {
+            player.Score = score;
+        }
+    }
+
+
+    [Given("Le client (.*) est déjà prêt dans la game")]
+    public void GivenLeClientEstDejaPretDansLaGame(int clientId)
+    {
+        ClientMock mock = GetClientWithId(clientId);
+        GetService<IGameManager>().GetForClient(mock)!.Players.First(gp => gp.Id == mock.User!.Id).IsReady = true;
+    }
+
+    [Given("Les clients (.*) et (.*) sont prêt dans la game")]
+    public void GivenLesClientsEtSontPretDansLaGame(int clientId1, int clientId2)
+    {
+        GivenLeClientEstDejaPretDansLaGame(clientId1);
+        GivenLeClientEstDejaPretDansLaGame(clientId2);
+    }
+    
+    [Given(@"Trois clients (.*), (.*) et (.*) sont prêt dans la game")]
+    public void GivenTroisClientsEtSontPretDansLaGame(int clientId1, int clientId2, int clientId3)
+    {
+        GivenLeClientEstDejaPretDansLaGame(clientId1);
+        GivenLeClientEstDejaPretDansLaGame(clientId2);
+        GivenLeClientEstDejaPretDansLaGame(clientId3);
+    }
+
+    [Given("Le client (.*) a déjà un lobby")]
+    public void GivenLeClientADejaUnLobby(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        GetService<ILobbyManager>().CreateLobby(client, 4, true, "Lobby");
+        Lobby = GetService<ILobbyManager>().GetLobbyForClient(client);
+        Check.That(Lobby).IsNotNull();
+    }
+    
+    [Given("La partie a débuté")]
+    public async Task GivenLaPartieADebute()
+    {
+        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id)!;
+        _ = await Dispatcher.Dispatch(new GameStartingCommand(Game!.Id));
+        game.PlaceFirstDomino();
+        game.NextTurn();
+    }
+
     [Then(@"Le client (.*) reçoit une erreur de type ""([^""]*)""")]
     public void ThenLeClientRecoitUneErreurDeType(int clientId, string error)
     {
@@ -121,6 +242,46 @@ public class BaseStepsDefinition
     public void ThenLeClientRecoitUneConfirmation(int clientId)
     {
         VerifyOkResultForClient<ResponseDto>(GetClientWithId(clientId));
+    }
+
+    [Then("Tous les clients sont notifiés du départ du client excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuDepartDuClientExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.That(clientLeft.FramesSended.Any(n => n.Frames.Any(mf => mf.CommandType == FrameCommandType.PlayerLeftLobby))).IsFalse();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftLobby);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+        }
+    }
+
+    [Then("Tous les clients sont informés que la game est finie sauf le client (.*)")]
+    public void ThenTousLesClientsSontInformesQueLaGameEstFinieSaufLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.ThatCode(() => clientLeft.GetMessageFrameByCommandType(FrameCommandType.EndGame)).Throws<MessageFrameNotFoundException>();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.EndGame);
+            EndGameDto dto = frame.GetObjectFromMessage<EndGameDto>();
+            Check.That(dto.NormalFinish).IsFalse();
+        }
+    }
+
+    [Then("Les clients sont déconnectés du chat de la game")]
+    public void ThenLesClientsSontDeconnectesDuChatDeLaGame()
+    {
+        Check.That(GetService<IChatManager>().GetById(Game!.ChatId)).IsNull();
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+            ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+            Check.That(chatDto.Id).IsEqualTo(Game!.ChatId);
+        }
     }
 
     protected async Task SendRequest(MessageFrame frame, IClient client)
@@ -135,14 +296,14 @@ public class BaseStepsDefinition
 
     protected static void VerifyBadResultForClient(ClientMock client, ErrorTypes error)
     {
-        ResponseDto dto = client.FrameSended!.GetObjectFromMessage<ResponseDto>();
+        ResponseDto dto = client.LastFrameSended!.Frames.First().GetObjectFromMessage<ResponseDto>();
         Check.That(dto.OkResult).IsFalse();
         Check.That(dto.ErrorType).IsEqualTo(error);
     }
 
     protected static T VerifyOkResultForClient<T>(ClientMock client) where T : ResponseDto
     {
-        T obj = client.FrameSended!.GetObjectFromMessage<T>();
+        T obj = client.LastFrameSended!.Frames.First().GetObjectFromMessage<T>();
         Check.That(obj.OkResult).IsTrue();
         return obj;
     }
@@ -174,11 +335,7 @@ public class BaseStepsDefinition
         => new(clientId)
         {
             IsLoggedIn = true,
-            User = new User
-            {
-                Login = $"Client{clientId}",
-                Email = $"client{clientId}@user.com"
-            }
+            User = new User($"client{clientId}@user.com", $"Client{clientId}")
         };
 
     [AfterScenario]

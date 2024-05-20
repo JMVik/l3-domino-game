@@ -1,28 +1,29 @@
 ﻿using Application.Common;
+using Application.Exceptions.Chat;
 using Application.Exceptions.Player;
 using Application.Interfaces;
 
-using MediatR;
-
 namespace Application.Messages.Commands.Lobby;
 
-using DominoCommon.com.domino.common.Scripts;
+using Application.Interfaces.Managers;
 
-public class LeaveLobbyCommand : ICommand
+using Domain;
+
+// A refactorer pour éviter le tuple
+public class LeaveLobbyCommand(IClient leavingPlayer) : ICommand<Tuple<Lobby?, Chat>>
 {
-    public required IClient LeavingPlayer { get; set; }
+    public IClient LeavingPlayer { get; set; } = leavingPlayer;
 }
 
-public class LeaveLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<LeaveLobbyCommand, Unit>
+public class LeaveLobbyCommandHandler(ILobbyManager lobbyManager, IChatManager chatManager) : ICommandHandler<LeaveLobbyCommand, Tuple<Lobby?, Chat>>
 {
-    public async Task<Unit> Handle(LeaveLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Tuple<Lobby?, Chat>> Handle(LeaveLobbyCommand request, CancellationToken cancellationToken)
     {
         Lobby lobby = lobbyManager.GetLobbyForClient(request.LeavingPlayer) ?? throw new PlayerNotInALobbyException("User is not in a lobby");
-        
+        Chat chat = chatManager.GetById(lobby.ChatId) ?? throw new ChatNotFoundException($"Chat with id {lobby.ChatId} not found");
+
         lobbyManager.RemovePlayerFromLobby(request.LeavingPlayer, lobby.Id);
-
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        
+        return Task.FromResult(new Tuple<Lobby?, Chat>(lobbyManager.GetLobbyById(lobby.Id), chat));
     }
 }

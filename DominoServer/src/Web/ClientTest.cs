@@ -1,23 +1,29 @@
 ﻿using System.Net;
+using System.Net.Security;
 using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 namespace Web;
 
 public class ClientTest
 {
-    public TcpClient TcpClient { get; } = new();
-    public long UserId { get; set; }
+    private readonly TcpClient tcpClient = new();
+    private long userId;
     public Guid ClientToken { get; set; }
-    public string ClientLogin { get; } = $"Client{new Random().Next()}";
-    public string ClientPassword { get; } = $"password{new Random().Next()}";
+    public string ClientLogin => "ClientTest";
+    public string ClientPassword { get; } = "PasswordTest";
     private readonly Mutex mutex = new();
 
     private NetworkStream? stream;
+    private SslStream? sslStream;
+    private bool useSsl;
+
     private static bool running = true;
     private static int idChoice;
 
@@ -34,12 +40,21 @@ public class ClientTest
         new Choice(idChoice++, "Ready Lobby", ChoiceLogic.ReadyLobby),
     ];
 
-    public async Task ConnectAsync(string host, int port)
+    public async Task ConnectAsync(string host, int port, bool usingSsl)
     {
+        useSsl = usingSsl;
         IPEndPoint endpoint = new(IPAddress.Parse(host), port);
         Console.WriteLine($"ClientTest trying to connect to {host}:{port}");
-        await TcpClient.ConnectAsync(endpoint);
-        stream = TcpClient.GetStream();
+        await tcpClient.ConnectAsync(endpoint);
+        if (useSsl)
+        {
+            sslStream = new SslStream(tcpClient.GetStream(), false, ValidateServerCertificate, null);
+            await sslStream.AuthenticateAsClientAsync("domino6b");
+        }
+        else
+        {
+            stream = tcpClient.GetStream();
+        }
 
         Thread thread = new(ThreadListenMessage);
         thread.Start();
@@ -63,35 +78,45 @@ public class ClientTest
         while (true)
         {
             Thread.Sleep(250);
-            MessageFrame frame = Receive();
+            NetworkFrame networkFrame = Receive();
             mutex.WaitOne();
-            Console.WriteLine($"> {frame}");
-            ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
-            Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
-            Console.WriteLine($"Message : {frame.Message}");
-            Console.WriteLine("");
-            mutex.ReleaseMutex();
-
-            if (frame.Message.Contains("Token:"))
+            foreach (MessageFrame frame in networkFrame.Frames)
             {
-                ResponseObjectDto<TokenAndIdDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<TokenAndIdDto>>();
-                UserId = dto.Object.UserId;
-                ClientToken = new Guid(dto.Object.Token);
+                Console.WriteLine($"> {frame}");
+                ResponseDto response = frame.GetObjectFromMessage<ResponseDto>();
+                Console.WriteLine(response.OkResult ? $"> Ok : {response.OkResult}" : $"> Ok : {response.OkResult} {response.ErrorType}");
+                Console.WriteLine($"Message : {frame.Message}");
+                Console.WriteLine("");
             }
+            mutex.ReleaseMutex();
         }
     }
 
-    public void Send(MessageFrame frame)
+    public void Send(NetworkFrame frame)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        stream!.Write(buffer, 0, buffer.Length);
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
+        if (useSsl)
+        {
+            sslStream!.Write(buffer, 0, buffer.Length);
+        }
+        else
+        {
+            stream!.Write(buffer, 0, buffer.Length);
+        }
     }
 
-    public MessageFrame Receive()
+    public NetworkFrame Receive()
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = stream!.Read(buffer, 0, MessageFrame.BufferSize);
-        return MessageFrameProcess.Decode(buffer);
+        var buffer = new byte[NetworkFrame.BufferSize];
+        if (useSsl)
+        {
+            _ = sslStream!.Read(buffer, 0, NetworkFrame.BufferSize);
+        }
+        else
+        {
+            _ = stream!.Read(buffer, 0, NetworkFrame.BufferSize);
+        }
+        return NetworkFrameProcess.Decode(buffer);
     }
 
     private int GetChoiceOfUser()
@@ -107,6 +132,13 @@ public class ClientTest
         mutex.ReleaseMutex();
         int choiceId = int.Parse(Console.ReadLine()!);
         return choiceId;
+    }
+
+    private static bool ValidateServerCertificate(object sender, X509Certificate? certificate, X509Chain? chain, SslPolicyErrors sslPolicyErrors)
+    {
+        // Here we check for "RemoteCertificateChainErrors" because we have a self-signed certificate so it could be the error
+        // But we only want this error at most, and no others
+        return sslPolicyErrors is SslPolicyErrors.None or SslPolicyErrors.RemoteCertificateChainErrors;
     }
 }
 
@@ -125,9 +157,10 @@ public static class ChoiceLogic
         {
             Email = $"{client.ClientLogin}@test.com",
             Login = client.ClientLogin,
-            Password = client.ClientPassword
+            Password = client.ClientPassword,
+            Birthdate = DateTime.MinValue
         };
-        client.Send(MessageFrameHelper.RegistrationFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.RegistrationFrame(dto)));
     }
 
     public static void Connexion(ClientTest client)
@@ -137,26 +170,28 @@ public static class ChoiceLogic
             Login = client.ClientLogin,
             Password = client.ClientPassword
         };
-        client.Send(MessageFrameHelper.ConnectionFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.ConnectionFrame(dto)));
     }
 
     public static void Deconnexion(ClientTest client)
     {
-        client.Send(MessageFrameHelper.DisconnectionFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.DisconnectionFrame()));
     }
 
     public static void CreateLobby(ClientTest client)
     {
         CreateLobbyDto dto = new()
         {
-            MaxNumberOfPlayer = 4
+            MaxNumberOfPlayer = 4,
+            Name = "MonLobby",
+            Public = true
         };
-        client.Send(MessageFrameHelper.CreateLobbyFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.CreateLobbyFrame(dto)));
     }
 
     public static void GetAllLobbies(ClientTest client)
     {
-        client.Send(MessageFrameHelper.GetAllLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.GetAllLobbyFrame()));
     }
 
     public static void JoinLobby(ClientTest client)
@@ -167,16 +202,16 @@ public static class ChoiceLogic
         {
             LobbyIdToJoin = lobby
         };
-        client.Send(MessageFrameHelper.JoinLobbyFrame(dto));
+        client.Send(new NetworkFrame(MessageFrameBuilder.JoinLobbyFrame(dto)));
     }
 
     public static void LeaveLobby(ClientTest client)
     {
-        client.Send(MessageFrameHelper.LeaveLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.LeaveLobbyFrame()));
     }
 
     public static void ReadyLobby(ClientTest client)
     {
-        client.Send(MessageFrameHelper.ReadyLobbyFrame());
+        client.Send(new NetworkFrame(MessageFrameBuilder.ReadyLobbyFrame()));
     }
 }

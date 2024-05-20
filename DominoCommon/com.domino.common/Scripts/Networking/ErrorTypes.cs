@@ -8,6 +8,10 @@
         UserAlreadyLoggedIn,
         UserAlreadyLoggedOut,
         UserNotLoggedIn,
+        UserNotFound,
+        InvalidRegexPassword,
+        LoginTooLong,
+        InvalidRegexEmail,
 
         // Lobby
         CreationLobbyFailed,
@@ -18,7 +22,17 @@
 
         // Chat
         UserAlreadyConnectedToChat,
+        UserNotInChat,
 
-        Unknown
+        // InGame
+        WrongPositionForDomino,
+        EmptyStack,
+
+        // Friends
+        NoFriendRequest,
+        AlreadyFriend,
+        NotInFriendsList,
+
+        Unknown,
     }
 }

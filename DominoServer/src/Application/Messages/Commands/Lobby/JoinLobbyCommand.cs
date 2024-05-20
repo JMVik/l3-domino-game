@@ -2,26 +2,29 @@
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
 using Application.Interfaces;
-
-using MediatR;
+using Application.Interfaces.Managers;
 
 namespace Application.Messages.Commands.Lobby;
 
-public class JoinLobbyCommand : ICommand
+using Domain;
+
+public class JoinLobbyCommand(IClient joiningPlayer, int lobbyIdToJoin) : ICommand<Lobby>
 {
-    public required IClient JoiningPlayer { get; set; }
-    public required int LobbyIdToJoin { get; set; }
+    public IClient JoiningPlayer { get; set; } = joiningPlayer;
+    public int LobbyIdToJoin { get; set; } = lobbyIdToJoin;
 }
 
-public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Unit>
+public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<JoinLobbyCommand, Lobby>
 {
-    public async Task<Unit> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Lobby> Handle(JoinLobbyCommand request, CancellationToken cancellationToken)
     {
         if (lobbyManager.PlayerIsAlreadyInALobby(request.JoiningPlayer))
         {
             throw new PlayerAlreadyInALobbyException("User is already in a lobby");
         }
 
+        Lobby lobby = lobbyManager.GetLobbyById(request.LobbyIdToJoin) ?? throw new LobbyNotExistingException($"Lobby with id {request.LobbyIdToJoin} not found");
+        
         if (lobbyManager.MaxNumberOfPlayerReached(request.LobbyIdToJoin))
         {
             throw new MaxNumberOfPlayerReachedException("The limit of player in the lobby has been reached");
@@ -29,8 +32,6 @@ public class JoinLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandl
 
         lobbyManager.AddPlayerToLobby(request.JoiningPlayer, request.LobbyIdToJoin);
 
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        return Task.FromResult(lobby);
     }
 }

@@ -1,9 +1,10 @@
-﻿using Application.Interfaces;
+﻿using Application.Interfaces.Managers;
 
 using CommonTests.Fixtures;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -13,34 +14,55 @@ public class ChatStepsDefinition : BaseStepsDefinition
 {
     private const string Message = "HelloWorld!";
     private ClientMock? clientSender;
+    private int chatId;
     
     protected ChatStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
     }
-
-    [Given("Le client (.*) est connecté au chat global")]
-    public void GivenLeClientEstConnecteAuChatGlobal(int clientId)
-    {
-        ClientMock client = GetClientWithId(clientId);
-        GetService<IChatManager>().ClientJoinChat(client, GetService<IChatManager>().GlobalChatId);
-        ThenLeClientEstBienConnecteAuChatGlobal(clientId);
-    }
     
-    [Given("Trois clients d'id (.*), (.*) et (.*) connectés au chat global")]
-    public void GivenTroisClientsDidEtConnectesAuChatGlobal(int clientId1, int clientId2, int clientId3)
+    [Given("Un client d'id (.*) est connecté à un chat")]
+    public void GivenUnClientDidEstConnecteAUnChat(int clientId)
     {
-        GivenLeClientEstConnecteAuChatGlobal(clientId1); 
-        GivenLeClientEstConnecteAuChatGlobal(clientId2);
-        GivenLeClientEstConnecteAuChatGlobal(clientId3);
+        if (chatId == 0)
+        {
+            chatId = GetService<IChatManager>().CreateChat("MonChat");
+        }
+        GetService<IChatManager>().ClientJoinChat(GetClientWithId(clientId), chatId);
     }
 
-    [When("Le client d'id (.*) demande à se connecter au chat global")]
-    public async Task WhenLeClientDidDemandeASeConnecterAuChatGlobal(int clientId)
+    [Given("Trois clients d'id (.*), (.*) et (.*) sont connecté à un chat")]
+    public void GivenTroisClientsDidEtSontConnecteAUnChat(int clientId1, int clientId2, int clientId3)
     {
-        await SendRequest(MessageFrameHelper.JoinGlobalChatFrame(), GetClientWithId(clientId));
+        GivenUnClientDidEstConnecteAUnChat(clientId1);
+        GivenUnClientDidEstConnecteAUnChat(clientId2);
+        GivenUnClientDidEstConnecteAUnChat(clientId3);
     }
-    
+
+    [When("Le client (.*) envoie un message dans le chat")]
+    public async Task WhenLeClientEnvoieUnMessageDansLeChat(int clientId)
+    {
+        clientSender = GetClientWithId(clientId);
+        await SendRequest(MessageFrameBuilder.SendMessageFrame(new SendChatMessageDto
+        {
+            Message = Message,
+            ChatId = chatId
+        }), GetClientWithId(clientId));
+    }
+
+    [Then("Tous les clients connectés au chat le reçoivent")]
+    public void ThenTousLesClientsConnectesAuChatLeRecoivent()
+    {
+        foreach (ClientMock client in Clients)
+        {
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage);
+            ReceiveChatMessageDto dto = frame.GetObjectFromMessage<ReceiveChatMessageDto>();
+            Check.That(dto.Message).IsEqualTo(Message);
+            Check.That(dto.ChatId).IsEqualTo(chatId);
+            Check.That(dto.Sender).IsEqualTo(clientSender!.User!.Login);
+        }
+    }
+
     [When("Le client d'id (.*) envoie un message dans le chat global")]
     public async Task WhenLeClientDidEnvoieUnMessageDansLeChatGlobal(int clientId)
     {
@@ -50,23 +72,16 @@ public class ChatStepsDefinition : BaseStepsDefinition
             Message = Message
         };
         clientSender = GetClientWithId(clientId);
-        await SendRequest(MessageFrameHelper.SendMessageFrame(dto), clientSender);
+        await SendRequest(MessageFrameBuilder.SendMessageFrame(dto), clientSender);
     }
 
-    [Then("Le client (.*) est bien connecté au chat global")]
-    public void ThenLeClientEstBienConnecteAuChatGlobal(int clientId)
-    {
-        Check.That(GetService<IChatManager>().ClientIsInChat(GetClientWithId(clientId), GetService<IChatManager>().GlobalChatId)).IsTrue();
-    }
-
-    [Then("Tous les clients connectés au chat global le reçoivent sauf le client (.*)")]
-    public void ThenTousLesClientsConnecteAuChatGlobalLeRecoivent(int clientId)
+    [Then("Tous les clients connectés au chat global le reçoivent")]
+    public void ThenTousLesClientsConnectesAuChatGlobalLeRecoivent()
     {
         foreach (ClientMock client in Clients)
         {
-            if (client.Id == clientId) continue;
-            ReceiveChatMessageDto dto = client.FrameSended!.GetObjectFromMessage<ReceiveChatMessageDto>();
-            Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.ReceiveChatMessage);
+            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ReceiveChatMessage);
+            ReceiveChatMessageDto dto = frame.GetObjectFromMessage<ReceiveChatMessageDto>();
             Check.That(dto.Message).IsEqualTo(Message);
             Check.That(dto.ChatId).IsEqualTo(GetService<IChatManager>().GlobalChatId);
             Check.That(dto.Sender).IsEqualTo(clientSender!.User!.Login);

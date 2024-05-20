@@ -1,12 +1,18 @@
-﻿using CommonTests.Fixtures;
+﻿using Application.Interfaces.Managers;
+using Application.Interfaces.Repositories;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
+using CommonTests;
+using CommonTests.Fixtures;
+
+using Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
-using Infrastructure.Database.Entities;
-
-using SpecFlow.Internal.Json;
+using Infrastructure.Services;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -24,18 +30,12 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     }
 
     [Given(@"Un client inscrit avec l'email ""([^""]*)"", le login ""([^""]*)"" et le mdp ""([^""]*)""")]
-    public void GivenUnClientInscritAvecLemailLeLoginEtLeMdp(string emailClient, string loginClient, string passwordClient)
+    public async Task GivenUnClientInscritAvecLemailLeLoginEtLeMdp(string emailClient, string loginClient, string passwordClient)
     {
         email = emailClient;
         login = loginClient;
         password = passwordClient;
-        DbContext.Users.Add(new UserEntity
-        {
-            Login = login,
-            Email = email,
-            Password = password
-        });
-        DbContext.SaveChanges();
+        await GetService<IUserRepository>().Create(new User(email, login), password, DateTime.MinValue);
     }
 
     [Given("Le client (.*) est logged in")]
@@ -61,7 +61,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameBuilder.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se connecter avec un login inconnu")]
@@ -73,7 +73,7 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = password!
         };
 
-        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameBuilder.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se connecter avec un mauvais mot de passe")]
@@ -85,21 +85,29 @@ public class LoggingStepsDefinition : BaseStepsDefinition
             Password = string.Empty
         };
 
-        await SendRequest(MessageFrameHelper.ConnectionFrame(dto), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameBuilder.ConnectionFrame(dto), GetClientWithId(cliendId));
     }
 
     [When("Le client (.*) demande à se déconnecter")]
     public async Task WhenLeClientDemandeASeDeconnecter(int cliendId)
     {
-        await SendRequest(MessageFrameHelper.DisconnectionFrame(), GetClientWithId(cliendId));
+        await SendRequest(MessageFrameBuilder.DisconnectionFrame(), GetClientWithId(cliendId));
     }
 
-    [Then("Le client (.*) reçoit son token et son id")]
-    public void ThenLeClientRecoitSonTokenEtSonId(int clientId)
+    [When("Le client (.*) envoie l information qu il est connecté")]
+    public async Task WhenLeClientEnvoieLInformationQuIlEstConnecte(int clientId)
     {
-        ResponseObjectDto<TokenAndIdDto> dto = VerifyOkResultForClient<ResponseObjectDto<TokenAndIdDto>>(GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.ReadyConnectedFrame(), GetClientWithId(clientId));
+    }
+
+    [Then("Le client (.*) reçoit son token et son utilisateur")]
+    public void ThenLeClientRecoitSonTokenEtSonUtilisateur(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        ResponseObjectDto<ConnectionResponseDto> dto = VerifyOkResultForClient<ResponseObjectDto<ConnectionResponseDto>>(client);
         Check.That(dto.Object.Token).IsNotEmpty();
-        Check.That(dto.Object.UserId).IsNotEqualTo(DbContext.Users.First(u => u.Login.Equals(login)).Id);
+        Check.That(dto.Object.User).IsNotNull();
+        Check.That(dto.Object.User.Login).IsEqualTo(client.User!.Login);
     }
 
     [Then("Le client (.*) est connecté")]
@@ -115,6 +123,60 @@ public class LoggingStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(cliendId);
         Check.That(client.IsLoggedIn).IsFalse();
-        Check.That(client.User).IsNull();
+    }
+
+    [Then("Le client (.*) n'est plus dans aucun lobby")]
+    public void ThenLeClientNestPlusDansAucunLobby(int clientId)
+    {
+        Check.That(GetService<ILobbyManager>().GetLobbyForClient(GetClientWithId(clientId))).IsNull();
+    }
+
+    [Then("Le client (.*) est bien déconnecté de tous les chats")]
+    public async Task ThenLeClientEstBienDeconnecteDeTousLesChats(int clientId)
+    {
+        await WaitOneCycle();
+        List<Chat> chats = GetService<IChatManager>().GetChatsForClient(GetClientWithId(clientId));
+        Check.That(chats).CountIs(0);
+    }
+
+    [Then("Le client (.*) est connecté au chat global")]
+    public void ThenLeClientEstConnecteAuChatGlobal(int clientId)
+    {
+        IChatManager chatManager = GetService<IChatManager>();
+        Check.That(chatManager.ClientIsInChat(GetClientWithId(clientId), chatManager.GlobalChatId)).IsTrue();
+    }
+
+    [Then("Le client (.*) reçoit le chat global")]
+    public void ThenLeClientRecoitLeChatGlobal(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.JoinChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
+        Check.That(chatDto.Name).IsEqualTo("Global");
+    }
+
+    [Then("Tous les clients sont notifiés du départ de la game du client excepté le client (.*)")]
+    public void ThenTousLesClientsSontNotifiesDuDepartDeLaGameDuClientExcepteLeClient(int clientId)
+    {
+        ClientMock clientLeft = GetClientWithId(clientId);
+        Check.ThatCode(() => clientLeft.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftGame)).Throws<MessageFrameNotFoundException>();
+        foreach (ClientMock client in Clients)
+        {
+            if (client.Id == clientId) continue;
+            MessageFrame mf = client.GetMessageFrameByCommandType(FrameCommandType.PlayerLeftGame);
+            PlayerDto player = mf.GetObjectFromMessage<PlayerDto>();
+            Check.That(player.Name).IsEqualTo(clientLeft.User!.Login);
+            Check.That(player.Id).IsEqualTo(clientLeft.User!.Id);
+        }
+    }
+
+    [Then("Le client (.*) est informé qu il n est plus dans le chat global")]
+    public void ThenLeClientEstInformeQuIlNEstPlusDansLeChatGlobal(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.LeaveChat);
+        ChatDto chatDto = frame.GetObjectFromMessage<ChatDto>();
+        Check.That(chatDto.Id).IsEqualTo(GetService<IChatManager>().GlobalChatId);
     }
 }

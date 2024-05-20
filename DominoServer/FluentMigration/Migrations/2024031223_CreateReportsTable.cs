@@ -6,11 +6,11 @@ public class CreateReportsTable : Migration
     public override void Up()
     {
         Create.Table("Reports")
-            .WithColumn("rep_id").AsInt32().NotNullable().PrimaryKey().Identity()
-            .WithColumn("combinant_id").AsInt32().NotNullable()
-            .WithColumn("offender_id").AsInt32().NotNullable()
-            .WithColumn("date_report").AsDateTime().NotNullable()
-            .WithColumn("reason").AsString().NotNullable();
+            .WithColumn("id").AsInt64().NotNullable().PrimaryKey().Identity()
+            .WithColumn("user_id").AsInt64().NotNullable().ForeignKey("Users", "id")
+            .WithColumn("reporter_id").AsInt64().NotNullable().ForeignKey("Users", "id")
+            .WithColumn("reason").AsString().NotNullable()
+            .WithColumn("date_time").AsDateTime().NotNullable();
     }
 
     public override void Down()

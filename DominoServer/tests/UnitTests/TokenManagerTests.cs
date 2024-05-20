@@ -1,7 +1,7 @@
 ﻿using CommonTests.Fixtures;
 
 using Infrastructure.Exceptions;
-using Infrastructure.Services;
+using Infrastructure.Services.Managers;
 
 namespace UnitTests;
 
@@ -39,7 +39,7 @@ public class TokenManagerTests
         ClientMock client = new();
 
         tm.GenerateTokenForClient(client);
-        Check.ThatCode(() => tm.RemoveTokenForClient(client)).DoesNotThrow();
+        Check.ThatCode(() => tm.RemoveTokenForClientIfPresent(client)).DoesNotThrow();
         Check.ThatCode(() => tm.GetTokenForClient(client)).Throws<Exception>();
     }
 

@@ -6,19 +6,20 @@ using MediatR;
 
 namespace Application.Messages.Commands.User;
 
-public class UpdateUserInfoCommand : ICommand<Unit>
+using Domain;
+
+public class UpdateUserInfoCommand : ICommand<User>
 {
     public required string Pseudo { get; set; }
-    public required string Email { get; set; }
+    public required DateTime Birthdate { get; set; }
+    public required string Nationality { get; set; }
     public required IClient Client { get; set; }
 }
 
-public class UpdateUserInfoCommandHandler(IUserRepository userRepository) : ICommandHandler<UpdateUserInfoCommand, Unit>
+public class UpdateUserInfoCommandHandler(IUserRepository userRepository) : ICommandHandler<UpdateUserInfoCommand, User>
 {
-    public async Task<Unit> Handle(UpdateUserInfoCommand request, CancellationToken cancellationToken)
+    public async Task<User> Handle(UpdateUserInfoCommand request, CancellationToken cancellationToken)
     {
-        await userRepository.UpdateProfile(request);
-
-        return Unit.Value;
+        return await userRepository.UpdateProfile(request.Client.User!, request.Pseudo, request.Birthdate, request.Nationality);
     }
 }

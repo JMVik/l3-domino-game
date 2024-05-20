@@ -2,8 +2,10 @@
 using Application.Exceptions.Connection;
 using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.Exceptions;
 using Infrastructure.ExtensionMethods;
@@ -39,6 +41,7 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
             {
                 throw new ClientNotLoggedInException($"Client is not logged in for the command type {frame.CommandType}");
             }
+            logger.LogInformation("Receiving [{type}] from {clientId} : {message}", frame.CommandType, client.Id, frame.Message);
             await handler(frame, client);
         }
         catch (BaseApplicationException exception)
@@ -55,6 +58,6 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
             OkResult = false,
             ErrorType = exception.ToErrorType()
         };
-        await client.SendAsync(MessageFrameHelper.ResponseFrame(dto, sendedCommandType));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(dto, sendedCommandType)));
     }
 }

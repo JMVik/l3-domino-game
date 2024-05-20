@@ -6,13 +6,15 @@ using MediatR;
 
 namespace Application.Messages.Commands.User;
 
-using DominoCommon.com.domino.common.Scripts;
+using Domain;
+using System.Text.RegularExpressions;
 
 public class CreateUserCommand : ICommand
 {
     public required string Email { get; set; }
     public required string Password { get; set; }
     public required string Login { get; set; }
+    public required DateTime Birthdate { get; set; }
 }
 
 public class CreateUserCommandHandler(IUserRepository userRepository) : ICommandHandler<CreateUserCommand, Unit>
@@ -24,13 +26,13 @@ public class CreateUserCommandHandler(IUserRepository userRepository) : ICommand
             throw new UserAlreadyExistException("User with this email already exists");
         }
 
-        User user = new()
+        if (await userRepository.ExistsByLogin(request.Login))
         {
-            Email = request.Email,
-            Login = request.Login
-        };
+            throw new UserAlreadyExistException("User with this login already exists");
+        }
 
-        await userRepository.Create(user, request.Password);
+        User user = new(request.Email, request.Login);
+        await userRepository.Create(user, request.Password, request.Birthdate);
 
         return Unit.Value;
     }

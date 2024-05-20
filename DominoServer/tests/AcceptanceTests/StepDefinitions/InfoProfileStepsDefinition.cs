@@ -1,8 +1,13 @@
 ﻿using CommonTests.Fixtures;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using Infrastructure.Database.Entities;
+using Infrastructure.Services;
+using Infrastructure.Services.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace AcceptanceTests.StepDefinitions;
 
@@ -10,6 +15,9 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "InfoProfile")]
 public class InfoProfileStepsDefinition : BaseStepsDefinition
 {
+    private string newPseudo = "Guillaume";
+    private DateTime newBirthdate = DateTime.Parse("Jan 1, 2009");
+
     protected InfoProfileStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
@@ -18,17 +26,104 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     [When("Le client (.*) demande à accéder à ses informations")]
     public async Task WhenLeClientDemandeAAccederASesInformations(int clientId)
     {
-        await SendRequest(MessageFrameHelper.InfoProfileFrame(), GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.InfoProfileFrame(), GetClientWithId(clientId));
+    }
+
+    [When(@"Le client (.*) demande à modifier ses informations")]
+    public async Task WhenLeClientDemandeAModifierSesInformations(int clientId)
+    {
+        UpdateProfileDto dto = new()
+        {
+            Login = newPseudo,
+            Birthdate = newBirthdate
+        };
+        await SendRequest(MessageFrameBuilder.UpdateProfileFrame(dto), GetClientWithId(clientId));
+    }
+
+    [When(@"Le client (.*) demande à modifier son mot de passe ""([^""]*)"" par ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAModifierSonMotDePassePar(int clientId, string actualPassword, string newPassword)
+    {
+        PasswordChangeDto dto = new()
+        {
+            ActualPassword = actualPassword,
+            NewPassword = newPassword
+        };
+        await SendRequest(MessageFrameBuilder.UpdatePasswordFrame(dto), GetClientWithId(clientId));
+    }
+
+    [When(@"Le client (.*) demande à accéder aux informations du client ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAAccederAuxInformationsDuClient(int clientId1, string login2)
+    {
+        GetOtherUserInfoDto dto = new()
+        {
+            Login = login2
+        };
+        await SendRequest(MessageFrameBuilder.GetOtherUserInfoFrame(dto), GetClientWithId(clientId1));
     }
 
     [Then("Le client (.*) reçoit bien ses informations")]
     public void ThenLeClientRecoitBienSesInformations(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        Check.That(client.FrameSended!.CommandType).IsEqualTo(FrameCommandType.Response);
-        Check.That(client.FrameSended!.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.Response);
+        Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
+        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+
         ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
         Check.That(dto.Object.Email).IsEqualTo(client.User!.Email);
         Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);
+        Check.That(dto.Object.Score).IsEqualTo(client.User!.Score);
+        Check.That(dto.Object.DateSignup).IsEqualTo(client.User!.DateSignup);
+        Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
+        Check.That(dto.Object.Nationality).IsEqualTo(client.User!.Nationality);
+
+        StatisticDto statisticDto = dto.Object.Statistic;
+        Check.That(statisticDto.NumberOfGamePlayed).IsEqualTo(0);
+        Check.That(statisticDto.NumberOfGameWon).IsEqualTo(0);
+        Check.That(statisticDto.NumberOfGameLost).IsEqualTo(0);
+    }
+
+    [Then(@"Le client (.*) a bien modifié ses informations")]
+    public void ThenLeClientABienModifieSesInformations(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.Response);
+        Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
+        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
+
+        ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
+        Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);
+        Check.That(dto.Object.Login).IsEqualTo(newPseudo);
+        Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
+        Check.That(dto.Object.Birthdate).IsEqualTo(newBirthdate);
+    }
+
+    [Then(@"Le client (.*) a bien modifié son mot de passe")]
+    public async Task ThenLeClientABienModifieSonMotDePasse(int clientId)
+    {
+        ClientMock client = GetClientWithId(clientId);
+        UserEntity user = await DbContext.Users.FirstAsync(u => u.Id == client.User!.Id);
+        UserRepository userRepository = new(DbContext);
+        Check.ThatCode(() => VerifyPassword(user, "GuigsLeGuigs1")).WhichResult().IsEqualTo(true);
+    }
+
+    [Then(@"Le client (.*) reçoit bien les informations du client (.*)")]
+    public void ThenLeClientRecoitBienLesInformationsDuClient(int clientId1, int clientId2)
+    {
+        ClientMock client1 = GetClientWithId(clientId1);
+        ClientMock client2 = GetClientWithId(clientId2);
+        MessageFrame frame = client1.GetMessageFrameByCommandType(FrameCommandType.Response);
+        Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
+        Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetOtherUserInfo);
+
+        ResponseObjectDto<OtherUserInfoDto> dto = VerifyOkResultForClient<ResponseObjectDto<OtherUserInfoDto>>(client1);
+        Check.That(dto.Object.Login).IsEqualTo(client2.User!.Login);
+        Check.That(dto.Object.Score).IsEqualTo(client2.User!.Score);
+        Check.That(dto.Object.Nationality).IsEqualTo(client2.User!.Nationality);
+    }
+
+    public static bool VerifyPassword(UserEntity user, string password)
+    {
+        return PasswordHasher.Verify(password, user.Password);
     }
 }

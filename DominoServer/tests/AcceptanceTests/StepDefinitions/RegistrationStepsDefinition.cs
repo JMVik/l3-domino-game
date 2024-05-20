@@ -1,7 +1,6 @@
 ﻿using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
-using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using Infrastructure.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +25,19 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         {
             Email = email,
             Login = "login",
-            Password = "password"
+            Password = "password8"
+        });
+        await DbContext.SaveChangesAsync();
+    }
+
+    [Given(@"Un client déjà inscrit avec le login ""([^""]*)""")]
+    public async Task GivenUnClientDejaInscritAvecLeLogin(string login)
+    {
+        await DbContext.Users.AddAsync(new UserEntity
+        {
+            Email = "user@user.fr",
+            Login = login,
+            Password = "password8"
         });
         await DbContext.SaveChangesAsync();
     }
@@ -39,9 +50,10 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
         {
             Email = email,
             Login = login,
-            Password = password
+            Password = password,
+            Birthdate = DateTime.MinValue
         };
-        await SendRequest(MessageFrameHelper.RegistrationFrame(dto), GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.RegistrationFrame(dto), GetClientWithId(clientId));
     }
 
     [Then("Le client est inscrit")]

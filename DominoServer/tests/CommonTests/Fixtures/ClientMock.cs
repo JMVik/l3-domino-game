@@ -2,8 +2,11 @@
 
 using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.Networking;
+using Domain;
+
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Timer = System.Timers.Timer;
 
@@ -13,8 +16,9 @@ public class ClientMock : IClient, IDisposable
 {
     public const int ThreadSleepTime = 250;
     public bool IsConnectedReturns { get; set; } = true;
-    public MessageFrame ReceiveAsyncReturns { get; set; } = new(FrameCommandType.None, string.Empty);
-    public MessageFrame? FrameSended { get; private set; }
+    public NetworkFrame ReceiveAsyncReturns { get; set; } = new(new MessageFrame(FrameCommandType.None, string.Empty));
+    public NetworkFrame? LastFrameSended => FramesSended.Count != 0 ? FramesSended.Last() : null;
+    public List<NetworkFrame> FramesSended { get; } = [];
     public int Id { get; set; } = idCounter++;
     public bool IsLoggedIn { get; set; } = false;
     public User? User { get; set; } = null;
@@ -33,15 +37,15 @@ public class ClientMock : IClient, IDisposable
         
     }
 
-    public async Task<MessageFrame> ReceiveAsync()
+    public async Task<NetworkFrame> ReceiveAsync()
     {
         await Task.Delay(ThreadSleepTime);
         return ReceiveAsyncReturns;
     }
 
-    public Task SendAsync(MessageFrame frame)
+    public Task SendAsync(NetworkFrame frame)
     {
-        FrameSended = frame;
+        FramesSended.Add(frame);
         return Task.CompletedTask;
     }
 
@@ -62,5 +66,16 @@ public class ClientMock : IClient, IDisposable
         timer.Stop();
         timer.Dispose();
         GC.SuppressFinalize(this);
+    }
+
+    public MessageFrame GetMessageFrameByCommandType(FrameCommandType commandType)
+    {
+        foreach (NetworkFrame networkFrame in FramesSended)
+        {
+            MessageFrame? frame = networkFrame.Frames.FirstOrDefault(mf => mf.CommandType == commandType);
+            if (frame != null) return frame;
+        }
+
+        throw new MessageFrameNotFoundException($"Message frame of type {commandType} not found");
     }
 }

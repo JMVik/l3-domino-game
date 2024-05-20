@@ -1,0 +1,19 @@
+﻿using Newtonsoft.Json;
+
+namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
+{
+    public class OtherUserInfoDto
+    {
+        [JsonProperty(PropertyName = "l")]
+        public string Login { get; set; }
+
+        [JsonProperty(PropertyName = "s")]
+        public int Score { get; set; }
+
+        /// <summary>
+        /// Can be null
+        /// </summary>
+        [JsonProperty(PropertyName = "n")]
+        public string Nationality { get; set; } 
+    }
+}

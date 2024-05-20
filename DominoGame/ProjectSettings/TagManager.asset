@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 2
   tags:
   - Networking
+  - MainThread
+  - Chat
+  - ChatManager
   layers:
   - Default
   - TransparentFX

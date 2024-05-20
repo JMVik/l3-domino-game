@@ -5,18 +5,20 @@ using Application.Interfaces.Repositories;
 
 namespace Application.Messages.Commands.User;
 
-using DominoCommon.com.domino.common.Scripts;
+using Application.Interfaces.Managers;
 
-public class LoginUserCommand : ICommand<Tuple<long, Guid>>
+using Domain;
+
+public class LoginUserCommand : ICommand<Tuple<User, Guid>>
 {
     public required string Login { get; set; }
     public required string Password { get; set; }
     public required IClient Client { get; set; }
 }
 
-public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager, ITokenManager tokenManager) : ICommandHandler<LoginUserCommand, Tuple<long, Guid>>
+public class LoginUserCommandHandler(IUserRepository userRepository, IClientManager clientManager, ITokenManager tokenManager, IChatManager chatManager) : ICommandHandler<LoginUserCommand, Tuple<User, Guid>>
 {
-    public async Task<Tuple<long, Guid>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
+    public async Task<Tuple<User, Guid>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
         if (request.Client.IsLoggedIn)
         {
@@ -33,17 +35,15 @@ public class LoginUserCommandHandler(IUserRepository userRepository, IClientMana
             throw new ClientAlreadyLoggedInException("Another client is already logged in with the same identifiers");
         }
 
-        User? user = await userRepository.Login(request.Login, request.Password);
-        if (user is null)
-        {
-            throw new WrongPasswordException("The password for the user is not correct");
-        }
+        User user = await userRepository.Login(request.Login, request.Password) ?? throw new WrongPasswordException("The password for the user is not correct");
 
         Guid guid = tokenManager.GenerateTokenForClient(request.Client);
         request.Client.User = user;
         request.Client.IsLoggedIn = true;
 
-        return new Tuple<long, Guid>(user.Id, guid);
+        chatManager.ClientJoinChat(request.Client, chatManager.GlobalChatId);
+
+        return new Tuple<User, Guid>(user, guid);
     }
 
     private bool AnotherClientIsLoggedInWithTheSameIdentifiers(LoginUserCommand request)

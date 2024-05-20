@@ -1,30 +1,27 @@
 ﻿using Application.Common;
 using Application.Exceptions.Player;
 using Application.Interfaces;
-
-using MediatR;
+using Application.Interfaces.Managers;
 
 namespace Application.Messages.Commands.Lobby;
 
-public class CreateLobbyCommand : ICommand
+public class CreateLobbyCommand : ICommand<Domain.Lobby>
 {
     public required IClient Creator { get; set; }
     public required int MaxNumberOfPlayer { get; set; }
+    public required bool LobbyPublic { get; set; }
+    public required string Name { get; set; }
 }
 
-public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<CreateLobbyCommand, Unit>
+public class CreateLobbyCommandHandler(ILobbyManager lobbyManager) : ICommandHandler<CreateLobbyCommand, Domain.Lobby>
 {
-    public async Task<Unit> Handle(CreateLobbyCommand request, CancellationToken cancellationToken)
+    public Task<Domain.Lobby> Handle(CreateLobbyCommand request, CancellationToken cancellationToken)
     {
         if (lobbyManager.PlayerHasAlreadyALobby(request.Creator))
         {
             throw new PlayerAlreadyCreatedALobbyException("Player already created a lobby");
         }
 
-        lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer);
-
-        await Task.CompletedTask;
-
-        return Unit.Value;
+        return Task.FromResult(lobbyManager.CreateLobby(request.Creator, request.MaxNumberOfPlayer, request.LobbyPublic, request.Name));
     }
 }

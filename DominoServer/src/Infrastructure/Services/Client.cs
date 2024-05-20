@@ -1,22 +1,48 @@
-﻿using System.Net.Sockets;
+﻿using System.Net.Security;
+using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 
 using Application.Interfaces;
 
-using DominoCommon.com.domino.common.Scripts;
-using DominoCommon.com.domino.common.Scripts.Networking;
+using Domain;
+
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Infrastructure.ExtensionMethods;
 
+using Microsoft.Extensions.Logging;
+
 namespace Infrastructure.Services;
 
-public class Client(TcpClient tcpClient, int id) : IClient
+public class Client : IClient
 {
-    public int Id { get; } = id;
+    public int Id { get; }
     public bool IsLoggedIn { get; set; } = false;
     public User? User { get; set; } = null;
+    private readonly TcpClient tcpClient;
+    private readonly ILogger logger;
+    private readonly NetworkStream? stream;
+    private readonly SslStream? sslStream;
+    private readonly bool useSsl;
 
-    private readonly NetworkStream stream = tcpClient.GetStream();
-    
+    public Client(TcpClient tcpClient, int id, ILogger<ITcpServer> logger, X509Certificate2? serverCertificate)
+    {
+        Id = id;
+        this.tcpClient = tcpClient;
+        this.logger = logger;
+
+        if (serverCertificate is null)
+        {
+            stream = tcpClient.GetStream();
+            return;
+        }
+
+        useSsl = true;
+        sslStream = new SslStream(tcpClient.GetStream(), false);
+        sslStream.AuthenticateAsServer(serverCertificate, clientCertificateRequired: false, checkCertificateRevocation: true);
+    }
+
     public bool IsConnected()
     {
         return tcpClient.IsConnected();
@@ -24,19 +50,48 @@ public class Client(TcpClient tcpClient, int id) : IClient
 
     public void CloseConnection()
     {
+        if (useSsl)
+        {
+            sslStream!.Close();
+        }
+        else
+        {
+            stream!.Close();
+        }
         tcpClient.Close();
     }
 
-    public async Task<MessageFrame> ReceiveAsync()
+    public async Task<NetworkFrame> ReceiveAsync()
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
-        return MessageFrameProcess.Decode(buffer);
+        var buffer = new byte[NetworkFrame.BufferSize];
+
+        if (useSsl)
+        {
+            _ = await sslStream!.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
+        else
+        {
+            _ = await stream!.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
+        return NetworkFrameProcess.Decode(buffer);
     }
 
-    public async Task SendAsync(MessageFrame frame)
+    public async Task SendAsync(NetworkFrame frame)
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        await stream.WriteAsync(buffer, 0, buffer.Length);
+        foreach (MessageFrame messageFrame in frame.Frames)
+        {
+            logger.LogInformation("Sending [{commandType}] to client {clientId} : {message}", messageFrame.CommandType, Id, messageFrame.Message);
+        }
+
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
+
+        if (useSsl)
+        {
+            await sslStream!.WriteAsync(buffer);
+        }
+        else
+        {
+            await stream!.WriteAsync(buffer);
+        }
     }
 }

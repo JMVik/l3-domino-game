@@ -2,35 +2,49 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Security;
 using System.Net.Sockets;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.ExtensionMethods;
-using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using UnityEngine;
 
-public class Client
+public class Client : IClient
 {
-    public static Client Instance { get; private set; }
-    public static MessageFrameEventHandler EventHandler { get; } = new();
+    public MessageFrameEventHandler EventHandlers { get; } = new();
+
+    public UserDto User { get; private set; }
+    public List<FriendDto> Friends { get; private set; } = new();
+
+    private Guid userToken;
 
     private readonly TcpClient tcpClient = new();
     private NetworkStream stream;
+    private SslStream sslStream;
     private readonly string host;
     private readonly int port;
-    private readonly Queue<MessageFrame> queue = new();
+    private readonly bool useSsl;
+    private readonly string targetHost;
+
+    private readonly Queue<NetworkFrame> queue = new();
     private bool running = true;
     private Task sendingLoopTask;
     private Task receivingLoopTask;
 
-    public static void Setup(string host, int port)
+    public Client(int port, string host, bool useSsl, string targetHost)
     {
-        if (Instance != null)
-        {
-            return;
-        }
-        Instance = new Client(port, host);
+        this.port = port;
+        this.host = host;
+        this.useSsl = useSsl;
+        this.targetHost = targetHost;
     }
 
     public void Start()
@@ -38,28 +52,52 @@ public class Client
         Debug.Log($"Client trying to connect to {host}:{port}");
         tcpClient.Connect(IPAddress.Parse(host), port);
         Debug.Log("Client connected!");
-        stream = tcpClient.GetStream();
-        sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync());
-        receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync());
+        if (useSsl)
+        {
+            sslStream = new SslStream(tcpClient.GetStream(), false, ValidateServerCertificate, null);
+            sslStream.AuthenticateAsClient(targetHost);
+        }
+        else
+        {
+            stream = tcpClient.GetStream();
+        }
+        
+        sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync(), TaskCreationOptions.LongRunning);
+        receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync(), TaskCreationOptions.LongRunning);
     }
 
     private async Task StartReceivingLoopAsync()
     {
-        await Task.CompletedTask;
         try
         {
             while (running)
             {
-                //Thread.Sleep(1000);
                 if (!tcpClient.IsThereSomethingToRead()) continue;
-                MessageFrame frame = await ReceiveAsync();
-                Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
-                EventHandler.MessageFrameReceive(frame);
+                NetworkFrame networkFrame = await ReceiveAsync();
+                foreach (MessageFrame frame in networkFrame.Frames)
+                {
+                    Debug.Log($"Received of type : {frame.CommandType} and subtype : {frame.SubCommandType}");
+                    CacheResults(frame);
+                    MainThread.Instance.AddActionToQueue(() => EventHandlers.MessageFrameReceive(frame));
+                }
             }
         }
         catch (Exception ex)
         {
             Debug.LogError($"Error inside receiving loop : {ex}");
+        }
+    }
+
+    private void CacheResults(MessageFrame frame)
+    {
+        if (frame.SubCommandType == FrameCommandType.Connection)
+        {
+            SetUser(frame);
+        }
+
+        if (frame.SubCommandType == FrameCommandType.GetAllFriends)
+        {
+            Friends = frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>().Object.Friends;
         }
     }
 
@@ -69,14 +107,16 @@ public class Client
         {
             while (running)
             {
-                //Thread.Sleep(1000);
-                MessageFrame frame;
+                NetworkFrame frame;
                 lock (queue)
                 {
                     if (!queue.Any()) continue;
                     frame = queue.Dequeue();
                 }
-                Debug.Log($"Need to send {frame.CommandType}");
+
+                List<string> commandTypes = frame.Frames.Select(f => f.CommandType.ToString()).ToList();
+                Debug.Log($"Need to seend [{string.Join(", " , commandTypes)}]");
+
                 await SendAsync(frame);
             }
         }
@@ -90,7 +130,15 @@ public class Client
     {
         lock (queue)
         {
-            queue.Enqueue(frame);
+            queue.Enqueue(new NetworkFrame(frame, User?.Id ?? 0, userToken));
+        }
+    }
+
+    public void AddToSendQueue(List<MessageFrame> frames)
+    {
+        lock (queue)
+        {
+            queue.Enqueue(new NetworkFrame(frames, User?.Id ?? 0, userToken));
         }
     }
 
@@ -99,27 +147,52 @@ public class Client
         running = false;
         sendingLoopTask.Wait();
         receivingLoopTask.Wait();
-        stream.Close();
+        if (useSsl) sslStream.Close();
+        else stream.Close();
         tcpClient.Close();
         Debug.Log("Client disconnected!");
     }
 
-    private async Task SendAsync(MessageFrame frame)
+    public async Task<NetworkFrame> ReceiveAsync()
     {
-        byte[] buffer = MessageFrameProcess.Encode(frame);
-        await stream.WriteAsync(buffer, 0, buffer.Length);
+        var buffer = new byte[NetworkFrame.BufferSize];
+        if (useSsl)
+        {
+            _ = await sslStream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
+        else
+        {
+            _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
+        }
+        return NetworkFrameProcess.Decode(buffer);
     }
 
-    private async Task<MessageFrame> ReceiveAsync()
+    public async Task SendAsync(NetworkFrame frame)
     {
-        var buffer = new byte[MessageFrame.BufferSize];
-        int _ = await stream.ReadAsync(buffer, 0, MessageFrame.BufferSize);
-        return MessageFrameProcess.Decode(buffer);
+        byte[] buffer = NetworkFrameProcess.Encode(frame);
+        if (useSsl)
+        {
+            await sslStream.WriteAsync(buffer);
+        }
+        else
+        {
+            await stream.WriteAsync(buffer);
+        }
     }
 
-    private Client(int port, string host)
+    private void SetUser(MessageFrame frame)
     {
-        this.port = port;
-        this.host = host;
+        ResponseObjectDto<ConnectionResponseDto> dto = frame.GetObjectFromMessage<ResponseObjectDto<ConnectionResponseDto>>();
+        if (!dto.OkResult) return;
+
+        User = dto.Object.User;
+        userToken = new Guid(dto.Object.Token);
+    }
+
+    private static bool ValidateServerCertificate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+        // Here we check for "RemoteCertificateChainErrors" because we have a self-signed certificate so it could be the error
+        // But we only want this error at most, and no others
+        return sslPolicyErrors is SslPolicyErrors.None or SslPolicyErrors.RemoteCertificateChainErrors;
     }
 }

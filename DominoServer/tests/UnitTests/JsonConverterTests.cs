@@ -27,13 +27,14 @@ public class JsonConverterTests
         {
             OkResult = true
         }.ToJson();
-        Check.That(json).DoesNotContain("ErrorType");
+        Check.That(json).DoesNotContain("e:");
 
         string json2 = new ResponseDto
         {
             OkResult = false,
             ErrorType = ErrorTypes.Unknown
         }.ToJson();
-        Check.That(json2).Contains("ErrorType");
+        bool check = json2.Contains("e:") || json2.Contains("e\":");
+        Check.That(check).IsTrue();
     }
 }

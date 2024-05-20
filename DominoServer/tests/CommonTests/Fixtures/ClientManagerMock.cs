@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Application.Interfaces.Managers;
 
 namespace CommonTests.Fixtures;
 
@@ -19,6 +20,11 @@ public class ClientManagerMock : IClientManager
     public void HandleNewClient(IClient newClient)
     {
         clients.Add(newClient);
+    }
+
+    public List<IClient> GetAllLoggedInClients()
+    {
+        return clients.Where(c => c.IsLoggedIn).ToList();
     }
 
     public List<IClient> GetAllClients()
