@@ -124,7 +124,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3014486662307840
-    m_Localized: sperren
+    m_Localized: blockieren
     m_Metadata:
       m_Items: []
   - m_Id: 3015076289175552
@@ -465,6 +465,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9030124786671616
     m_Localized: passwort vergessen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841014339526656
+    m_Localized: punkte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841698606669824
+    m_Localized: Spielbeginn in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841877074305024
+    m_Localized: in Erwartung der Spieler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847380009541632
+    m_Localized: 3.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847896336752640
+    m_Localized: Name dritter Platz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848506645733376
+    m_Localized: gewinnername
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848705556406272
+    m_Localized: ein Spieler hat aufgegeben, das Spiel ist also beendet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9852670146764800
+    m_Localized: Freundschaftsanfrage
     m_Metadata:
       m_Items: []
   references:

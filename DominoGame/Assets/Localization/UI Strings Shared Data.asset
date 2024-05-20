@@ -511,6 +511,38 @@ MonoBehaviour:
     m_Key: "Mot de passe oubli\xE9"
     m_Metadata:
       m_Items: []
+  - m_Id: 9841014339526656
+    m_Key: points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841698606669824
+    m_Key: "d\xE9but de partie dans"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841877074305024
+    m_Key: en attente des joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847380009541632
+    m_Key: 3eme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847896336752640
+    m_Key: nom troisieme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848506645733376
+    m_Key: nom gagnant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848705556406272
+    m_Key: "un joueur a quitt\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9852670146764800
+    m_Key: demande d'amis
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

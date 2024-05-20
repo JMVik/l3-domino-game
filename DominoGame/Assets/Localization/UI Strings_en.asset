@@ -485,6 +485,38 @@ MonoBehaviour:
     m_Localized: forgotten password?
     m_Metadata:
       m_Items: []
+  - m_Id: 9841014339526656
+    m_Localized: points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841698606669824
+    m_Localized: game start in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841877074305024
+    m_Localized: waiting for players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847380009541632
+    m_Localized: 3rd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847896336752640
+    m_Localized: name third place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848506645733376
+    m_Localized: winner name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848705556406272
+    m_Localized: a player has quit, so the game is over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9852670146764800
+    m_Localized: friend request
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

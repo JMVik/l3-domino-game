@@ -475,6 +475,38 @@ MonoBehaviour:
     m_Localized: contrasena olvidada ?
     m_Metadata:
       m_Items: []
+  - m_Id: 9841014339526656
+    m_Localized: puntos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841698606669824
+    m_Localized: comienzo de juego en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841877074305024
+    m_Localized: en espera de jugadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847380009541632
+    m_Localized: 3ero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847896336752640
+    m_Localized: nombre tercer lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848506645733376
+    m_Localized: nombre ganador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848705556406272
+    m_Localized: un jugador ha abondonado el juego, por lo que el juego se ha terminado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9852670146764800
+    m_Localized: solicitudes de amistad
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

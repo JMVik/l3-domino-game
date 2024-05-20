@@ -283,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3285238854705152
-    m_Localized: France
+    m_Localized: france
     m_Metadata:
       m_Items: []
   - m_Id: 3285482212417536
@@ -470,6 +470,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9030124786671616
     m_Localized: "Mot de passe oubli\xE9 ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841014339526656
+    m_Localized: points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841698606669824
+    m_Localized: "d\xE9but de partie dans"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9841877074305024
+    m_Localized: en attente des joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847380009541632
+    m_Localized: 3eme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9847896336752640
+    m_Localized: nom troisieme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848506645733376
+    m_Localized: nom gagnant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9848705556406272
+    m_Localized: "un joueur a quitt\xE9, la partie est donc finie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9852670146764800
+    m_Localized: demande d'amis
     m_Metadata:
       m_Items: []
   references:
