@@ -32,51 +32,7 @@ public class RegistrationForm : MonoBehaviour
     {
         CheckForValidRegistration();
     }
-
-    /*private void CheckForValidRegistration()
-    {
-        if (IsThereAnyEmptyFields() || !PasswordsAreTheSame() || !EmailIsValid() || !BirthdayIsValid())
-        {
-            registrationButton.interactable = false;
-            if (!EmailIsValid() && EmailInput.text != string.Empty)
-            {
-                EmailErrorText.text = GetTranslation("email_format_error");
-                EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-400, -7);
-            }
-            else
-            {
-                EmailErrorText.text = string.Empty;
-                EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-50, -7);
-            }
-            if (!PasswordsAreTheSame() && ConfirmPasswordInput.InputPassword.text != string.Empty)
-            {
-                PasswordErrorText.text = GetTranslation("password_match_error");
-                ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-530, -7);
-            }
-            else
-            {
-                PasswordErrorText.text = string.Empty;
-                ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-50, -7);
-            }
-            if (!BirthdayIsValid())
-            {
-                if (BirthdayInput.text.Length < 10)
-                {
-                    if (BirthdayInput.text == string.Empty)
-                        BirthdayErrorText.text = string.Empty;
-                    else
-                        BirthdayErrorText.text = GetTranslation("birthday_format_error");
-                }
-                else
-                    BirthdayErrorText.text = GetTranslation("birthday_age_error");
-            }
-            else
-                BirthdayErrorText.text = string.Empty;
-            return;
-        }
-
-        registrationButton.interactable = true;
-    }*/
+    
     
     private void OnEnable()
     {
