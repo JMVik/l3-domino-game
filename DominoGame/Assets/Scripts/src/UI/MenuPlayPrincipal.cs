@@ -4,6 +4,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
+
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
@@ -17,43 +18,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     public static bool SucessfulConnection = true;
 
     private IClient client;
-
-
-    private readonly Dictionary<string, Dictionary<string, string>> messages =
-        new()
-        {
-            { "en", new Dictionary<string, string>
-                {
-                    { "SuccessfulConnectionMessage", "Successful Connection" }
-                }
-            },
-            { "es", new Dictionary<string, string>
-                {
-                    { "SuccessfulConnectionMessage", "Conexion correcta" }
-                }
-            },
-            { "fr-FR", new Dictionary<string, string>
-                {
-                    { "SuccessfulConnectionMessage", "Connexion réussie" }
-                }
-            },
-            { "de", new Dictionary<string, string>
-                {
-                    { "SuccessfulConnectionMessage", "erfolgreiche verbindung" }
-                }
-            }
-        };
-
-    private string GetTranslation(string key)
-    {
-        string currentLanguageCode = LocalizationSettings.SelectedLocale.Identifier.Code;
-        if (messages.ContainsKey(currentLanguageCode) && messages[currentLanguageCode].ContainsKey(key))
-        {
-            return messages[currentLanguageCode][key];
-        }
-
-        return key;
-    }
+    
     private void Start()
     {
         client = Networking.Instance.GetClient();
@@ -61,7 +26,7 @@ public class MenuPlayPrincipal : MonoBehaviour
         if (SucessfulConnection)
         {
             SucessfulConnection = false;
-            string successMessage = GetTranslation("SuccessfulConnectionMessage");
+            string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
             popupMainPanel.ShowMessage(successMessage, Color.green);
 
             client.AddToSendQueue(new List<MessageFrame>
@@ -120,7 +85,7 @@ public class MenuPlayPrincipal : MonoBehaviour
 
     private void UpdateErrorMessages()
     {
-        string successMessage = GetTranslation("SuccessfulConnectionMessage");
+        string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
         popupMainPanel.ShowMessage(successMessage, Color.green);
     }
     

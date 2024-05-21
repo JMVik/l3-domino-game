@@ -28,53 +28,6 @@ public class RegistrationForm : MonoBehaviour
 
     private string previousBirthdayValue = string.Empty;
 
-    private readonly Dictionary<string, Dictionary<string, string>> messages =
-        new()
-        {
-            { "en", new Dictionary<string, string>
-                {
-                    { "email_format_error", "Must be in the format +@+.##(#)" },
-                    { "password_match_error", "Passwords must match" },
-                    { "birthday_format_error", "Birthday must be in the format dd/mm/yyyy" },
-                    { "birthday_age_error", "Must be at least 7 years old" }
-                }
-            },
-            { "es", new Dictionary<string, string>
-                {
-                    { "email_format_error", "Debe estar en el formato +@+.##(#)" },
-                    { "password_match_error", "Las contraseñas deben coincidir" },
-                    { "birthday_format_error", "La fecha de naicmiento debe estar en el formato dd/mm/aaaa" },
-                    { "birthday_age_error", "Debe tener al menos 7 años" }
-                }
-                
-            },
-            { "fr-FR", new Dictionary<string, string>
-                {
-                    { "email_format_error", "Doit être au format +@+.##(#)" },
-                    { "password_match_error", "Les mots de passe doivent être identiques" },
-                    { "birthday_format_error", "La date de naissance doit être au format jj/mm/aaaa" },
-                    { "birthday_age_error", "Il faut avoir au moins 7 ans" }
-                }
-            },
-            { "de", new Dictionary<string, string>
-                {
-                    { "email_format_error", "Muss im Format +@+.##(#) sein" },
-                    { "password_match_error", "Passwörter müssen übereinstimmen" },
-                    { "birthday_format_error", "Geburtsdatum muss im Format tt/mm/jjjj sein" },
-                    { "birthday_age_error", "Muss mindestens 7 Jahre alt sein" }
-                }
-            }
-        };
-
-    private string GetTranslation(string key)
-    {
-        string currentLanguageCode = LocalizationSettings.SelectedLocale.Identifier.Code;
-        if (messages.ContainsKey(currentLanguageCode) && messages[currentLanguageCode].ContainsKey(key))
-        {
-            return messages[currentLanguageCode][key];
-        }
-        return key; // Default to the key if the translation is not found
-    }
     public void InputsOnValueChanged()
     {
         CheckForValidRegistration();
@@ -156,7 +109,7 @@ public class RegistrationForm : MonoBehaviour
     {
         if (!EmailIsValid() && EmailInput.text != string.Empty)
         {
-            EmailErrorText.text = GetTranslation("email_format_error");
+            EmailErrorText.text = Translation.GetTranslation("email_format_error");
             EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-400, -7);
         }
         else
@@ -167,7 +120,7 @@ public class RegistrationForm : MonoBehaviour
 
         if (!PasswordsAreTheSame() && ConfirmPasswordInput.InputPassword.text != string.Empty)
         {
-            PasswordErrorText.text = GetTranslation("password_match_error");
+            PasswordErrorText.text = Translation.GetTranslation("password_match_error");
             ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-530, -7);
         }
         else
@@ -183,11 +136,11 @@ public class RegistrationForm : MonoBehaviour
                 if (BirthdayInput.text == string.Empty)
                     BirthdayErrorText.text = string.Empty;
                 else
-                    BirthdayErrorText.text = GetTranslation("birthday_format_error");
+                    BirthdayErrorText.text = Translation.GetTranslation("birthday_format_error");
             }
             else
             {
-                BirthdayErrorText.text = GetTranslation("birthday_age_error");
+                BirthdayErrorText.text = Translation.GetTranslation("birthday_age_error");
             }
         }
         else
