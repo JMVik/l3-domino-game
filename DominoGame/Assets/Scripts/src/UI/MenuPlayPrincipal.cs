@@ -4,7 +4,9 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
+
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
 public class MenuPlayPrincipal : MonoBehaviour
@@ -16,7 +18,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     public static bool SucessfulConnection = true;
 
     private IClient client;
-
+    
     private void Start()
     {
         client = Networking.Instance.GetClient();
@@ -24,7 +26,8 @@ public class MenuPlayPrincipal : MonoBehaviour
         if (SucessfulConnection)
         {
             SucessfulConnection = false;
-            popupMainPanel.ShowMessage("Connexion réussie", Color.green);
+            string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
+            popupMainPanel.ShowMessage(successMessage, Color.green);
 
             client.AddToSendQueue(new List<MessageFrame>
             {
@@ -42,7 +45,7 @@ public class MenuPlayPrincipal : MonoBehaviour
         client.EventHandlers.CreateLobbyResponseEvent += JoinLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
     }
-
+    
     private void OnDestroy()
     {
         client.EventHandlers.CreateLobbyResponseEvent -= JoinLobbyCallback;
@@ -68,6 +71,27 @@ public class MenuPlayPrincipal : MonoBehaviour
             inLobby.gameObject.SetActive(true);
             inLobby.SetUp(dto.Object);
         }
+    }
+    
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    private void UpdateErrorMessages()
+    {
+        string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
+        popupMainPanel.ShowMessage(successMessage, Color.green);
+    }
+    
+    private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
+    {
+        UpdateErrorMessages();
     }
 
     public void GoToRankedGame()

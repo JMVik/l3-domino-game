@@ -23,12 +23,25 @@ public class GameManager : MonoBehaviour
 
     private LobbyDto lobby;
     private long userIdPlaying = -1;
-    
+
     private void Start()
     {
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
+        /*SetUpGameFromLobby(new LobbyDto
+        {
+            Players = new List<PlayerDto> { new PlayerDto
+            {
+                Id = 1,
+                Name = "test"
+            },
+             new PlayerDto
+            {
+                 Id = 2,
+                Name = "teszzzzzt"
+            },}
+        });*/
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
@@ -43,6 +56,37 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.LeaveGameResponseEvent += LeaveGameCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
+
+        /*List<DominoDto> Dominoes = new() {
+            new DominoDto
+            {
+                Side1 = 1,
+                Side2 = 6
+            },
+            new DominoDto
+            {
+                Side1 = 2,
+                Side2 = 3
+            }
+        };
+
+        DominoDistrubitionCallback(new HandDto
+        {
+            Dominoes = Dominoes
+        });
+
+        PlayerPlaysCallback(new PlayerPlayDto
+        {
+            PlayActionType = PlayActionType.PlaceDomino,
+            IdUserPlayed = 1,
+            Moves = new MoveDto
+            {
+                Domino = Dominoes[0],
+                Row = 32,
+                Col = 27,
+                Orientation = Orientation.VerticalDown
+            }
+        });*/
     }
 
     private void OnDestroy()
@@ -105,8 +149,8 @@ public class GameManager : MonoBehaviour
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
             //TODO: animation pour le placement des domino
-            Vector3 newPostition = gameGrid.GetPositionOfNewDomino(dto.Moves, NearestDomino.GetNearestDomino(dto.Moves, gameGrid.gridIndex, gameGrid.dominoes));
-            Debug.Log(newPostition);
+            /*Vector3 newPostition = gameGrid.GetPositionOfNewDomino(dto.Moves, NearestDomino.GetNearestDomino(dto.Moves, gameGrid.gridIndex, gameGrid.dominoes));
+            Debug.Log(newPostition);*/
 
             gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
