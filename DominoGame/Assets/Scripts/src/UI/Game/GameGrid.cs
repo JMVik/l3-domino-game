@@ -105,17 +105,6 @@ public class GameGrid : MonoBehaviour
         CheckForMovingGridArrows();
         CheckForScroll();
         CheckForMovingGridClick();
-
-        /*if (Input.GetKey(KeyCode.T))
-        {
-            PlaceDomino(new()
-            {
-                Domino = new DominoDto { Side1 = 0, Side2 = 5 },
-                Row = 32,
-                Col = 27,
-                Orientation = Orientation.HorizontalLeft,
-            });
-        }*/
     }
 
     private void CheckForMovingGridArrows()

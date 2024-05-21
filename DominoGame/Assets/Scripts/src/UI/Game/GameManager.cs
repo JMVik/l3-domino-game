@@ -28,8 +28,8 @@ public class GameManager : MonoBehaviour
     {
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
-        SetUpGameFromLobby(InLobby.Lobby);
-        /*SetUpGameFromLobby(new LobbyDto
+        //SetUpGameFromLobby(InLobby.Lobby);
+        SetUpGameFromLobby(new LobbyDto
         {
             Players = new List<PlayerDto> { new PlayerDto
             {
@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
                  Id = 2,
                 Name = "teszzzzzt"
             },}
-        });*/
+        });
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
@@ -149,15 +149,19 @@ public class GameManager : MonoBehaviour
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
             //TODO: animation pour le placement des domino
-            /*Vector3 newPostition = gameGrid.GetPositionOfNewDomino(dto.Moves, NearestDomino.GetNearestDomino(dto.Moves, gameGrid.gridIndex, gameGrid.dominoes));
-            Debug.Log(newPostition);*/
+            
 
             gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
             {
                 handManager.RemoveDomino(dto.Moves.Domino);
+                //handManager.MoveDomino(dto.Moves.Domino);
                 gameGrid.ClearPossiblesMoves();
             }
+            /*else
+            {
+                gameGrid.PlaceDomino(dto.Moves);
+            }*/
             gameGrid.CachePossiblesMoves(null);
         }
         else if (dto.PlayActionType == PlayActionType.Draw)

@@ -53,6 +53,9 @@ public class ClientMock : IClient
                         EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Disconnection));
                         //EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyLoggedOut), FrameCommandType.Disconnection));
                         break;
+                    case FrameCommandType.ReadyInGame:
+                        EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.ReadyInGame));
+                        break;
                 }
             });
         });
