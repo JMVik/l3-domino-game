@@ -93,7 +93,8 @@ public static class DtoBuilder
                     Id = userAndGuid.Item1.Id,
                     Login = userAndGuid.Item1.Login,
                     DateSignup = userAndGuid.Item1.DateSignup.ToString("d"),
-                    Nationality = userAndGuid.Item1.Nationality
+                    Nationality = userAndGuid.Item1.Nationality,
+                    BirtDate = userAndGuid.Item1.Birthdate.ToString("d")
                 },
                 Token = userAndGuid.Item2.ToString()
             }

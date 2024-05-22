@@ -1,4 +1,6 @@
-﻿using Application;
+﻿using System.Globalization;
+
+using Application;
 using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.User;
@@ -34,7 +36,7 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
             Login = dto.Login,
             Password = dto.Password,
             Email = dto.Email,
-            Birthdate = dto.Birthdate
+            Birthdate = DateTime.ParseExact(dto.Birthdate, "dd/MM/yyyy", null)
         });
         await SendOkToClient(client, frame.CommandType);
     }

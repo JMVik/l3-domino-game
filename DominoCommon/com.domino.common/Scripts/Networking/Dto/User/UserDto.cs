@@ -16,6 +16,9 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         [JsonProperty(PropertyName = "s")]
         public string DateSignup { get; set; }
 
+        [JsonProperty(PropertyName = "b")] 
+        public string BirtDate { get; set; }
+
         /// <summary>
         /// Can be null
         /// </summary>
