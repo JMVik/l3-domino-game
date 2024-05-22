@@ -5,10 +5,13 @@ using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Game;
 using Domain;
 using Domain.Game;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using DominoCommon.com.domino.common.Scripts.Networking;
 using Microsoft.Extensions.Logging;
 using Timer = Domain.Timer;
+using System;
 
 namespace Infrastructure.Services.ServerUpdate;
 
@@ -120,7 +123,34 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
         {
             logger.LogInformation("Game {gameId} has player timer expired", gameId);
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
-            Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
+
+            Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
+
+            long previousPlayerId = game.PlayerPlaying.Id;
+
+            Domino domino = await dispatcher.Dispatch(new GetDominoFromStackQuery(gameId));
+            PlayerPlayDto drawDto = new();
+            PlayerPlayDto drawForPlayerDto = new();
+            if (domino.SumOfSides() >= 0)
+            {
+                drawDto = new()
+                {
+                    PlayActionType = PlayActionType.Draw,
+                    IdUserPlayed = game.PlayerPlaying.Id,
+                };
+                drawForPlayerDto = DtoBuilder.CopyPlayerPlayDto(drawDto);
+                drawForPlayerDto.Moves = new()
+                {
+                    Domino = new DominoDto
+                    {
+                        Side1 = domino.Side1,
+                        Side2 = domino.Side2
+                    },
+                    PlayerId = game.PlayerPlaying.Id,
+                };
+            }
+
+            game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
 
             Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
 
@@ -128,10 +158,22 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
 
             foreach (IClient clientInGame in clientsInGame)
             {
-                await clientInGame.SendAsync(new NetworkFrame([
-                        MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
-                        MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
-                ]));
+                if (clientInGame.User!.Id != previousPlayerId)
+                {
+                    await clientInGame.SendAsync(new NetworkFrame([
+                            MessageFrameBuilder.PlayerPlaysFrame(drawForPlayerDto),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
+                            MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
+                    ]));
+                }
+                else
+                {
+                    await clientInGame.SendAsync(new NetworkFrame([
+                            MessageFrameBuilder.PlayerPlaysFrame(drawDto),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
+                            MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
+                    ]));
+                }
                 if (clientInGame.User!.Id == game.PlayerPlaying.Id)
                 {
                     await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(DtoBuilder.GetPlayerPossibleMovesDto(game))));

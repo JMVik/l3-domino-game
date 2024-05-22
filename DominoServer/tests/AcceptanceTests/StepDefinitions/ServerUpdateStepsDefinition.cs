@@ -220,6 +220,12 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
                 PossibleMovesDto movesDto = movesFrame.GetObjectFromMessage<PossibleMovesDto>();
                 Check.That(movesDto.Moves).IsNotNull();
             }
+            else
+            {
+                MessageFrame drawFrame = client.GetMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto drawDto = drawFrame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(client.User!.Id).IsEqualTo(drawDto.IdUserPlayed);
+            }
         }
     }
 
