@@ -508,6 +508,10 @@ MonoBehaviour:
     m_Localized: code
     m_Metadata:
       m_Items: []
+  - m_Id: 10450728756699136
+    m_Localized: rejoindre un salon avec un code
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

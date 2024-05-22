@@ -511,6 +511,10 @@ MonoBehaviour:
     m_Localized: codigo
     m_Metadata:
       m_Items: []
+  - m_Id: 10450728756699136
+    m_Localized: unirse a un lobby con codigo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

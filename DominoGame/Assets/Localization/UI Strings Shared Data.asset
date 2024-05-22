@@ -547,6 +547,10 @@ MonoBehaviour:
     m_Key: code
     m_Metadata:
       m_Items: []
+  - m_Id: 10450728756699136
+    m_Key: rejoindre un salon avec un code
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

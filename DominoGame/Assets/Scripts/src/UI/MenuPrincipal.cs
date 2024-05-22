@@ -5,6 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Localization.Settings;
 
 using Color = UnityEngine.Color;
 
@@ -57,14 +58,40 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("inscription réussie", Color.green);
+            string successMessage = Translation.GetTranslation("SuccessfulInscriptionMessage");
+            popupManager.ShowMessage(successMessage, Color.green);
             registrationGameObject.SetActive(false);
             connectionGameObject.SetActive(true);
         }
         else
         {
-            popupManager.ShowMessage($"erreur d'inscription {dto.ErrorType}", Color.red);
+            string errorMessage = Translation.GetTranslation("NonSuccessfulInscriptionMessage");
+            //popupManager.ShowMessage($"erreur d'inscription {dto.ErrorType}", Color.red);
+            popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
         }
+    }
+    
+    private void UpdateMessage()
+    {
+        string successMessage = Translation.GetTranslation("SuccessfulInscriptionMessage");
+        popupManager.ShowMessage(successMessage, Color.green);
+        registrationGameObject.SetActive(false);
+        connectionGameObject.SetActive(true);
+    }
+    
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+    
+    private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
+    {
+        UpdateMessage();
     }
 
     private void ConnectionButtonCallback()
