@@ -22,7 +22,12 @@ using UnityEngine.Localization.Settings;
                         { "UserAlreadyExistsError", "User already exists"},
                         { "WrongLoggingOrPasswordError","Wrong Login or Password"},
                         { "UserAlreadyLoggedInError", "User already logged in"},
-                        { "UserAlreadyLoggedOut", "User already logged out"}
+                        { "UserNotFoundError", "User not found"},
+                        { "InvalidRegexPasswordError", "Invalid Regex for Password"},
+                        { "LoginTooLongError", "Login too long"},
+                        { "InvalidRegexEmail", "Invalid Regex for email"},
+                        // Lobby
+                        { "CreationLobbyFailed", "Lobby Creation Failed"}
                     }
                 },
                 { "es", new Dictionary<string, string>
@@ -38,7 +43,13 @@ using UnityEngine.Localization.Settings;
                         { "UserAlreadyExistsError", "Usuario ya existente"},
                         { "WrongLoggingOrPasswordError","usuario o contrasena incorrectos"},
                         { "UserAlreadyLoggedInError", "Usuario ya conectado"},
-                        { "UserAlreadyLoggedOut", "Usuario ya desconectado"}
+                        { "UserAlreadyLoggedOut", "Usuario ya desconectado"},
+                        { "UserNotFoundError", "Usuario no encontrado"},
+                        { "InvalidRegexPasswordError", "Regex no valido para contrasena"},
+                        { "LoginTooLongError", "Login demasiado largo"},
+                        { "InvalidRegexEmail", "Regex no valido para email"},
+                        // Lobby
+                        { "CreationLobbyFailed", "Creacion de lobby fallida"}
                     }
                     
                 },
@@ -51,10 +62,17 @@ using UnityEngine.Localization.Settings;
                         { "SuccessfulConnectionMessage", "Connexion réussie" },
                         { "SuccessfulInscriptionMessage", "inscription réussie"},
                         { "NonSuccessfulInscriptionMessage", "erreur d'inscription "},
+                        // User
                         { "UserAlreadyExistsError", "L'utilisateur existe déjà"},
                         { "WrongLoggingOrPasswordError","Mauvais login ou mot de passe"},
                         { "UserAlreadyLoggedInError", "Utilisateur déjà connecté"},
-                        { "UserAlreadyLoggedOut", "Utilisateur déjà déconnecté"}
+                        { "UserAlreadyLoggedOut", "Utilisateur déjà déconnecté"},
+                        { "UserNotFoundError", "Utilisateur non trouvé"},
+                        { "InvalidRegexPasswordError", "Regex non valide pour le mot de passe"},
+                        { "LoginTooLongError", "Login trop long"},
+                        { "InvalidRegexEmail", "Regex non valide pour mail"},
+                        // Lobby
+                        {"CreationLobbyFailed", "Échec de la création d'un lobby"}
                     }
                 },
                 { "de", new Dictionary<string, string>
@@ -66,10 +84,18 @@ using UnityEngine.Localization.Settings;
                         { "SuccessfulConnectionMessage", "erfolgreiche verbindung" },
                         { "SuccessfulInscriptionMessage", "erfolgreiche Anmeldung"},
                         { "NonSuccessfulInscriptionMessage", "Anmeldefehler "},
+                        // User
                         { "UserAlreadyExistsError", "Benutzer existiert bereits"},
                         { "WrongLoggingOrPasswordError","Falsches Login oder Passwort"},
                         { "UserAlreadyLoggedInError", "Benutzer bereits eingeloggt"},
-                        { "UserAlreadyLoggedOut", "Benutzer bereits ausgeloggt"}
+                        { "UserAlreadyLoggedOut", "Benutzer bereits ausgeloggt"},
+                        { "UserNotFoundError", "Benutzer nicht gefunden"},
+                        { "InvalidRegexPasswordError", "Ungueltige Regex fuer Passwort"},
+                        { "LoginTooLongError", "Login zu lang"},
+                        { "InvalidRegexEmail", "Ungueltige Regex fuer E-Mail"},
+                        // Lobby
+                        { "CreationLobbyFailed", "Lobby-Erstellung fehlgeschlagen"}
+                        
                     }
                 }
             };
