@@ -3,15 +3,18 @@ using Application.Interfaces;
 using Application.Messages.Commands.Game;
 using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Game;
+
 using Domain;
 using Domain.Game;
+
+using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
-using DominoCommon.com.domino.common.Scripts.Networking;
+
 using Microsoft.Extensions.Logging;
+
 using Timer = Domain.Timer;
-using System;
 
 namespace Infrastructure.Services.ServerUpdate;
 
@@ -133,13 +136,13 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
             PlayerPlayDto drawForPlayerDto = new();
             if (domino is not null)
             {
-                drawDto = new()
+                drawDto = new PlayerPlayDto
                 {
                     PlayActionType = PlayActionType.Draw,
                     IdUserPlayed = game.PlayerPlaying.Id,
                 };
                 drawForPlayerDto = DtoBuilder.CopyPlayerPlayDto(drawDto);
-                drawForPlayerDto.Moves = new()
+                drawForPlayerDto.Moves = new MoveDto
                 {
                     Domino = new DominoDto
                     {

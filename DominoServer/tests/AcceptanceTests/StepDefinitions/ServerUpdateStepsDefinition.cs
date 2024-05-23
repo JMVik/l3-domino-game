@@ -27,7 +27,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
 
     protected ServerUpdateStepsDefinition(ScenarioContext context) : base(context)
     {
-        GetService<ITcpServer, TcpServerMock>().ThreadSleepActive = false;
+        GetService<ITcpServer, TcpServerMock>().ThreadSleepActive = true;
         GetService<ISeedGenerator, SeedGeneratorMock>().Seed = 2002;
         RegisterHandlers();
     }
@@ -43,6 +43,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [Given("Le timer de cours de partie a débuté")]
@@ -57,6 +58,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [When("Le timer du début de partie est arrivé à expiration")]
@@ -72,16 +74,17 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerGeneral);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [When("Le timer de tour d'un joueur est arrivé à expiration")]
     public async Task WhenLeTimerDeTourDunJoueurEstArriveAExpiration()
     {
-        await Task.Delay(3000);
+        await Task.Delay(2000);
         previousPlayerId = Game!.PlayerPlaying.Id;
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerPerPlayer);
         await WaitOneCycle();
-        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, 0);
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [Then("Les clients reçoivent l'information du début de partie")]
@@ -155,7 +158,6 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Le client qui commence à jouer reçoit la liste des mouvements possibles")]
     public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)

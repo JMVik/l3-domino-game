@@ -1,9 +1,10 @@
 ﻿using Application.Interfaces;
 using Application.Interfaces.Managers;
-using DominoCommon.com.domino.common.Scripts.Enums;
 
 using Domain;
 using Domain.Game;
+
+using DominoCommon.com.domino.common.Scripts.Enums;
 
 using Timer = Domain.Timer;
 
