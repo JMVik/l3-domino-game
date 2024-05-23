@@ -1,13 +1,11 @@
 ﻿using CommonTests.Fixtures;
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
-using Infrastructure.Services.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -16,12 +14,18 @@ namespace AcceptanceTests.StepDefinitions;
 [Scope(Feature = "InfoProfile")]
 public class InfoProfileStepsDefinition : BaseStepsDefinition
 {
-    private string newPseudo = "Guillaume";
-    private string newBirthdate = "01/09/2009";
+    private string newPseudo;
+    private string newBirthdate;
+    private string newNationality;
 
     protected InfoProfileStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
+        DbContext.Nationalities.Add(new NationalityEntity()
+        {
+            Name = "Australia"
+        });
+        DbContext.SaveChanges();
     }
 
     [When("Le client (.*) demande à accéder à ses informations")]
@@ -36,7 +40,23 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         UpdateProfileDto dto = new()
         {
             Login = newPseudo,
-            Birthdate = newBirthdate
+            Birthdate = newBirthdate,
+            Nationality = newNationality
+        };
+        await SendRequest(MessageFrameBuilder.UpdateProfileFrame(dto), GetClientWithId(clientId));
+    }
+
+    [When(@"Le client (.*) demande à modifier ses informations avec le login ""([^""]*)"", la date de naissance ""([^""]*)"" et la nationalité ""([^""]*)""")]
+    public async Task WhenLeClientDemandeAModifierSesInformationsAvecLeLoginLaDateDeNaissanceEtLaNationalite(int clientId, string login, string birthdate, string nationality)
+    {
+        newPseudo = login;
+        newBirthdate = birthdate;
+        newNationality = nationality;
+        UpdateProfileDto dto = new()
+        {
+            Login = login,
+            Birthdate = birthdate,
+            Nationality = nationality
         };
         await SendRequest(MessageFrameBuilder.UpdateProfileFrame(dto), GetClientWithId(clientId));
     }
@@ -88,7 +108,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     public void ThenLeClientABienModifieSesInformations(int clientId)
     {
         ClientMock client = GetClientWithId(clientId);
-        MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.Response);
+        MessageFrame frame = client.GetLastMessageFrameByCommandType(FrameCommandType.Response);
         Check.That(frame.CommandType).IsEqualTo(FrameCommandType.Response);
         Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
 
@@ -99,6 +119,8 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
 
         Check.That(dto.Object.User.BirthDate).IsEqualTo(client.User!.Birthdate.ToString(Constants.ShortFormatDate));
         Check.That(dto.Object.User.BirthDate).IsEqualTo(newBirthdate);
+
+        Check.That(dto.Object.User.Nationality).IsEqualTo(client.User!.Nationality);
 
         Check.That(dto.Object.Statistic).IsNotNull();
     }

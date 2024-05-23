@@ -15,7 +15,7 @@ Scenario: Un client veut s'inscrire avec un email déjà pris
 Scenario: Un client veut s'inscrire avec un email avec un format incorrect
 	Given Un client d'id 1 connecté au serveur
 	When Le client 1 demande à s inscrire avec l email "user3@user", le login "login3" et le mdp "password8"
-	Then Le client 1 reçoit une erreur de type "InvalidRegexEmail"
+	Then Le client 1 reçoit une erreur de type "InvalidEmailFormat"
 
 Scenario: Un client veut s'inscrire avec un login déjà pris
 	Given Un client d'id 1 connecté au serveur
@@ -31,4 +31,4 @@ Scenario: Un client veut s'inscrire avec un login trop long
 Scenario: Un client veut s'inscrire avec un mot de passe incorrect
 	Given Un client d'id 1 connecté au serveur
 	When Le client 1 demande à s inscrire avec l email "user5@user.fr", le login "login4" et le mdp "pass"
-	Then Le client 1 reçoit une erreur de type "InvalidRegexPassword"
+	Then Le client 1 reçoit une erreur de type "InvalidPasswordFormat"

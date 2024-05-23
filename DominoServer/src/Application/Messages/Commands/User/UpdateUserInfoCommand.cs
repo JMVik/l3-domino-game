@@ -28,12 +28,12 @@ public class UpdateUserInfoCommandHandler(IUserRepository userRepository) : ICom
             throw new InvalidDateFormatException("The birthdate has an invalid format");
         }
 
-        if (await userRepository.ExistsByLogin(request.Login))
+        User updatedUser = request.Client.User!;
+        if (!updatedUser.Login.Equals(request.Login) && await userRepository.ExistsByLogin(request.Login))
         {
             throw new UserAlreadyExistException("User with this login already exists");
         }
 
-        User updatedUser = request.Client.User!;
         updatedUser.Login = request.Login;
         updatedUser.Birthdate = birthdate;
         updatedUser.Nationality = request.Nationality;

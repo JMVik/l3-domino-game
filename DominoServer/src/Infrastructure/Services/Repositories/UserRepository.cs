@@ -1,4 +1,5 @@
 ﻿using Application.Exceptions.Connection;
+using Application.Exceptions.User;
 using Application.Interfaces.Repositories;
 
 using Domain;
@@ -92,6 +93,10 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
         if (user.Nationality is not null)
         {
             entity.NationalityId = await nationalityRepository.GetByName(user.Nationality);
+            if (entity.NationalityId is null)
+            {
+                throw new InvalidCountryException($"The {user.Nationality} doesn't exist.");
+            }
         }
         await dbContext.SaveChangesAsync();
         return entity.ToDomainEntity();

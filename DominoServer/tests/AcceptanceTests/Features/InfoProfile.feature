@@ -10,10 +10,31 @@ Scenario: Un client veut accéder à ses informations mais n'est pas logged in
 	When Le client 9 demande à accéder à ses informations
 	Then Le client 9 reçoit une erreur de type "UserNotLoggedIn"
 
-Scenario: Un client veut modifier informations et est logged in
+Scenario: Un client veut modifier ses informations et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
-	When Le client 1 demande à modifier ses informations
+	When Le client 1 demande à modifier ses informations avec le login "Guillaume", la date de naissance "01/09/2009" et la nationalité "Australia"
 	Then Le client 1 a bien modifié ses informations
+
+Scenario: Un client veut modifier ses informations excepté son login et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier ses informations avec le login "Client1", la date de naissance "01/09/2009" et la nationalité "Australia"
+	Then Le client 1 a bien modifié ses informations
+
+Scenario: Un client veut modifier ses informations avec un login déjà utilisé et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	When Le client 1 demande à modifier ses informations avec le login "Client2", la date de naissance "01/09/2009" et la nationalité "Australia"
+	Then Le client 1 reçoit une erreur de type "UserAlreadyExist"
+
+Scenario: Un client veut modifier ses informations avec une date invalide et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier ses informations avec le login "Guillaume", la date de naissance "01/09" et la nationalité "Australia"
+	Then Le client 1 reçoit une erreur de type "InvalidDateFormat"
+
+Scenario: Un client veut modifier ses informations avec une pays non existant et est logged in
+	Given Un client d'id 1 connecté au serveur et logged in
+	When Le client 1 demande à modifier ses informations avec le login "Guillaume", la date de naissance "01/09/2009" et la nationalité "GuillaumeLand"
+	Then Le client 1 reçoit une erreur de type "InvalidCountry"
 
 Scenario: Un client veut modifier son mot de passe en renseignant son mot de passe actuel et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
@@ -28,7 +49,7 @@ Scenario: Un client veut modifier son mot de passe en renseignant un mauvais mot
 Scenario: Un client veut modifier son mot de passe en renseignant un mauvais nouveau mot de passe et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 demande à modifier son mot de passe "GoodPassword8" par "Guigs"
-	Then Le client 1 reçoit une erreur de type "InvalidRegexPassword"
+	Then Le client 1 reçoit une erreur de type "InvalidPasswordFormat"
 
 Scenario: Un client veut accéder aux informations d'un autre joueur et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in

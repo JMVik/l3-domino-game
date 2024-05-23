@@ -4,6 +4,7 @@ using Application.Exceptions.Connection;
 using Application.Exceptions.Friends;
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
+using Application.Exceptions.User;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 
@@ -32,8 +33,10 @@ public static class ExceptionExtensionMethods
         { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList },
         { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat },
         { typeof(LoginTooLongException), ErrorTypes.LoginTooLong },
-        { typeof(InvalidPasswordFormatException), ErrorTypes.InvalidRegexPassword },
-        { typeof(InvalidEmailFormatException), ErrorTypes.InvalidRegexEmail },
+        { typeof(InvalidPasswordFormatException), ErrorTypes.InvalidPasswordFormat },
+        { typeof(InvalidEmailFormatException), ErrorTypes.InvalidEmailFormat },
+        { typeof(InvalidDateFormatException), ErrorTypes.InvalidDateFormat },
+        { typeof(InvalidCountryException), ErrorTypes.InvalidCountry },
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)
