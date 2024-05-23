@@ -3,7 +3,7 @@ using Application.Exceptions.User;
 using Application.Interfaces.Repositories;
 
 using Domain;
-
+using Domain.Game;
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
@@ -130,6 +130,16 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
         UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
         entity.Score = newScore;
         await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<List<HistoryGame>> GetAllHistoryGames(long id)
+    {
+        return await dbContext.UserGames.Where(ug => ug.UserId == id).Select(ug => ug.Game.ToHistoryDomainEntity()).ToListAsync();
+    }
+
+    public async Task<HistoryGame> GetHistoryGame(long id)
+    {
+        return (await dbContext.Games.FirstAsync(g => g.Id == id)).ToHistoryDomainEntity();
     }
 
     public async Task<int> GetNumberOfGamePlayedByUser(long id)

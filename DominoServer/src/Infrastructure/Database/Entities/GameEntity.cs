@@ -1,4 +1,5 @@
-﻿using DominoCommon.com.domino.common.Scripts.Enums;
+﻿using Domain.Game;
+using DominoCommon.com.domino.common.Scripts.Enums;
 
 namespace Infrastructure.Database.Entities;
 
@@ -27,4 +28,19 @@ public class GameEntity
     public virtual ICollection<UserGameEntity> UserGames { get; set; } = [];
 
     public virtual ICollection<GameTournamentEntity> GameTournaments { get; set; } = [];
+
+    public HistoryGame ToHistoryDomainEntity()
+    {
+        List<GameMove> moves = [];
+        List<HistoryGamePlayer> players = [];
+        foreach (MoveEntity moveEntity in Moves)
+        {
+            moves.Add(moveEntity.ToDomainEntity());
+        }
+        foreach (UserEntity playerEntity in Users)
+        {
+            players.Add(new HistoryGamePlayer(playerEntity.ToDomainEntity()));
+        }
+        return new HistoryGame(Id, StartTime, EndTime, GameMode, Bet, WinnerId, GameDuration, TurnDuration, moves, players);
+    }
 }

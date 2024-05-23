@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Domain.Game;
 
 namespace Application.Interfaces.Repositories;
 
@@ -14,6 +15,8 @@ public interface IUserRepository
     Task UpdatePassword(User user, string actualPassword, string newPassword);
     Task<User> GetByLogin(string login);
     Task UpdateScore(User user, int newScore);
+    Task<List<HistoryGame>> GetAllHistoryGames(long id);
+    Task<HistoryGame> GetHistoryGame(long id);
     Task<int> GetNumberOfGamePlayedByUser(long id);
     Task<int> GetNumberOfGameWonByUser(long id);
     Task<int> GetNumberOfGameLostByUser(long id);

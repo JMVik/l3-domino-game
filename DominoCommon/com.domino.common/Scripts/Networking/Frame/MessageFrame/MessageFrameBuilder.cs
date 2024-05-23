@@ -67,6 +67,12 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame UpdatePasswordFrame(PasswordChangeDto dto)
             => new MessageFrame(FrameCommandType.UpdatePassword, dto.ToJson());
 
+        public static MessageFrame GatAllHistoryGames()
+            => new MessageFrame(FrameCommandType.GetAllHistoryGames, string.Empty);
+
+        public static MessageFrame GetHistoryGame(GetHistoryGameDto dto)
+            => new MessageFrame(FrameCommandType.GetHistoryGame, dto.ToJson());
+
         public static MessageFrame ReadyInGameFrame()
             => new MessageFrame(FrameCommandType.ReadyInGame, string.Empty);
 

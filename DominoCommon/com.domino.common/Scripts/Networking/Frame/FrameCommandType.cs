@@ -13,6 +13,8 @@
         UpdateProfile,
         UpdatePassword,
         ReadyConnected,
+        GetAllHistoryGames,
+        GetHistoryGame,
 
         // Lobby Creation Command Type
         CreationLobby,

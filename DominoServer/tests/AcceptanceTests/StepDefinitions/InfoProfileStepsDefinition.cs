@@ -21,6 +21,9 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     private string newBirthdate;
     private string newNationality;
 
+    private const string startTime = "20/05/2024 20:04:36";
+    private const string endTime = "20/05/2024 20:12:36";
+
     protected InfoProfileStepsDefinition(ScenarioContext context) : base(context)
     {
         RegisterHandlers();
