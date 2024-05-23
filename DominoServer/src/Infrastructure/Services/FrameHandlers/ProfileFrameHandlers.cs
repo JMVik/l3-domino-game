@@ -37,7 +37,7 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
         {
             Login = dto.Login,
             Birthdate = dto.Birthdate,
-            Nationality = dto.Nationality,
+            Nationality = string.IsNullOrWhiteSpace(dto.Nationality) ? null : dto.Nationality,
             Client = client
         });
 

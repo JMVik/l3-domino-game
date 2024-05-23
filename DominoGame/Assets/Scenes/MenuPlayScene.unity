@@ -20400,7 +20400,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: mock
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: useSsl
@@ -25465,7 +25465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5906629286958108371, guid: 91e59fc7cd43a614daf5d04f012b3b48, type: 3}
       propertyPath: m_Name
-      value: Profil
+      value: Profile
       objectReference: {fileID: 0}
     - target: {fileID: 5906629286958108371, guid: 91e59fc7cd43a614daf5d04f012b3b48, type: 3}
       propertyPath: m_IsActive

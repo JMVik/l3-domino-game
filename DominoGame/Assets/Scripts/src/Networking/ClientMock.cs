@@ -17,7 +17,8 @@ public class ClientMock : IClient
         Email = "UserTest@test.com",
         Login = "UserTest",
         DateSignup = "21/10/2023",
-        Nationality = "France"
+        Nationality = "France",
+        BirthDate = "21/02/2002"
     };
 
     public List<FriendDto> Friends { get; } = new();

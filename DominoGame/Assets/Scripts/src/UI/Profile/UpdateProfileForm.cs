@@ -18,7 +18,7 @@ public class UpdateProfileForm : MonoBehaviour
         LoadCountries();
         LoginInputField.text = user.Login;
         EmailInputField.text = user.Email;
-        BirthDateInputField.text = user.BirtDate;
+        BirthDateInputField.text = user.BirthDate;
         if (user.Nationality != null)
         {
             int index = NationalityDropDown.options.FindIndex(o => o.text.Equals(user.Nationality));

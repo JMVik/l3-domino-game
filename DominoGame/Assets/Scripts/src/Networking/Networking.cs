@@ -1,8 +1,12 @@
+using System;
+
 using UnityEngine;
 
 public class Networking : MonoBehaviour
 {
+    public event Action ConnectionEvent;
     public static Networking Instance { get; private set; }
+    public bool IsConnected { get; private set; }
 
     [SerializeField] private int port = 10000;
     [SerializeField] private string host = "127.0.0.1";
@@ -23,17 +27,42 @@ public class Networking : MonoBehaviour
             return;
         }
         client = mock ? new ClientMock() : new Client(port, host, useSsl, targetHost);
-        client.Start();
+        try
+        {
+            client.Start();
+            IsConnected = true;
+        }
+        catch
+        {
+            IsConnected = false;
+        }
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
-
+    
     private void OnDisable()
     {
-        if (!isActive) return;
+        if (!isActive || !IsConnected)
+        {
+            return;
+        }
         client.Stop();
     }
-    
+
+    public void RetryConnection()
+    {
+        try
+        {
+            client.Start();
+            IsConnected = true;
+        }
+        catch
+        {
+            IsConnected = false;
+        }
+        MainThread.Instance.AddActionToQueue(() => ConnectionEvent?.Invoke());
+    }
+
     public IClient GetClient()
     {
         return client;

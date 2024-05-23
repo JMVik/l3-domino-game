@@ -1,11 +1,14 @@
 ﻿using CommonTests.Fixtures;
+
 using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
+
 using Infrastructure.Database.Entities;
 using Infrastructure.Services;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace AcceptanceTests.StepDefinitions;
@@ -31,7 +34,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     [When("Le client (.*) demande à accéder à ses informations")]
     public async Task WhenLeClientDemandeAAccederASesInformations(int clientId)
     {
-        await SendRequest(MessageFrameBuilder.InfoProfileFrame(), GetClientWithId(clientId));
+        await SendRequest(MessageFrameBuilder.GetInfoProfileFrame(), GetClientWithId(clientId));
     }
 
     [When(@"Le client (.*) demande à modifier ses informations")]

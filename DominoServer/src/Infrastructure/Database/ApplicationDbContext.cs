@@ -320,6 +320,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany(p => p.Users)
                 .HasForeignKey(d => d.NationalityId);
 
+            entity.Navigation(e => e.Nationality).AutoInclude();
+
             entity.HasOne(d => d.Rank)
                 .WithMany(p => p.Users)
                 .HasForeignKey(d => d.RankId);

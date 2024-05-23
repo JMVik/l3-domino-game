@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
@@ -33,7 +32,6 @@ public class RegistrationForm : MonoBehaviour
         CheckForValidRegistration();
     }
     
-    
     private void OnEnable()
     {
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
@@ -48,6 +46,7 @@ public class RegistrationForm : MonoBehaviour
     {
         UpdateErrorMessages();
     }
+
     private void CheckForValidRegistration()
     {
         UpdateErrorMessages();
@@ -153,7 +152,6 @@ public class RegistrationForm : MonoBehaviour
         }
         CheckForValidRegistration();
     }
-
 
     public void Register()
     {

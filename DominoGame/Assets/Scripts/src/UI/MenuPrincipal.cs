@@ -1,17 +1,23 @@
-﻿using System;
+﻿using System.Threading.Tasks;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 using Color = UnityEngine.Color;
 
 public class MenuPrincipal : MonoBehaviour
 {
+    [SerializeField] private GameObject panelConnection;
+    [SerializeField] private GameObject mainPanel;
+    [SerializeField] private GameObject errorText;
+    [SerializeField] private GameObject connectingText;
+    [SerializeField] private Button buttonRetryConnection;
+
     [SerializeField] private RegistrationForm registrationForm;
     [SerializeField] private ConnectionForm connectionForm;
     [SerializeField] private GameObject connectionGameObject;
@@ -22,6 +28,8 @@ public class MenuPrincipal : MonoBehaviour
 
     private void Start()
     {
+        Networking.Instance.ConnectionEvent += NetworkingConnectionCallback;
+
         client = Networking.Instance.GetClient();
         
         registrationForm.RegisterButtonClicked += RegisterButtonCallback;
@@ -30,16 +38,36 @@ public class MenuPrincipal : MonoBehaviour
         client.EventHandlers.RegistrationResponseEvent += RegistrationResponseCallback;
         client.EventHandlers.ConnectionResponseEvent += ConnectionResponseCallback;
         client.EventHandlers.DisconnectionResponseEvent += DisconnectionResponseCallback;
+
+        NetworkingConnectionCallback();
     }
 
     private void OnDestroy()
     {
+        Networking.Instance.ConnectionEvent -= NetworkingConnectionCallback;
+
         registrationForm.RegisterButtonClicked -= RegisterButtonCallback;
         connectionForm.ConnectionButtonClicked -= ConnectionButtonCallback;
 
         client.EventHandlers.RegistrationResponseEvent -= RegistrationResponseCallback;
         client.EventHandlers.ConnectionResponseEvent -= ConnectionResponseCallback;
         client.EventHandlers.DisconnectionResponseEvent -= DisconnectionResponseCallback;
+    }
+
+    private void NetworkingConnectionCallback()
+    {
+        if (Networking.Instance.IsConnected)
+        {
+            panelConnection.SetActive(false);
+            mainPanel.SetActive(true);
+        }
+        else
+        {
+            errorText.SetActive(true);
+            connectingText.SetActive(false);
+            buttonRetryConnection.interactable = true;
+            buttonRetryConnection.gameObject.SetActive(true);
+        }
     }
 
     private void RegisterButtonCallback()
@@ -67,34 +95,10 @@ public class MenuPrincipal : MonoBehaviour
         else
         {
             string errorMessage = Translation.GetTranslation("NonSuccessfulInscriptionMessage");
-            //popupManager.ShowMessage($"erreur d'inscription {dto.ErrorType}", Color.red);
             popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
         }
     }
     
-    private void UpdateMessage()
-    {
-        string successMessage = Translation.GetTranslation("SuccessfulInscriptionMessage");
-        popupManager.ShowMessage(successMessage, Color.green);
-        registrationGameObject.SetActive(false);
-        connectionGameObject.SetActive(true);
-    }
-    
-    private void OnEnable()
-    {
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-    }
-
-    private void OnDisable()
-    {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-    }
-    
-    private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
-    {
-        UpdateMessage();
-    }
-
     private void ConnectionButtonCallback()
     {
         client.AddToSendQueue(MessageFrameBuilder.ConnectionFrame(
@@ -128,6 +132,14 @@ public class MenuPrincipal : MonoBehaviour
         {
             popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
         }
+    }
+
+    public void RetryConnection()
+    {
+        buttonRetryConnection.interactable = false;
+        errorText.SetActive(false);
+        connectingText.SetActive(true);
+        Task.Factory.StartNew(() => Networking.Instance.RetryConnection());
     }
 
     public void Quit()

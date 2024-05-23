@@ -63,7 +63,7 @@ public class UserEntity
             Score = Score,
             DateSignup = DateSignup,
             Birthdate = Birthdate,
-            Nationality = NationalityId == null ? null : Nationality!.Name,
+            Nationality = NationalityId is null ? null : Nationality!.Name,
         };
     }
 }

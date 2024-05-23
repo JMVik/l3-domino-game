@@ -55,7 +55,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame LobbyTimerExpiredFrame()
             => new MessageFrame(FrameCommandType.LobbyTimerExpired, string.Empty);
 
-        public static MessageFrame InfoProfileFrame()
+        public static MessageFrame GetInfoProfileFrame()
             => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
 
         public static MessageFrame GetOtherUserInfoFrame(GetOtherUserInfoDto dto)
