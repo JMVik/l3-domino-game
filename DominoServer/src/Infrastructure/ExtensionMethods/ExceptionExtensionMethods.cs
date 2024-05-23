@@ -32,8 +32,8 @@ public static class ExceptionExtensionMethods
         { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList },
         { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat },
         { typeof(LoginTooLongException), ErrorTypes.LoginTooLong },
-        { typeof(InvalidRegexPasswordException), ErrorTypes.InvalidRegexPassword },
-        { typeof(InvalidRegexEmailException), ErrorTypes.InvalidRegexEmail },
+        { typeof(InvalidPasswordFormatException), ErrorTypes.InvalidRegexPassword },
+        { typeof(InvalidEmailFormatException), ErrorTypes.InvalidRegexEmail },
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

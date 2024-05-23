@@ -78,4 +78,17 @@ public class ClientMock : IClient, IDisposable
 
         throw new MessageFrameNotFoundException($"Message frame of type {commandType} not found");
     }
+
+    public MessageFrame GetLastMessageFrameByCommandType(FrameCommandType commandType)
+    {
+        List<NetworkFrame> reversedFrameSended = FramesSended.ToList();
+        reversedFrameSended.Reverse();
+        foreach (NetworkFrame networkFrame in reversedFrameSended)
+        {
+            MessageFrame? frame = networkFrame.Frames.FirstOrDefault(mf => mf.CommandType == commandType);
+            if (frame != null) return frame;
+        }
+
+        throw new MessageFrameNotFoundException($"Message frame of type {commandType} not found");
+    }
 }

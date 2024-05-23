@@ -128,10 +128,10 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
 
             long previousPlayerId = game.PlayerPlaying.Id;
 
-            Domino domino = await dispatcher.Dispatch(new GetDominoFromStackQuery(gameId));
+            Domino? domino = await dispatcher.Dispatch(new GetDominoFromStackQuery(gameId));
             PlayerPlayDto drawDto = new();
             PlayerPlayDto drawForPlayerDto = new();
-            if (domino.SumOfSides() >= 0)
+            if (domino is not null)
             {
                 drawDto = new()
                 {
@@ -158,7 +158,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
 
             foreach (IClient clientInGame in clientsInGame)
             {
-                if (clientInGame.User!.Id != previousPlayerId)
+                if (clientInGame.User!.Id == previousPlayerId)
                 {
                     await clientInGame.SendAsync(new NetworkFrame([
                             MessageFrameBuilder.PlayerPlaysFrame(drawForPlayerDto),

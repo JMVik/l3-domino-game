@@ -15,6 +15,8 @@ public class GetUserInfoQueryHandler(IUserRepository userRepository) : IQueryHan
 {
     public async Task<User> Handle(GetUserInfoQuery request, CancellationToken cancellationToken)
     {
-        return await userRepository.GetById(request.Client.User!.Id);
+        User user = await userRepository.GetById(request.Client.User!.Id);
+        user.Statistics = await userRepository.GetUserStats(request.Client.User!.Id);
+        return user;
     }
 }

@@ -22,7 +22,7 @@ public class UserEntity
 
     public int Score { get; set; }
 
-    public DateTime Birthdate { get; set; }
+    public DateOnly Birthdate { get; set; }
 
     public long? NationalityId { get; set; }
 

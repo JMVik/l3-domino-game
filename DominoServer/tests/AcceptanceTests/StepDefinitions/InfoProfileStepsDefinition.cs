@@ -1,4 +1,5 @@
 ﻿using CommonTests.Fixtures;
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
@@ -16,7 +17,7 @@ namespace AcceptanceTests.StepDefinitions;
 public class InfoProfileStepsDefinition : BaseStepsDefinition
 {
     private string newPseudo = "Guillaume";
-    private DateTime newBirthdate = DateTime.Parse("Jan 1, 2009");
+    private string newBirthdate = "01/09/2009";
 
     protected InfoProfileStepsDefinition(ScenarioContext context) : base(context)
     {
@@ -70,12 +71,12 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
 
         ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
-        Check.That(dto.Object.Email).IsEqualTo(client.User!.Email);
-        Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);
-        Check.That(dto.Object.Score).IsEqualTo(client.User!.Score);
-        Check.That(dto.Object.DateSignup).IsEqualTo(client.User!.DateSignup);
-        Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
-        Check.That(dto.Object.Nationality).IsEqualTo(client.User!.Nationality);
+        Check.That(dto.Object.User.Email).IsEqualTo(client.User!.Email);
+        Check.That(dto.Object.User.Login).IsEqualTo(client.User!.Login);
+        Check.That(dto.Object.User.Score).IsEqualTo(client.User!.Score);
+        Check.That(dto.Object.User.DateSignup).IsEqualTo(client.User!.DateSignup.ToString(Constants.LongFormatDate));
+        Check.That(dto.Object.User.BirthDate).IsEqualTo(client.User!.Birthdate.ToString(Constants.ShortFormatDate));
+        Check.That(dto.Object.User.Nationality).IsEqualTo(client.User!.Nationality);
 
         StatisticDto statisticDto = dto.Object.Statistic;
         Check.That(statisticDto.NumberOfGamePlayed).IsEqualTo(0);
@@ -92,10 +93,14 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         Check.That(frame.SubCommandType).IsEqualTo(FrameCommandType.GetInfoProfile);
 
         ResponseObjectDto<InfoProfileDto> dto = VerifyOkResultForClient<ResponseObjectDto<InfoProfileDto>>(client);
-        Check.That(dto.Object.Login).IsEqualTo(client.User!.Login);
-        Check.That(dto.Object.Login).IsEqualTo(newPseudo);
-        Check.That(dto.Object.Birthdate).IsEqualTo(client.User!.Birthdate);
-        Check.That(dto.Object.Birthdate).IsEqualTo(newBirthdate);
+
+        Check.That(dto.Object.User.Login).IsEqualTo(client.User!.Login);
+        Check.That(dto.Object.User.Login).IsEqualTo(newPseudo);
+
+        Check.That(dto.Object.User.BirthDate).IsEqualTo(client.User!.Birthdate.ToString(Constants.ShortFormatDate));
+        Check.That(dto.Object.User.BirthDate).IsEqualTo(newBirthdate);
+
+        Check.That(dto.Object.Statistic).IsNotNull();
     }
 
     [Then(@"Le client (.*) a bien modifié son mot de passe")]
@@ -103,8 +108,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     {
         ClientMock client = GetClientWithId(clientId);
         UserEntity user = await DbContext.Users.FirstAsync(u => u.Id == client.User!.Id);
-        UserRepository userRepository = new(DbContext);
-        Check.ThatCode(() => VerifyPassword(user, "GuigsLeGuigs1")).WhichResult().IsEqualTo(true);
+        Check.That(VerifyPassword(user, "GuigsLeGuigs1")).IsEqualTo(true);
     }
 
     [Then(@"Le client (.*) reçoit bien les informations du client (.*)")]

@@ -26,52 +26,23 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
     private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
     {
         User user = await dispatcher.Dispatch(new GetUserInfoQuery(client));
-        ResponseObjectDto<InfoProfileDto> response = new()
-        {
-            Object = new InfoProfileDto
-            {
-                Login = user.Login,
-                Email = user.Email,
-                Score = user.Score,
-                DateSignup = user.DateSignup,
-                Birthdate = user.Birthdate,
-                Nationality = user.Nationality,
-                Statistic = new StatisticDto
-                {
-                    NumberOfGamePlayed = user.NumberOfGamePlayed
-                }
-            }
-        };
+        ResponseObjectDto<InfoProfileDto> response = DtoBuilder.GetInfoProfileDto(user);
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
     }
 
     private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
     {
         UpdateProfileDto dto = frame.GetObjectFromMessage<UpdateProfileDto>();
-        User user = await dispatcher.Dispatch(new UpdateUserInfoCommand
+        await dispatcher.Dispatch(new UpdateUserInfoCommand
         {
-            Pseudo = dto.Login,
+            Login = dto.Login,
             Birthdate = dto.Birthdate,
             Nationality = dto.Nationality,
             Client = client
         });
 
-        ResponseObjectDto<InfoProfileDto> response = new()
-        {
-            Object = new InfoProfileDto
-            {
-                Login = user.Login,
-                Email = user.Email,
-                Score = user.Score,
-                DateSignup = user.DateSignup,
-                Birthdate = user.Birthdate,
-                Nationality = user.Nationality,
-                Statistic = new StatisticDto
-                {
-                    NumberOfGamePlayed = user.NumberOfGamePlayed
-                }
-            }
-        };
+        User user = await dispatcher.Dispatch(new GetUserInfoQuery(client));
+        ResponseObjectDto<InfoProfileDto> response = DtoBuilder.GetInfoProfileDto(user);
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
     }
 
@@ -97,7 +68,13 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
             {
                 Login = user.Login,
                 Score = user.Score,
-                Nationality = user.Nationality
+                Nationality = user.Nationality,
+                Statistic = new StatisticDto()
+                {
+                    NumberOfGamePlayed = user.Statistics!.NumberOfGamePlayed,
+                    NumberOfGameWon = user.Statistics.NumberOfGameWon,
+                    NumberOfGameLost = user.Statistics.NumberOfGameLost
+                }
             }
         };
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetOtherUserInfo)));

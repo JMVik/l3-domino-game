@@ -7,20 +7,20 @@ using Application.Exceptions.Game;
 
 using Domain.Game;
 
-public class GetDominoFromStackQuery(int gameId) : IQuery<Domino>
+public class GetDominoFromStackQuery(int gameId) : IQuery<Domino?>
 {
     public int GameId { get; set; } = gameId;
 }
 
-public class GetDominoFromStackQueryHandler(IGameManager gameManager) : IQueryHandler<GetDominoFromStackQuery, Domino>
+public class GetDominoFromStackQueryHandler(IGameManager gameManager) : IQueryHandler<GetDominoFromStackQuery, Domino?>
 {
-    public Task<Domino> Handle(GetDominoFromStackQuery request, CancellationToken cancellationToken)
+    public Task<Domino?> Handle(GetDominoFromStackQuery request, CancellationToken cancellationToken)
     {
         Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
         if (!game.Stack.IsEmpty())
         {
-            return Task.FromResult(game.Draw(game.PlayerPlaying.Id)!);
+            return Task.FromResult(game.Draw(game.PlayerPlaying.Id));
         }
-        return Task.FromResult(new Domino(-1, -1));
+        return Task.FromResult((Domino?)null);
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Domain;
 using Domain.Game;
-
+using DominoCommon.com.domino.common.Scripts;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
@@ -53,6 +53,32 @@ public static class DtoBuilder
         };
     }
 
+    public static ResponseObjectDto<InfoProfileDto> GetInfoProfileDto(User user)
+    {
+        return new ResponseObjectDto<InfoProfileDto>()
+        {
+            Object = new InfoProfileDto
+            {
+                User = new()
+                {
+                    Id = user.Id,
+                    Login = user.Login,
+                    Email = user.Email,
+                    Score = user.Score,
+                    BirthDate = user.Birthdate.ToString(Constants.ShortFormatDate),
+                    DateSignup = user.DateSignup.ToString(Constants.LongFormatDate),
+                    Nationality = user.Nationality
+                },
+                Statistic = new StatisticDto
+                {
+                    NumberOfGamePlayed = user.Statistics!.NumberOfGamePlayed,
+                    NumberOfGameWon = user.Statistics.NumberOfGameWon,
+                    NumberOfGameLost = user.Statistics.NumberOfGameLost
+                }
+            }
+        };
+    }
+
     public static ResponseObjectDto<LobbiesInfoDto> GetLobbiesInfoDto(List<Lobby> lobbies)
     {
         return new ResponseObjectDto<LobbiesInfoDto>
@@ -92,9 +118,10 @@ public static class DtoBuilder
                     Email = userAndGuid.Item1.Email,
                     Id = userAndGuid.Item1.Id,
                     Login = userAndGuid.Item1.Login,
-                    DateSignup = userAndGuid.Item1.DateSignup.ToString("d"),
+                    DateSignup = userAndGuid.Item1.DateSignup.ToString(Constants.LongFormatDate),
+                    Score = userAndGuid.Item1.Score,
                     Nationality = userAndGuid.Item1.Nationality,
-                    BirtDate = userAndGuid.Item1.Birthdate.ToString("d")
+                    BirthDate = userAndGuid.Item1.Birthdate.ToString(Constants.ShortFormatDate)
                 },
                 Token = userAndGuid.Item2.ToString()
             }

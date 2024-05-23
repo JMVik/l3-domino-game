@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IGameRepository, GameRepository>();
         services.AddScoped<IMoveRepository, MoveRepository>();
         services.AddScoped<IDominoRepository, DominoRepository>();
+        services.AddScoped<INationalityRepository, NationalityRepository>();
 
         services.AddSingleton<ILobbyManager, LobbyManager>();
         services.AddSingleton<ITimerManager, TimerManager>();

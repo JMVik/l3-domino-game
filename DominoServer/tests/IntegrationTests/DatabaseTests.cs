@@ -36,7 +36,7 @@ public class DatabaseTests : IDisposable
     {
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin)))
         {
-            UserEntity userEntity = User(UserLogin, "Password8", "email@gmail.com", DateTime.MinValue);
+            UserEntity userEntity = User(UserLogin, "Password8", "email@gmail.com", DateOnly.MinValue);
             await dbContext.Users.AddAsync(userEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -64,7 +64,7 @@ public class DatabaseTests : IDisposable
 
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin3)))
         {
-            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateTime.MinValue, nationalityId);
+            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateOnly.MinValue, nationalityId);
             await dbContext.Users.AddAsync(uEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -105,7 +105,7 @@ public class DatabaseTests : IDisposable
         Check.That(gameEntity!.Moves.Count).IsStrictlyGreaterThan(0);
     }
 
-    private static UserEntity User(string login, string password, string email, DateTime birthdate, long? nationalityId = null) => new()
+    private static UserEntity User(string login, string password, string email, DateOnly birthdate, long? nationalityId = null) => new()
     {
         Login = login,
         Password = password,
@@ -117,8 +117,8 @@ public class DatabaseTests : IDisposable
     private static List<UserEntity> Users()
     {
         return [
-            User(UserLogin1, "Password8", "email1@gmail.com", DateTime.MinValue),
-            User(UserLogin2, "Password8", "email2@gmail.com", DateTime.MinValue)
+            User(UserLogin1, "Password8", "email1@gmail.com", DateOnly.MinValue),
+            User(UserLogin2, "Password8", "email2@gmail.com", DateOnly.MinValue)
         ];
     }
 

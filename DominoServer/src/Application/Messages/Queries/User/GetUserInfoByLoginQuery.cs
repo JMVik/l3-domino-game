@@ -20,6 +20,8 @@ public class GetUserInfoByLoginQueryHandler(IUserRepository userRepository) : IQ
         {
             throw new UserNotExistingException("User not found");
         }
-        return await userRepository.GetByLogin(request.Login);
+        User user = await userRepository.GetByLogin(request.Login);
+        user.Statistics = await userRepository.GetUserStats(user.Id);
+        return user;
     }
 }

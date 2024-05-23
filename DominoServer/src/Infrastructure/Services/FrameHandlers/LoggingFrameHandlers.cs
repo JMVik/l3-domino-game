@@ -36,7 +36,7 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
             Login = dto.Login,
             Password = dto.Password,
             Email = dto.Email,
-            Birthdate = DateTime.ParseExact(dto.Birthdate, "dd/MM/yyyy", null)
+            Birthdate = dto.Birthdate
         });
         await SendOkToClient(client, frame.CommandType);
     }

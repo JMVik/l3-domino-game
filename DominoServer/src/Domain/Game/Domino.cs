@@ -6,7 +6,7 @@ namespace Domain.Game;
 [DebuggerDisplay("{Side1}, {Side2}")]
 public class Domino
 {
-    private const int MinimumSideValue = -1;
+    private const int MinimumSideValue = 0;
     private const int MaximumSideValue = 6;
 
     public int Side1 { get; }
