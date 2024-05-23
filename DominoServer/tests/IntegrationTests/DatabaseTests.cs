@@ -44,7 +44,7 @@ public class DatabaseTests : IDisposable
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin));
         Check.That(user).IsNotNull();
         Check.That(user!.DateSignup).IsNotEqualTo(DateTime.MinValue);
-        Check.That(user.Birthdate).IsEqualTo(DateTime.MinValue);
+        Check.That(user.Birthdate).IsEqualTo(DateOnly.MinValue);
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public class DatabaseTests : IDisposable
         UserEntity? userEntity = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin3));
         Check.That(userEntity).IsNotNull();
         Check.That(userEntity!.DateSignup).IsNotEqualTo(DateTime.MinValue);
-        Check.That(userEntity.Birthdate).IsEqualTo(DateTime.MinValue);
+        Check.That(userEntity.Birthdate).IsEqualTo(DateOnly.MinValue);
         User user = userEntity.ToDomainEntity();
         Check.That(user.Nationality).IsEqualTo("GuillaumeLand");
     }
