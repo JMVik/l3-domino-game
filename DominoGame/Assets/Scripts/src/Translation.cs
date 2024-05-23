@@ -4,99 +4,130 @@ using UnityEngine.Localization.Settings;
 
 public static class Translation
 {
-    private static readonly Dictionary<string, Dictionary<string, string>> Messages =
+    public enum StringType
+    {
+        EmailFormatError,
+        PasswordMatchError,
+        BirthdayFormatError,
+        BirthdayAgeError,
+        SuccessfulConnectionMessage,
+        SuccessfulInscriptionMessage,
+        NonSuccessfulInscriptionMessage,
+        UserAlreadyExistsError,
+        WrongLoggingOrPasswordError,
+        UserAlreadyLoggedInError,
+        UserAlreadyLoggedOutError,
+        UserNotFoundError,
+        InvalidRegexPasswordError,
+        LoginTooLongError,
+        InvalidRegexEmail,
+        InvalidDateFormatError,
+        InvlaidCountryError,
+        CreationLobbyFailed
+    }
+    
+    private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
         new()
         {
-            { "en", new Dictionary<string, string>
+            { "en", new Dictionary<StringType, string>
                 {
-                    { "email_format_error", "Must be in the format +@+.##(#)" },
-                    { "password_match_error", "Passwords must match" },
-                    { "birthday_format_error", "Birthday must be in the format dd/mm/yyyy" },
-                    { "birthday_age_error", "Must be at least 7 years old" },
-                    { "SuccessfulConnectionMessage", "Successful Connection" },
-                    { "SuccessfulInscriptionMessage", "successful registration"},
-                    { "NonSuccessfulInscriptionMessage", "registration error "},
+                    { StringType.EmailFormatError, "Must be in the format +@+.##(#)" },
+                    { StringType.PasswordMatchError, "Passwords must match" },
+                    { StringType.BirthdayFormatError, "Birthday must be in the format dd/mm/yyyy" },
+                    { StringType.BirthdayAgeError, "Must be at least 7 years old" },
+                    { StringType.SuccessfulConnectionMessage, "Successful Connection" },
+                    { StringType.SuccessfulInscriptionMessage, "successful registration"},
+                    { StringType.NonSuccessfulInscriptionMessage, "registration error "},
                     // User
-                    { "UserAlreadyExistsError", "User already exists"},
-                    { "WrongLoggingOrPasswordError","Wrong Login or Password"},
-                    { "UserAlreadyLoggedInError", "User already logged in"},
-                    { "UserNotFoundError", "User not found"},
-                    { "InvalidRegexPasswordError", "Invalid Regex for Password"},
-                    { "LoginTooLongError", "Login too long"},
-                    { "InvalidRegexEmail", "Invalid Regex for email"},
+                    { StringType.UserAlreadyExistsError, "User already exists"},
+                    { StringType.WrongLoggingOrPasswordError,"Wrong Login or Password"},
+                    { StringType.UserAlreadyLoggedInError, "User already logged in"},
+                    { StringType.UserAlreadyLoggedOutError, "User already disconnected"},
+                    { StringType.UserNotFoundError, "User not found"},
+                    { StringType.InvalidRegexPasswordError, "Invalid Regex for Password"},
+                    { StringType.LoginTooLongError, "Login too long"},
+                    { StringType.InvalidRegexEmail, "Invalid Regex for email"},
+                    { StringType.InvalidDateFormatError, "Invalid Date format"},
+                    { StringType.InvlaidCountryError, "Invalid Country"},
                     // Lobby
-                    { "CreationLobbyFailed", "Lobby Creation Failed"}
+                    { StringType.CreationLobbyFailed, "Lobby Creation Failed"}
                 }
             },
-            { "es", new Dictionary<string, string>
+            { "es", new Dictionary<StringType, string>
                 {
-                    { "email_format_error", "Debe estar en el formato +@+.##(#)" },
-                    { "password_match_error", "Las contraseñas deben coincidir" },
-                    { "birthday_format_error", "La fecha de naicmiento debe estar en el formato dd/mm/aaaa" },
-                    { "birthday_age_error", "Debe tener al menos 7 años" },
-                    { "SuccessfulConnectionMessage", "Conexion correcta" },
-                    { "SuccessfulInscriptionMessage", "registro con exito"},
-                    { "NonSuccessfulInscriptionMessage", "error de registro "},
+                    { StringType.EmailFormatError, "Debe estar en el formato +@+.##(#)" },
+                    { StringType.PasswordMatchError, "Las contraseñas deben coincidir" },
+                    { StringType.BirthdayFormatError, "La fecha de naicmiento debe estar en el formato dd/mm/aaaa" },
+                    { StringType.BirthdayAgeError, "Debe tener al menos 7 años" },
+                    { StringType.SuccessfulConnectionMessage, "Conexion correcta" },
+                    { StringType.SuccessfulInscriptionMessage, "registro con exito"},
+                    { StringType.NonSuccessfulInscriptionMessage, "error de registro "},
                     // User
-                    { "UserAlreadyExistsError", "Usuario ya existente"},
-                    { "WrongLoggingOrPasswordError","usuario o contrasena incorrectos"},
-                    { "UserAlreadyLoggedInError", "Usuario ya conectado"},
-                    { "UserAlreadyLoggedOut", "Usuario ya desconectado"},
-                    { "UserNotFoundError", "Usuario no encontrado"},
-                    { "InvalidRegexPasswordError", "Regex no valido para contrasena"},
-                    { "LoginTooLongError", "Login demasiado largo"},
-                    { "InvalidRegexEmail", "Regex no valido para email"},
+                    { StringType.UserAlreadyExistsError, "Usuario ya existente"},
+                    { StringType.WrongLoggingOrPasswordError,"usuario o contrasena incorrectos"},
+                    { StringType.UserAlreadyLoggedInError, "Usuario ya conectado"},
+                    { StringType.UserAlreadyLoggedOutError, "Usuario ya desconectado"},
+                    { StringType.UserNotFoundError, "Usuario no encontrado"},
+                    { StringType.InvalidRegexPasswordError, "Regex no valido para contrasena"},
+                    { StringType.LoginTooLongError, "Login demasiado largo"},
+                    { StringType.InvalidRegexEmail, "Regex no valido para email"},
+                    { StringType.InvalidDateFormatError, "Formato de fecha no valido"},
+                    { StringType.InvlaidCountryError, "Pais no valido"},
                     // Lobby
-                    { "CreationLobbyFailed", "Creacion de lobby fallida"}
+                    { StringType.CreationLobbyFailed, "Creacion de lobby fallida"}
                  }
             },
-            { "fr-FR", new Dictionary<string, string>
+            { "fr-FR", new Dictionary<StringType, string>
                 {
-                    { "email_format_error", "Doit être au format +@+.##(#)" },
-                    { "password_match_error", "Les mots de passe doivent être identiques" },
-                    { "birthday_format_error", "La date de naissance doit être au format jj/mm/aaaa" },
-                    { "birthday_age_error", "Il faut avoir au moins 7 ans" },
-                    { "SuccessfulConnectionMessage", "Connexion réussie" },
-                    { "SuccessfulInscriptionMessage", "inscription réussie"},
-                    { "NonSuccessfulInscriptionMessage", "erreur d'inscription "},
+                    { StringType.EmailFormatError, "Doit être au format +@+.##(#)" },
+                    { StringType.PasswordMatchError, "Les mots de passe doivent être identiques" },
+                    { StringType.BirthdayFormatError, "La date de naissance doit être au format jj/mm/aaaa" },
+                    { StringType.BirthdayAgeError, "Il faut avoir au moins 7 ans" },
+                    { StringType.SuccessfulConnectionMessage, "Connexion réussie" },
+                    { StringType.SuccessfulInscriptionMessage, "inscription réussie"},
+                    { StringType.NonSuccessfulInscriptionMessage, "erreur d'inscription "},
                     // User
-                    { "UserAlreadyExistsError", "L'utilisateur existe déjà"},
-                    { "WrongLoggingOrPasswordError","Mauvais login ou mot de passe"},
-                    { "UserAlreadyLoggedInError", "Utilisateur déjà connecté"},
-                    { "UserAlreadyLoggedOut", "Utilisateur déjà déconnecté"},
-                    { "UserNotFoundError", "Utilisateur non trouvé"},
-                    { "InvalidRegexPasswordError", "Regex non valide pour le mot de passe"},
-                    { "LoginTooLongError", "Login trop long"},
-                    { "InvalidRegexEmail", "Regex non valide pour mail"},
+                    { StringType.UserAlreadyExistsError, "L'utilisateur existe déjà"},
+                    { StringType.WrongLoggingOrPasswordError,"Mauvais login ou mot de passe"},
+                    { StringType.UserAlreadyLoggedInError, "Utilisateur déjà connecté"},
+                    { StringType.UserAlreadyLoggedOutError, "Utilisateur déjà déconnecté"},
+                    { StringType.UserNotFoundError, "Utilisateur non trouvé"},
+                    { StringType.InvalidRegexPasswordError, "Regex non valide pour le mot de passe"},
+                    { StringType.LoginTooLongError, "Login trop long"},
+                    { StringType.InvalidRegexEmail, "Regex non valide pour mail"},
+                    { StringType.InvalidDateFormatError, "Format de date non valide"},
+                    { StringType.InvlaidCountryError, "Pays non valide"},
                     // Lobby
-                    {"CreationLobbyFailed", "Échec de la création d'un lobby"}
+                    {StringType.CreationLobbyFailed, "Échec de la création d'un lobby"}
                 }
             },
-            { "de", new Dictionary<string, string>
+            { "de", new Dictionary<StringType, string>
                 {
-                    { "email_format_error", "Muss im Format +@+.##(#) sein" },
-                    { "password_match_error", "Passwörter müssen übereinstimmen" },
-                    { "birthday_format_error", "Geburtsdatum muss im Format tt/mm/jjjj sein" },
-                    { "birthday_age_error", "Muss mindestens 7 Jahre alt sein" },
-                    { "SuccessfulConnectionMessage", "erfolgreiche verbindung" },
-                    { "SuccessfulInscriptionMessage", "erfolgreiche Anmeldung"},
-                    { "NonSuccessfulInscriptionMessage", "Anmeldefehler "},
+                    { StringType.EmailFormatError, "Muss im Format +@+.##(#) sein" },
+                    { StringType.PasswordMatchError, "Passwörter müssen übereinstimmen" },
+                    { StringType.BirthdayFormatError, "Geburtsdatum muss im Format tt/mm/jjjj sein" },
+                    { StringType.BirthdayAgeError, "Muss mindestens 7 Jahre alt sein" },
+                    { StringType.SuccessfulConnectionMessage, "erfolgreiche verbindung" },
+                    { StringType.SuccessfulInscriptionMessage, "erfolgreiche Anmeldung"},
+                    { StringType.NonSuccessfulInscriptionMessage, "Anmeldefehler "},
                     // User
-                    { "UserAlreadyExistsError", "Benutzer existiert bereits"},
-                    { "WrongLoggingOrPasswordError","Falsches Login oder Passwort"},
-                    { "UserAlreadyLoggedInError", "Benutzer bereits eingeloggt"},
-                    { "UserAlreadyLoggedOut", "Benutzer bereits ausgeloggt"},
-                    { "UserNotFoundError", "Benutzer nicht gefunden"},
-                    { "InvalidRegexPasswordError", "Ungueltige Regex fuer Passwort"},
-                    { "LoginTooLongError", "Login zu lang"},
-                    { "InvalidRegexEmail", "Ungueltige Regex fuer E-Mail"},
+                    { StringType.UserAlreadyExistsError, "Benutzer existiert bereits"},
+                    { StringType.WrongLoggingOrPasswordError,"Falsches Login oder Passwort"},
+                    { StringType.UserAlreadyLoggedInError, "Benutzer bereits eingeloggt"},
+                    { StringType.UserAlreadyLoggedOutError, "Benutzer bereits ausgeloggt"},
+                    { StringType.UserNotFoundError, "Benutzer nicht gefunden"},
+                    { StringType.InvalidRegexPasswordError, "Ungueltige Regex fuer Passwort"},
+                    { StringType.LoginTooLongError, "Login zu lang"},
+                    { StringType.InvalidRegexEmail, "Ungueltige Regex fuer E-Mail"},
+                    { StringType.InvalidDateFormatError, "Ungueltiges Datumsformat"},
+                    { StringType.InvlaidCountryError, "Ungueltiges Land"},
                     // Lobby
-                    { "CreationLobbyFailed", "Lobby-Erstellung fehlgeschlagen"}
+                    { StringType.CreationLobbyFailed, "Lobby-Erstellung fehlgeschlagen"}
                 }
             }
         };
 
-    public static string GetTranslation(string key)
+    public static string GetTranslation(StringType key)
     {
         string currentLanguageCode = LocalizationSettings.SelectedLocale.Identifier.Code;
         if (Messages.ContainsKey(currentLanguageCode) && Messages[currentLanguageCode].ContainsKey(key))
@@ -104,6 +135,6 @@ public static class Translation
             return Messages[currentLanguageCode][key];
         }
 
-        return key;
+        return key.ToString();
     }
 }

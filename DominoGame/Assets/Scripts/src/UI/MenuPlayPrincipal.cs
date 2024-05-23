@@ -27,7 +27,7 @@ public class MenuPlayPrincipal : MonoBehaviour
         if (SucessfulConnection)
         {
             SucessfulConnection = false;
-            string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
+            string successMessage = Translation.GetTranslation(Translation.StringType.SuccessfulConnectionMessage);
             popupMainPanel.ShowMessage(successMessage, Color.green);
 
             client.AddToSendQueue(new List<MessageFrame>
@@ -86,7 +86,7 @@ public class MenuPlayPrincipal : MonoBehaviour
 
     private void UpdateErrorMessages()
     {
-        string successMessage = Translation.GetTranslation("SuccessfulConnectionMessage");
+        string successMessage = Translation.GetTranslation(Translation.StringType.SuccessfulConnectionMessage);
         popupMainPanel.ShowMessage(successMessage, Color.green);
     }
     

@@ -64,7 +64,7 @@ public class RegistrationForm : MonoBehaviour
     {
         if (!EmailIsValid() && EmailInput.text != string.Empty)
         {
-            EmailErrorText.text = Translation.GetTranslation("email_format_error");
+            EmailErrorText.text = Translation.GetTranslation(Translation.StringType.EmailFormatError);
             EmailInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-400, -7);
         }
         else
@@ -75,7 +75,7 @@ public class RegistrationForm : MonoBehaviour
 
         if (!PasswordsAreTheSame() && ConfirmPasswordInput.InputPassword.text != string.Empty)
         {
-            PasswordErrorText.text = Translation.GetTranslation("password_match_error");
+            PasswordErrorText.text = Translation.GetTranslation(Translation.StringType.PasswordMatchError);
             ConfirmPasswordInput.transform.Find("Text Area").GetComponent<RectTransform>().offsetMax = new Vector2(-530, -7);
         }
         else
@@ -91,11 +91,11 @@ public class RegistrationForm : MonoBehaviour
                 if (BirthdayInput.text == string.Empty)
                     BirthdayErrorText.text = string.Empty;
                 else
-                    BirthdayErrorText.text = Translation.GetTranslation("birthday_format_error");
+                    BirthdayErrorText.text = Translation.GetTranslation(Translation.StringType.BirthdayFormatError);
             }
             else
             {
-                BirthdayErrorText.text = Translation.GetTranslation("birthday_age_error");
+                BirthdayErrorText.text = Translation.GetTranslation(Translation.StringType.BirthdayAgeError);
             }
         }
         else
