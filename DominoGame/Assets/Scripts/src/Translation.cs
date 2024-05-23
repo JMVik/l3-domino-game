@@ -23,7 +23,20 @@ public static class Translation
         InvalidRegexEmail,
         InvalidDateFormatError,
         InvlaidCountryError,
-        CreationLobbyFailed
+        CreationLobbyFailed,
+        LobbyFull,
+        AlreadyInALobby,
+        PlayerNotInALobby,
+        LobbyNotFound,
+        UserAlreadyConnectedToChat,
+        UserNotInChat,
+        WrongPositionForDomino,
+        EmptyStack,
+        NoFriendRequest,
+        AlreadyFriend,
+        NotInFriendsList,
+
+        Unknown,
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -50,7 +63,13 @@ public static class Translation
                     { StringType.InvalidDateFormatError, "Invalid Date format"},
                     { StringType.InvlaidCountryError, "Invalid Country"},
                     // Lobby
-                    { StringType.CreationLobbyFailed, "Lobby Creation Failed"}
+                    { StringType.CreationLobbyFailed, "Lobby Creation Failed"},
+                    { StringType.LobbyFull, "Lobby Full"},
+                    { StringType.AlreadyInALobby, "Already in Lobby"},
+                    { StringType.PlayerNotInALobby, "Player not in a lobby"},
+                    { StringType.LobbyNotFound,"Lobby not found"},
+                    // Chat
+                    { StringType.UserAlreadyConnectedToChat,"User already connected to chat"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -74,7 +93,13 @@ public static class Translation
                     { StringType.InvalidDateFormatError, "Formato de fecha no valido"},
                     { StringType.InvlaidCountryError, "Pais no valido"},
                     // Lobby
-                    { StringType.CreationLobbyFailed, "Creacion de lobby fallida"}
+                    { StringType.CreationLobbyFailed, "Creacion de lobby fallida"},
+                    { StringType.LobbyFull, "Lobby lleno"},
+                    { StringType.AlreadyInALobby, "Ya esta en el Lobby"},
+                    { StringType.PlayerNotInALobby, "Jugador no esta en lobby"},
+                    { StringType.LobbyNotFound,"Lobby no encontrado"},
+                    // Chat
+                    { StringType.UserAlreadyConnectedToChat,"Usuario ya conectado a un chat"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -98,7 +123,12 @@ public static class Translation
                     { StringType.InvalidDateFormatError, "Format de date non valide"},
                     { StringType.InvlaidCountryError, "Pays non valide"},
                     // Lobby
-                    {StringType.CreationLobbyFailed, "Échec de la création d'un lobby"}
+                    { StringType.CreationLobbyFailed, "Échec dans la création du lobby"},
+                    { StringType.LobbyFull, "Salon plein"},
+                    { StringType.AlreadyInALobby, "Déjà dans le salon"},
+                    { StringType.PlayerNotInALobby, "Joueur ne se trouve pas dans un salon"},
+                    { StringType.LobbyNotFound,"Salon non trouvé"},
+                    { StringType.UserAlreadyConnectedToChat, "Utilisateur déjà connecté au chat"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -122,7 +152,12 @@ public static class Translation
                     { StringType.InvalidDateFormatError, "Ungueltiges Datumsformat"},
                     { StringType.InvlaidCountryError, "Ungueltiges Land"},
                     // Lobby
-                    { StringType.CreationLobbyFailed, "Lobby-Erstellung fehlgeschlagen"}
+                    { StringType.CreationLobbyFailed, "Lobby-Erstellung fehlgeschlagen"},
+                    { StringType.LobbyFull, "Lobby voll"},
+                    { StringType.AlreadyInALobby, "Bereits in der Lobby"},
+                    { StringType.PlayerNotInALobby, "Spieler nicht in einer Lobby"},
+                    { StringType.LobbyNotFound,"Lobby nicht gefunden"},
+                    { StringType.UserAlreadyConnectedToChat, "Benutzer ist bereits mit dem Chat verbunden"}
                 }
             }
         };
