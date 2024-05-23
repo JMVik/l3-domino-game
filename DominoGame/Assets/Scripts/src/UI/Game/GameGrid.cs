@@ -96,11 +96,11 @@ public class GameGrid : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.F))
-        {
-            GridContainer.transform.localPosition = initialGridPosition;
-            GridContainer.transform.localScale = initialGridScale;
-        }
+        //if (Input.GetKey(KeyCode.F))
+        //{
+        //    GridContainer.transform.localPosition = initialGridPosition;
+        //    GridContainer.transform.localScale = initialGridScale;
+        //}
 
         CheckForMovingGridArrows();
         CheckForScroll();

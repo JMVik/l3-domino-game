@@ -2,12 +2,14 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Queries.Game;
+
 using DominoCommon.com.domino.common.Scripts.Enums;
 
 namespace Application.Messages.Commands.Game;
 
 using Application.Exceptions.Game;
 using Application.Interfaces.Repositories;
+
 using Domain.Game;
 
 public class GameEndingCommand(int gameId) : ICommand<Game>
@@ -28,7 +30,9 @@ public class GameEndingCommandHandler(IGameManager gameManager, IChatManager cha
             game.DistributeScore();
             foreach (GamePlayer player in game.Players)
             {
-                await userRepository.UpdateScore(player, player.Score + player.Gain);
+                int newPlayerScore = player.Score + player.Gain;
+                await userRepository.UpdateScore(player, newPlayerScore);
+                player.Score = newPlayerScore;
             }
         }
 

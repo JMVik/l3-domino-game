@@ -12,13 +12,14 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services.ServerUpdate;
 
-public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServerUpdater> logger)
+public class GameServerUpdater(IServiceProvider serviceProvider, ILogger<GameServerUpdater> logger)
 {
     private TimeSpan timeElapsedBeforeGame;
     private TimeSpan timeElapsedGeneralGame;
@@ -41,6 +42,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
         {
             return;
         }
+
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
 
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateBeforeGameTimerCommand((int)timeElapsedBeforeGame.TotalSeconds));
 
@@ -87,6 +91,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
             return;
         }
 
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateGeneralGameTimerCommand((int)timeElapsedGeneralGame.TotalSeconds));
 
         timeElapsedGeneralGame -= new TimeSpan(0, 0, (int)timeElapsedGeneralGame.TotalSeconds);
@@ -117,6 +124,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
         {
             return;
         }
+
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
 
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdatePlayerTurnGameTimerCommand((int)timeElapsedTurnPerPlayer.TotalSeconds));
 

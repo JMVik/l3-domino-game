@@ -28,20 +28,20 @@ public class GameManager : MonoBehaviour
     {
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
-        //SetUpGameFromLobby(InLobby.Lobby);
-        SetUpGameFromLobby(new LobbyDto
-        {
-            Players = new List<PlayerDto> { new PlayerDto
-            {
-                Id = 1,
-                Name = "test"
-            },
-             new PlayerDto
-            {
-                 Id = 2,
-                Name = "teszzzzzt"
-            },}
-        });
+        SetUpGameFromLobby(InLobby.Lobby);
+        //SetUpGameFromLobby(new LobbyDto
+        //{
+        //    Players = new List<PlayerDto> { new PlayerDto
+        //    {
+        //        Id = 1,
+        //        Name = "test"
+        //    },
+        //     new PlayerDto
+        //    {
+        //         Id = 2,
+        //        Name = "teszzzzzt"
+        //    },}
+        //});
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;

@@ -56,12 +56,10 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
 
     private async Task HandleClientAsync(IClient client)
     {
-        using IServiceScope scope = serviceScopeFactory.CreateScope();
-        ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
-        IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
-        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
-        ClientDisconnectionManager clientDisconnectionManager = scope.ServiceProvider.GetRequiredService<ClientDisconnectionManager>();
-        scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
+        using IServiceScope scopeClient = serviceScopeFactory.CreateScope();
+        ILogger<ClientManager> logger = scopeClient.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
+        IMessageDispatcher dispatcher = scopeClient.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+        ClientDisconnectionManager clientDisconnectionManager = scopeClient.ServiceProvider.GetRequiredService<ClientDisconnectionManager>();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
@@ -69,6 +67,10 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         {
             try
             {
+                using IServiceScope scopeLocal = serviceScopeFactory.CreateScope();
+                IMessageFrameHandler messageFrameHandlerLocal = scopeLocal.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+                scopeLocal.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
+
                 NetworkFrame networkFrame = await client.ReceiveAsync();
 
                 // It is possible that when the client forcibly disconnects, it sends few bytes which are not valid for a frame.
@@ -82,7 +84,7 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 foreach (MessageFrame messageFrame in networkFrame.Frames)
                 {
                     logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
-                    await messageFrameHandler.HandleAsync(messageFrame, client);
+                    await messageFrameHandlerLocal.HandleAsync(messageFrame, client);
                 }
             } 
             catch (Exception ex)

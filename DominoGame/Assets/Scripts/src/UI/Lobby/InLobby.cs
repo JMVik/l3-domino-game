@@ -147,7 +147,8 @@ public class InLobby : MonoBehaviour
         lobbyPlayer.SetUpPlayer(new PlayerDto
         {
             Id = client.User.Id,
-            Name = client.User.Login
+            Name = client.User.Login,
+            Elo = client.User.Score
         });
     }
 

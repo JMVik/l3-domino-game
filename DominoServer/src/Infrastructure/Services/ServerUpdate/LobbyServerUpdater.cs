@@ -4,13 +4,17 @@ using Application.Messages.Commands.Game;
 using Application.Messages.Commands.Lobby;
 using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Lobby;
+
 using Domain;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Infrastructure.Services.ServerUpdate;
 
-public class LobbyServerUpdater(IMessageDispatcher dispatcher, ISeedGenerator seedGenerator)
+public class LobbyServerUpdater(IServiceProvider serviceProvider, ISeedGenerator seedGenerator)
 {
     private TimeSpan timeElapsedForLobby;
 
@@ -27,6 +31,9 @@ public class LobbyServerUpdater(IMessageDispatcher dispatcher, ISeedGenerator se
         {
             return;
         }
+
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
 
         List<int> lobbiesWithTimerExpired = await dispatcher.Dispatch(new UpdateLobbyTimerCommand((int)timeElapsedForLobby.TotalSeconds));
 

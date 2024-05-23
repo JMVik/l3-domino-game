@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
@@ -34,7 +35,7 @@ public class MenuPlayPrincipal : MonoBehaviour
                 // Temp
                 MessageFrameBuilder.ConnectionFrame(new LoggingDto
                 {
-                    Login = "jm",
+                    Login = "Pkkzkd",
                     Password = "jmjmjmjm1"
                 }),
                 MessageFrameBuilder.ReadyConnectedFrame(),
