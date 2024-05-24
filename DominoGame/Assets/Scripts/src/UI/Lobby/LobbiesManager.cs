@@ -63,13 +63,17 @@ public class LobbiesManager : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            lobbyCountText.text = $"{dto.Object.Lobbies.Count} salon(s) actif(s)";
+            string message = Translation.GetTranslation(Translation.StringType.ActiveLobbies);
+            //lobbyCountText.text = $"{dto.Object.Lobbies.Count} salon(s) actif(s)";
+            lobbyCountText.text = $"{dto.Object.Lobbies.Count} {message}";
             CreateLobbiesUi(dto);
             DeleteNonExistingLobbies(dto);
         }
         else
         {
-            popupLobbyPanel.ShowMessage("error while getting all lobbies", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.GettingLobbiesError);
+            //popupLobbyPanel.ShowMessage("error while getting all lobbies", Color.red);
+            popupLobbyPanel.ShowMessage(message, Color.red);
         }
     }
 
@@ -83,7 +87,10 @@ public class LobbiesManager : MonoBehaviour
         }
         else
         {
-            popupLobbyPanel.ShowMessage($"error while creating lobby : {dto.ErrorType}", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.CreatingLobbyErrorMessage);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            //popupLobbyPanel.ShowMessage($"error while creating lobby : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 
@@ -91,7 +98,12 @@ public class LobbiesManager : MonoBehaviour
     {
         if (!dto.OkResult)
         {
-            popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
+            // Translation
+            string message = Translation.GetTranslation(Translation.StringType.ErrorJoiningLobbyCode);
+            //string message = "error while joining lobby with code";
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            //popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 
@@ -161,7 +173,10 @@ public class LobbiesManager : MonoBehaviour
         }
         else
         {
-            popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.FailedToJoinLobby);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            //popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 

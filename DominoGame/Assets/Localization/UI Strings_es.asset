@@ -515,6 +515,18 @@ MonoBehaviour:
     m_Localized: unirse a un lobby con codigo
     m_Metadata:
       m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: "conexi\xF3n al servidor en curso..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: se ha producido un error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: intentar de nuevo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

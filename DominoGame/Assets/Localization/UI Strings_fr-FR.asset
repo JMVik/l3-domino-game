@@ -512,6 +512,18 @@ MonoBehaviour:
     m_Localized: rejoindre un salon avec un code
     m_Metadata:
       m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: connexion au serveur en cours...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: une erreur est survenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: ressayer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

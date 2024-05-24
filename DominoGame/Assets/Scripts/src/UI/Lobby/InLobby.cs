@@ -83,7 +83,7 @@ public class InLobby : MonoBehaviour
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
     {
-        lobbyCreatorText.text = $"Créateur du salon : {dto.Name}";
+        lobbyCreatorText.text = $"Crï¿½ateur du salon : {dto.Name}";
     }
 
     private void LobbyTimerUpdatedCallback(TimerDto dto)
@@ -92,7 +92,7 @@ public class InLobby : MonoBehaviour
         if (dto.HasStarted && timer != dto.Duration)
         {
             timer = dto.Duration - 1; // We start at Duration - 1 because the server may be a little bit early
-            lobbyStateText.text = $"Début dans {dto.Duration} secondes";
+            lobbyStateText.text = $"Dï¿½but dans {dto.Duration} secondes";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }
         else
@@ -107,7 +107,7 @@ public class InLobby : MonoBehaviour
         {
             if (lobbyPlayerListItem.PlayerDto.Id != dto.PlayerId) continue;
             lobbyPlayerListItem.PlayerReadyChanged(dto.IsReady);
-            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
+            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prÃªt(s)";
         }
     }
 
@@ -119,9 +119,9 @@ public class InLobby : MonoBehaviour
     private void SetTextInfo(LobbyDto lobby)
     {
         lobbyNameText.text = lobby.Name;
-        lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privé";
+        lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privï¿½";
         lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
-        lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
+        lobbyCreatorText.text = $"CrÃ©ateur du salon : {lobby.Creator.Name}";
         lobbyCodeText.text = lobby.Code;
     }
 
@@ -211,7 +211,7 @@ public class InLobby : MonoBehaviour
         {
             yield return new WaitForSeconds(1);
             timer--;
-            lobbyStateText.text = $"Début dans {timer} secondes";
+            lobbyStateText.text = $"DÃ©but dans {timer} secondes";
         }
     }
 }

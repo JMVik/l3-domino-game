@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-
+using DominoCommon.com.domino.common.Scripts.Networking;
 using UnityEngine.Localization.Settings;
 
 public static class Translation
@@ -13,10 +13,11 @@ public static class Translation
         SuccessfulConnectionMessage,
         SuccessfulInscriptionMessage,
         NonSuccessfulInscriptionMessage,
-        UserAlreadyExistsError,
+        UserAlreadyExist, 
         WrongLoggingOrPasswordError,
         UserAlreadyLoggedInError,
         UserAlreadyLoggedOutError,
+        UserNotLoggedInError,
         UserNotFoundError,
         InvalidRegexPasswordError,
         LoginTooLongError,
@@ -35,8 +36,12 @@ public static class Translation
         NoFriendRequest,
         AlreadyFriend,
         NotInFriendsList,
-
         Unknown,
+        ActiveLobbies,
+        GettingLobbiesError,
+        CreatingLobbyErrorMessage,
+        ErrorJoiningLobbyCode,
+        FailedToJoinLobby
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -52,10 +57,11 @@ public static class Translation
                     { StringType.SuccessfulInscriptionMessage, "successful registration"},
                     { StringType.NonSuccessfulInscriptionMessage, "registration error "},
                     // User
-                    { StringType.UserAlreadyExistsError, "User already exists"},
+                    { StringType.UserAlreadyExist, "User already exists"},
                     { StringType.WrongLoggingOrPasswordError,"Wrong Login or Password"},
                     { StringType.UserAlreadyLoggedInError, "User already logged in"},
                     { StringType.UserAlreadyLoggedOutError, "User already disconnected"},
+                    { StringType.UserNotLoggedInError, "User not logged in"},
                     { StringType.UserNotFoundError, "User not found"},
                     { StringType.InvalidRegexPasswordError, "Invalid Regex for Password"},
                     { StringType.LoginTooLongError, "Login too long"},
@@ -69,7 +75,22 @@ public static class Translation
                     { StringType.PlayerNotInALobby, "Player not in a lobby"},
                     { StringType.LobbyNotFound,"Lobby not found"},
                     // Chat
-                    { StringType.UserAlreadyConnectedToChat,"User already connected to chat"}
+                    { StringType.UserAlreadyConnectedToChat,"User already connected to chat"},
+                    { StringType.UserNotInChat,"User not in chat"},
+                    // InGame
+                    { StringType.WrongPositionForDomino,"Wrong Position for Domino"},
+                    { StringType.EmptyStack,"Empty Stack"},
+                    // Friends
+                    { StringType.NoFriendRequest, "No Friend Request"},
+                    { StringType.AlreadyFriend, "Already Friend"},
+                    { StringType.NotInFriendsList, "Not in friends list"},
+                    { StringType.Unknown, "Unknown"},
+                    // LobbiesManager.cs
+                    { StringType.ActiveLobbies, "actives lobby/ies"},
+                    { StringType.GettingLobbiesError, "error while getting all lobbies"},
+                    { StringType.CreatingLobbyErrorMessage, "error while creating lobby"},
+                    { StringType.ErrorJoiningLobbyCode, "error while joining lobby with code"},
+                    { StringType.FailedToJoinLobby, "failed to joined lobby"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -82,10 +103,11 @@ public static class Translation
                     { StringType.SuccessfulInscriptionMessage, "registro con exito"},
                     { StringType.NonSuccessfulInscriptionMessage, "error de registro "},
                     // User
-                    { StringType.UserAlreadyExistsError, "Usuario ya existente"},
+                    { StringType.UserAlreadyExist, "Usuario ya existente"},
                     { StringType.WrongLoggingOrPasswordError,"usuario o contrasena incorrectos"},
                     { StringType.UserAlreadyLoggedInError, "Usuario ya conectado"},
                     { StringType.UserAlreadyLoggedOutError, "Usuario ya desconectado"},
+                    { StringType.UserNotLoggedInError, "Usuario no conectado"},
                     { StringType.UserNotFoundError, "Usuario no encontrado"},
                     { StringType.InvalidRegexPasswordError, "Regex no valido para contrasena"},
                     { StringType.LoginTooLongError, "Login demasiado largo"},
@@ -99,7 +121,22 @@ public static class Translation
                     { StringType.PlayerNotInALobby, "Jugador no esta en lobby"},
                     { StringType.LobbyNotFound,"Lobby no encontrado"},
                     // Chat
-                    { StringType.UserAlreadyConnectedToChat,"Usuario ya conectado a un chat"}
+                    { StringType.UserAlreadyConnectedToChat,"Usuario ya conectado a un chat"},
+                    { StringType.UserNotInChat, "Usuario no en el chat"},
+                    // InGame
+                    { StringType.WrongPositionForDomino, "Posición incorrecta del dominó"},
+                    { StringType.EmptyStack, "Pila vacía"},
+                    // Friends
+                    { StringType.NoFriendRequest, "Sin solicitud de amistad"},
+                    { StringType.AlreadyFriend, "Ya es amigo"},
+                    { StringType.NotInFriendsList, "No en lista de amigos"},
+                    { StringType.Unknown, "Desconocido"},
+                    // LobbiesManager.cs
+                    { StringType.ActiveLobbies, "lobby(s) activos"},
+                    { StringType.GettingLobbiesError, "error al obtener todos los lobbies"},
+                    { StringType.CreatingLobbyErrorMessage, "error al crear lobby"},
+                    { StringType.ErrorJoiningLobbyCode, "error al unirse al lobby con codigo"},
+                    { StringType.FailedToJoinLobby, "error al unirse al lobby"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -112,10 +149,11 @@ public static class Translation
                     { StringType.SuccessfulInscriptionMessage, "inscription réussie"},
                     { StringType.NonSuccessfulInscriptionMessage, "erreur d'inscription "},
                     // User
-                    { StringType.UserAlreadyExistsError, "L'utilisateur existe déjà"},
+                    { StringType.UserAlreadyExist, "L'utilisateur existe déjà"},
                     { StringType.WrongLoggingOrPasswordError,"Mauvais login ou mot de passe"},
                     { StringType.UserAlreadyLoggedInError, "Utilisateur déjà connecté"},
                     { StringType.UserAlreadyLoggedOutError, "Utilisateur déjà déconnecté"},
+                    { StringType.UserNotLoggedInError, "L'utilisateur n'est pas connecté"},
                     { StringType.UserNotFoundError, "Utilisateur non trouvé"},
                     { StringType.InvalidRegexPasswordError, "Regex non valide pour le mot de passe"},
                     { StringType.LoginTooLongError, "Login trop long"},
@@ -128,7 +166,21 @@ public static class Translation
                     { StringType.AlreadyInALobby, "Déjà dans le salon"},
                     { StringType.PlayerNotInALobby, "Joueur ne se trouve pas dans un salon"},
                     { StringType.LobbyNotFound,"Salon non trouvé"},
-                    { StringType.UserAlreadyConnectedToChat, "Utilisateur déjà connecté au chat"}
+                    { StringType.UserAlreadyConnectedToChat, "Utilisateur déjà connecté au chat"},
+                    { StringType.UserNotInChat, "L'utilisateur n'est pas dans le chat"},
+                    // InGame
+                    { StringType.WrongPositionForDomino, "Mauvaise position pour le domino"},
+                    { StringType.EmptyStack, "Pile vide"},
+                    { StringType.NoFriendRequest, "Pas de demande d'ami"},
+                    { StringType.AlreadyFriend, "Déjà ami"},
+                    { StringType.NotInFriendsList, "Pas dans la liste d'amis"},
+                    { StringType.Unknown, "Inconnu"},
+                    // LobbiesManager.cs
+                    { StringType.ActiveLobbies, "salon(s) actif(s)"},
+                    { StringType.GettingLobbiesError, "erreur lors de l'obtention de tous les lobbies"},
+                    { StringType.CreatingLobbyErrorMessage, "erreur lors de la création d'un lobby"},
+                    { StringType.ErrorJoiningLobbyCode, "erreur lors de l'adhésion à un lobby avec un code"},
+                    { StringType.FailedToJoinLobby, "n'a pas réussi à rejoindre le lobby"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -141,11 +193,12 @@ public static class Translation
                     { StringType.SuccessfulInscriptionMessage, "erfolgreiche Anmeldung"},
                     { StringType.NonSuccessfulInscriptionMessage, "Anmeldefehler "},
                     // User
-                    { StringType.UserAlreadyExistsError, "Benutzer existiert bereits"},
+                    { StringType.UserAlreadyExist, "Benutzer existiert bereits"},
                     { StringType.WrongLoggingOrPasswordError,"Falsches Login oder Passwort"},
                     { StringType.UserAlreadyLoggedInError, "Benutzer bereits eingeloggt"},
                     { StringType.UserAlreadyLoggedOutError, "Benutzer bereits ausgeloggt"},
                     { StringType.UserNotFoundError, "Benutzer nicht gefunden"},
+                    { StringType.UserNotLoggedInError, "Benutzer nicht eingeloggt"},
                     { StringType.InvalidRegexPasswordError, "Ungueltige Regex fuer Passwort"},
                     { StringType.LoginTooLongError, "Login zu lang"},
                     { StringType.InvalidRegexEmail, "Ungueltige Regex fuer E-Mail"},
@@ -157,10 +210,50 @@ public static class Translation
                     { StringType.AlreadyInALobby, "Bereits in der Lobby"},
                     { StringType.PlayerNotInALobby, "Spieler nicht in einer Lobby"},
                     { StringType.LobbyNotFound,"Lobby nicht gefunden"},
-                    { StringType.UserAlreadyConnectedToChat, "Benutzer ist bereits mit dem Chat verbunden"}
+                    // Chat
+                    { StringType.UserAlreadyConnectedToChat, "Benutzer ist bereits mit dem Chat verbunden"},
+                    { StringType.UserNotInChat, "Benutzer nicht im Chat"},
+                    { StringType.NoFriendRequest, "Keine Freundschaftsanfrage"},
+                    { StringType.AlreadyFriend, "Bereits Freund"},
+                    { StringType.NotInFriendsList, "Nicht in der Freundesliste"},
+                    { StringType.Unknown, "Unbekannt"},
+                    // LobbiesManager.cs
+                    { StringType.ActiveLobbies, "Aktive Lobby/en"},
+                    { StringType.GettingLobbiesError, "Fehler beim Abrufen aller Lobbys"},
+                    { StringType.CreatingLobbyErrorMessage, "Fehler beim Erstellen der Lobby"},
+                    { StringType.ErrorJoiningLobbyCode, "Fehler beim Beitritt zur Lobby mit Code"},
+                    { StringType.FailedToJoinLobby, "Beitritt zur Lobby fehlgeschlagen"}
                 }
             }
         };
+    
+    // Mapping between ErrorTypes and StringType
+    private static readonly Dictionary<ErrorTypes, StringType> ErrorTypeToStringTypeMap = new()
+    {
+        { ErrorTypes.UserAlreadyExist, StringType.UserAlreadyExist },
+        { ErrorTypes.WrongLoggingOrPassword, StringType.WrongLoggingOrPasswordError },
+        { ErrorTypes.UserAlreadyLoggedIn, StringType.UserAlreadyLoggedInError },
+        { ErrorTypes.UserAlreadyLoggedOut, StringType.UserAlreadyLoggedOutError },
+        { ErrorTypes.UserNotFound, StringType.UserNotFoundError },
+        { ErrorTypes.InvalidPasswordFormat, StringType.InvalidRegexPasswordError },
+        { ErrorTypes.LoginTooLong, StringType.LoginTooLongError },
+        { ErrorTypes.InvalidEmailFormat, StringType.InvalidRegexEmail },
+        { ErrorTypes.InvalidDateFormat, StringType.InvalidDateFormatError },
+        { ErrorTypes.InvalidCountry, StringType.InvlaidCountryError },
+        { ErrorTypes.CreationLobbyFailed, StringType.CreationLobbyFailed },
+        { ErrorTypes.LobbyFull, StringType.LobbyFull },
+        { ErrorTypes.AlreadyInALobby, StringType.AlreadyInALobby },
+        { ErrorTypes.PlayerNotInALobby, StringType.PlayerNotInALobby },
+        { ErrorTypes.LobbyNotFound, StringType.LobbyNotFound },
+        { ErrorTypes.UserAlreadyConnectedToChat, StringType.UserAlreadyConnectedToChat },
+        { ErrorTypes.UserNotInChat, StringType.UserNotInChat },
+        { ErrorTypes.WrongPositionForDomino, StringType.WrongPositionForDomino },
+        { ErrorTypes.EmptyStack, StringType.EmptyStack },
+        { ErrorTypes.NoFriendRequest, StringType.NoFriendRequest },
+        { ErrorTypes.AlreadyFriend, StringType.AlreadyFriend },
+        { ErrorTypes.NotInFriendsList, StringType.NotInFriendsList },
+        { ErrorTypes.Unknown, StringType.Unknown }
+    };
 
     public static string GetTranslation(StringType key)
     {
@@ -171,5 +264,15 @@ public static class Translation
         }
 
         return key.ToString();
+    }
+
+    public static string GetTranslationError(ErrorTypes error)
+    {
+        if (ErrorTypeToStringTypeMap.TryGetValue(error, out var stringType))
+        {
+            return GetTranslation(stringType);
+        }
+        
+        return StringType.Unknown.ToString();
     }
 }

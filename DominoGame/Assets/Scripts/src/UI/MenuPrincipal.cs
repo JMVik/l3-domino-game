@@ -87,15 +87,17 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            string successMessage = Translation.GetTranslation("SuccessfulInscriptionMessage");
+            string successMessage = Translation.GetTranslation(Translation.StringType.SuccessfulInscriptionMessage);
             popupManager.ShowMessage(successMessage, Color.green);
             registrationGameObject.SetActive(false);
             connectionGameObject.SetActive(true);
         }
         else
         {
-            string errorMessage = Translation.GetTranslation("NonSuccessfulInscriptionMessage");
-            popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
+            string errorMessage = Translation.GetTranslation(Translation.StringType.NonSuccessfulInscriptionMessage);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            //popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
+            popupManager.ShowMessage($"{errorMessage} {error}", Color.red);
         }
     }
     
@@ -118,7 +120,9 @@ public class MenuPrincipal : MonoBehaviour
         }
         else
         {
-            popupManager.ShowMessage($"erreur de connexion {dto.ErrorType}", Color.red);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            //popupManager.ShowMessage($"erreur de connexion {dto.ErrorType}", Color.red);
+            popupManager.ShowMessage($"erreur de connexion {error}", Color.red);
         }
     }
 
@@ -130,7 +134,9 @@ public class MenuPrincipal : MonoBehaviour
         }
         else
         {
-            popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+           // popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
+           popupManager.ShowMessage($"erreur de déconnexion {error}", Color.red);
         }
     }
 

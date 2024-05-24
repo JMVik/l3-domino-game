@@ -507,6 +507,18 @@ MonoBehaviour:
     m_Localized: Lobby mit Code beitreten
     m_Metadata:
       m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: aktuelle Serververbindung...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: ein Fehler ist aufgetreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: erneut versuchen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

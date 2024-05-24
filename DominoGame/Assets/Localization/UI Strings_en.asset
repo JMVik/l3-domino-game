@@ -525,6 +525,18 @@ MonoBehaviour:
     m_Localized: join a lobby with a code
     m_Metadata:
       m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: server connection in progress...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: an error has occurred
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: retry
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
