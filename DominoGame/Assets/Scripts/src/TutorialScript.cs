@@ -47,8 +47,8 @@ public class TutorialScript : MonoBehaviour
             case 0:
                 Text1.text = "vous allez jouer contre 2 adversaires pour vous familiariser avec le jeu";
                 break;
-            case 3:
-                Text1.text = "";
+            case 1:
+                Text2.text = "c'est la scene du jeu, vous pouvez vous familiariser un peu avec elle, dites-nous quand vous etes pret a jouer";
                 break;
             default:
                 break;
