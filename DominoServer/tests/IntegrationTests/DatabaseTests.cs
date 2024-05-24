@@ -90,7 +90,7 @@ public class DatabaseTests : IDisposable
         List<LobbyPlayer> lobbyPlayers = dbContext.Users.Where(u => u.Login.Equals(UserLogin1) || u.Login.Equals(UserLogin2)).Select(u => new LobbyPlayer(u.ToDomainEntity())).ToList();
         List<GamePlayer> gamePlayers = lobbyPlayers.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
 
-        GameRepository gameRepository = new(dbContext, new MoveRepository(dbContext, new DominoRepository(dbContext)));
+        GameRepository gameRepository = new(dbContext, new MoveRepository(dbContext, new DominoRepository(dbContext)), new UserRepository(dbContext, new NationalityRepository(dbContext)));
 
         Game game = new(0, gamePlayers, GameMode.UnRanked, 2002);
 

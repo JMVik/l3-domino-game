@@ -28,11 +28,11 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
         handler.RegisterHandler(FrameCommandType.GetHistoryGame, GetHistoryGameCallback);
     }
 
-    private async Task GetInfoProfileCallback(MessageFrame _, IClient client)
+    private async Task GetInfoProfileCallback(MessageFrame frame, IClient client)
     {
         User user = await dispatcher.Dispatch(new GetUserInfoQuery(client));
         ResponseObjectDto<InfoProfileDto> response = DtoBuilder.GetInfoProfileDto(user);
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetInfoProfile)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }
 
     private async Task UpdateProfileCallback(MessageFrame frame, IClient client)
@@ -60,7 +60,7 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
             NewPassword = dto.NewPassword,
             Client = client
         });
-        await SendOkToClient(client, FrameCommandType.UpdatePassword);
+        await SendOkToClient(client, frame.CommandType);
     }
 
     private async Task GetOtherUserInfoCallback(MessageFrame frame, IClient client)
@@ -82,10 +82,10 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 }
             }
         };
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetOtherUserInfo)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }
 
-    private async Task GetAllHistoryGamesCallback(MessageFrame _, IClient client)
+    private async Task GetAllHistoryGamesCallback(MessageFrame frame, IClient client)
     {
         List<HistoryGame> historyGames = await dispatcher.Dispatch(new GetAllHistoryGamesQuery(client));
         ResponseObjectDto<AllHistoryGamesDto> response = new()
@@ -95,12 +95,12 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 HistoryGames = historyGames.Select(h => new ShortHistoryGameDto
                 {
                     Id = h.Id,
-                    EndTime = h.EndTime.ToString(Constants.ShortFormatDate),
+                    EndTime = h.EndTime.ToString(Constants.LongFormatDate),
                     Ranked = h.Mode == GameMode.Ranked
                 }).ToList()
             }
         };
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetAllHistoryGames)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }
 
     private async Task GetHistoryGameCallback(MessageFrame frame, IClient client)
@@ -140,6 +140,6 @@ public class ProfileFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHand
                 }).ToList()
             }
         };
-        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, FrameCommandType.GetAllHistoryGames)));
+        await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(response, frame.CommandType)));
     }
 }

@@ -61,3 +61,17 @@ Scenario: Un client veut accéder aux informations d'un joueur inexistant et est
 	Given Un client d'id 1 connecté au serveur et logged in
 	When Le client 1 demande à accéder aux informations du client "Client20"
 	Then Le client 1 reçoit une erreur de type "UserNotFound"
+
+Scenario: Un client veut accéder à son historique de parties
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Une partie est sauvegardé avec les clients 1 et 2
+	When Le client 1 demande à accéder à son historique de parties
+	Then Le client 1 reçoit la liste de ses parties jouées
+
+Scenario: Un client veut accéder aux détails d'une partie précise
+	Given Un client d'id 1 connecté au serveur et logged in
+	And Un client d'id 2 connecté au serveur et logged in
+	And Une partie est sauvegardé avec les clients 1 et 2
+	When Le client 1 demande à accéder aux détails d'une partie
+	Then Le client 1 reçoit toutes les informations de la partie

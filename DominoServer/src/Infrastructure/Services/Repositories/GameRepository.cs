@@ -2,10 +2,11 @@
 using Domain.Game;
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Services.Repositories;
 
-public class GameRepository(ApplicationDbContext dbContext, IMoveRepository moveRepository) : IGameRepository
+public class GameRepository(ApplicationDbContext dbContext, IMoveRepository moveRepository, IUserRepository userRepository) : IGameRepository
 {
     public async Task<long> Save(Game game)
     {
@@ -17,8 +18,12 @@ public class GameRepository(ApplicationDbContext dbContext, IMoveRepository move
             Bet = game.TotalBet,
             WinnerId = game.Classement[0].Id,
             GameDuration = 600,
-            TurnDuration = 30
+            TurnDuration = 30 
         };
+        foreach (GamePlayer player in game.Players)
+        {
+            entity.Users.Add(await dbContext.Users.FirstAsync(u => u.Id == player.Id));
+        }
         await dbContext.Games.AddAsync(entity);
         await dbContext.SaveChangesAsync();
 
