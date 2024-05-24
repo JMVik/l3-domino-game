@@ -1,25 +1,27 @@
-﻿using Application.Exceptions.Connection;
+﻿using System.Text.RegularExpressions;
+
+using Application.Exceptions.Connection;
 using Application.Exceptions.User;
 using Application.Interfaces.Repositories;
 
 using Domain;
 using Domain.Game;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
-using System.Text.RegularExpressions;
 
 namespace Infrastructure.Services.Repositories;
 
 public class UserRepository(ApplicationDbContext dbContext, INationalityRepository nationalityRepository) : IUserRepository
 {
-    private const string passwordPattern = @"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"; // at least one letter, one number, and 8 characters
-    private const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+    private const string PasswordPattern = @"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"; // at least one letter, one number, and 8 characters
+    private const string EmailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
 
     public async Task<User> Create(User user, string password, DateOnly birthdate)
     {
-        if (!Regex.IsMatch(user.Email, emailPattern))
+        if (!Regex.IsMatch(user.Email, EmailPattern))
         {
             throw new InvalidEmailFormatException("Email format is invalid.");
         }
@@ -29,7 +31,7 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
             throw new LoginTooLongException("Login is too long. It must be between 2 and 20 characters");
         }
 
-        if (!Regex.IsMatch(password, passwordPattern))
+        if (!Regex.IsMatch(password, PasswordPattern))
         {
             throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
         }
@@ -111,7 +113,7 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
             throw new WrongPasswordException("The password for the user is not correct");
         }
 
-        if (!Regex.IsMatch(newPassword, passwordPattern))
+        if (!Regex.IsMatch(newPassword, PasswordPattern))
         {
             throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
         }
@@ -159,5 +161,22 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
     public async Task<int> GetNumberOfGameLostByUser(long id)
     {
         return await dbContext.UserGames.CountAsync(ug => ug.UserId == id && ug.Game.WinnerId != id);
+    }
+
+    public async Task ChangePassword(long id, string newPassword)
+    {
+        if (!Regex.IsMatch(newPassword, PasswordPattern))
+        {
+            throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+        }
+
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == id);
+        entity.Password = PasswordHasher.Hash(newPassword);
+        await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<User?> GetByEmail(string email)
+    {
+        return (await dbContext.Users.FirstOrDefaultAsync(u => u.Email.Equals(email)))?.ToDomainEntity();
     }
 }

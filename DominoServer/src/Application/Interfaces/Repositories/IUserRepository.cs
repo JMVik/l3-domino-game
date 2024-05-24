@@ -20,4 +20,6 @@ public interface IUserRepository
     Task<int> GetNumberOfGamePlayedByUser(long id);
     Task<int> GetNumberOfGameWonByUser(long id);
     Task<int> GetNumberOfGameLostByUser(long id);
+    Task ChangePassword(long id, string newPassword);
+    Task<User?> GetByEmail(string email);
 }

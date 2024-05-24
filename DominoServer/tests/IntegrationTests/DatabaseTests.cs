@@ -1,14 +1,16 @@
-﻿using System.Xml.Linq;
-
-using Domain;
+﻿using Domain;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Enums;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services.Repositories;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 using NFluent;
 
 namespace IntegrationTests;
@@ -87,8 +89,14 @@ public class DatabaseTests : IDisposable
             await dbContext.SaveChangesAsync();
         }
 
-        List<LobbyPlayer> lobbyPlayers = dbContext.Users.Where(u => u.Login.Equals(UserLogin1) || u.Login.Equals(UserLogin2)).Select(u => new LobbyPlayer(u.ToDomainEntity())).ToList();
-        List<GamePlayer> gamePlayers = lobbyPlayers.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
+        List<LobbyPlayer> lobbyPlayers = dbContext.Users
+            .Where(u => u.Login.Equals(UserLogin1) || u.Login.Equals(UserLogin2))
+            .Select(u => new LobbyPlayer(u.ToDomainEntity()))
+            .ToList();
+
+        List<GamePlayer> gamePlayers = lobbyPlayers
+            .Select(lobbyPlayer => new GamePlayer(lobbyPlayer))
+            .ToList();
 
         GameRepository gameRepository = new(dbContext, new MoveRepository(dbContext, new DominoRepository(dbContext)), new UserRepository(dbContext, new NationalityRepository(dbContext)));
 

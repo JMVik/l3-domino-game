@@ -50,6 +50,7 @@ public static class ServiceCollectionBuilder
         services.ReplaceService<ITcpServer, TcpServerMock>();
         services.ReplaceService<IChronometer, ChronometerMock>();
         services.ReplaceService<ISeedGenerator, SeedGeneratorMock>();
+        services.ReplaceService<IMailSender, MailSenderMock>();
 
         if (context.ContainsKey(MockIMessageHandler))
         {

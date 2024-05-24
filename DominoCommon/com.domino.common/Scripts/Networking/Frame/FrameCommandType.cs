@@ -15,6 +15,8 @@
         ReadyConnected,
         GetAllHistoryGames,
         GetHistoryGame,
+        AskResetPassword,
+        ResetPassword,
 
         // Lobby Creation Command Type
         CreationLobby,

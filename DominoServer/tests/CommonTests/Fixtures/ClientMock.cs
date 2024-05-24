@@ -22,6 +22,7 @@ public class ClientMock : IClient, IDisposable
     public int Id { get; set; } = idCounter++;
     public bool IsLoggedIn { get; set; } = false;
     public User? User { get; set; } = null;
+    public string? Password { get; set; }
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
     private static int idCounter;
 
