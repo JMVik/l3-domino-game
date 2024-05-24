@@ -20,11 +20,13 @@ public class GameRepository(ApplicationDbContext dbContext, IMoveRepository move
             GameDuration = 600,
             TurnDuration = 30 
         };
+        await dbContext.Games.AddAsync(entity);
+        await dbContext.SaveChangesAsync();
+
         foreach (GamePlayer player in game.Players)
         {
             entity.Users.Add(await dbContext.Users.FirstAsync(u => u.Id == player.Id));
         }
-        await dbContext.Games.AddAsync(entity);
         await dbContext.SaveChangesAsync();
 
         await moveRepository.Create(entity.Id, game.MoveHistory);
