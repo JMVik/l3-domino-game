@@ -134,7 +134,11 @@ public class UserRepository(ApplicationDbContext dbContext, INationalityReposito
 
     public async Task<List<HistoryGame>> GetAllHistoryGames(long id)
     {
-        return await dbContext.UserGames.Where(ug => ug.UserId == id).Select(ug => ug.Game.ToHistoryDomainEntity()).ToListAsync();
+        return (await dbContext.Users
+            .Include(u => u.Games)
+            .FirstAsync(u => u.Id == id))
+            .Games.Select(g => g.ToHistoryDomainEntity())
+            .ToList();
     }
 
     public async Task<HistoryGame> GetHistoryGame(long id)
