@@ -20,7 +20,7 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
     private string newBirthdate = string.Empty;
     private string newNationality = string.Empty;
 
-    private long historyGameId = 0;
+    private long historyGameId;
     private const int gameBet = 220;
     private const long winnerId = 1;
     private const int gameDuration = 600;
@@ -52,8 +52,9 @@ public class InfoProfileStepsDefinition : BaseStepsDefinition
         await DbContext.Games.AddAsync(gameEntity);
         await DbContext.SaveChangesAsync();
 
-        gameEntity.Users.Add(await DbContext.Users.FirstAsync(u => u.Id == clientId1));
-        gameEntity.Users.Add(await DbContext.Users.FirstAsync(u => u.Id == clientId2));
+
+        gameEntity.Users.Add(await DbContext.Users.FirstAsync(u => u.Id == GetClientWithId(clientId1).User!.Id));
+        gameEntity.Users.Add(await DbContext.Users.FirstAsync(u => u.Id == GetClientWithId(clientId2).User!.Id));
 
         await DbContext.SaveChangesAsync();
 

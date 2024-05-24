@@ -54,6 +54,7 @@ public class UserEntity
     public virtual ICollection<FriendshipEntity> FriendshipUsers { get; set; } = [];
     public virtual ICollection<FriendRequestEntity> FriendRequestsAsked { get; set; } = [];
     public virtual ICollection<FriendRequestEntity> FriendRequestsApplicant { get; set; } = [];
+    public virtual ICollection<GameEntity> GamesWon { get; set; } = [];
 
     public User ToDomainEntity()
     {

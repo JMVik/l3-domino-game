@@ -1,6 +1,4 @@
-﻿using System.Globalization;
-
-using Application;
+﻿using Application;
 using Application.Common;
 using Application.Interfaces;
 using Application.Messages.Commands.User;
@@ -18,7 +16,7 @@ using Infrastructure.Services.Managers;
 
 namespace Infrastructure.Services.FrameHandlers;
 
-public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnectionManager disconnectionManager) : BaseFrameHandlers
+public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnectionManager disconnectionManager, ResetPasswordManager resetPasswordManager) : BaseFrameHandlers
 {
     public override void RegisterHandlers(IMessageFrameHandler handler)
     {
@@ -26,6 +24,8 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
         handler.RegisterHandler(FrameCommandType.Connection, ConnexionCallback, needToBeLoggedIn: false);
         handler.RegisterHandler(FrameCommandType.Disconnection, DeconnexionCallback);
         handler.RegisterHandler(FrameCommandType.ReadyConnected, ReadyConnectedCallback);
+        handler.RegisterHandler(FrameCommandType.AskResetPassword, AskResetPasswordCallback, needToBeLoggedIn: false);
+        handler.RegisterHandler(FrameCommandType.ResetPassword, ResetPasswordCallback, needToBeLoggedIn: false);
     }
 
     private async Task RegistrationCallback(MessageFrame frame, IClient client)
@@ -69,5 +69,20 @@ public class LoggingFrameHandlers(IMessageDispatcher dispatcher, ClientDisconnec
     {
         Chat chat = await dispatcher.Dispatch(new GetGlobalChatQuery());
         await client.SendAsync(new NetworkFrame(MessageFrameBuilder.JoinChatFrame(DtoBuilder.GetChatDto(chat))));
+    }
+
+    private async Task AskResetPasswordCallback(MessageFrame frame, IClient client)
+    {
+        AskResetPasswordDto dto = frame.GetObjectFromMessage<AskResetPasswordDto>();
+        AskResetPasswordResult result = await dispatcher.Dispatch(new AskResetPasswordCommand(dto.Email));
+        await resetPasswordManager.Process(result);
+        await SendOkToClient(client, frame.CommandType);
+    }
+
+    private async Task ResetPasswordCallback(MessageFrame frame, IClient client)
+    {
+        ResetPasswordDto dto = frame.GetObjectFromMessage<ResetPasswordDto>();
+        await dispatcher.Dispatch(new ResetPasswordCommand(dto.Code, dto.Password, dto.Email));
+        await SendOkToClient(client, frame.CommandType);
     }
 }

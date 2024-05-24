@@ -89,9 +89,9 @@ public class InLobby : MonoBehaviour
     private void LobbyTimerUpdatedCallback(TimerDto dto)
     {
         StopCoroutine(nameof(LobbyTimerCoroutine));
-        if (dto.HasStarted && timer != dto.Duration)
+        if (dto.HasStarted)
         {
-            timer = dto.Duration - 1; // We start at Duration - 1 because the server may be a little bit early
+            timer = dto.Duration;
             lobbyStateText.text = $"Début dans {dto.Duration} secondes";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }
