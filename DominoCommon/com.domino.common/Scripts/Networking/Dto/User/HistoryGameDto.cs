@@ -22,7 +22,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         public int TotalBet { get; set; }
 
         [JsonProperty(PropertyName = "w")]
-        public long WinnerId { get; set; }
+        public long? WinnerId { get; set; }
 
         [JsonProperty(PropertyName = "g")]
         public int GeneralTimer { get; set; }

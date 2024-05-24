@@ -42,6 +42,7 @@ public class BaseStepsDefinition
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
     private static int gameIdCounter;
+    private static int userIdCounter;
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
@@ -76,6 +77,18 @@ public class BaseStepsDefinition
             Login = name,
             Email = $"{name}@test.com",
             Password = name
+        });
+        DbContext.SaveChanges();
+    }
+
+    [Given(@"Il existe un utilisateur avec l'adresse mail ""([^""]*)""")]
+    public void GivenIlExisteUnUtilisateurAvecLadresseMail(string email)
+    {
+        DbContext.Users.Add(new UserEntity
+        {
+            Login = email.Split("@")[0] + $"{userIdCounter++}",
+            Email = email,
+            Password = email
         });
         DbContext.SaveChanges();
     }

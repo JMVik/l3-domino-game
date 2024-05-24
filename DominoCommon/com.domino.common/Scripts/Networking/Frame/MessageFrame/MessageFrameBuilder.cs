@@ -147,5 +147,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame LeaveChatFrame(ChatDto dto)
             => new MessageFrame(FrameCommandType.LeaveChat, dto.ToJson());
+
+        public static MessageFrame AskResetPasswordFrame(AskResetPasswordDto dto)
+            => new MessageFrame(FrameCommandType.AskResetPassword, dto.ToJson());
+
+        public static MessageFrame ResetPasswordFrame(ResetPasswordDto dto)
+            => new MessageFrame(FrameCommandType.ResetPassword, dto.ToJson());
     }
 }

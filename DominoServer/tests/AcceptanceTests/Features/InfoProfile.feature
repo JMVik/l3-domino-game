@@ -32,9 +32,9 @@ Scenario: Un client veut modifier ses informations avec une date invalide et est
 	Then Le client 1 reçoit une erreur de type "InvalidDateFormat"
 
 Scenario: Un client veut modifier ses informations avec une pays non existant et est logged in
-	Given Un client d'id 1 connecté au serveur et logged in
-	When Le client 1 demande à modifier ses informations avec le login "Guillaume", la date de naissance "01/09/2009" et la nationalité "GuillaumeLand"
-	Then Le client 1 reçoit une erreur de type "InvalidCountry"
+	Given Un client d'id 8 connecté au serveur et logged in
+	When Le client 8 demande à modifier ses informations avec le login "Guillaume8", la date de naissance "01/09/2009" et la nationalité "GuillaumeLand"
+	Then Le client 8 reçoit une erreur de type "InvalidCountry"
 
 Scenario: Un client veut modifier son mot de passe en renseignant son mot de passe actuel et est logged in
 	Given Un client d'id 1 connecté au serveur et logged in

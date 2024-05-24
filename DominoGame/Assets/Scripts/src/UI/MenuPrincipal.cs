@@ -87,14 +87,14 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            string successMessage = Translation.GetTranslation("SuccessfulInscriptionMessage");
+            string successMessage = Translation.GetTranslation(Translation.StringType.SuccessfulInscriptionMessage);
             popupManager.ShowMessage(successMessage, Color.green);
             registrationGameObject.SetActive(false);
             connectionGameObject.SetActive(true);
         }
         else
         {
-            string errorMessage = Translation.GetTranslation("NonSuccessfulInscriptionMessage");
+            string errorMessage = Translation.GetTranslation(Translation.StringType.NonSuccessfulInscriptionMessage);
             popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
         }
     }

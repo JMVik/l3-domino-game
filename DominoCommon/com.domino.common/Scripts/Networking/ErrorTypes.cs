@@ -14,6 +14,8 @@
         InvalidEmailFormat,
         InvalidDateFormat,
         InvalidCountry,
+        CodeAlreadySent,
+        InvalidCode,
 
         // Lobby
         CreationLobbyFailed,

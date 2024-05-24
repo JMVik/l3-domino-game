@@ -15,7 +15,7 @@ public class GameEntity
 
     public int Bet { get; set; }
 
-    public long WinnerId { get; set; }
+    public long? WinnerId { get; set; }
 
     public int GameDuration { get; set; }
 
@@ -28,6 +28,8 @@ public class GameEntity
     public virtual ICollection<UserGameEntity> UserGames { get; set; } = [];
 
     public virtual ICollection<GameTournamentEntity> GameTournaments { get; set; } = [];
+    
+    public virtual UserEntity? Winner { get; set; }
 
     public HistoryGame ToHistoryDomainEntity()
     {

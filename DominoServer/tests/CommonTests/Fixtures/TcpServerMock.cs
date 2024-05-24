@@ -8,7 +8,10 @@ public class TcpServerMock : ITcpServer
 
     private bool[] returnsClientWantsToConnect = [false];
     private int returnsClientWantsToConnectCount;
-    private ClientMock newClient = new();
+    private ClientMock newClient = new()
+    {
+        Password = "GoodPassword8"
+    };
 
     public bool ThreadSleepActive { get; set; } = true;
     public bool StartListeningCalled { get; private set; }
