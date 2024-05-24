@@ -1,10 +1,8 @@
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-using Newtonsoft.Json;
 using UnityEngine;
 
 public class GameGrid : MonoBehaviour
@@ -17,7 +15,7 @@ public class GameGrid : MonoBehaviour
     public float GridMovementSpeed = 200;
     public float MaxGridScale = 2f;
     public float MinGridScale = 0.3f;
-    private bool IsDragging = false;
+    private bool isDragging;
     private Vector3 oldMousePosition;
 
     [Header("Grid max placement")] 
@@ -96,11 +94,11 @@ public class GameGrid : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKey(KeyCode.F))
-        //{
-        //    GridContainer.transform.localPosition = initialGridPosition;
-        //    GridContainer.transform.localScale = initialGridScale;
-        //}
+        if (Input.GetKey(KeyCode.F))
+        {
+            GridContainer.transform.localPosition = initialGridPosition;
+            GridContainer.transform.localScale = initialGridScale;
+        }
 
         CheckForMovingGridArrows();
         CheckForScroll();
@@ -140,8 +138,8 @@ public class GameGrid : MonoBehaviour
         if (scroll != 0)
         {
             Vector3 oldPosition = GridContainer.transform.localPosition;
-            Vector3 MouseCenterBased = Input.mousePosition - new Vector3(Screen.width / 2, Screen.height / 2, 0);
-            Vector3 move = MouseCenterBased - oldPosition;
+            Vector3 mouseCenterBased = Input.mousePosition - new Vector3(Screen.width / 2f, Screen.height / 2f, 0);
+            Vector3 move = mouseCenterBased - oldPosition;
             GridContainer.transform.localPosition += move;
             float scrollFactor = Math.Min( 
                 Math.Max( (1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale), 
@@ -162,9 +160,9 @@ public class GameGrid : MonoBehaviour
     {
         if (Input.GetMouseButton(1))
         {
-            if (!IsDragging)
+            if (!isDragging)
             {
-                IsDragging = true;
+                isDragging = true;
                 oldMousePosition = Input.mousePosition;
                 return;
             }
@@ -178,9 +176,9 @@ public class GameGrid : MonoBehaviour
             );
             oldMousePosition = Input.mousePosition;
         }
-        else if (IsDragging)
+        else if (isDragging)
         {
-            IsDragging = false;
+            isDragging = false;
         }
     }
 

@@ -95,7 +95,7 @@ public class MenuPrincipal : MonoBehaviour
         else
         {
             string errorMessage = Translation.GetTranslation(Translation.StringType.NonSuccessfulInscriptionMessage);
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             //popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
             popupManager.ShowMessage($"{errorMessage} {error}", Color.red);
         }
@@ -120,7 +120,7 @@ public class MenuPrincipal : MonoBehaviour
         }
         else
         {
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             //popupManager.ShowMessage($"erreur de connexion {dto.ErrorType}", Color.red);
             popupManager.ShowMessage($"erreur de connexion {error}", Color.red);
         }
@@ -134,7 +134,7 @@ public class MenuPrincipal : MonoBehaviour
         }
         else
         {
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
            // popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
            popupManager.ShowMessage($"erreur de déconnexion {error}", Color.red);
         }

@@ -31,6 +31,8 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<FriendsDto>> GetAllFriendsResponseEvent;
     public event Action<ResponseObjectDto<FriendRequestsDto>> GetAllFriendRequestsResponseEvent;
     public event Action<ResponseObjectDto<InfoProfileDto>> GetInfoProfileResponseEvent;
+    public event Action<ResponseDto> AskResetPasswordResponseEvent;
+    public event Action<ResponseDto> ResetPasswordResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -91,6 +93,12 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.GetInfoProfile:
                 GetInfoProfileResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<InfoProfileDto>>());
+                break;
+            case FrameCommandType.AskResetPassword:
+                AskResetPasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.ResetPassword:
+                ResetPasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 

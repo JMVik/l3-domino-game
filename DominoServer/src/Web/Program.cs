@@ -49,7 +49,11 @@ public class Program
     {
         ServiceCollection services = [];
 
-        services.AddLogging(builder => builder.AddConsole());
+        services.AddLogging(builder =>
+        {
+            builder.AddConsole();
+            builder.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
+        });
         services.AddScoped<IMessageDispatcher, MessageDispatcher>();
         services.AddInfrastructure(configuration);
         services.AddApplication();

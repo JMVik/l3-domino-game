@@ -16,6 +16,7 @@
         InvalidCountry,
         CodeAlreadySent,
         InvalidCode,
+        EmailSendError,
 
         // Lobby
         CreationLobbyFailed,
@@ -37,6 +38,6 @@
         AlreadyFriend,
         NotInFriendsList,
 
-        Unknown,
+        Unknown
     }
 }

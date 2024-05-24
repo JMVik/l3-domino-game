@@ -268,7 +268,7 @@ public static class Translation
 
     public static string GetTranslationError(ErrorTypes error)
     {
-        if (ErrorTypeToStringTypeMap.TryGetValue(error, out var stringType))
+        if (ErrorTypeToStringTypeMap.TryGetValue(error, out StringType stringType))
         {
             return GetTranslation(stringType);
         }

@@ -10,9 +10,12 @@ namespace Infrastructure.Services.Repositories;
 
 public class EmailSenderRepository(ApplicationDbContext dbContext) : IEmailSenderRepository
 {
-    public async Task<EmailSended?> GetByEmail(string email, EmailType type)
+    public async Task<EmailSended?> GetLastByEmail(string email, EmailType type)
     {
-        return (await dbContext.EmailSended.FirstOrDefaultAsync(e => e.EmailType == type && e.ToEmailAddress.Equals(email)))?.ToDomainEntity();
+        return (await dbContext.EmailSended
+                .OrderByDescending(e => e.DateSended)
+                .FirstOrDefaultAsync(e => e.EmailType == type && e.ToEmailAddress.Equals(email)))
+                ?.ToDomainEntity();
     }
 
     public async Task Create(string email, EmailType type)

@@ -12,7 +12,7 @@ public class ResetPasswordManager(IMailSender mailSender, IEmailSenderRepository
     {
         if (result.Code is not null)
         {
-            await mailSender.SendResetPasswordMail(result.Code, result.Email);
+            await mailSender.SendResetPasswordMail(result.Code, result.Email, result.Login!);
             await emailSenderRepository.Create(result.Email, EmailType.ResetPassword);
         }
     }

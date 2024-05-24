@@ -2,5 +2,5 @@
 
 public interface IMailSender
 {
-    Task SendResetPasswordMail(string code, string to);
+    Task SendResetPasswordMail(string code, string toEmailAddress, string login);
 }

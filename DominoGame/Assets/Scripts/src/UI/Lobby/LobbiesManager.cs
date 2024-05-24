@@ -88,7 +88,7 @@ public class LobbiesManager : MonoBehaviour
         else
         {
             string message = Translation.GetTranslation(Translation.StringType.CreatingLobbyErrorMessage);
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             //popupLobbyPanel.ShowMessage($"error while creating lobby : {dto.ErrorType}", Color.red);
             popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
@@ -101,7 +101,7 @@ public class LobbiesManager : MonoBehaviour
             // Translation
             string message = Translation.GetTranslation(Translation.StringType.ErrorJoiningLobbyCode);
             //string message = "error while joining lobby with code";
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             //popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
             popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
@@ -174,7 +174,7 @@ public class LobbiesManager : MonoBehaviour
         else
         {
             string message = Translation.GetTranslation(Translation.StringType.FailedToJoinLobby);
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             //popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
             popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }

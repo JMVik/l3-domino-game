@@ -1,13 +1,9 @@
-using System.Collections.Generic;
-
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
-
-
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
 public class MenuPlayPrincipal : MonoBehaviour
@@ -72,27 +68,6 @@ public class MenuPlayPrincipal : MonoBehaviour
             inLobby.gameObject.SetActive(true);
             inLobby.SetUp(dto.Object);
         }
-    }
-    
-    private void OnEnable()
-    {
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-    }
-
-    private void OnDisable()
-    {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-    }
-
-    private void UpdateErrorMessages()
-    {
-        string successMessage = Translation.GetTranslation(Translation.StringType.SuccessfulConnectionMessage);
-        popupMainPanel.ShowMessage(successMessage, Color.green);
-    }
-    
-    private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
-    {
-        UpdateErrorMessages();
     }
 
     public void GoToRankedGame()

@@ -303,6 +303,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Code).HasColumnName("code");
             entity.Property(e => e.EmailAddress).HasColumnName("email_address");
+            entity.Property(e => e.DateGenerated).HasColumnName("date_generated");
         });
 
         modelBuilder.Entity<RoleEntity>(entity =>

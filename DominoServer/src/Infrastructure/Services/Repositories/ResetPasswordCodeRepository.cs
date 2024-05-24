@@ -14,14 +14,18 @@ public class ResetPasswordCodeRepository(ApplicationDbContext dbContext) : IRese
         ResetPasswordCodeEntity entity = new()
         {
             Code = code,
-            EmailAddress = email
+            EmailAddress = email,
+            DateGenerated = DateTime.Now
         };
         await dbContext.ResetPasswordCode.AddAsync(entity);
         await dbContext.SaveChangesAsync();
     }
 
-    public async Task<string?> GetForEmail(string email)
+    public async Task<string?> GetLastForEmail(string email)
     {
-        return (await dbContext.ResetPasswordCode.FirstOrDefaultAsync(r => r.EmailAddress.Equals(email)))?.Code;
+        return (await dbContext.ResetPasswordCode
+            .OrderByDescending(r => r.DateGenerated)
+            .FirstOrDefaultAsync(r => r.EmailAddress.Equals(email)))
+            ?.Code;
     }
 }

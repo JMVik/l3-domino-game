@@ -20,7 +20,7 @@ public class ResetPasswordCommandHandler(IResetPasswordCodeRepository resetPassw
 {
     public async Task<Unit> Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
     {
-        string? code = await resetPasswordCodeRepository.GetForEmail(request.Email);
+        string? code = await resetPasswordCodeRepository.GetLastForEmail(request.Email);
         if (code is null || !code.Equals(request.Code))
         {
             throw new InvalidCodeException("Reset code was not the correct one");

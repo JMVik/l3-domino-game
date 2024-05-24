@@ -10,7 +10,8 @@ public class CreateTableResetPasswordCode : Migration
         Create.Table("ResetPasswordCode")
             .WithColumn("id").AsInt32().PrimaryKey().Identity()
             .WithColumn("code").AsString().NotNullable()
-            .WithColumn("email_address").AsString().NotNullable();
+            .WithColumn("email_address").AsString().NotNullable()
+            .WithColumn("date_generated").AsDateTime().NotNullable();
     }
 
     public override void Down()

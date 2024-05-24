@@ -38,7 +38,8 @@ public static class ExceptionExtensionMethods
         { typeof(InvalidDateFormatException), ErrorTypes.InvalidDateFormat },
         { typeof(InvalidCountryException), ErrorTypes.InvalidCountry },
         { typeof(EmailAlreadySentException), ErrorTypes.CodeAlreadySent },
-        { typeof(InvalidCodeException), ErrorTypes.InvalidCode }
+        { typeof(InvalidCodeException), ErrorTypes.InvalidCode },
+        { typeof(EmailCouldNotBeSentException), ErrorTypes.EmailSendError }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

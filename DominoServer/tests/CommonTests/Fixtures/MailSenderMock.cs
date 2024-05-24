@@ -6,9 +6,9 @@ public class MailSenderMock : IMailSender
 {
     public List<string> MailsSended { get; } = [];
 
-    public Task SendResetPasswordMail(string code, string to)
+    public Task SendResetPasswordMail(string code, string toEmailAddress, string login)
     {
-        MailsSended.Add(to);
+        MailsSended.Add(toEmailAddress);
         return Task.CompletedTask;
     }
 }
