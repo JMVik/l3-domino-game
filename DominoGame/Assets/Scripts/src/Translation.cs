@@ -121,10 +121,6 @@ public static class Translation
                     { StringType.MaxPlayers, "Maximum number of players"},
                     { StringType.NotReady, "not ready"},
                     { StringType.Ready, "ready"},
-                    // EmailSent,
-                    // ErrorAskingResetPassword,
-                    // PasswordChanged,
-                    // ErrorResetPassword
                     { StringType.EmailSent, "Email sent"},
                     { StringType.ErrorAskingResetPassword, "Error while asking to reset password"},
                     { StringType.PasswordChanged, "Password changed sucessfuly"},
@@ -187,7 +183,11 @@ public static class Translation
                     { StringType.PrivateLobby, "Lobby privado"},
                     { StringType.MaxPlayers, "Número máximo de jugadores"},
                     { StringType.NotReady, "no listo"},
-                    { StringType.Ready, "listo"}
+                    { StringType.Ready, "listo"},
+                    { StringType.EmailSent, "Correo electronico enviado"},
+                    { StringType.ErrorAskingResetPassword, "Error al pedir restablecer contraseña"},
+                    { StringType.PasswordChanged, "Contraseña cambiada con exito"},
+                    { StringType.ErrorResetPassword, "Error al restablecer la contraseña"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -245,7 +245,11 @@ public static class Translation
                     { StringType.PrivateLobby, "Salon privé"},
                     { StringType.MaxPlayers, "Maximum de joueur"},
                     { StringType.NotReady, "pas pret"},
-                    { StringType.Ready, "pret"}
+                    { StringType.Ready, "pret"},
+                    { StringType.EmailSent, "Email envoyé"},
+                    { StringType.ErrorAskingResetPassword, "Erreur lors de la demande de réinitialisation du mot de passe"},
+                    { StringType.PasswordChanged, "Mot de passe modifié avec succès"},
+                    { StringType.ErrorResetPassword, "Erreur lors de la réinitialisation du mot de passe"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -300,7 +304,11 @@ public static class Translation
                     { StringType.PrivateLobby, "Private Lobby"},
                     { StringType.MaxPlayers, "Maximale Anzahl an Spielern"},
                     { StringType.NotReady, "nicht bereit"},
-                    { StringType.Ready, "bereit"}
+                    { StringType.Ready, "bereit"},
+                    { StringType.EmailSent, "E-Mail gesendet"},
+                    { StringType.ErrorAskingResetPassword, "Fehler bei der Aufforderung, das Passwort zurueckzusetzen"},
+                    { StringType.PasswordChanged, "Passwort erfolgreich geaendert"},
+                    { StringType.ErrorResetPassword, "Fehler beim Zuruecksetzen des Passworts"}
                 }
             }
         };
