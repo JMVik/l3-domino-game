@@ -95,7 +95,7 @@ public class MenuPrincipal : MonoBehaviour
         else
         {
             string errorMessage = Translation.GetTranslation(Translation.StringType.NonSuccessfulInscriptionMessage);
-            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            string error = Translation.GetTranslationError(dto.ErrorType);
             //popupManager.ShowMessage($"{errorMessage} {dto.ErrorType}", Color.red);
             popupManager.ShowMessage($"{errorMessage} {error}", Color.red);
         }
@@ -120,9 +120,10 @@ public class MenuPrincipal : MonoBehaviour
         }
         else
         {
-            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            string message = Translation.GetTranslation(Translation.StringType.ConnectionError);
+            string error = Translation.GetTranslationError(dto.ErrorType!);
             //popupManager.ShowMessage($"erreur de connexion {dto.ErrorType}", Color.red);
-            popupManager.ShowMessage($"erreur de connexion {error}", Color.red);
+            popupManager.ShowMessage($"{message} {error}", Color.red);
         }
     }
 
@@ -130,13 +131,16 @@ public class MenuPrincipal : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("déconnexion réussie", Color.green);
+            string message = Translation.GetTranslation(Translation.StringType.ConnectionError);
+            //popupManager.ShowMessage("déconnexion réussie", Color.green);
+            popupManager.ShowMessage(message, Color.green);
         }
         else
         {
-            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            string message = Translation.GetTranslation(Translation.StringType.DisconnectionError);
+            string error = Translation.GetTranslationError(dto.ErrorType!);
            // popupManager.ShowMessage($"erreur de déconnexion {dto.ErrorType}", Color.red);
-           popupManager.ShowMessage($"erreur de déconnexion {error}", Color.red);
+           popupManager.ShowMessage($"{message} {error}", Color.red);
         }
     }
 

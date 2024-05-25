@@ -41,7 +41,10 @@ public static class Translation
         GettingLobbiesError,
         CreatingLobbyErrorMessage,
         ErrorJoiningLobbyCode,
-        FailedToJoinLobby
+        FailedToJoinLobby,
+        ConnectionError,
+        SuccessfulDisconnect,
+        DisconnectionError
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -90,7 +93,10 @@ public static class Translation
                     { StringType.GettingLobbiesError, "error while getting all lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "error while creating lobby"},
                     { StringType.ErrorJoiningLobbyCode, "error while joining lobby with code"},
-                    { StringType.FailedToJoinLobby, "failed to joined lobby"}
+                    { StringType.FailedToJoinLobby, "failed to joined lobby"},
+                    { StringType.ConnectionError, "Connection error"},
+                    { StringType.SuccessfulDisconnect, "successful disconnection"},
+                    { StringType.DisconnectionError, "disconnection error"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -136,7 +142,10 @@ public static class Translation
                     { StringType.GettingLobbiesError, "error al obtener todos los lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "error al crear lobby"},
                     { StringType.ErrorJoiningLobbyCode, "error al unirse al lobby con codigo"},
-                    { StringType.FailedToJoinLobby, "error al unirse al lobby"}
+                    { StringType.FailedToJoinLobby, "error al unirse al lobby"},
+                    { StringType.ConnectionError, "Error de conexion"},
+                    { StringType.SuccessfulDisconnect, "desconexión correcta"},
+                    { StringType.DisconnectionError, "error de desconexión"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -180,7 +189,10 @@ public static class Translation
                     { StringType.GettingLobbiesError, "erreur lors de l'obtention de tous les lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "erreur lors de la création d'un lobby"},
                     { StringType.ErrorJoiningLobbyCode, "erreur lors de l'adhésion à un lobby avec un code"},
-                    { StringType.FailedToJoinLobby, "n'a pas réussi à rejoindre le lobby"}
+                    { StringType.FailedToJoinLobby, "n'a pas réussi à rejoindre le lobby"},
+                    { StringType.ConnectionError, "erreur de connexion"},
+                    { StringType.SuccessfulDisconnect, "déconnexion réussie"},
+                    { StringType.DisconnectionError, "erreur de déconnexion"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -222,7 +234,10 @@ public static class Translation
                     { StringType.GettingLobbiesError, "Fehler beim Abrufen aller Lobbys"},
                     { StringType.CreatingLobbyErrorMessage, "Fehler beim Erstellen der Lobby"},
                     { StringType.ErrorJoiningLobbyCode, "Fehler beim Beitritt zur Lobby mit Code"},
-                    { StringType.FailedToJoinLobby, "Beitritt zur Lobby fehlgeschlagen"}
+                    { StringType.FailedToJoinLobby, "Beitritt zur Lobby fehlgeschlagen"},
+                    { StringType.ConnectionError, "Verbindungsfehler"},
+                    { StringType.SuccessfulDisconnect, "Erfolgreiche Abmeldung"},
+                    { StringType.DisconnectionError, "Verbindungsunterbrechungsfehler"}
                 }
             }
         };
