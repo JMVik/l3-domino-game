@@ -12,7 +12,7 @@ public class DominoBoard : MonoBehaviour
     [SerializeField] private Image side2;
 
     public DominoAlignement Alignement { get; set; }
-    public DominoDto Domino { get; private set; }
+    public DominoDto Domino { get; set; }
 
     public void SetUp(DominoDto domino)
     {

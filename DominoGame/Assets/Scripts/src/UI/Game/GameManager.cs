@@ -1,6 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-
+using System.Runtime.CompilerServices;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
@@ -29,19 +30,19 @@ public class GameManager : MonoBehaviour
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
-        //SetUpGameFromLobby(new LobbyDto
-        //{
-        //    Players = new List<PlayerDto> { new PlayerDto
-        //    {
-        //        Id = 1,
-        //        Name = "test"
-        //    },
-        //     new PlayerDto
-        //    {
-        //         Id = 2,
-        //        Name = "teszzzzzt"
-        //    },}
-        //});
+        /*SetUpGameFromLobby(new LobbyDto
+        {
+            Players = new List<PlayerDto> { new PlayerDto
+            {
+                Id = 1,
+                Name = "test"
+            },
+             new PlayerDto
+            {
+                 Id = 2,
+                Name = "teszzzzzt"
+            },}
+        });
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
@@ -57,7 +58,7 @@ public class GameManager : MonoBehaviour
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
 
-        /*List<DominoDto> Dominoes = new() {
+        List<DominoDto> Dominoes = new() {
             new DominoDto
             {
                 Side1 = 1,
@@ -86,7 +87,9 @@ public class GameManager : MonoBehaviour
                 Col = 27,
                 Orientation = Orientation.VerticalDown
             }
-        });*/
+        });
+
+        StartCoroutine(nameof(PlaceSecondDomino));*/
     }
 
     private void OnDestroy()
@@ -155,13 +158,13 @@ public class GameManager : MonoBehaviour
             if (dto.IdUserPlayed == client.User!.Id)
             {
                 handManager.RemoveDomino(dto.Moves.Domino);
-                //handManager.MoveDomino(dto.Moves.Domino);
+                //gameGrid.MoveDomino(dto.Moves);
                 gameGrid.ClearPossiblesMoves();
             }
-            /*else
+            else
             {
-                gameGrid.PlaceDomino(dto.Moves);
-            }*/
+                //gameGrid.PlaceDomino(dto.Moves);
+            }
             gameGrid.CachePossiblesMoves(null);
         }
         else if (dto.PlayActionType == PlayActionType.Draw)
@@ -280,5 +283,26 @@ public class GameManager : MonoBehaviour
     public void QuitScene()
     {
         SceneManager.LoadScene(1);
+    }
+
+    private IEnumerator PlaceSecondDomino()
+    {
+        yield return new WaitForSeconds(5f);
+        PlayerPlaysCallback(new PlayerPlayDto
+        {
+            PlayActionType = PlayActionType.PlaceDomino,
+            IdUserPlayed = 1,
+            Moves = new MoveDto
+            {
+                Domino = new DominoDto
+                {
+                    Side1 = 2,
+                    Side2 = 3
+                },
+                Row = 32,
+                Col = 27,
+                Orientation = Orientation.HorizontalLeft
+            }
+        });
     }
 }

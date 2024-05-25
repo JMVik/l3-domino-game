@@ -1,15 +1,16 @@
+using System.Collections;
 using System.Collections.Generic;
-
+using System.Linq;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameGridPlacer : MonoBehaviour
 {
-    private GameGrid gameGrid;
+    public static GameGrid gameGrid;
 
-    private bool firstDominoPlaced;
+    public static bool firstDominoPlaced;
 
     public void PlaceDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
     {
@@ -27,12 +28,57 @@ public class GameGridPlacer : MonoBehaviour
         dominoes.Add(newDomino);
     }
 
+    public void MoveDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
+    {
+        DominoDto dominoDto = move.Domino;
+        foreach (DominoHand domino in HandManager.dominoes.ToList())
+        {
+            if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
+            {
+                //HandManager.UnselectCallbackDomino(domino);
+                GameObject go = domino.gameObject;
+                go.GetComponent<Button>().interactable = false;
+                RectTransform DominoTransform = go.GetComponent<RectTransform>();
+                DominoTransform.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
+                HandManager.dominoes.Remove(domino);
+
+                Vector3 targetPosition = gameGrid.GridContainer.transform.position; // The target position to move the Domino to;
+                NearestDomino nearestDomino = null;
+                if (GameGridPlacer.firstDominoPlaced)
+                {
+                    nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
+                    targetPosition += gameGrid.GetPositionOfNewDomino(move, nearestDomino);
+                }
+
+                UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
+                DominoBoard newDomino = go.AddComponent<DominoBoard>();
+                newDomino.Domino = move.Domino;
+                setOrientation(move, newDomino, newDomino.GetComponent<RectTransform>(), nearestDomino, gridValue);
+                dominoes.Add(newDomino);
+
+                float duration = 1.0f; // For how much time the Domino moves
+
+                StartCoroutine(MoveOverTime(DominoTransform, targetPosition, duration));
+
+                return;
+            }
+        }
+    }
+
     private DominoBoard CreateDominoAndPlaceIt(MoveDto move, Vector3 position, NearestDomino nearestDomino, GameGridDto gridValue)
     {
         DominoBoard newDomino = Instantiate(gameGrid.DominoPrefab, gameGrid.GridContainer.transform);
         RectTransform newDominoRect = newDomino.GetComponent<RectTransform>();
         newDominoRect.localPosition = position;
 
+        setOrientation(move, newDomino, newDominoRect, nearestDomino, gridValue);
+
+        newDomino.SetUp(move.Domino);
+        return newDomino;
+    }
+
+    private void setOrientation(MoveDto move, DominoBoard newDomino, RectTransform newDominoRect, NearestDomino nearestDomino, GameGridDto gridValue)
+    {
         switch (move.Orientation)
         {
             case Orientation.HorizontalRight:
@@ -65,13 +111,11 @@ public class GameGridPlacer : MonoBehaviour
                 newDomino.Alignement = DominoAlignement.Vertical;
                 break;
         }
-
-        newDomino.SetUp(move.Domino);
-        return newDomino;
     }
 
     private static bool HasToBeRotatedBy180Degree(MoveDto move, NearestDomino nearestDomino, GameGridDto gridValue)
     {
+        if (nearestDomino == null) { return false; }
         switch (move.Orientation)
         {
             case Orientation.VerticalDown:
@@ -159,6 +203,21 @@ public class GameGridPlacer : MonoBehaviour
                 gridIndex[move.Row + 1][move.Col] = index; gridValue[move.Row + 1][move.Col] = move.Domino.Side1;
                 break;
         }
+    }
+
+    private IEnumerator MoveOverTime(Transform objectToMove, Vector3 endPosition, float duration)
+    {
+        Vector3 startPosition = objectToMove.position;
+        float elapsedTime = 0;
+
+        while (elapsedTime < duration)
+        {
+            objectToMove.position = Vector3.Lerp(startPosition, endPosition, elapsedTime / duration);
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        objectToMove.position = endPosition; // Ensure the final position is set
     }
 
     public void SetGameGrid(GameGrid newGameGrid)

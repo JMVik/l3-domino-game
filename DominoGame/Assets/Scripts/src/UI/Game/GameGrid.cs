@@ -187,6 +187,11 @@ public class GameGrid : MonoBehaviour
         PossibleMoveSelectedEvent?.Invoke(move);
     }
 
+    public void MoveDomino(MoveDto move)
+    {
+        gridPlacer.MoveDomino(move, gridIndex, gridValue, dominoes);
+    }
+
     public void PlaceDomino(MoveDto move)
     {
         gridPlacer.PlaceDomino(move, gridIndex, gridValue, dominoes);
