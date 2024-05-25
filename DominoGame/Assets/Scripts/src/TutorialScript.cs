@@ -12,6 +12,8 @@ public class TutorialScript : MonoBehaviour
     private Animator animator;
     private int textInd = 0;
     private TextMeshProUGUI Text1;
+    private int domsO1;
+    private int domsO2;
     void Start()
     {
         GameObject tutoText1 = Resources.FindObjectsOfTypeAll<GameObject>()
@@ -20,6 +22,8 @@ public class TutorialScript : MonoBehaviour
 
         animator = GetComponent<Animator>();
         animator.Play("TutorialAnim");
+        domsO1 = 5;
+        domsO2 = 4;
     }
     public void ContinueAnimation()
     {
@@ -55,16 +59,31 @@ public class TutorialScript : MonoBehaviour
             case 3:
                 Text1.text = "on va maintenant vous guider a travers un jeu rapide";
                 break;
+            case 4:
+                Text1.text = "autour de votre profil,\n vous verrez le minuteur pour chaque mouvement.\n pour le tutoriel, nous ne le demarrerons pas.";
+                Text1.fontSize = 20;
+                break;
+            case 5:
+                Text1.text = "pour voir les mouvements possibles, cliquez sur un domino";
+                Text1.fontSize = 28;
+                break;
             default:
                 break;
         }
         textInd++;
     }
 
-    // Function to continue the animation
-    // Update is called once per frame
-    void Update()
+    public void UpdateDominoesLeftOpp()
     {
-        
+        GameObject domsRest01 = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go.name == "DominoesRestO1");
+        GameObject domsRest02 = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go.name == "DominoesRestO2");
+        TextMeshProUGUI DominoesRestantO1= domsRest01.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI DominoesRestantO2=domsRest02.GetComponent<TextMeshProUGUI>();
+        domsO1--;
+        domsO2--;
+        DominoesRestantO1.text = $"{domsO1}";
+        DominoesRestantO2.text = $"{domsO2}";
     }
 }
