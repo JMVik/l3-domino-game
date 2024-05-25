@@ -36,13 +36,18 @@ public class ResetPasswordForm : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("Email sent", Color.green);
+            string message = Translation.GetTranslation(Translation.StringType.EmailSent);
+            //popupManager.ShowMessage("Email sent", Color.green);
+            popupManager.ShowMessage(message, Color.green);
             askResetForm.SetActive(false);
             resetForm.SetActive(true);
         }
         else
         {
-            popupManager.ShowMessage($"Error while asking to reset password : {dto.ErrorType}", Color.red);
+            // Error translate
+            string message = Translation.GetTranslation(Translation.StringType.ErrorAskingResetPassword);
+            //popupManager.ShowMessage($"Error while asking to reset password : {dto.ErrorType}", Color.red);
+            popupManager.ShowMessage($"{message} : {dto.ErrorType}", Color.red);
         }
     }
 
@@ -50,13 +55,18 @@ public class ResetPasswordForm : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("Password changed sucessfuly", Color.green);
+            string message = Translation.GetTranslation(Translation.StringType.PasswordChanged);
+            //popupManager.ShowMessage("Password changed sucessfuly", Color.green);
+            popupManager.ShowMessage(message, Color.green);
             gameObject.SetActive(false);
             connectionForm.SetActive(true);
         }
         else
         {
-            popupManager.ShowMessage($"Error while reseting password : {dto.ErrorType}", Color.red);
+            string error = Translation.GetTranslationError(dto.ErrorType);
+            string message = Translation.GetTranslation(Translation.StringType.ErrorResetPassword);
+            //popupManager.ShowMessage($"Error while reseting password : {dto.ErrorType}", Color.red);
+            popupManager.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 

@@ -54,7 +54,11 @@ public static class Translation
         PrivateLobby,
         MaxPlayers,
         NotReady,
-        Ready
+        Ready,
+        EmailSent,
+        ErrorAskingResetPassword,
+        PasswordChanged,
+        ErrorResetPassword
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -116,7 +120,15 @@ public static class Translation
                     { StringType.PrivateLobby, "Private lobby"},
                     { StringType.MaxPlayers, "Maximum number of players"},
                     { StringType.NotReady, "not ready"},
-                    { StringType.Ready, "ready"}
+                    { StringType.Ready, "ready"},
+                    // EmailSent,
+                    // ErrorAskingResetPassword,
+                    // PasswordChanged,
+                    // ErrorResetPassword
+                    { StringType.EmailSent, "Email sent"},
+                    { StringType.ErrorAskingResetPassword, "Error while asking to reset password"},
+                    { StringType.PasswordChanged, "Password changed sucessfuly"},
+                    { StringType.ErrorResetPassword, "Error while reseting password"}
                 }
             },
             { "es", new Dictionary<StringType, string>
