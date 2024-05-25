@@ -44,7 +44,17 @@ public static class Translation
         FailedToJoinLobby,
         ConnectionError,
         SuccessfulDisconnect,
-        DisconnectionError
+        DisconnectionError,
+        LobbyCreator,
+        BeginsIn,
+        Seconds,
+        Waiting,
+        PlayersReady,
+        PublicLobby,
+        PrivateLobby,
+        MaxPlayers,
+        NotReady,
+        Ready
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -96,7 +106,17 @@ public static class Translation
                     { StringType.FailedToJoinLobby, "failed to joined lobby"},
                     { StringType.ConnectionError, "Connection error"},
                     { StringType.SuccessfulDisconnect, "successful disconnection"},
-                    { StringType.DisconnectionError, "disconnection error"}
+                    { StringType.DisconnectionError, "disconnection error"},
+                    { StringType.LobbyCreator, "Lobby creator"},
+                    { StringType.BeginsIn, "Beginning in"},
+                    { StringType.Seconds, "seconds"},
+                    { StringType.Waiting, "Waiting"},
+                    { StringType.PlayersReady, "player(s) ready"},
+                    { StringType.PublicLobby, "Public lobby"},
+                    { StringType.PrivateLobby, "Private lobby"},
+                    { StringType.MaxPlayers, "Maximum number of players"},
+                    { StringType.NotReady, "not ready"},
+                    { StringType.Ready, "ready"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -145,7 +165,17 @@ public static class Translation
                     { StringType.FailedToJoinLobby, "error al unirse al lobby"},
                     { StringType.ConnectionError, "Error de conexion"},
                     { StringType.SuccessfulDisconnect, "desconexión correcta"},
-                    { StringType.DisconnectionError, "error de desconexión"}
+                    { StringType.DisconnectionError, "error de desconexión"},
+                    { StringType.LobbyCreator, "Creador del lobby"},
+                    { StringType.BeginsIn, "Comienza en"},
+                    { StringType.Seconds, "segundos"},
+                    { StringType.Waiting, "Esperando"},
+                    { StringType.PlayersReady, "jugador(es) listo(s)"},
+                    { StringType.PublicLobby, "Lobby público"},
+                    { StringType.PrivateLobby, "Lobby privado"},
+                    { StringType.MaxPlayers, "Número máximo de jugadores"},
+                    { StringType.NotReady, "no listo"},
+                    { StringType.Ready, "listo"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -192,7 +222,18 @@ public static class Translation
                     { StringType.FailedToJoinLobby, "n'a pas réussi à rejoindre le lobby"},
                     { StringType.ConnectionError, "erreur de connexion"},
                     { StringType.SuccessfulDisconnect, "déconnexion réussie"},
-                    { StringType.DisconnectionError, "erreur de déconnexion"}
+                    { StringType.DisconnectionError, "erreur de déconnexion"},
+                    // BEGIN HERE
+                    { StringType.LobbyCreator, "Créateur du salon"},
+                    { StringType.BeginsIn, "Début dans"},
+                    { StringType.Seconds, "secondes"},
+                    { StringType.Waiting, "En attente"},
+                    { StringType.PlayersReady, "joueur(s) prêt(s)"},
+                    { StringType.PublicLobby, "Salon public"},
+                    { StringType.PrivateLobby, "Salon privé"},
+                    { StringType.MaxPlayers, "Maximum de joueur"},
+                    { StringType.NotReady, "pas pret"},
+                    { StringType.Ready, "pret"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -237,7 +278,17 @@ public static class Translation
                     { StringType.FailedToJoinLobby, "Beitritt zur Lobby fehlgeschlagen"},
                     { StringType.ConnectionError, "Verbindungsfehler"},
                     { StringType.SuccessfulDisconnect, "Erfolgreiche Abmeldung"},
-                    { StringType.DisconnectionError, "Verbindungsunterbrechungsfehler"}
+                    { StringType.DisconnectionError, "Verbindungsunterbrechungsfehler"},
+                    { StringType.LobbyCreator, "Ersteller der Lobby"},
+                    { StringType.BeginsIn, "Beginn in"},
+                    { StringType.Seconds, "Sekunden"},
+                    { StringType.Waiting, "In der Warteschleife"},
+                    { StringType.PlayersReady, "Spieler bereit"},
+                    { StringType.PublicLobby, "Öffentliche Lobby"},
+                    { StringType.PrivateLobby, "Private Lobby"},
+                    { StringType.MaxPlayers, "Maximale Anzahl an Spielern"},
+                    { StringType.NotReady, "nicht bereit"},
+                    { StringType.Ready, "bereit"}
                 }
             }
         };

@@ -524,6 +524,14 @@ MonoBehaviour:
     m_Localized: ressayer
     m_Metadata:
       m_Items: []
+  - m_Id: 11663698396438528
+    m_Localized: reinitialiser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11664377504587776
+    m_Localized: reinitialiser le mot de passe
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

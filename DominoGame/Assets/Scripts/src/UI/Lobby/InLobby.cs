@@ -83,7 +83,8 @@ public class InLobby : MonoBehaviour
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
     {
-        lobbyCreatorText.text = $"Cr�ateur du salon : {dto.Name}";
+        //lobbyCreatorText.text = $"Cr�ateur du salon : {dto.Name}";
+        lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {dto.Name}";
     }
 
     private void LobbyTimerUpdatedCallback(TimerDto dto)
@@ -92,12 +93,14 @@ public class InLobby : MonoBehaviour
         if (dto.HasStarted)
         {
             timer = dto.Duration;
-            lobbyStateText.text = $"D�but dans {dto.Duration} secondes";
+            //lobbyStateText.text = $"D�but dans {dto.Duration} secondes";
+            lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {dto.Duration} {Translation.GetTranslation(Translation.StringType.Seconds)}";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }
         else
         {
-            lobbyStateText.text = "En attente";
+            //lobbyStateText.text = "En attente";
+            lobbyStateText.text = Translation.GetTranslation(Translation.StringType.Waiting);
         }
     }
 
@@ -107,7 +110,8 @@ public class InLobby : MonoBehaviour
         {
             if (lobbyPlayerListItem.PlayerDto.Id != dto.PlayerId) continue;
             lobbyPlayerListItem.PlayerReadyChanged(dto.IsReady);
-            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
+            //numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
+            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} {Translation.GetTranslation(Translation.StringType.PlayersReady)}";
         }
     }
 
@@ -119,9 +123,12 @@ public class InLobby : MonoBehaviour
     private void SetTextInfo(LobbyDto lobby)
     {
         lobbyNameText.text = lobby.Name;
-        lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon priv�";
-        lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
-        lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
+        //lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privé";
+        lobbyVisibilityText.text = lobby.IsPublic ? $"{Translation.GetTranslation(Translation.StringType.PublicLobby)}" : $"{Translation.GetTranslation(Translation.StringType.PrivateLobby)}";
+        //lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
+        lobbyMaxNumberOfPlayerText.text = $"{Translation.GetTranslation(Translation.StringType.MaxPlayers)} : {lobby.MaxNumberOfPlayer}";
+        //lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
+        lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {lobby.Creator.Name}";
         lobbyCodeText.text = lobby.Code;
     }
 
@@ -196,7 +203,8 @@ public class InLobby : MonoBehaviour
         StartCoroutine(nameof(ReadyButtonCoroutine));
         isReady = !isReady;
         client.AddToSendQueue(MessageFrameBuilder.ReadyLobbyFrame());
-        readyButtonText.text = isReady ? "pas pret" : "pret";
+        //readyButtonText.text = isReady ? "pas pret" : "pret";
+        readyButtonText.text = isReady ? $"{Translation.GetTranslation(Translation.StringType.NotReady)}" : $"{Translation.GetTranslation(Translation.StringType.Ready)}";
     }
 
     private IEnumerator ReadyButtonCoroutine()
@@ -211,7 +219,8 @@ public class InLobby : MonoBehaviour
         {
             yield return new WaitForSeconds(1);
             timer--;
-            lobbyStateText.text = $"Début dans {timer} secondes";
+            //lobbyStateText.text = $"Début dans {timer} secondes";
+            lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {timer} {Translation.GetTranslation(Translation.StringType.Seconds)}";
         }
     }
 }

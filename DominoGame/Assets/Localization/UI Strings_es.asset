@@ -527,6 +527,14 @@ MonoBehaviour:
     m_Localized: intentar de nuevo
     m_Metadata:
       m_Items: []
+  - m_Id: 11663698396438528
+    m_Localized: restablecer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11664377504587776
+    m_Localized: restablecer contrasena
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
