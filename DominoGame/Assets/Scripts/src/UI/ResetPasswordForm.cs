@@ -63,7 +63,7 @@ public class ResetPasswordForm : MonoBehaviour
         }
         else
         {
-            string error = Translation.GetTranslationError(dto.ErrorType);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
             string message = Translation.GetTranslation(Translation.StringType.ErrorResetPassword);
             //popupManager.ShowMessage($"Error while reseting password : {dto.ErrorType}", Color.red);
             popupManager.ShowMessage($"{message} : {error}", Color.red);
