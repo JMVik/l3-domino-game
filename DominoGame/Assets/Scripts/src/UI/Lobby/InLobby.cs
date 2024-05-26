@@ -54,7 +54,7 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyTimerUpdatedEvent += LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent += LobbyTimerExpiredCallback;
         client.EventHandlers.GetOtherUserInfoResponseEvent += GetOtherUserInfoCallback;
-        client.EventHandlers.AddFriendResponseEvent += AddFriendResponseCallback;
+        client.EventHandlers.SendFriendRequestResponseEvent += SendFriendResponseCallback;
     }
 
     private void OnDestroy()
@@ -66,7 +66,7 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyTimerUpdatedEvent -= LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent -= LobbyTimerExpiredCallback;
         client.EventHandlers.GetOtherUserInfoResponseEvent -= GetOtherUserInfoCallback;
-        client.EventHandlers.AddFriendResponseEvent -= AddFriendResponseCallback;
+        client.EventHandlers.SendFriendRequestResponseEvent -= SendFriendResponseCallback;
     }
 
     private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
@@ -133,7 +133,7 @@ public class InLobby : MonoBehaviour
         SceneManager.LoadScene(2);
     }
 
-    private void AddFriendResponseCallback(ResponseDto dto)
+    private void SendFriendResponseCallback(ResponseDto dto)
     {
         if (dto.OkResult)
         {
