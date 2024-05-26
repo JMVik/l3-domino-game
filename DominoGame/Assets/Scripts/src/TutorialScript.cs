@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class TutorialScript : MonoBehaviour
 {
@@ -67,12 +68,24 @@ public class TutorialScript : MonoBehaviour
                 Text1.text = "pour voir les mouvements possibles, cliquez sur un domino";
                 Text1.fontSize = 28;
                 break;
+            case 6:
+                Text1.text = "vous n'avez rien a jouer,\n vous devez donc piocher de la pile";
+                Text1.fontSize = 26;
+                break;
+            case 7:
+                Text1.text = "bon travail, tu as termine le tutoriel, maintenant retourne \njouer un peu plus !";
+                Text1.fontSize = 22;
+                break;
             default:
                 break;
         }
         textInd++;
     }
 
+    public void QuitTutorial()
+    {
+        SceneManager.LoadScene("MenuPlayScene");
+    }
     public void UpdateDominoesLeftOpp()
     {
         GameObject domsRest01 = Resources.FindObjectsOfTypeAll<GameObject>()
