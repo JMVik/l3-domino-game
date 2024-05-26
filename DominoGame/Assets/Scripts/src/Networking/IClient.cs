@@ -10,6 +10,7 @@ public interface IClient
     // Can be null if not connected
     UserDto User { get; } 
     List<FriendDto> Friends { get; } 
+    List<FriendRequestDto> FriendRequests { get; }
 
     void Start();
     void Stop();

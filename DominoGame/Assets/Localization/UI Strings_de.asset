@@ -328,8 +328,8 @@ MonoBehaviour:
   - m_Id: 4449678119657472
     m_Localized: "Um sich zu registrieren, muessen Sie angeben :\n - einen Nickname,
       den andere Spieler sehen k\xF6nnen\n - eine E-Mail-Adresse\n - ein Passwort
-      (geben Sie die Anforderungen des Kennworts an), das Sie zweimal schreiben muessen.\n
-      - Ihr Geburtsdatum"
+      (mindestens 8 Zeichen, darunter mindestens eine Zahl), das Sie zweimal schreiben
+      muessen.\n - Ihr Geburtsdatum"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792

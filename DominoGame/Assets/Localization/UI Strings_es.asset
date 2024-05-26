@@ -346,8 +346,8 @@ MonoBehaviour:
   - m_Id: 4449678119657472
     m_Localized: "Para registrarse, debe introducir :\n - un nombre de usuario que
       otros jugadores puedan ver\n - una direcci\xF3n de correo electr\xF3nico\n
-      - una contrase\xF1a (especifique los requisitos de la contrase\xF1a), que deber\xE1
-      escribir dos veces\n - su fecha de nacimiento"
+      - una contrase\xF1a (al menos 8 caracteres, incluido al menos un n\xFAmero),
+      que deber\xE1 escribir dos veces\n - su fecha de nacimiento"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792
