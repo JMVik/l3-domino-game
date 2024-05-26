@@ -535,6 +535,39 @@ MonoBehaviour:
     m_Localized: restablecer contrasena
     m_Metadata:
       m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: partidas jugados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: siguiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "Hola y bienvenidos a \ntile titans\n\xBFpreparado para convertirte
+      en uno?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: "\xBFdejar el tutorial?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: estoy listo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

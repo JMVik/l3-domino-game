@@ -545,6 +545,38 @@ MonoBehaviour:
     m_Localized: reset password
     m_Metadata:
       m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: games played
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "hello and welcome to \ntile titans\nready to become one?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: quit the tutorial?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: i am ready
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

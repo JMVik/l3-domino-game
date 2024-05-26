@@ -242,7 +242,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6964028366848
-    m_Localized: Die Spiel ist beendet !
+    m_Localized: Das Spiel ist beendet !
     m_Metadata:
       m_Items: []
   - m_Id: 7173760344064
@@ -476,7 +476,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9841877074305024
-    m_Localized: in Erwartung der Spieler
+    m_Localized: Warten auf Spieler
     m_Metadata:
       m_Items: []
   - m_Id: 9847380009541632
@@ -525,6 +525,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11664377504587776
     m_Localized: Passwort zuruecksetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: gespielte Spiele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: nein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: ja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: spielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "hallo und willkommen bei \ntile titans\nbereit, einer zu werden?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: das Tutorial verlassen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: ich bin bereit
     m_Metadata:
       m_Items: []
   references:
