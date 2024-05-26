@@ -22,6 +22,7 @@ public class ClientMock : IClient
     };
 
     public List<FriendDto> Friends { get; } = new();
+    public List<FriendRequestDto> FriendRequests { get; private set; } = new();
 
     public void Start()
     {

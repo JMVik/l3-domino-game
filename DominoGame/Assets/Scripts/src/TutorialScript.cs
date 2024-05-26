@@ -48,24 +48,30 @@ public class TutorialScript : MonoBehaviour
         switch ( textInd ) 
         {
             case 0:
-                Text1.text = "nous demarrons";
+                //Text1.text = "nous demarrons";
+                Text1.text = Translation.GetTranslation(Translation.StringType.BeginTutorial);
                 break;
             case 1:
-                Text1.text = "vous allez jouer contre 2 adversaires pour vous familiariser avec le jeu";
+                //Text1.text = "vous allez jouer contre 2 adversaires pour vous familiariser avec le jeu";
+                Text1.text = Translation.GetTranslation(Translation.StringType.Case1Tutorial);
                 break;
             case 2:
-                Text1.text = "c'est la scene du jeu, \nvous pouvez vous familiariser un peu avec elle, \ndites-nous quand vous etes pret a jouer";
+                //Text1.text = "c'est la scene du jeu, \nvous pouvez vous familiariser un peu avec elle, \ndites-nous quand vous etes pret a jouer";
+                Text1.text = Translation.GetTranslation(Translation.StringType.Case2Tutorial);
                 Text1.fontSize = 26;
                 break;
             case 3:
-                Text1.text = "on va maintenant vous guider a travers un jeu rapide";
+                //Text1.text = "on va maintenant vous guider a travers un jeu rapide";
+                Text1.text = Translation.GetTranslation(Translation.StringType.Case3Tutorial);
                 break;
             case 4:
-                Text1.text = "autour de votre profil,\n vous verrez le minuteur pour chaque mouvement.\n pour le tutoriel, nous ne le demarrerons pas.";
+               // Text1.text = "autour de votre profil,\n vous verrez le minuteur pour chaque mouvement.\n pour le tutoriel, nous ne le demarrerons pas.";
+                Text1.text = Translation.GetTranslation(Translation.StringType.Case4Tutorial);
                 Text1.fontSize = 20;
                 break;
             case 5:
-                Text1.text = "pour voir les mouvements possibles, cliquez sur un domino";
+                Text1.text = Translation.GetTranslation(Translation.StringType.Case5Tutorial);
+                //Text1.text = "pour voir les mouvements possibles, cliquez sur un domino";
                 Text1.fontSize = 28;
                 break;
             case 6:

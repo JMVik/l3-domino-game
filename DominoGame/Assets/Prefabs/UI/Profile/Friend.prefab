@@ -521,7 +521,7 @@ GameObject:
   - component: {fileID: 907592056295949116}
   - component: {fileID: 4217907115282994951}
   m_Layer: 5
-  m_Name: Button
+  m_Name: RemoveButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

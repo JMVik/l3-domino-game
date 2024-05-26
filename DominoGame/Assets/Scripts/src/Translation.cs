@@ -58,7 +58,15 @@ public static class Translation
         EmailSent,
         ErrorAskingResetPassword,
         PasswordChanged,
-        ErrorResetPassword
+        ErrorResetPassword,
+        // Tutorial
+        BeginTutorial,
+        Case1Tutorial,
+        Case2Tutorial,
+        Case3Tutorial,
+        Case4Tutorial,
+        Case5Tutorial
+        
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -124,7 +132,14 @@ public static class Translation
                     { StringType.EmailSent, "Email sent"},
                     { StringType.ErrorAskingResetPassword, "Error while asking to reset password"},
                     { StringType.PasswordChanged, "Password changed sucessfuly"},
-                    { StringType.ErrorResetPassword, "Error while reseting password"}
+                    { StringType.ErrorResetPassword, "Error while reseting password"},
+                    // Tutorial
+                    { StringType.BeginTutorial, "let's get started"},
+                    { StringType.Case1Tutorial, "you are going to play against 2 opponents to familiarize yourself with the game"},
+                    { StringType.Case2Tutorial, "this is the game scene, \nyou can familiarize yourself with it, \ntell us when you're ready to play"},
+                    { StringType.Case3Tutorial, "We'll now guide you through a quick game"},
+                    {StringType.Case4Tutorial, "around your profile, \n you'll see the timer for each move. \n For the tutorial, we won't start it"},
+                    { StringType.Case5Tutorial, "to see the possible movements, click on a domino"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -187,7 +202,14 @@ public static class Translation
                     { StringType.EmailSent, "Correo electronico enviado"},
                     { StringType.ErrorAskingResetPassword, "Error al pedir restablecer contraseña"},
                     { StringType.PasswordChanged, "Contraseña cambiada con exito"},
-                    { StringType.ErrorResetPassword, "Error al restablecer la contraseña"}
+                    { StringType.ErrorResetPassword, "Error al restablecer la contraseña"},
+                    // Tutorial
+                    { StringType.BeginTutorial, "vamos a empezar"},
+                    { StringType.Case1Tutorial, "vas a jugar contra dos oponentes para familiarizarte con el juego"},
+                    { StringType.Case2Tutorial, "este es el escenario del juego\n, puedes familiarizarte con él, \ndinos cuando estés listo para jugar"},
+                    {StringType.Case3Tutorial, "ahora vamos a guiarte a través de un juego rápido"},
+                    {StringType.Case4Tutorial, "alrededor de tu perfil, \n verás el temporizador para cada movimiento. \nPara el tutorial, no lo iniciaremos"},
+                    {StringType.Case5Tutorial, "para ver los movimientos posibles, haz clic en una ficha de dominó"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -249,7 +271,14 @@ public static class Translation
                     { StringType.EmailSent, "Email envoyé"},
                     { StringType.ErrorAskingResetPassword, "Erreur lors de la demande de réinitialisation du mot de passe"},
                     { StringType.PasswordChanged, "Mot de passe modifié avec succès"},
-                    { StringType.ErrorResetPassword, "Erreur lors de la réinitialisation du mot de passe"}
+                    { StringType.ErrorResetPassword, "Erreur lors de la réinitialisation du mot de passe"},
+                    // Tutorial
+                    { StringType.BeginTutorial, "nous demarrons"},
+                    { StringType.Case1Tutorial, "vous allez jouer contre 2 adversaires pour vous familiariser avec le jeu"},
+                    { StringType.Case2Tutorial, "c'est la scene du jeu, \nvous pouvez vous familiariser un peu avec elle, \ndites-nous quand vous etes pret a jouer"},
+                    { StringType.Case3Tutorial, "on va maintenant vous guider a travers un jeu rapide"},
+                    { StringType.Case4Tutorial, "autour de votre profil,\n vous verrez le minuteur pour chaque mouvement.\n pour le tutoriel, nous ne le demarrerons pas."},
+                    { StringType.Case5Tutorial, "pour voir les mouvements possibles, cliquez sur un domino"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -308,7 +337,14 @@ public static class Translation
                     { StringType.EmailSent, "E-Mail gesendet"},
                     { StringType.ErrorAskingResetPassword, "Fehler bei der Aufforderung, das Passwort zurueckzusetzen"},
                     { StringType.PasswordChanged, "Passwort erfolgreich geaendert"},
-                    { StringType.ErrorResetPassword, "Fehler beim Zuruecksetzen des Passworts"}
+                    { StringType.ErrorResetPassword, "Fehler beim Zuruecksetzen des Passworts"},
+                    // Tutorial
+                    { StringType.BeginTutorial, "wir fangen an"},
+                    { StringType.Case1Tutorial, "sie werden gegen zwei Gegner spielen, um sich mit dem Spiel vertraut zu machen"},
+                    { StringType.Case2Tutorial, "sies ist die szene des Spiels,\n machen sie sich mit ihr vertraut, sagen sie uns\n, wann sie bereit sind zu spielen" },
+                    { StringType.Case3Tutorial, "sir werden sie jetzt durch ein schnelles spiel führen" },
+                    { StringType.Case4Tutorial, "um ihr profil herum werden sie den timer für jede bewegung sehen.\n für das tutorial werden wir es nicht starten."},
+                    { StringType.Case5Tutorial, "um die möglichen Bewegungen zu sehen, klicken Sie auf einen dominostein" }
                 }
             }
         };

@@ -31,7 +31,7 @@ public class MenuPlayPrincipal : MonoBehaviour
                 // Temp
                 //MessageFrameBuilder.ConnectionFrame(new LoggingDto
                 //{
-                //    Login = "Pkkzkd",
+                //    Login = "jm",
                 //    Password = "jmjmjmjm1"
                 //}),
                 MessageFrameBuilder.ReadyConnectedFrame(),

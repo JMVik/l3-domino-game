@@ -14,6 +14,7 @@ public class LobbyPlayerListItem : MonoBehaviour
     [SerializeField] private GameObject addFriendButton;
 
     public event Action<PlayerDto> AddFriendEvent;
+    public event Action<PlayerDto> ShowProfileEvent;
 
     public PlayerDto PlayerDto { get; private set; }
     public bool IsReady { get; private set; }
@@ -39,5 +40,10 @@ public class LobbyPlayerListItem : MonoBehaviour
     public void DisableAddFriend()
     {
         addFriendButton.SetActive(false);
+    }
+
+    public void ShowProfile()
+    {
+        ShowProfileEvent?.Invoke(PlayerDto);
     }
 }
