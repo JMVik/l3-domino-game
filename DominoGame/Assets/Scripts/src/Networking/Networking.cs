@@ -1,5 +1,7 @@
 using System;
 
+using UnityEditor.Localization.Plugins.XLIFF.V12;
+
 using UnityEngine;
 
 public class Networking : MonoBehaviour
@@ -32,8 +34,9 @@ public class Networking : MonoBehaviour
             client.Start();
             IsConnected = true;
         }
-        catch
+        catch(Exception ex)
         {
+            Debug.Log($"Error while starting client : {ex}");
             IsConnected = false;
         }
         Instance = this;
@@ -55,9 +58,10 @@ public class Networking : MonoBehaviour
         {
             client.Start();
             IsConnected = true;
-        }
-        catch
+        } 
+        catch (Exception ex)
         {
+            Debug.Log($"Error while starting client : {ex}");
             IsConnected = false;
         }
         MainThread.Instance.AddActionToQueue(() => ConnectionEvent?.Invoke());

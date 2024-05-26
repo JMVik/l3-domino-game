@@ -56,12 +56,12 @@ public class Client : IClient
         {
             sslStream = new SslStream(tcpClient.GetStream(), false, ValidateServerCertificate, null);
             sslStream.AuthenticateAsClient(targetHost);
+            Debug.Log("Client authenticated!");
         }
         else
         {
             stream = tcpClient.GetStream();
         }
-        
         sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync(), TaskCreationOptions.LongRunning);
         receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync(), TaskCreationOptions.LongRunning);
     }
