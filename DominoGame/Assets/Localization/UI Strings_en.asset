@@ -357,8 +357,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4449678119657472
     m_Localized: "To register, you need to enter :\n - a username that other players
-      can see\n - an e-mail address\n - a password (specify the password requirements),
-      to be written twice\n - Your date of birth"
+      can see\n - an e-mail address\n - a password (at least 8 characters, including
+      at least one number), to be written twice\n - Your date of birth"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792
