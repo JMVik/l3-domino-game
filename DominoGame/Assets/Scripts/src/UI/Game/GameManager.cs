@@ -58,38 +58,7 @@ public class GameManager : MonoBehaviour
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
 
-        List<DominoDto> Dominoes = new() {
-            new DominoDto
-            {
-                Side1 = 1,
-                Side2 = 6
-            },
-            new DominoDto
-            {
-                Side1 = 2,
-                Side2 = 3
-            }
-        };
-
-        DominoDistrubitionCallback(new HandDto
-        {
-            Dominoes = Dominoes
-        });
-
-        PlayerPlaysCallback(new PlayerPlayDto
-        {
-            PlayActionType = PlayActionType.PlaceDomino,
-            IdUserPlayed = 1,
-            Moves = new MoveDto
-            {
-                Domino = Dominoes[0],
-                Row = 32,
-                Col = 27,
-                Orientation = Orientation.VerticalDown
-            }
-        });
-
-        StartCoroutine(nameof(PlaceSecondDomino));*/
+        StartCoroutine(nameof(TestAutoPlays));*/
     }
 
     private void OnDestroy()
@@ -151,19 +120,14 @@ public class GameManager : MonoBehaviour
     {
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
-            //TODO: animation pour le placement des domino
-            
-
-            gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
             {
-                handManager.RemoveDomino(dto.Moves.Domino);
-                //gameGrid.MoveDomino(dto.Moves);
+                gameGrid.MoveDomino(dto.Moves);
                 gameGrid.ClearPossiblesMoves();
             }
             else
             {
-                //gameGrid.PlaceDomino(dto.Moves);
+                gameGrid.PlaceDomino(dto.Moves);
             }
             gameGrid.CachePossiblesMoves(null);
         }
@@ -285,23 +249,51 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(1);
     }
 
-    private IEnumerator PlaceSecondDomino()
+    private IEnumerator TestAutoPlays()
     {
-        yield return new WaitForSeconds(5f);
+        List<DominoDto> Dominoes = new() {
+            new DominoDto
+            {
+                Side1 = 1,
+                Side2 = 6
+            },
+            new DominoDto
+            {
+                Side1 = 6,
+                Side2 = 3
+            }
+        };
+
+        DominoDistrubitionCallback(new HandDto
+        {
+            Dominoes = Dominoes
+        });
+
+        yield return new WaitForSeconds(2f);
+
         PlayerPlaysCallback(new PlayerPlayDto
         {
             PlayActionType = PlayActionType.PlaceDomino,
             IdUserPlayed = 1,
             Moves = new MoveDto
             {
-                Domino = new DominoDto
-                {
-                    Side1 = 2,
-                    Side2 = 3
-                },
+                Domino = Dominoes[0],
                 Row = 32,
                 Col = 27,
                 Orientation = Orientation.HorizontalLeft
+            }
+        });
+        yield return new WaitForSeconds(3f);
+        PlayerPlaysCallback(new PlayerPlayDto
+        {
+            PlayActionType = PlayActionType.PlaceDomino,
+            IdUserPlayed = 1,
+            Moves = new MoveDto
+            {
+                Domino = Dominoes[1],
+                Row = 32,
+                Col = 28,
+                Orientation = Orientation.VerticalUp
             }
         });
     }

@@ -42,23 +42,27 @@ public class GameGridPlacer : MonoBehaviour
                 DominoTransform.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
                 HandManager.dominoes.Remove(domino);
 
-                Vector3 targetPosition = gameGrid.GridContainer.transform.position; // The target position to move the Domino to;
+                Vector3 targetPosition = new(0,0,0); // The target position to move the Domino to;
                 NearestDomino nearestDomino = null;
-                if (GameGridPlacer.firstDominoPlaced)
+                if (firstDominoPlaced)
                 {
                     nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
                     targetPosition += gameGrid.GetPositionOfNewDomino(move, nearestDomino);
+                }
+                else
+                {
+                    firstDominoPlaced = true;
                 }
 
                 UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
                 DominoBoard newDomino = go.AddComponent<DominoBoard>();
                 newDomino.Domino = move.Domino;
-                setOrientation(move, newDomino, newDomino.GetComponent<RectTransform>(), nearestDomino, gridValue);
+                Vector3 endEulerAngles = SetOrientation(move, newDomino, newDomino.GetComponent<RectTransform>(), nearestDomino, gridValue);
                 dominoes.Add(newDomino);
 
                 float duration = 1.0f; // For how much time the Domino moves
 
-                StartCoroutine(MoveOverTime(DominoTransform, targetPosition, duration));
+                StartCoroutine(MoveOverTime(DominoTransform, targetPosition, endEulerAngles, duration));
 
                 return;
             }
@@ -71,30 +75,31 @@ public class GameGridPlacer : MonoBehaviour
         RectTransform newDominoRect = newDomino.GetComponent<RectTransform>();
         newDominoRect.localPosition = position;
 
-        setOrientation(move, newDomino, newDominoRect, nearestDomino, gridValue);
+        newDominoRect.Rotate(SetOrientation(move, newDomino, newDominoRect, nearestDomino, gridValue));
 
         newDomino.SetUp(move.Domino);
         return newDomino;
     }
 
-    private void setOrientation(MoveDto move, DominoBoard newDomino, RectTransform newDominoRect, NearestDomino nearestDomino, GameGridDto gridValue)
+    private Vector3 SetOrientation(MoveDto move, DominoBoard newDomino, RectTransform newDominoRect, NearestDomino nearestDomino, GameGridDto gridValue)
     {
+        Vector3 retour = new(0, 0, 0);
         switch (move.Orientation)
         {
             case Orientation.HorizontalRight:
             case Orientation.HorizontalLeft:
                 newDomino.Alignement = DominoAlignement.Horizontal;
-                newDominoRect.Rotate(new Vector3(0, 0, 90));
+                retour += new Vector3(0, 0, 90);
                 if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue))
                 {
-                    newDominoRect.Rotate(new Vector3(0, 0, 180));
+                    retour += new Vector3(0, 0, 180);
                 }
                 break;
 
             case Orientation.PerpendicularHorizontalFromBottom:
             case Orientation.PerpendicularHorizontalFromTop:
                 newDomino.Alignement = DominoAlignement.Horizontal;
-                newDominoRect.Rotate(new Vector3(0, 0, 90));
+                retour += new Vector3(0, 0, 90);
                 break;
 
             case Orientation.VerticalDown:
@@ -102,7 +107,7 @@ public class GameGridPlacer : MonoBehaviour
                 newDomino.Alignement = DominoAlignement.Vertical;
                 if (HasToBeRotatedBy180Degree(move, nearestDomino, gridValue))
                 {
-                    newDominoRect.Rotate(new Vector3(0, 0, 180));
+                    retour += new Vector3(0, 0, 180);
                 }
                 break;
 
@@ -111,6 +116,11 @@ public class GameGridPlacer : MonoBehaviour
                 newDomino.Alignement = DominoAlignement.Vertical;
                 break;
         }
+        while (retour[2] > 180)
+        {
+            retour[2] -= 360;
+        }
+        return retour;
     }
 
     private static bool HasToBeRotatedBy180Degree(MoveDto move, NearestDomino nearestDomino, GameGridDto gridValue)
@@ -205,19 +215,27 @@ public class GameGridPlacer : MonoBehaviour
         }
     }
 
-    private IEnumerator MoveOverTime(Transform objectToMove, Vector3 endPosition, float duration)
+    private IEnumerator MoveOverTime(Transform Domino, Vector3 endPosition, Vector3 endEulerAngles, float duration)
     {
-        Vector3 startPosition = objectToMove.position;
+        Vector3 startPosition = Domino.localPosition;
+        Quaternion startRotation = Domino.rotation;
+        Quaternion endRotation = Quaternion.Euler(endEulerAngles);
+        Vector3 startScale = Domino.localScale;
+        Vector3 endScale = new(1, 1, 1);
         float elapsedTime = 0;
 
         while (elapsedTime < duration)
         {
-            objectToMove.position = Vector3.Lerp(startPosition, endPosition, elapsedTime / duration);
+            Domino.localPosition = Vector3.Lerp(startPosition, endPosition, elapsedTime / duration);
+            Domino.rotation = Quaternion.Slerp(startRotation, endRotation, elapsedTime / duration);
+            Domino.localScale = Vector3.Lerp(startScale, endScale, elapsedTime / duration);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
 
-        objectToMove.position = endPosition; // Ensure the final position is set
+        Domino.localPosition = endPosition;
+        Domino.rotation = endRotation;
+        Domino.localScale = endScale; // failsafe
     }
 
     public void SetGameGrid(GameGrid newGameGrid)
