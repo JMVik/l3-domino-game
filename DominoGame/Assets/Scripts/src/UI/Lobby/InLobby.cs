@@ -5,6 +5,7 @@ using System.Linq;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using TMPro;
@@ -29,6 +30,7 @@ public class InLobby : MonoBehaviour
     [SerializeField] private GameObject lobbyPlayerPrefab;
     [SerializeField] private Button readyButton;
     [SerializeField] private PopupManager popupManager;
+    [SerializeField] private OtherProfile otherProfile;
 
     public static LobbyDto Lobby { get; private set; }
 
@@ -51,6 +53,8 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent += LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent += LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent += LobbyTimerExpiredCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent += GetOtherUserInfoCallback;
+        client.EventHandlers.AddFriendResponseEvent += AddFriendResponseCallback;
     }
 
     private void OnDestroy()
@@ -61,6 +65,14 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent -= LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent -= LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent -= LobbyTimerExpiredCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent -= GetOtherUserInfoCallback;
+        client.EventHandlers.AddFriendResponseEvent -= AddFriendResponseCallback;
+    }
+
+    private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
+    {
+        otherProfile.SetUp(dto.Object);
+        otherProfile.gameObject.SetActive(true);
     }
 
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
@@ -76,6 +88,7 @@ public class InLobby : MonoBehaviour
             if (lobbyPlayerListItem.PlayerDto.Id != dto.Id) continue;
             playersListItem.Remove(lobbyPlayerListItem);
             lobbyPlayerListItem.AddFriendEvent -= AddFriendCallback;
+            lobbyPlayerListItem.ShowProfileEvent -= ShowProfileCallback;
             Lobby.Players.Remove(Lobby.Players.First(p => p.Id == dto.Id));
             Destroy(lobbyPlayerListItem.gameObject);
         }
@@ -120,6 +133,18 @@ public class InLobby : MonoBehaviour
         SceneManager.LoadScene(2);
     }
 
+    private void AddFriendResponseCallback(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            popupManager.ShowMessage("Demande d'ami envoyé", Color.green);
+        }
+        else
+        {
+            popupManager.ShowMessage($"Erreur d'envoie de la demande d'ami : {dto.ErrorType}", Color.green);
+        }
+    }
+
     private void SetTextInfo(LobbyDto lobby)
     {
         lobbyNameText.text = lobby.Name;
@@ -140,6 +165,7 @@ public class InLobby : MonoBehaviour
             Destroy(listItem.gameObject);
             playersListItem.Remove(listItem);
             listItem.AddFriendEvent -= AddFriendCallback;
+            listItem.ShowProfileEvent -= ShowProfileCallback;
         }
 
         foreach (PlayerDto player in lobby.Players)
@@ -164,6 +190,7 @@ public class InLobby : MonoBehaviour
         GameObject lobbyPlayerPanel = Instantiate(lobbyPlayerPrefab, lobbyPlayersContainer.transform);
         LobbyPlayerListItem newItem = lobbyPlayerPanel.GetComponent<LobbyPlayerListItem>();
         newItem.AddFriendEvent += AddFriendCallback;
+        newItem.ShowProfileEvent += ShowProfileCallback;
         newItem.SetUpPlayer(player);
         if (client.Friends.Any(f => f.Login.Equals(player.Name)))
         {
@@ -175,6 +202,14 @@ public class InLobby : MonoBehaviour
     private void AddFriendCallback(PlayerDto dto)
     {
         client.AddToSendQueue(MessageFrameBuilder.FriendRequestFrame(new FriendRequestDto
+        {
+            Login = dto.Name
+        }));
+    }
+
+    private void ShowProfileCallback(PlayerDto dto)
+    {
+        client.AddToSendQueue(MessageFrameBuilder.GetOtherUserInfoFrame(new GetOtherUserInfoDto()
         {
             Login = dto.Name
         }));

@@ -29,11 +29,11 @@ public class MenuPlayPrincipal : MonoBehaviour
             client.AddToSendQueue(new List<MessageFrame>
             {
                 // Temp
-                //MessageFrameBuilder.ConnectionFrame(new LoggingDto
-                //{
-                //    Login = "Pkkzkd",
-                //    Password = "jmjmjmjm1"
-                //}),
+                MessageFrameBuilder.ConnectionFrame(new LoggingDto
+                {
+                    Login = "jm",
+                    Password = "jmjmjmjm1"
+                }),
                 MessageFrameBuilder.ReadyConnectedFrame(),
                 MessageFrameBuilder.GetAllFriendsFrame()
             });

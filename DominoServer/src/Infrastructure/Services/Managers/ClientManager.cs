@@ -83,15 +83,19 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
 
                 foreach (MessageFrame messageFrame in networkFrame.Frames)
                 {
-                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
+                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id,
+                        messageFrame.CommandType);
                     await messageFrameHandlerLocal.HandleAsync(messageFrame, client);
                 }
-            } 
+            }
+            catch (IOException ex)
+            {
+                logger.LogError("IOException occurs for client {id} : {ex}", client.Id, ex);
+                break;
+            }
             catch (Exception ex)
             {
-                // IOException => Connection forcibly closed by the remote
-                logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
-                break;
+                logger.LogError("Uncatched exception occurs for client {id} : {ex}", client.Id, ex);
             }
         }
 
