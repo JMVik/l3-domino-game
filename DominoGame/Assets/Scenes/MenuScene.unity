@@ -14704,6 +14704,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: EffectSource
       objectReference: {fileID: 0}
+    - target: {fileID: 3458140997312083476, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
+      propertyPath: clickClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+    - target: {fileID: 3458140997312083476, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
+      propertyPath: hoverClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
     - target: {fileID: 8102772686941288888, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 788.87415

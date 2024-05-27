@@ -141,5 +141,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 487d136ba5500fc4b9ddbd7fdc758883, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hoverClip: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
-  clickClip: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
+  hoverClip: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  clickClip: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
