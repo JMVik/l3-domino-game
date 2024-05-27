@@ -7,8 +7,10 @@ public class EffectPlayer : MonoBehaviour
     {
         get { return instance; }
     }
-    public AudioSource audioSource;
-    public const int MaxSliderValue = 100;
+    [SerializeField] private AudioSource audioSource;
+    private AudioClip hoverClip;
+    private AudioClip clickClip;
+    private const int MaxSliderValue = 100;
 
     void Awake()
     {
@@ -23,6 +25,9 @@ public class EffectPlayer : MonoBehaviour
         }
         DontDestroyOnLoad(this.gameObject);
 
+        hoverClip = Resources.Load<AudioClip>("Audios/hover_effect");
+        clickClip = Resources.Load<AudioClip>("Audios/click_effect");
+
         LoadVolumeSettings();
     }
 
@@ -33,5 +38,17 @@ public class EffectPlayer : MonoBehaviour
 
         audioSource.volume = effectVolume;
         Debug.Log("Effect Volume set to: " + audioSource.volume);
+    }
+
+    public void PlayHoverSoundEffect(float pitch)
+    {
+        audioSource.pitch = pitch;
+        audioSource.PlayOneShot(hoverClip);
+    }
+
+    public void PlayClickSoundEffect(float pitch)
+    {
+        audioSource.pitch = pitch;
+        audioSource.PlayOneShot(clickClip);
     }
 }

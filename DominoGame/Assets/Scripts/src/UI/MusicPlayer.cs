@@ -7,8 +7,8 @@ public class MusicPlayer : MonoBehaviour
     {
         get { return instance; }
     }
-    public AudioSource audioSource;
-    public const int MaxSliderValue = 100;
+    [SerializeField] private AudioSource audioSource;
+    private const int MaxSliderValue = 100;
 
     void Awake()
     {
