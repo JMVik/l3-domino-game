@@ -1,11 +1,11 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameGrid gameGrid;
     [SerializeField] private PlayerRankings playerRankings;
     [SerializeField] private GameTimer gameTimer;
+    [SerializeField] private OtherProfile otherProfile;
 
     private IClient client;
 
@@ -33,19 +34,7 @@ public class GameManager : MonoBehaviour
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
-        //SetUpGameFromLobby(new LobbyDto
-        //{
-        //    Players = new List<PlayerDto> { new PlayerDto
-        //    {
-        //        Id = 1,
-        //        Name = "test"
-        //    },
-        //     new PlayerDto
-        //    {
-        //         Id = 2,
-        //        Name = "teszzzzzt"
-        //    },}
-        //});
+
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
@@ -58,10 +47,24 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.EndGameEvent += EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         client.EventHandlers.LeaveGameResponseEvent += LeaveGameCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent += GetOtherUserInfoCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
 
-        //StartCoroutine(nameof(TestAutoPlays));
+        for (int i = 1; i < gamePlayers.Count; i++)
+        {
+            GamePlayerItem gamePlayer = gamePlayers[i];
+            gamePlayer.ClickOnProfileCallback += ClickOnGamePlayerProfileCallback;
+        }
+    }
+
+    private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            otherProfile.SetUp(dto.Object);
+            otherProfile.gameObject.SetActive(true);
+        }
     }
 
     private void OnDestroy()
@@ -77,6 +80,7 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.EndGameEvent -= EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         client.EventHandlers.PlayerLeftGameEvent -= PlayerLeftGameCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent -= GetOtherUserInfoCallback;
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
@@ -106,6 +110,14 @@ public class GameManager : MonoBehaviour
             player.IsActive = false;
         }
         SetUpGameFromLobby(lobby);
+    }
+
+    private void ClickOnGamePlayerProfileCallback(PlayerDto dto)
+    {
+        client.AddToSendQueue(MessageFrameBuilder.GetOtherUserInfoFrame(new GetOtherUserInfoDto()
+        {
+            Login = dto.Name
+        }));
     }
 
     private void GameStartingTimerCallback(TimerDto dto)
@@ -261,54 +273,5 @@ public class GameManager : MonoBehaviour
     public void QuitScene()
     {
         SceneManager.LoadScene(1);
-    }
-
-    private IEnumerator TestAutoPlays()
-    {
-        List<DominoDto> Dominoes = new() {
-            new DominoDto
-            {
-                Side1 = 1,
-                Side2 = 6
-            },
-            new DominoDto
-            {
-                Side1 = 6,
-                Side2 = 3
-            }
-        };
-
-        DominoDistrubitionCallback(new HandDto
-        {
-            Dominoes = Dominoes
-        });
-
-        yield return new WaitForSeconds(2f);
-
-        PlayerPlaysCallback(new PlayerPlayDto
-        {
-            PlayActionType = PlayActionType.PlaceDomino,
-            IdUserPlayed = 1,
-            Moves = new MoveDto
-            {
-                Domino = Dominoes[0],
-                Row = 32,
-                Col = 27,
-                Orientation = Orientation.HorizontalLeft
-            }
-        });
-        yield return new WaitForSeconds(3f);
-        PlayerPlaysCallback(new PlayerPlayDto
-        {
-            PlayActionType = PlayActionType.PlaceDomino,
-            IdUserPlayed = 1,
-            Moves = new MoveDto
-            {
-                Domino = Dominoes[1],
-                Row = 32,
-                Col = 28,
-                Orientation = Orientation.VerticalUp
-            }
-        });
     }
 }

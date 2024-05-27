@@ -1,3 +1,5 @@
+using System;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 
 using TMPro;
@@ -10,6 +12,7 @@ public class GamePlayerItem : MonoBehaviour
     [SerializeField] private TMP_Text dominoCountText;
     [SerializeField] private PlayerTimer playerTimer;
 
+    public event Action<PlayerDto> ClickOnProfileCallback;
     public PlayerDto Player { get; private set; }
     public bool IsActive { get; set; }
 
@@ -33,5 +36,10 @@ public class GamePlayerItem : MonoBehaviour
     public void StopTurn()
     {
         playerTimer.StopTimer();
+    }
+
+    public void ClickOnProfile()
+    {
+        ClickOnProfileCallback?.Invoke(Player);
     }
 }

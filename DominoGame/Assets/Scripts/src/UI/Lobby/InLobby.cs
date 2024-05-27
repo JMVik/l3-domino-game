@@ -71,8 +71,11 @@ public class InLobby : MonoBehaviour
 
     private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
     {
-        otherProfile.SetUp(dto.Object);
-        otherProfile.gameObject.SetActive(true);
+        if (dto.OkResult)
+        {
+            otherProfile.SetUp(dto.Object);
+            otherProfile.gameObject.SetActive(true);
+        }
     }
 
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
