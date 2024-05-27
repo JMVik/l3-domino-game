@@ -14602,15 +14602,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2862444977199385855, guid: c128e73b9e5b5194e9b8a6f335c9f8ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 788.87415
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2862444977199385855, guid: c128e73b9e5b5194e9b8a6f335c9f8ff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 460.7209
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2862444977199385855, guid: c128e73b9e5b5194e9b8a6f335c9f8ff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.8147593
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2862444977199385855, guid: c128e73b9e5b5194e9b8a6f335c9f8ff, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14640,6 +14640,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5749895711624283106, guid: c128e73b9e5b5194e9b8a6f335c9f8ff, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: fabf6d150373d504487c6b63a2ebae65, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14660,22 +14664,22 @@ PrefabInstance:
     - target: {fileID: 3458140997312083476, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: clickClip
       value: 
-      objectReference: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+      objectReference: {fileID: 8300000, guid: 13d6bba02ff21c64dad0cc4d89f378c1, type: 3}
     - target: {fileID: 3458140997312083476, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: hoverClip
       value: 
-      objectReference: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+      objectReference: {fileID: 8300000, guid: 6613a90976b85924c856632e63162c5d, type: 3}
     - target: {fileID: 8102772686941288888, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 788.87415
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102772686941288888, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 460.7209
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102772686941288888, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.8147593
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102772686941288888, guid: e5053ddf42f3c5c449bd7739aa06988c, type: 3}
       propertyPath: m_LocalRotation.w

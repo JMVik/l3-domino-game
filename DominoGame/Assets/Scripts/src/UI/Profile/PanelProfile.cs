@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -25,6 +26,9 @@ public class PanelProfile : MonoBehaviour
     [SerializeField] private TMP_InputField newPasswordInput;
     [SerializeField] private TMP_InputField confirmNewPasswordInput;
     [SerializeField] private Button validateNewPassword;
+    [SerializeField] private TMP_Text newPasswordErrorText;
+    [SerializeField] private GameObject panelProfileGo;
+    [SerializeField] private GameObject panelModifyPasswordGo;
 
     private IClient client;
 
@@ -44,7 +48,17 @@ public class PanelProfile : MonoBehaviour
 
     private void UpdatePasswordResponseCallback(ResponseDto dto)
     {
-        //TODO message si pas bon
+        if (dto.OkResult)
+        {
+            newPasswordErrorText.gameObject.SetActive(false);
+            panelProfileGo.SetActive(true);
+            panelModifyPasswordGo.SetActive(false);
+        }
+        else
+        {   
+            newPasswordErrorText.gameObject.SetActive(true);         
+            newPasswordErrorText.text = Translation.GetTranslationError(dto.ErrorType!.Value);
+        }
     }
 
     private void GetInfoProfileCallback(ResponseObjectDto<InfoProfileDto> dto)
