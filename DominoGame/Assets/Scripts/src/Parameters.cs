@@ -26,7 +26,7 @@ public class Parameters : MonoBehaviour
     private readonly float ScrollSpeed = 50.0f;
 
     private AudioSource musicSource;
-    public AudioSource soundEffectsSource;
+    private AudioSource soundEffectsSource;
 
     public void Start()
     {
