@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Game
 {
@@ -22,7 +21,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.Game
 
         public override int GetHashCode()
         {
-            return HashCode.Combine(Side1, Side2);
+            return Side1.GetHashCode() + Side2.GetHashCode();
         }
 
         public bool IsDouble()
