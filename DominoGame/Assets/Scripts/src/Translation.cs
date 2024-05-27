@@ -65,8 +65,11 @@ public static class Translation
         Case2Tutorial,
         Case3Tutorial,
         Case4Tutorial,
-        Case5Tutorial
-        
+        Case5Tutorial,
+        Case6Tutorial,
+        Case7Tutorial,
+        FriendRequest,
+        FriendRequestError
     }
     
     private static readonly Dictionary<string, Dictionary<StringType, string>> Messages =
@@ -81,7 +84,6 @@ public static class Translation
                     { StringType.SuccessfulConnectionMessage, "Successful Connection" },
                     { StringType.SuccessfulInscriptionMessage, "successful registration"},
                     { StringType.NonSuccessfulInscriptionMessage, "registration error "},
-                    // User
                     { StringType.UserAlreadyExist, "User already exists"},
                     { StringType.WrongLoggingOrPasswordError,"Wrong Login or Password"},
                     { StringType.UserAlreadyLoggedInError, "User already logged in"},
@@ -93,24 +95,19 @@ public static class Translation
                     { StringType.InvalidRegexEmail, "Invalid Regex for email"},
                     { StringType.InvalidDateFormatError, "Invalid Date format"},
                     { StringType.InvlaidCountryError, "Invalid Country"},
-                    // Lobby
                     { StringType.CreationLobbyFailed, "Lobby Creation Failed"},
                     { StringType.LobbyFull, "Lobby Full"},
                     { StringType.AlreadyInALobby, "Already in Lobby"},
                     { StringType.PlayerNotInALobby, "Player not in a lobby"},
                     { StringType.LobbyNotFound,"Lobby not found"},
-                    // Chat
                     { StringType.UserAlreadyConnectedToChat,"User already connected to chat"},
                     { StringType.UserNotInChat,"User not in chat"},
-                    // InGame
                     { StringType.WrongPositionForDomino,"Wrong Position for Domino"},
                     { StringType.EmptyStack,"Empty Stack"},
-                    // Friends
                     { StringType.NoFriendRequest, "No Friend Request"},
                     { StringType.AlreadyFriend, "Already Friend"},
                     { StringType.NotInFriendsList, "Not in friends list"},
                     { StringType.Unknown, "Unknown"},
-                    // LobbiesManager.cs
                     { StringType.ActiveLobbies, "actives lobby/ies"},
                     { StringType.GettingLobbiesError, "error while getting all lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "error while creating lobby"},
@@ -133,13 +130,16 @@ public static class Translation
                     { StringType.ErrorAskingResetPassword, "Error while asking to reset password"},
                     { StringType.PasswordChanged, "Password changed sucessfuly"},
                     { StringType.ErrorResetPassword, "Error while reseting password"},
-                    // Tutorial
                     { StringType.BeginTutorial, "let's get started"},
                     { StringType.Case1Tutorial, "you are going to play against 2 opponents to familiarize yourself with the game"},
                     { StringType.Case2Tutorial, "this is the game scene, \nyou can familiarize yourself with it, \ntell us when you're ready to play"},
                     { StringType.Case3Tutorial, "We'll now guide you through a quick game"},
                     {StringType.Case4Tutorial, "around your profile, \n you'll see the timer for each move. \n For the tutorial, we won't start it"},
-                    { StringType.Case5Tutorial, "to see the possible movements, click on a domino"}
+                    { StringType.Case5Tutorial, "to see the possible movements, click on a domino"},
+                    { StringType.FriendRequest, "Friend request sent"},
+                    { StringType.FriendRequestError, "Friend request error"},
+                    { StringType.Case6Tutorial, "you have nothing to play with,\n so you must draw from the stack"},
+                    { StringType.Case7Tutorial, "good job, you've finished the tutorial, now go back and\n play some more!"}
                 }
             },
             { "es", new Dictionary<StringType, string>
@@ -151,7 +151,6 @@ public static class Translation
                     { StringType.SuccessfulConnectionMessage, "Conexion correcta" },
                     { StringType.SuccessfulInscriptionMessage, "registro con exito"},
                     { StringType.NonSuccessfulInscriptionMessage, "error de registro "},
-                    // User
                     { StringType.UserAlreadyExist, "Usuario ya existente"},
                     { StringType.WrongLoggingOrPasswordError,"usuario o contrasena incorrectos"},
                     { StringType.UserAlreadyLoggedInError, "Usuario ya conectado"},
@@ -163,24 +162,19 @@ public static class Translation
                     { StringType.InvalidRegexEmail, "Regex no valido para email"},
                     { StringType.InvalidDateFormatError, "Formato de fecha no valido"},
                     { StringType.InvlaidCountryError, "Pais no valido"},
-                    // Lobby
                     { StringType.CreationLobbyFailed, "Creacion de lobby fallida"},
                     { StringType.LobbyFull, "Lobby lleno"},
                     { StringType.AlreadyInALobby, "Ya esta en el Lobby"},
                     { StringType.PlayerNotInALobby, "Jugador no esta en lobby"},
                     { StringType.LobbyNotFound,"Lobby no encontrado"},
-                    // Chat
                     { StringType.UserAlreadyConnectedToChat,"Usuario ya conectado a un chat"},
                     { StringType.UserNotInChat, "Usuario no en el chat"},
-                    // InGame
                     { StringType.WrongPositionForDomino, "Posición incorrecta del dominó"},
                     { StringType.EmptyStack, "Pila vacía"},
-                    // Friends
                     { StringType.NoFriendRequest, "Sin solicitud de amistad"},
                     { StringType.AlreadyFriend, "Ya es amigo"},
                     { StringType.NotInFriendsList, "No en lista de amigos"},
                     { StringType.Unknown, "Desconocido"},
-                    // LobbiesManager.cs
                     { StringType.ActiveLobbies, "lobby(s) activos"},
                     { StringType.GettingLobbiesError, "error al obtener todos los lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "error al crear lobby"},
@@ -203,13 +197,16 @@ public static class Translation
                     { StringType.ErrorAskingResetPassword, "Error al pedir restablecer contraseña"},
                     { StringType.PasswordChanged, "Contraseña cambiada con exito"},
                     { StringType.ErrorResetPassword, "Error al restablecer la contraseña"},
-                    // Tutorial
                     { StringType.BeginTutorial, "vamos a empezar"},
                     { StringType.Case1Tutorial, "vas a jugar contra dos oponentes para familiarizarte con el juego"},
                     { StringType.Case2Tutorial, "este es el escenario del juego\n, puedes familiarizarte con él, \ndinos cuando estés listo para jugar"},
                     {StringType.Case3Tutorial, "ahora vamos a guiarte a través de un juego rápido"},
                     {StringType.Case4Tutorial, "alrededor de tu perfil, \n verás el temporizador para cada movimiento. \nPara el tutorial, no lo iniciaremos"},
-                    {StringType.Case5Tutorial, "para ver los movimientos posibles, haz clic en una ficha de dominó"}
+                    {StringType.Case5Tutorial, "para ver los movimientos posibles, haz clic en una ficha de domino"},
+                    { StringType.Case6Tutorial, "No tienes nada con lo que jugar,\n así que debes sacar del montón"},
+                    { StringType.Case7Tutorial, "buen trabajo, has terminado el tutorial, ahora vuelve y \njuega un poco más"},
+                    { StringType.FriendRequest, "solicitud de amistad enviada"},
+                    { StringType.FriendRequestError, "Error en solicitud de amistad"}
                  }
             },
             { "fr-FR", new Dictionary<StringType, string>
@@ -221,7 +218,6 @@ public static class Translation
                     { StringType.SuccessfulConnectionMessage, "Connexion réussie" },
                     { StringType.SuccessfulInscriptionMessage, "inscription réussie"},
                     { StringType.NonSuccessfulInscriptionMessage, "erreur d'inscription "},
-                    // User
                     { StringType.UserAlreadyExist, "L'utilisateur existe déjà"},
                     { StringType.WrongLoggingOrPasswordError,"Mauvais login ou mot de passe"},
                     { StringType.UserAlreadyLoggedInError, "Utilisateur déjà connecté"},
@@ -233,7 +229,6 @@ public static class Translation
                     { StringType.InvalidRegexEmail, "Regex non valide pour mail"},
                     { StringType.InvalidDateFormatError, "Format de date non valide"},
                     { StringType.InvlaidCountryError, "Pays non valide"},
-                    // Lobby
                     { StringType.CreationLobbyFailed, "Échec dans la création du lobby"},
                     { StringType.LobbyFull, "Salon plein"},
                     { StringType.AlreadyInALobby, "Déjà dans le salon"},
@@ -241,14 +236,12 @@ public static class Translation
                     { StringType.LobbyNotFound,"Salon non trouvé"},
                     { StringType.UserAlreadyConnectedToChat, "Utilisateur déjà connecté au chat"},
                     { StringType.UserNotInChat, "L'utilisateur n'est pas dans le chat"},
-                    // InGame
                     { StringType.WrongPositionForDomino, "Mauvaise position pour le domino"},
                     { StringType.EmptyStack, "Pile vide"},
                     { StringType.NoFriendRequest, "Pas de demande d'ami"},
                     { StringType.AlreadyFriend, "Déjà ami"},
                     { StringType.NotInFriendsList, "Pas dans la liste d'amis"},
                     { StringType.Unknown, "Inconnu"},
-                    // LobbiesManager.cs
                     { StringType.ActiveLobbies, "salon(s) actif(s)"},
                     { StringType.GettingLobbiesError, "erreur lors de l'obtention de tous les lobbies"},
                     { StringType.CreatingLobbyErrorMessage, "erreur lors de la création d'un lobby"},
@@ -257,7 +250,6 @@ public static class Translation
                     { StringType.ConnectionError, "erreur de connexion"},
                     { StringType.SuccessfulDisconnect, "déconnexion réussie"},
                     { StringType.DisconnectionError, "erreur de déconnexion"},
-                    // BEGIN HERE
                     { StringType.LobbyCreator, "Créateur du salon"},
                     { StringType.BeginsIn, "Début dans"},
                     { StringType.Seconds, "secondes"},
@@ -272,13 +264,17 @@ public static class Translation
                     { StringType.ErrorAskingResetPassword, "Erreur lors de la demande de réinitialisation du mot de passe"},
                     { StringType.PasswordChanged, "Mot de passe modifié avec succès"},
                     { StringType.ErrorResetPassword, "Erreur lors de la réinitialisation du mot de passe"},
+                    { StringType.FriendRequest, "Demande d'ami envoyé"},
+                    { StringType.FriendRequestError, "Erreur d'envoie de la demande d'ami"},
                     // Tutorial
                     { StringType.BeginTutorial, "nous demarrons"},
                     { StringType.Case1Tutorial, "vous allez jouer contre 2 adversaires pour vous familiariser avec le jeu"},
                     { StringType.Case2Tutorial, "c'est la scene du jeu, \nvous pouvez vous familiariser un peu avec elle, \ndites-nous quand vous etes pret a jouer"},
                     { StringType.Case3Tutorial, "on va maintenant vous guider a travers un jeu rapide"},
                     { StringType.Case4Tutorial, "autour de votre profil,\n vous verrez le minuteur pour chaque mouvement.\n pour le tutoriel, nous ne le demarrerons pas."},
-                    { StringType.Case5Tutorial, "pour voir les mouvements possibles, cliquez sur un domino"}
+                    { StringType.Case5Tutorial, "pour voir les mouvements possibles, cliquez sur un domino"},
+                    { StringType.Case6Tutorial, "vous n'avez rien a jouer,\n vous devez donc piocher de la pile"},
+                    { StringType.Case7Tutorial, "bon travail, t'as terminé le tutoriel, maintenant retourne \njouer un peu plus !"}
                 }
             },
             { "de", new Dictionary<StringType, string>
@@ -344,7 +340,12 @@ public static class Translation
                     { StringType.Case2Tutorial, "sies ist die szene des Spiels,\n machen sie sich mit ihr vertraut, sagen sie uns\n, wann sie bereit sind zu spielen" },
                     { StringType.Case3Tutorial, "sir werden sie jetzt durch ein schnelles spiel führen" },
                     { StringType.Case4Tutorial, "um ihr profil herum werden sie den timer für jede bewegung sehen.\n für das tutorial werden wir es nicht starten."},
-                    { StringType.Case5Tutorial, "um die möglichen Bewegungen zu sehen, klicken Sie auf einen dominostein" }
+                    { StringType.Case5Tutorial, "um die möglichen Bewegungen zu sehen, klicken Sie auf einen dominostein" },
+                    { StringType.Case6Tutorial, "Du hast nichts zu spielen, \nalso musst du vom Talon ziehen" },
+                    { StringType.Case7Tutorial, "Gute Arbeit, du hast das Tutorial beendet, jetzt geh zurück und \nspiele noch ein bisschen!" },
+                    { StringType.FriendRequest, "Freundschaftsanfrage gesendet"},
+                    { StringType.FriendRequestError, "Fehler beim Senden der Freundschaftsanfrage"},
+                    
                 }
             }
         };

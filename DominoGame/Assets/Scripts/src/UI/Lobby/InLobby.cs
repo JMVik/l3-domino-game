@@ -96,7 +96,6 @@ public class InLobby : MonoBehaviour
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
     {
-        //lobbyCreatorText.text = $"Cr�ateur du salon : {dto.Name}";
         lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {dto.Name}";
     }
 
@@ -106,13 +105,11 @@ public class InLobby : MonoBehaviour
         if (dto.HasStarted)
         {
             timer = dto.Duration;
-            //lobbyStateText.text = $"D�but dans {dto.Duration} secondes";
             lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {dto.Duration} {Translation.GetTranslation(Translation.StringType.Seconds)}";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }
         else
         {
-            //lobbyStateText.text = "En attente";
             lobbyStateText.text = Translation.GetTranslation(Translation.StringType.Waiting);
         }
     }
@@ -123,7 +120,6 @@ public class InLobby : MonoBehaviour
         {
             if (lobbyPlayerListItem.PlayerDto.Id != dto.PlayerId) continue;
             lobbyPlayerListItem.PlayerReadyChanged(dto.IsReady);
-            //numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
             numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} {Translation.GetTranslation(Translation.StringType.PlayersReady)}";
         }
     }
@@ -137,22 +133,22 @@ public class InLobby : MonoBehaviour
     {
         if (dto.OkResult)
         {
-            popupManager.ShowMessage("Demande d'ami envoyé", Color.green);
+            string message = Translation.GetTranslation(Translation.StringType.FriendRequest);
+            popupManager.ShowMessage($"{message}", Color.green);
         }
         else
         {
-            popupManager.ShowMessage($"Erreur d'envoie de la demande d'ami : {dto.ErrorType}", Color.green);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            string message = Translation.GetTranslation(Translation.StringType.FriendRequestError);
+            popupManager.ShowMessage($"{message} : {error}", Color.green);
         }
     }
 
     private void SetTextInfo(LobbyDto lobby)
     {
         lobbyNameText.text = lobby.Name;
-        //lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privé";
         lobbyVisibilityText.text = lobby.IsPublic ? $"{Translation.GetTranslation(Translation.StringType.PublicLobby)}" : $"{Translation.GetTranslation(Translation.StringType.PrivateLobby)}";
-        //lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
         lobbyMaxNumberOfPlayerText.text = $"{Translation.GetTranslation(Translation.StringType.MaxPlayers)} : {lobby.MaxNumberOfPlayer}";
-        //lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
         lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {lobby.Creator.Name}";
         lobbyCodeText.text = lobby.Code;
     }
@@ -254,7 +250,6 @@ public class InLobby : MonoBehaviour
         {
             yield return new WaitForSeconds(1);
             timer--;
-            //lobbyStateText.text = $"Début dans {timer} secondes";
             lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {timer} {Translation.GetTranslation(Translation.StringType.Seconds)}";
         }
     }
