@@ -36,6 +36,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseObjectDto<OtherUserInfoDto>> GetOtherUserInfoResponseEvent;
     public event Action<ResponseDto> SendFriendRequestResponseEvent;
     public event Action<ResponseObjectDto<AllHistoryGamesDto>> GetAllHistoryGamesResponseEvent;
+    public event Action<ResponseDto> UpdatePasswordResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -111,6 +112,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.GetAllHistoryGames:
                 GetAllHistoryGamesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<AllHistoryGamesDto>>());
+                break;
+            case FrameCommandType.UpdatePassword:
+                UpdatePasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 

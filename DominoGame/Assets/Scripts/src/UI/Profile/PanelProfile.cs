@@ -7,6 +7,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PanelProfile : MonoBehaviour
 {
@@ -14,8 +15,12 @@ public class PanelProfile : MonoBehaviour
     [SerializeField] private TMP_Text emailText;
     [SerializeField] private TMP_Text nationalityText;
     [SerializeField] private TMP_Text signupText;
-    [SerializeField] private TMP_Text birthdateText;
     [SerializeField] private UpdateProfileForm updateProfileForm;
+    [SerializeField] private TMP_Text birthdateText;
+    [SerializeField] private TMP_InputField actualPasswordInput;
+    [SerializeField] private TMP_InputField newPasswordInput;
+    [SerializeField] private TMP_InputField confirmNewPasswordInput;
+    [SerializeField] private Button validateNewPassword;
 
     private IClient client;
 
@@ -23,12 +28,19 @@ public class PanelProfile : MonoBehaviour
     {
         client = Networking.Instance.GetClient();
         client.EventHandlers.GetInfoProfileResponseEvent += GetInfoProfileCallback;
+        client.EventHandlers.UpdatePasswordResponseEvent += UpdatePasswordResponseCallback;
         client.AddToSendQueue(MessageFrameBuilder.GetInfoProfileFrame());
     }
 
     private void OnDisable()
     {
         client.EventHandlers.GetInfoProfileResponseEvent -= GetInfoProfileCallback;
+        client.EventHandlers.UpdatePasswordResponseEvent -= UpdatePasswordResponseCallback;
+    }
+
+    private void UpdatePasswordResponseCallback(ResponseDto dto)
+    {
+        //TODO message si pas bon
     }
 
     private void GetInfoProfileCallback(ResponseObjectDto<InfoProfileDto> dto)
@@ -80,5 +92,22 @@ public class PanelProfile : MonoBehaviour
         return !client.User.Login.Equals(updateProfileForm.LoginInputField.text) ||
                nationalityChange ||
                !client.User.BirthDate.Equals(updateProfileForm.BirthDateInputField.text);
+    }
+
+    public void OnValueChangeModifyPassword()
+    {
+        validateNewPassword.interactable = !string.IsNullOrWhiteSpace(actualPasswordInput.text) &&
+                                           !string.IsNullOrWhiteSpace(newPasswordInput.text) &&
+                                           !string.IsNullOrWhiteSpace(confirmNewPasswordInput.text) &&
+                                           newPasswordInput.text.Equals(confirmNewPasswordInput.text);
+    }
+
+    public void ModifyPassword()
+    {
+        client.AddToSendQueue(MessageFrameBuilder.UpdatePasswordFrame(new PasswordChangeDto()
+        {
+            ActualPassword = actualPasswordInput.text,
+            NewPassword = newPasswordInput.text
+        }));
     }
 }
