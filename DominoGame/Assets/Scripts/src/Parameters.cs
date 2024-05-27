@@ -15,11 +15,11 @@ public class Parameters : MonoBehaviour
 
     public int ResolutionLastAplliedValue = 0;
     public int FenetreLastAplliedValue = 0;
-    public int LangueLastAplliedValue = 0;
+    public int LangueLastAplliedValue = MenuPrincipal.idLanguageUsed;
 
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
-    private int LanguePreviousAppliedValue = 0;
+    private int LanguePreviousAppliedValue = MenuPrincipal.idLanguageUsed;
 
     private Resolution[] SupportedResolutions;
     private const int MaxSliderValue = 100;
@@ -47,8 +47,6 @@ public class Parameters : MonoBehaviour
             Resolution.options.Add(new TMP_Dropdown.OptionData(res.width + "x" + res.height));
 
         Resolution.RefreshShownValue();
-
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[0];
 
         // Find audio sources
         musicSource = GameObject.FindGameObjectWithTag("MusicSource").GetComponent<AudioSource>();
@@ -79,19 +77,10 @@ public class Parameters : MonoBehaviour
             case 2:
                 Screen.fullScreen = false;
                 break;
-        }   
-        switch (Langue.value)
-        {
-            case 0:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[0];
-                break;
-            case 1:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[1];
-                break;
-            case 2:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[2];
-                break;
         }
+
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[Langue.value];
+        MenuPrincipal.idLanguageUsed = Langue.value;
 
         if ((ResolutionPreviousAppliedValue != ResolutionLastAplliedValue) && (ResolutionLastAplliedValue != Resolution.value))
         {
@@ -120,7 +109,7 @@ public class Parameters : MonoBehaviour
     {
         Resolution.value = 0;
         Window.value = 0;
-        Langue.value = 0;
+        Langue.value = 1;
         SliderSons.value = MaxSliderValue;
         SliderMusiques.value = MaxSliderValue;
 

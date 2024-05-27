@@ -5,6 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -26,8 +27,12 @@ public class MenuPrincipal : MonoBehaviour
 
     private IClient client;
 
+    public static int idLanguageUsed = 1;
+
     private void Start()
     {
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[idLanguageUsed];
+
         Networking.Instance.ConnectionEvent += NetworkingConnectionCallback;
 
         client = Networking.Instance.GetClient();
