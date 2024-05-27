@@ -2,12 +2,13 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.User;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System.Text;
 
 namespace Infrastructure.Services.Managers;
 
@@ -72,19 +73,39 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 scopeLocal.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
 
                 NetworkFrame networkFrame = await client.ReceiveAsync();
+                if (!string.IsNullOrWhiteSpace(networkFrame.WebSocketKey))
+                {
+                    const string eol = "\r\n"; // HTTP/1.1 defines the sequence CR LF as the end-of-line marker
+
+                    byte[] response = Encoding.UTF8.GetBytes("HTTP/1.1 101 Switching Protocols" + eol
+                        + "Connection: Upgrade" + eol
+                        + "Upgrade: websocket" + eol
+                        + "Sec-WebSocket-Accept: " + Convert.ToBase64String(
+                            System.Security.Cryptography.SHA1.Create().ComputeHash(
+                    Encoding.UTF8.GetBytes(networkFrame.WebSocketKey + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+                                )
+                            )
+                        ) + eol
+                        + eol);
+                    client.IsWebSocket = true;
+                    await client.SendAsync(response);
+                    continue;
+                }
 
                 // It is possible that when the client forcibly disconnects, it sends few bytes which are not valid for a frame.
                 // Comparing the NumberOfFrame with 0 helps us to determine whether this is the case.
-                if (networkFrame.NumberOfFrames == 0)
-                {
-                    client.CloseConnection();
-                    break;
-                }
+                //if (networkFrame.NumberOfFrames == 0)
+                //{
+                //    client.CloseConnection();
+                //    break;
+                //}
+
 
                 foreach (MessageFrame messageFrame in networkFrame.Frames)
                 {
-                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id,
-                        messageFrame.CommandType);
+                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
+                    if (messageFrame.CommandType == FrameCommandType.None || 
+                        (int)messageFrame.CommandType > Enum.GetValues<FrameCommandType>().Length) continue;
                     await messageFrameHandlerLocal.HandleAsync(messageFrame, client);
                 }
             }

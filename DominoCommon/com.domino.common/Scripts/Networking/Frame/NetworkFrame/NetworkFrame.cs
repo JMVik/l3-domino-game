@@ -20,6 +20,12 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame
         public Guid TokenClient { get; }
         public int NetworkFrameSize { get; }
         public List<MessageFrame> Frames { get; }
+        public string WebSocketKey { get; }
+
+        public NetworkFrame(string webSocketKey)
+        {
+            WebSocketKey = webSocketKey;
+        }
 
         public NetworkFrame(MessageFrame frame)
         {

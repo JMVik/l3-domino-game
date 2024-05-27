@@ -116,7 +116,7 @@ public class ClientTest
         {
             _ = stream!.Read(buffer, 0, NetworkFrame.BufferSize);
         }
-        return NetworkFrameProcess.Decode(buffer);
+        return NetworkFrameProcess.Decode(buffer, false);
     }
 
     private int GetChoiceOfUser()

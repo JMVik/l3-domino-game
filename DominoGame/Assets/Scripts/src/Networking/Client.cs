@@ -170,7 +170,7 @@ public class Client : IClient
         {
             _ = await stream.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
         }
-        return NetworkFrameProcess.Decode(buffer);
+        return NetworkFrameProcess.Decode(buffer, false);
     }
 
     public async Task SendAsync(NetworkFrame frame)

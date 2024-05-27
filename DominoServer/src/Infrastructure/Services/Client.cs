@@ -19,6 +19,9 @@ public class Client : IClient
 {
     public int Id { get; }
     public bool IsLoggedIn { get; set; } = false;
+
+    public bool? IsWebSocket { get; set; } = null;
+
     public User? User { get; set; } = null;
     private readonly TcpClient tcpClient;
     private readonly ILogger logger;
@@ -73,7 +76,7 @@ public class Client : IClient
         {
             _ = await stream!.ReadAsync(buffer.AsMemory(0, NetworkFrame.BufferSize));
         }
-        return NetworkFrameProcess.Decode(buffer);
+        return NetworkFrameProcess.Decode(buffer, IsWebSocket);
     }
 
     public async Task SendAsync(NetworkFrame frame)
@@ -93,5 +96,10 @@ public class Client : IClient
         {
             await stream!.WriteAsync(buffer);
         }
+    }
+
+    public async Task SendAsync(byte[] bytes)
+    {
+        await stream!.WriteAsync(bytes);
     }
 }

@@ -12956,11 +12956,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: host
-      value: 185.155.93.105
+      value: 127.0.0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: port
-      value: 21000
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2901020291927601809, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
+      propertyPath: useSsl
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4607031184556199062, guid: df14d692c51dcc74f932f43ea13444c0, type: 3}
       propertyPath: m_LocalPosition.x

@@ -24,6 +24,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         {
             if (frameData.Length < MessageFrame.MinimalMessageFrameSize)
             {
+                return new MessageFrame(FrameCommandType.None, string.Empty);
                 throw new FrameFormatException($"Size of the frame must be higher than {MessageFrame.MinimalMessageFrameSize} bytes");
             }
 

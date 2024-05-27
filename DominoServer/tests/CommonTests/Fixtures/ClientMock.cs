@@ -21,6 +21,9 @@ public class ClientMock : IClient, IDisposable
     public List<NetworkFrame> FramesSended { get; } = [];
     public int Id { get; set; } = idCounter++;
     public bool IsLoggedIn { get; set; } = false;
+
+    public bool? IsWebSocket { get; set; } = false;
+
     public User? User { get; set; } = null;
     public string? Password { get; set; }
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
@@ -48,6 +51,11 @@ public class ClientMock : IClient, IDisposable
     {
         FramesSended.Add(frame);
         return Task.CompletedTask;
+    }
+
+    public Task SendAsync(byte[] bytes)
+    {
+        throw new NotImplementedException();
     }
 
     public bool IsConnected()
