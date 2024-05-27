@@ -5,6 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GameGridPlacer : MonoBehaviour
 {
@@ -35,14 +36,12 @@ public class GameGridPlacer : MonoBehaviour
         {
             if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
             {
-                //HandManager.UnselectCallbackDomino(domino);
                 GameObject go = domino.gameObject;
-                go.GetComponent<Button>().interactable = false;
-                RectTransform DominoTransform = go.GetComponent<RectTransform>();
-                DominoTransform.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
+                RectTransform dominoHandTrans = go.GetComponent<RectTransform>();
+                dominoHandTrans.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
                 HandManager.dominoes.Remove(domino);
 
-                Vector3 targetPosition = new(0,0,0); // The target position to move the Domino to;
+                Vector3 targetPosition = new(0, 0, 0); // The target position to move the Domino to;
                 NearestDomino nearestDomino = null;
                 if (firstDominoPlaced)
                 {
@@ -54,15 +53,17 @@ public class GameGridPlacer : MonoBehaviour
                     firstDominoPlaced = true;
                 }
 
+                DominoBoard newDomino = CreateDominoAndPlaceIt(move, dominoHandTrans.localPosition, nearestDomino, gridValue, targetPosition);
+                Destroy(go);
+
                 UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
-                DominoBoard newDomino = go.AddComponent<DominoBoard>();
                 newDomino.Domino = move.Domino;
-                Vector3 endEulerAngles = SetOrientation(move, newDomino, newDomino.GetComponent<RectTransform>(), nearestDomino, gridValue);
+                Vector3 endEulerAngles = SetOrientation(move, newDomino, nearestDomino, gridValue);
                 dominoes.Add(newDomino);
 
-                float duration = 1.0f; // For how much time the Domino moves
+                float duration = 0.5f; // For how much time the Domino moves
 
-                StartCoroutine(MoveOverTime(DominoTransform, targetPosition, endEulerAngles, duration));
+                StartCoroutine(MoveAndRotateOverTime(newDomino.GetComponent<RectTransform>(), targetPosition, endEulerAngles, duration));
 
                 return;
             }
@@ -71,17 +72,25 @@ public class GameGridPlacer : MonoBehaviour
 
     private DominoBoard CreateDominoAndPlaceIt(MoveDto move, Vector3 position, NearestDomino nearestDomino, GameGridDto gridValue)
     {
+        return CreateDominoAndPlaceIt(move, position, nearestDomino, gridValue, position);
+    }
+    private DominoBoard CreateDominoAndPlaceIt(MoveDto move, Vector3 position, NearestDomino nearestDomino, GameGridDto gridValue, Vector3 destinationPosition)
+    {
         DominoBoard newDomino = Instantiate(gameGrid.DominoPrefab, gameGrid.GridContainer.transform);
         RectTransform newDominoRect = newDomino.GetComponent<RectTransform>();
         newDominoRect.localPosition = position;
+        newDomino.destinationPosition = destinationPosition;
 
-        newDominoRect.Rotate(SetOrientation(move, newDomino, newDominoRect, nearestDomino, gridValue));
+        if (position == destinationPosition)
+        {
+            newDominoRect.Rotate(SetOrientation(move, newDomino, nearestDomino, gridValue));
+        }
 
         newDomino.SetUp(move.Domino);
         return newDomino;
     }
 
-    private Vector3 SetOrientation(MoveDto move, DominoBoard newDomino, RectTransform newDominoRect, NearestDomino nearestDomino, GameGridDto gridValue)
+    private Vector3 SetOrientation(MoveDto move, DominoBoard newDomino, NearestDomino nearestDomino, GameGridDto gridValue)
     {
         Vector3 retour = new(0, 0, 0);
         switch (move.Orientation)
@@ -145,6 +154,7 @@ public class GameGridPlacer : MonoBehaviour
         domino.SetUp(move.Domino);
         RectTransform dominoRectTransform = domino.GetComponent<RectTransform>();
         dominoRectTransform.localPosition = new Vector3(0, 0);
+        domino.destinationPosition = new Vector3(0, 0);
 
         switch (move.Orientation)
         {
@@ -195,7 +205,7 @@ public class GameGridPlacer : MonoBehaviour
                 break;
             case Orientation.VerticalDown:
                 normalOrientation = gridValue[move.Row - 1][move.Col] == move.Domino.Side1 ||
-                                    gridValue[move.Row][move.Col - 1] == move.Domino.Side1 || 
+                                    gridValue[move.Row][move.Col - 1] == move.Domino.Side1 ||
                                     gridValue[move.Row][move.Col + 1] == move.Domino.Side1;
                 gridIndex[move.Row][move.Col] = index; gridValue[move.Row][move.Col] = normalOrientation ? move.Domino.Side1 : move.Domino.Side2;
                 gridIndex[move.Row + 1][move.Col] = index; gridValue[move.Row + 1][move.Col] = normalOrientation ? move.Domino.Side2 : move.Domino.Side1;
@@ -215,7 +225,7 @@ public class GameGridPlacer : MonoBehaviour
         }
     }
 
-    private IEnumerator MoveOverTime(Transform Domino, Vector3 endPosition, Vector3 endEulerAngles, float duration)
+    private IEnumerator MoveAndRotateOverTime(Transform Domino, Vector3 endPosition, Vector3 endEulerAngles, float duration)
     {
         Vector3 startPosition = Domino.localPosition;
         Quaternion startRotation = Domino.rotation;

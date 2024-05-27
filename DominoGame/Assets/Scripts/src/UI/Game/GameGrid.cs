@@ -18,7 +18,7 @@ public class GameGrid : MonoBehaviour
     private bool isDragging;
     private Vector3 oldMousePosition;
 
-    [Header("Grid max placement")] 
+    [Header("Grid max placement")]
     public float MaxGridX = 160f;
     public float MaxGridY = 190f;
 
@@ -142,7 +142,7 @@ public class GameGrid : MonoBehaviour
             Vector3 move = mouseCenterBased - oldPosition;
             GridContainer.transform.localPosition += move;
             float scrollFactor = Math.Min( 
-                Math.Max( (1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale), 
+                Math.Max((1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale),
                 MaxGridScale
             ) / GridContainer.transform.localScale.x;
             GridContainer.transform.localScale *= scrollFactor;
@@ -227,8 +227,8 @@ public class GameGrid : MonoBehaviour
 
     public Vector3 GetPositionOfNewDomino(MoveDto move, NearestDomino nearestDomino)
     {
-        float x = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.x;
-        float y = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.y;
+        float x = nearestDomino.Domino.destinationPosition.x;
+        float y = nearestDomino.Domino.destinationPosition.y;
 
         switch (move.Orientation)
         {

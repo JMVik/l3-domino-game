@@ -13,6 +13,7 @@ public class DominoBoard : MonoBehaviour
 
     public DominoAlignement Alignement { get; set; }
     public DominoDto Domino { get; set; }
+    public Vector3 destinationPosition { get; set; }
 
     public void SetUp(DominoDto domino)
     {
