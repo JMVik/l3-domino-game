@@ -611,6 +611,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
     - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: audioPlayer
+      value: 
+      objectReference: {fileID: 1929954812}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       propertyPath: clickFxPitch
       value: 0.5
       objectReference: {fileID: 0}
@@ -2012,10 +2016,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 297553835}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 0}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!114 &297553841
 MonoBehaviour:
@@ -2499,10 +2501,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 405530656}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 0}
   hoverFxPitch: 0.5
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 0.5
 --- !u!114 &405530661
 MonoBehaviour:
@@ -3701,10 +3701,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 559496036}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!114 &559496040
 MonoBehaviour:
@@ -5556,10 +5554,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1051795818}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!1 &1054775892
 GameObject:
@@ -6247,10 +6243,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1118896361}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!114 &1118896365
 MonoBehaviour:
@@ -7930,10 +7924,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1351278769}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 0.5
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 0.5
 --- !u!114 &1351278773
 MonoBehaviour:
@@ -8347,10 +8339,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1391489734}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!1 &1398628547
 GameObject:
@@ -8528,10 +8518,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1398628549}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!114 &1398628555
 MonoBehaviour:
@@ -9460,10 +9448,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1495555490}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!1 &1514999693
 GameObject:
@@ -10397,10 +10383,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1620213609}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 0}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!114 &1620213613
 MonoBehaviour:
@@ -10656,10 +10640,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1621016490}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 0.5
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 0.5
 --- !u!1 &1665250732
 GameObject:
@@ -10882,10 +10864,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1665250734}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 0.5
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 0.5
 --- !u!1 &1671099484
 GameObject:
@@ -11179,10 +11159,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1729124394}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 0.5
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 0.5
 --- !u!114 &1729124398
 MonoBehaviour:
@@ -13250,10 +13228,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1984794278}
-  audioFx: {fileID: 1929954810}
-  hoverFx: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+  audioPlayer: {fileID: 1929954812}
   hoverFxPitch: 1
-  clickFx: {fileID: 8300000, guid: 3f211a04407b2b748867679ec8f930d9, type: 3}
   clickFxPitch: 1
 --- !u!1 &1991606597
 GameObject:
@@ -14505,6 +14481,10 @@ PrefabInstance:
       propertyPath: hoverFx
       value: 
       objectReference: {fileID: 8300000, guid: 0e3dec6f57cbf104fa6b81e52e45d5c9, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: audioPlayer
+      value: 
+      objectReference: {fileID: 1929954812}
     - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       propertyPath: clickFxPitch
       value: 0.5
