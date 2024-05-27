@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 1025483090001821925}
   - component: {fileID: 2183537827027627868}
   - component: {fileID: 3591587786390082813}
+  - component: {fileID: 3456051151835149758}
   m_Layer: 5
   m_Name: DominoHand
   m_TagString: Untagged
@@ -276,6 +277,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3456051151835149758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5439180502679994476}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 1, b: 1, a: 1}
+  m_EffectDistance: {x: 4, y: 4}
+  m_UseGraphicAlpha: 0
 --- !u!1 &7064950205866883019
 GameObject:
   m_ObjectHideFlags: 0

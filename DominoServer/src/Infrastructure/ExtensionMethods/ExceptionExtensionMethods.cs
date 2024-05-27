@@ -18,6 +18,7 @@ public static class ExceptionExtensionMethods
         { typeof(UserNotExistingException), ErrorTypes.UserNotFound },
         { typeof(PlayerAlreadyCreatedALobbyException), ErrorTypes.CreationLobbyFailed },
         { typeof(MaxNumberOfPlayerReachedException), ErrorTypes.LobbyFull },
+        { typeof(CannotJoinRankedLobbyByCodeException), ErrorTypes.CantAccessRankedLobbyByCode },
         { typeof(PlayerAlreadyInALobbyException), ErrorTypes.AlreadyInALobby },
         { typeof(PlayerNotInALobbyException), ErrorTypes.PlayerNotInALobby },
         { typeof(LobbyNotExistingException), ErrorTypes.LobbyNotFound },

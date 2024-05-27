@@ -1,5 +1,6 @@
+using System;
 using System.Collections.Generic;
-
+using System.Globalization;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
@@ -11,12 +12,15 @@ using UnityEngine.UI;
 
 public class PanelProfile : MonoBehaviour
 {
+    private static readonly DateTime MinimumDateOfBirth = new(1900, 1, 1);
+
     [SerializeField] private TMP_Text loginText;
     [SerializeField] private TMP_Text emailText;
     [SerializeField] private TMP_Text nationalityText;
     [SerializeField] private TMP_Text signupText;
     [SerializeField] private UpdateProfileForm updateProfileForm;
     [SerializeField] private TMP_Text birthdateText;
+    [SerializeField] private TMP_Text birthdateErrorText;
     [SerializeField] private TMP_InputField actualPasswordInput;
     [SerializeField] private TMP_InputField newPasswordInput;
     [SerializeField] private TMP_InputField confirmNewPasswordInput;
@@ -69,6 +73,27 @@ public class PanelProfile : MonoBehaviour
         }
         
         string nationality = updateProfileForm.NationalityDropDown.options[updateProfileForm.NationalityDropDown.value].text;
+
+        if (!BirthdayIsValid())
+        {
+            if (updateProfileForm.BirthDateInputField.text.Length < 10)
+            {
+                if (updateProfileForm.BirthDateInputField.text == string.Empty)
+                    birthdateErrorText.text = string.Empty;
+                else
+                    birthdateErrorText.text = Translation.GetTranslation(Translation.StringType.BirthdayFormatError);
+            }
+            else
+            {
+                birthdateErrorText.text = Translation.GetTranslation(Translation.StringType.BirthdayAgeError);
+            }
+            return;
+        }
+        else
+        {
+            birthdateErrorText.text = string.Empty;
+        }
+
         client.AddToSendQueue(new List<MessageFrame>
         {
             MessageFrameBuilder.UpdateProfileFrame(new UpdateProfileDto
@@ -79,6 +104,13 @@ public class PanelProfile : MonoBehaviour
             }),
             MessageFrameBuilder.GetInfoProfileFrame()
         });
+    }
+
+    private bool BirthdayIsValid()
+    {
+        if (updateProfileForm.BirthDateInputField.text.Length != 10) return false;
+        if (!DateTime.TryParseExact(updateProfileForm.BirthDateInputField.text, "dd/MM/yyyy", null, DateTimeStyles.None, out DateTime datetime)) return false;
+        return datetime >= MinimumDateOfBirth;
     }
 
     private bool NeedToSendUpdate()

@@ -27,6 +27,36 @@ public class RegistrationForm : MonoBehaviour
 
     private string previousBirthdayValue = string.Empty;
 
+    private void Start()
+    {
+        LoginInput.onEndEdit.AddListener(OnEndEdit);
+        EmailInput.onEndEdit.AddListener(OnEndEdit);
+        BirthdayInput.onEndEdit.AddListener(OnEndEdit);
+        PasswordInput.InputPassword.onEndEdit.AddListener(OnEndEdit);
+        ConfirmPasswordInput.InputPassword.onEndEdit.AddListener(OnEndEdit);
+
+        LoginInput.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
+        PasswordInput.InputPassword.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
+
+        CheckForValidRegistration();
+    }
+
+    private void OnEndEdit(string text)
+    {
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        {
+            OnSubmit(text);
+        }
+    }
+
+    private void OnSubmit(string text)
+    {
+        if (!IsThereAnyEmptyFields() && PasswordsAreTheSame() && EmailIsValid() && BirthdayIsValid())
+        {
+            Register();
+        }
+    }
+
     public void InputsOnValueChanged()
     {
         CheckForValidRegistration();

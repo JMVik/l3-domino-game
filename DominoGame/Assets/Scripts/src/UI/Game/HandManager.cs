@@ -4,14 +4,18 @@ using System.Linq;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HandManager : MonoBehaviour
 {
+    private const int MultiplicatorForDominoPosition = 15;
     [SerializeField] private GameObject dominoPrefab;
 
     public static readonly List<DominoHand> dominoes = new();
 
     public event Action<DominoDto> DominoSelectedEvent;
+
+    private List<DominoHand> possibleDominoes = new();
 
     public void SetUpHand(HandDto hand)
     {
@@ -30,6 +34,7 @@ public class HandManager : MonoBehaviour
                 domino.DominoSelectedEvent -= DominoSelectedCallback;
                 Destroy(domino.gameObject);
                 dominoes.Remove(domino);
+                possibleDominoes.Clear();
                 return;
             }
         }
@@ -42,11 +47,57 @@ public class HandManager : MonoBehaviour
         item.DominoSelectedEvent += DominoSelectedCallback;
         item.SetUp(domino);
         dominoes.Add(item);
+        possibleDominoes.Clear();
+    }
+
+    public void PutDominoInEvidence(DominoDto playableDomino)
+    {
+        foreach (DominoHand domino in dominoes)
+        {
+            if (DominoEqual(domino, playableDomino))
+            {
+                domino.transform.localPosition += Vector3.up * MultiplicatorForDominoPosition;
+                possibleDominoes.Add(domino);
+            }
+        }
+    }
+
+    public void PutSelectedDominoInEvidence(DominoDto playableDomino)
+    {
+        foreach (DominoHand domino in dominoes)
+        {
+            if (possibleDominoes.Contains(domino))
+            {
+                if (DominoEqual(domino, playableDomino))
+                {
+                    domino.GetComponentInChildren<Outline>().enabled = true;
+                }
+                else
+                {
+                    domino.GetComponentInChildren<Outline>().enabled = false;
+                }
+            }
+        }
+    }
+
+    public bool DominoEqual(DominoHand dominoInHand, DominoDto dominoDto)
+    {
+        return (dominoInHand.Domino.Side1 == dominoDto.Side1 && dominoInHand.Domino.Side2 == dominoDto.Side2)
+            || (dominoInHand.Domino.Side1 == dominoDto.Side2 && dominoInHand.Domino.Side2 == dominoDto.Side1);
+    }
+
+    public void ClearDominoOutlines()
+    {
+        foreach (DominoHand domino in dominoes)
+        {
+            domino.GetComponentInChildren<Outline>().enabled = false;
+        }
     }
 
     private void DominoSelectedCallback(DominoDto domino)
     {
         DominoSelectedEvent?.Invoke(domino);
+        PutSelectedDominoInEvidence(domino);
     }
 
     /*public void UnselectCallbackDomino(DominoHand domino)

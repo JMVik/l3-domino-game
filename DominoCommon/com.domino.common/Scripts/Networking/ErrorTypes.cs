@@ -24,6 +24,7 @@
         AlreadyInALobby,
         PlayerNotInALobby,
         LobbyNotFound,
+        CantAccessRankedLobbyByCode,
 
         // Chat
         UserAlreadyConnectedToChat,

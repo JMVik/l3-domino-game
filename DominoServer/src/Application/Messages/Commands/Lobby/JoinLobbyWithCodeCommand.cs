@@ -31,6 +31,11 @@ public class JoinLobbyWithCodeCommandHandler(ILobbyManager lobbyManager) : IComm
             throw new MaxNumberOfPlayerReachedException("The limit of player in the lobby has been reached");
         }
 
+        if (lobby.Ranked)
+        {
+            throw new CannotJoinRankedLobbyByCodeException("You cannot join a ranked lobby with a code");
+        }
+
         lobbyManager.AddPlayerToLobby(request.JoiningPlayer, lobby.Id);
 
         return Task.FromResult(lobby);

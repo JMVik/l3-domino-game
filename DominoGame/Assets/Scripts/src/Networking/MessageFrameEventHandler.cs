@@ -23,6 +23,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseDto> ConnectionResponseEvent;
     public event Action<ResponseDto> DisconnectionResponseEvent;
     public event Action<ResponseObjectDto<LobbiesInfoDto>> GetAllLobbiesResponseEvent;
+    public event Action<ResponseObjectDto<LobbiesInfoDto>> GetLobbiesWithNameResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> CreateLobbyResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
@@ -73,6 +74,9 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.GetAllLobbies:
                 GetAllLobbiesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesInfoDto>>());
+                break;
+            case FrameCommandType.GetLobbiesWithName:
+                GetLobbiesWithNameResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesInfoDto>>());
                 break;
             case FrameCommandType.CreationLobby:
                 CreateLobbyResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbyDto>>());

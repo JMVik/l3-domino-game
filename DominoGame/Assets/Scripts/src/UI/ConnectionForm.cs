@@ -16,8 +16,8 @@ public class ConnectionForm : MonoBehaviour
 
     private void Start()
     {
-        LoginInput.onSubmit.AddListener(OnSubmit);
-        PasswordInput.InputPassword.onSubmit.AddListener(OnSubmit);
+        LoginInput.onEndEdit.AddListener(OnEndEdit);
+        PasswordInput.InputPassword.onEndEdit.AddListener(OnEndEdit);
 
         LoginInput.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
         PasswordInput.InputPassword.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
@@ -27,8 +27,16 @@ public class ConnectionForm : MonoBehaviour
 
     private void OnDestroy()
     {
-        LoginInput.onSubmit.RemoveListener(OnSubmit);
-        PasswordInput.InputPassword.onSubmit.RemoveListener(OnSubmit);
+        LoginInput.onEndEdit.RemoveListener(OnEndEdit);
+        PasswordInput.InputPassword.onEndEdit.RemoveListener(OnEndEdit);
+    }
+
+    private void OnEndEdit(string text)
+    {
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        {
+            OnSubmit(text);
+        }
     }
 
     private void OnSubmit(string text)

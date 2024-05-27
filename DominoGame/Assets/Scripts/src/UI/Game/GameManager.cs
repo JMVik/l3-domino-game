@@ -157,6 +157,9 @@ public class GameManager : MonoBehaviour
             gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StopTurn();
             userIdPlaying = dto.IdUserPlaying;
             gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn(dto.Timer.Duration);
+            gameGrid.CachePossiblesMoves(null);
+            gameGrid.ClearPossiblesMoves();
+            handManager.ClearDominoOutlines();
         }
     }
 
@@ -173,6 +176,14 @@ public class GameManager : MonoBehaviour
     private void PossiblesMovesCallback(PossibleMovesDto dto)
     {
         gameGrid.CachePossiblesMoves(dto);
+        HashSet<DominoDto> dominoAlreadyPutInEvidence = new();
+        foreach (MoveDto move in dto.Moves)
+        {
+            if (dominoAlreadyPutInEvidence.Add(move.Domino))
+            {
+                handManager.PutDominoInEvidence(move.Domino);
+            }
+        }
     }
 
     private void DominoSelectedCallback(DominoDto domino)
