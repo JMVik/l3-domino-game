@@ -24,11 +24,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1607847632896
-    m_Localized: "Est\xE1s en el menu principal.\nTienes las opciones de:\n\n- Unirte
+    m_Localized: "Estas en el menu principal.\nTienes las opciones de:\n\n- Unirte
       directamente a una partida \"Clasificada\", donde el objetivo es de alcanzar
       la mayor cantidad de puntos posible.\n- Acceder a una lista de salas, as\xED
-      c\xF3mo crear una o acceder apretando el bot\xF3n \"Salas\"\n- Consultar tu
-      perfil\n- Acceder a tus par\xE1metros \n- Desconectarte de tu cuenta\n"
+      como crear una o acceder apretando el boton \"Salas\"\n- Consultar tu perfil\n-
+      Acceder a tus parametros \n- Desconectarte de tu cuenta\n"
     m_Metadata:
       m_Items: []
   - m_Id: 2885646540800
