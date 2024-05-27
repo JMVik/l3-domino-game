@@ -14,6 +14,31 @@ public class ConnectionForm : MonoBehaviour
 
     public event Action ConnectionButtonClicked;
 
+    private void Start()
+    {
+        LoginInput.onSubmit.AddListener(OnSubmit);
+        PasswordInput.InputPassword.onSubmit.AddListener(OnSubmit);
+
+        LoginInput.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
+        PasswordInput.InputPassword.onValueChanged.AddListener(delegate { InputsOnValueChanged(); });
+
+        CheckForValidInputs();
+    }
+
+    private void OnDestroy()
+    {
+        LoginInput.onSubmit.RemoveListener(OnSubmit);
+        PasswordInput.InputPassword.onSubmit.RemoveListener(OnSubmit);
+    }
+
+    private void OnSubmit(string text)
+    {
+        if (!IsThereAnyEmptyFields())
+        {
+            Connect();
+        }
+    }
+
     public void InputsOnValueChanged()
     {
         CheckForValidInputs();
