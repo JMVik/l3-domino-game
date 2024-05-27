@@ -8,6 +8,8 @@ TagManager:
   - MainThread
   - Chat
   - ChatManager
+  - MusicSource
+  - EffectSource
   layers:
   - Default
   - TransparentFX

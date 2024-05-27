@@ -594,6 +594,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: HelpPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 506234338}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: audioFx
+      value: 
+      objectReference: {fileID: 1929954810}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8090952105482477206, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       propertyPath: m_text
       value: "Pour cr\xE9er un compte, cliquez sur \"Inscription\"\nSi vous en poss\xE9dez
@@ -606,6 +630,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1694333115402310933, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 116418474}
+    - targetCorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 506234339}
   m_SourcePrefab: {fileID: 100100000, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
 --- !u!224 &116418470 stripped
 RectTransform:
@@ -1834,6 +1861,8 @@ GameObject:
   - component: {fileID: 297553836}
   - component: {fileID: 297553835}
   - component: {fileID: 297553839}
+  - component: {fileID: 297553840}
+  - component: {fileID: 297553841}
   m_Layer: 5
   m_Name: RegisterButton
   m_TagString: Untagged
@@ -1970,6 +1999,69 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 5, y: -5}
   m_UseGraphicAlpha: 1
+--- !u!114 &297553840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297553833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 297553835}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 1
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 1
+--- !u!114 &297553841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297553833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 297553840}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 297553840}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &299090586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2163,6 +2255,22 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &314755575 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 922806779}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &314755576 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 922806779}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314755575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &356126095
 GameObject:
   m_ObjectHideFlags: 0
@@ -2228,6 +2336,8 @@ GameObject:
   - component: {fileID: 405530657}
   - component: {fileID: 405530656}
   - component: {fileID: 405530659}
+  - component: {fileID: 405530660}
+  - component: {fileID: 405530661}
   m_Layer: 5
   m_Name: ReturnButton
   m_TagString: Untagged
@@ -2376,6 +2486,69 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 5, y: -5}
   m_UseGraphicAlpha: 1
+--- !u!114 &405530660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405530654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 405530656}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 0.5
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 0.5
+--- !u!114 &405530661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405530654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 405530660}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 405530660}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &415418980
 GameObject:
   m_ObjectHideFlags: 0
@@ -2917,6 +3090,78 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &506234336 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 116418469}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &506234337 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 116418469}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506234336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &506234338 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7124947867536783079, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 116418469}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506234336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &506234339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506234336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 506234337}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 506234337}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3305,6 +3550,8 @@ GameObject:
   - component: {fileID: 559496037}
   - component: {fileID: 559496036}
   - component: {fileID: 559496035}
+  - component: {fileID: 559496039}
+  - component: {fileID: 559496040}
   m_Layer: 5
   m_Name: AskResetButton
   m_TagString: Untagged
@@ -3441,6 +3688,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 559496033}
   m_CullTransparentMesh: 1
+--- !u!114 &559496039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559496033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 559496036}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 1
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 1
+--- !u!114 &559496040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559496033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 559496039}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 559496039}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &590039767
 GameObject:
   m_ObjectHideFlags: 0
@@ -4325,6 +4635,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: HelpPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 1944948100}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: audioFx
+      value: 
+      objectReference: {fileID: 1929954810}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8090952105482477206, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       propertyPath: m_text
       value: "Afin de vous inscrire, vous devez indiquer :\n - un pseudo que les
@@ -4341,6 +4675,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1694333115402310933, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 922806784}
+    - targetCorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1944948101}
   m_SourcePrefab: {fileID: 100100000, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
 --- !u!224 &922806780 stripped
 RectTransform:
@@ -5023,7 +5360,6 @@ GameObject:
   - component: {fileID: 1051795819}
   - component: {fileID: 1051795818}
   - component: {fileID: 1051795822}
-  - component: {fileID: 1051795825}
   - component: {fileID: 1051795824}
   - component: {fileID: 1051795823}
   m_Layer: 5
@@ -5220,107 +5556,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1051795818}
-  audioFx: {fileID: 1051795825}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 1
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 1
---- !u!82 &1051795825
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051795816}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1054775892
 GameObject:
   m_ObjectHideFlags: 0
@@ -5856,6 +6096,8 @@ GameObject:
   - component: {fileID: 1118896362}
   - component: {fileID: 1118896361}
   - component: {fileID: 1118896360}
+  - component: {fileID: 1118896364}
+  - component: {fileID: 1118896365}
   m_Layer: 5
   m_Name: ResetButton
   m_TagString: Untagged
@@ -5992,6 +6234,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118896358}
   m_CullTransparentMesh: 1
+--- !u!114 &1118896364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118896358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1118896361}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 1
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 1
+--- !u!114 &1118896365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118896358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1118896364}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1118896364}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1131684844
 GameObject:
   m_ObjectHideFlags: 0
@@ -7462,6 +7767,8 @@ GameObject:
   - component: {fileID: 1351278770}
   - component: {fileID: 1351278769}
   - component: {fileID: 1351278768}
+  - component: {fileID: 1351278772}
+  - component: {fileID: 1351278773}
   m_Layer: 5
   m_Name: ReturnButton
   m_TagString: Untagged
@@ -7610,6 +7917,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1351278766}
   m_CullTransparentMesh: 1
+--- !u!114 &1351278772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351278766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1351278769}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 0.5
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 0.5
+--- !u!114 &1351278773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351278766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1351278772}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1351278772}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1374738974
 GameObject:
   m_ObjectHideFlags: 0
@@ -7620,9 +7990,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1374738976}
   - component: {fileID: 1374738975}
+  - component: {fileID: 1374738977}
   m_Layer: 0
-  m_Name: Audio Source
-  m_TagString: Untagged
+  m_Name: MusicSource
+  m_TagString: MusicSource
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7738,6 +8109,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1374738977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374738974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67d0ddbc7881d4b46bb3f6ae5da9ce37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioSource: {fileID: 1374738975}
 --- !u!1 &1391489730
 GameObject:
   m_ObjectHideFlags: 0
@@ -7752,7 +8136,6 @@ GameObject:
   - component: {fileID: 1391489734}
   - component: {fileID: 1391489733}
   - component: {fileID: 1391489732}
-  - component: {fileID: 1391489739}
   - component: {fileID: 1391489738}
   - component: {fileID: 1391489737}
   m_Layer: 5
@@ -7964,107 +8347,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1391489734}
-  audioFx: {fileID: 1391489739}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 1
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 1
---- !u!82 &1391489739
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1391489730}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1398628547
 GameObject:
   m_ObjectHideFlags: 0
@@ -8078,7 +8365,6 @@ GameObject:
   - component: {fileID: 1398628550}
   - component: {fileID: 1398628549}
   - component: {fileID: 1398628552}
-  - component: {fileID: 1398628554}
   - component: {fileID: 1398628553}
   - component: {fileID: 1398628555}
   m_Layer: 5
@@ -8242,107 +8528,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1398628549}
-  audioFx: {fileID: 1398628554}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 1
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 1
---- !u!82 &1398628554
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1398628547}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &1398628555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9059,7 +9249,6 @@ GameObject:
   - component: {fileID: 1495555490}
   - component: {fileID: 1495555489}
   - component: {fileID: 1495555488}
-  - component: {fileID: 1495555495}
   - component: {fileID: 1495555494}
   - component: {fileID: 1495555493}
   m_Layer: 5
@@ -9271,107 +9460,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1495555490}
-  audioFx: {fileID: 1495555495}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 1
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 1
---- !u!82 &1495555495
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1495555486}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1514999693
 GameObject:
   m_ObjectHideFlags: 0
@@ -10138,6 +10231,8 @@ GameObject:
   - component: {fileID: 1620213609}
   - component: {fileID: 1620213608}
   - component: {fileID: 1620213607}
+  - component: {fileID: 1620213612}
+  - component: {fileID: 1620213613}
   m_Layer: 5
   m_Name: HelpButton
   m_TagString: Untagged
@@ -10289,6 +10384,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1620213605}
   m_CullTransparentMesh: 1
+--- !u!114 &1620213612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620213605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1620213609}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 1
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 1
+--- !u!114 &1620213613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620213605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1620213612}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1620213612}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1621016488
 GameObject:
   m_ObjectHideFlags: 0
@@ -10302,7 +10460,6 @@ GameObject:
   - component: {fileID: 1621016491}
   - component: {fileID: 1621016490}
   - component: {fileID: 1621016493}
-  - component: {fileID: 1621016496}
   - component: {fileID: 1621016495}
   - component: {fileID: 1621016494}
   m_Layer: 5
@@ -10499,107 +10656,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1621016490}
-  audioFx: {fileID: 1621016496}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 0.5
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 0.5
---- !u!82 &1621016496
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621016488}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1665250732
 GameObject:
   m_ObjectHideFlags: 0
@@ -10613,7 +10674,6 @@ GameObject:
   - component: {fileID: 1665250735}
   - component: {fileID: 1665250734}
   - component: {fileID: 1665250737}
-  - component: {fileID: 1665250740}
   - component: {fileID: 1665250739}
   - component: {fileID: 1665250738}
   m_Layer: 5
@@ -10822,107 +10882,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1665250734}
-  audioFx: {fileID: 1665250740}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 0.5
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 0.5
---- !u!82 &1665250740
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665250732}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1671099484
 GameObject:
   m_ObjectHideFlags: 0
@@ -11052,6 +11016,8 @@ GameObject:
   - component: {fileID: 1729124395}
   - component: {fileID: 1729124394}
   - component: {fileID: 1729124393}
+  - component: {fileID: 1729124397}
+  - component: {fileID: 1729124398}
   m_Layer: 5
   m_Name: ReturnButton
   m_TagString: Untagged
@@ -11200,6 +11166,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729124391}
   m_CullTransparentMesh: 1
+--- !u!114 &1729124397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729124391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1729124394}
+  audioFx: {fileID: 1929954810}
+  hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+  hoverFxPitch: 0.5
+  clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+  clickFxPitch: 0.5
+--- !u!114 &1729124398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729124391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1729124397}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1729124397}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &1739585167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12562,6 +12591,204 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5453298277882569357, guid: 638b5b007950acf4a9c082a64dd330e0, type: 3}
   m_PrefabInstance: {fileID: 1729202814886325296}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1929954808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1929954811}
+  - component: {fileID: 1929954810}
+  - component: {fileID: 1929954812}
+  m_Layer: 0
+  m_Name: EffectSource
+  m_TagString: EffectSource
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1929954810
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929954808}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1929954811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929954808}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 788.87415, y: 460.7209, z: -5.8147593}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1929954812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929954808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 487d136ba5500fc4b9ddbd7fdc758883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioSource: {fileID: 1929954810}
+--- !u!114 &1944948100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7124947867536783079, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 922806779}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314755575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1944948101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314755575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 314755576}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 314755576}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1945177941
 GameObject:
   m_ObjectHideFlags: 0
@@ -12815,7 +13042,6 @@ GameObject:
   - component: {fileID: 1984794279}
   - component: {fileID: 1984794278}
   - component: {fileID: 1984794282}
-  - component: {fileID: 1984794285}
   - component: {fileID: 1984794284}
   - component: {fileID: 1984794283}
   m_Layer: 5
@@ -13024,107 +13250,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 1984794278}
-  audioFx: {fileID: 1984794285}
+  audioFx: {fileID: 1929954810}
   hoverFx: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
   hoverFxPitch: 1
   clickFx: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
   clickFxPitch: 1
---- !u!82 &1984794285
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984794276}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1991606597
 GameObject:
   m_ObjectHideFlags: 0
@@ -14359,6 +14489,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: HelpPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 6469176983204036639}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: audioFx
+      value: 
+      objectReference: {fileID: 1929954810}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b53117ad7817384db6d2ab636f67524, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFx
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e21de9f42fe2ad40a82481307a4d171, type: 3}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: clickFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      propertyPath: hoverFxPitch
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14366,6 +14520,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1694333115402310933, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6469176983204036636}
+    - targetCorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6469176983204036640}
   m_SourcePrefab: {fileID: 100100000, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
 --- !u!1 &6469176983204036634 stripped
 GameObject:
@@ -14423,6 +14580,78 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &6469176983204036637 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4222218540439734008, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 6469176983204036633}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6469176983204036638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7294787356627401705, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 6469176983204036633}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6469176983204036637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b614153a48bf598419dc5d28ca0ac890, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6469176983204036639 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7124947867536783079, guid: d4f9ddf1690ac644baddb9cf1603cf9e, type: 3}
+  m_PrefabInstance: {fileID: 6469176983204036633}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6469176983204036637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6469176983204036640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6469176983204036637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6469176983204036638}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: HoverSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6469176983204036638}
+          m_TargetAssemblyTypeName: ButtonFX, Assembly-CSharp
+          m_MethodName: ClickSound
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &7139638374273645978
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14627,3 +14856,4 @@ SceneRoots:
   - {fileID: 1975825667}
   - {fileID: 1868882748561109709}
   - {fileID: 1374738976}
+  - {fileID: 1929954811}
