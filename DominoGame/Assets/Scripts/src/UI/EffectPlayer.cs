@@ -2,31 +2,21 @@ using UnityEngine;
 
 public class EffectPlayer : MonoBehaviour
 {
-    private static EffectPlayer instance = null;
-    public static EffectPlayer Instance
-    {
-        get { return instance; }
-    }
-    [SerializeField] private AudioSource audioSource;
-    private AudioClip hoverClip;
-    private AudioClip clickClip;
+    public static EffectPlayer Instance { get; private set; }
+    [SerializeField] private AudioClip hoverClip;
+    [SerializeField] private AudioClip clickClip;
     private const int MaxSliderValue = 100;
 
-    void Awake()
+    private void Awake()
     {
-        if (instance != null && instance != this)
+        GameObject[] objs = GameObject.FindGameObjectsWithTag("EffectSource");
+        if (objs.Length > 1)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
             return;
         }
-        else
-        {
-            instance = this;
-        }
-        DontDestroyOnLoad(this.gameObject);
-
-        hoverClip = Resources.Load<AudioClip>("Audios/hover_effect");
-        clickClip = Resources.Load<AudioClip>("Audios/click_effect");
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
 
         LoadVolumeSettings();
     }
@@ -36,19 +26,19 @@ public class EffectPlayer : MonoBehaviour
         // Load volume preferences from the client
         float effectVolume = PlayerPrefs.GetFloat("SoundEffectsVolume", MaxSliderValue);
 
-        audioSource.volume = effectVolume;
-        Debug.Log("Effect Volume set to: " + audioSource.volume);
+        Instance.GetComponent<AudioSource>().volume = effectVolume;
+        Debug.Log("Effect Volume set to: " + Instance.GetComponent<AudioSource>().volume);
     }
 
     public void PlayHoverSoundEffect(float pitch)
     {
-        audioSource.pitch = pitch;
-        audioSource.PlayOneShot(hoverClip);
+        Instance.GetComponent<AudioSource>().pitch = pitch;
+        Instance.GetComponent<AudioSource>().PlayOneShot(hoverClip);
     }
 
     public void PlayClickSoundEffect(float pitch)
     {
-        audioSource.pitch = pitch;
-        audioSource.PlayOneShot(clickClip);
+        Instance.GetComponent<AudioSource>().pitch = pitch;
+        Instance.GetComponent<AudioSource>().PlayOneShot(clickClip);
     }
 }

@@ -16,6 +16,7 @@ public class ButtonFX : MonoBehaviour
 
     public void ClickSound()
     {
+        Debug.Log(button.name);
         if (!button.interactable) return;
         audioPlayer.PlayClickSoundEffect(clickFxPitch);
     }
