@@ -63,6 +63,10 @@ public class MenuPlayPrincipal : MonoBehaviour
         Application.Quit();
     }
 
+    public void GoToTutorial()
+    {
+        SceneManager.LoadScene("TutorialScene");
+    }
     private void JoinLobbyCallback(ResponseObjectDto<LobbyDto> dto)
     {
         if (dto.OkResult)
