@@ -75,20 +75,7 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 NetworkFrame networkFrame = await client.ReceiveAsync();
                 if (!string.IsNullOrWhiteSpace(networkFrame.WebSocketKey))
                 {
-                    const string eol = "\r\n"; // HTTP/1.1 defines the sequence CR LF as the end-of-line marker
-
-                    byte[] response = Encoding.UTF8.GetBytes("HTTP/1.1 101 Switching Protocols" + eol
-                        + "Connection: Upgrade" + eol
-                        + "Upgrade: websocket" + eol
-                        + "Sec-WebSocket-Accept: " + Convert.ToBase64String(
-                            System.Security.Cryptography.SHA1.Create().ComputeHash(
-                    Encoding.UTF8.GetBytes(networkFrame.WebSocketKey + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
-                                )
-                            )
-                        ) + eol
-                        + eol);
-                    client.IsWebSocket = true;
-                    await client.SendAsync(response);
+                    await SendWebSocketHandshake(client, networkFrame);
                     continue;
                 }
 
@@ -100,12 +87,13 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 //    break;
                 //}
 
-
                 foreach (MessageFrame messageFrame in networkFrame.Frames)
                 {
                     logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
-                    if (messageFrame.CommandType == FrameCommandType.None || 
-                        (int)messageFrame.CommandType > Enum.GetValues<FrameCommandType>().Length) continue;
+                    if (messageFrame.CommandType == FrameCommandType.None || (int)messageFrame.CommandType > Enum.GetValues<FrameCommandType>().Length)
+                    {
+                        continue;
+                    }
                     await messageFrameHandlerLocal.HandleAsync(messageFrame, client);
                 }
             }
@@ -127,5 +115,23 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
             clients.Remove(client);
         }
         logger.LogInformation("Client {id} removed from clients", client.Id);
+    }
+
+    private static async Task SendWebSocketHandshake(IClient client, NetworkFrame networkFrame)
+    {
+        const string eol = "\r\n"; // HTTP/1.1 defines the sequence CR LF as the end-of-line marker
+
+        byte[] response = Encoding.UTF8.GetBytes("HTTP/1.1 101 Switching Protocols" + eol
+            + "Connection: Upgrade" + eol
+            + "Upgrade: websocket" + eol
+            + "Sec-WebSocket-Accept: " + Convert.ToBase64String(
+                System.Security.Cryptography.SHA1.Create().ComputeHash(
+                    Encoding.UTF8.GetBytes(networkFrame.WebSocketKey + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+                    )
+                )
+            ) + eol
+            + eol);
+        client.IsWebSocket = true;
+        await client.SendAsync(response);
     }
 }

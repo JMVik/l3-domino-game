@@ -31,7 +31,7 @@ public class MenuPrincipal : MonoBehaviour
 
     private void Start()
     {
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[idLanguageUsed];
+        //LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[idLanguageUsed];
 
         Networking.Instance.ConnectionEvent += NetworkingConnectionCallback;
 

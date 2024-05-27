@@ -18,11 +18,10 @@ namespace Infrastructure.Services;
 public class Client : IClient
 {
     public int Id { get; }
-    public bool IsLoggedIn { get; set; } = false;
-
+    public bool IsLoggedIn { get; set; }
     public bool? IsWebSocket { get; set; } = null;
-
     public User? User { get; set; } = null;
+
     private readonly TcpClient tcpClient;
     private readonly ILogger logger;
     private readonly NetworkStream? stream;
@@ -41,9 +40,18 @@ public class Client : IClient
             return;
         }
 
-        useSsl = true;
-        sslStream = new SslStream(tcpClient.GetStream(), false);
-        sslStream.AuthenticateAsServer(serverCertificate, clientCertificateRequired: false, checkCertificateRevocation: true);
+        try
+        {
+            sslStream = new SslStream(tcpClient.GetStream(), false);
+            sslStream.AuthenticateAsServer(serverCertificate, clientCertificateRequired: false, checkCertificateRevocation: true);
+            useSsl = true;
+        }
+        catch
+        {
+            sslStream = new SslStream(tcpClient.GetStream(), false);
+            sslStream.AuthenticateAsServer(serverCertificate, clientCertificateRequired: false, checkCertificateRevocation: true);
+            useSsl = true;
+        }
     }
 
     public bool IsConnected()
@@ -86,7 +94,7 @@ public class Client : IClient
             logger.LogInformation("Sending [{commandType}] to client {clientId} : {message}", messageFrame.CommandType, Id, messageFrame.Message);
         }
 
-        byte[] buffer = NetworkFrameProcess.Encode(frame);
+        byte[] buffer = NetworkFrameProcess.Encode(frame, IsWebSocket);
 
         if (useSsl)
         {
@@ -100,6 +108,13 @@ public class Client : IClient
 
     public async Task SendAsync(byte[] bytes)
     {
-        await stream!.WriteAsync(bytes);
+        if (useSsl)
+        {
+            await sslStream!.WriteAsync(bytes);
+        }
+        else
+        {
+            await stream!.WriteAsync(bytes);
+        }
     }
 }

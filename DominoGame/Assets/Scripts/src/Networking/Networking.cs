@@ -1,9 +1,13 @@
 using System;
+using System.Security.Authentication;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
-using NativeWebSocket;
+
 using UnityEngine;
+
+using WebSocketSharp;
 
 public class Networking : MonoBehaviour
 {
@@ -30,10 +34,11 @@ public class Networking : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
-        client = new ClientMock();
-        //client = new ClientWebSocket(host, port);
-        //client = mock ? new ClientMock() : new Client(port, host, useSsl, targetHost);
+#if UNITY_WEBGL
+        client = mock ? new ClientMock() : new ClientWebSocket(port, host);
+#else
+        client = mock ? new ClientMock() : new Client(port, host, useSsl, targetHost);
+#endif
         try
         {
             client.Start();
@@ -48,37 +53,13 @@ public class Networking : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private async void Start()
+    private void OnDisable()
     {
-        socket = new WebSocket($"ws://{host}:{port}");
-        socket.OnOpen += async () =>
-        {
-            Debug.Log("Connected");
-            await socket.Send(NetworkFrameProcess.Encode(new NetworkFrame(MessageFrameBuilder.ConnectionFrame(
-                new LoggingDto()
-                {
-                    Login = "test",
-                    Password = "testtest1"
-                }))));
-        };
-        Debug.Log("Connecting websocket 1");
-        await socket.Connect();
-        Debug.Log("Connecting websocket 2");
-    }
-    
-    private async void OnDisable()
-    {
-        if (socket != null)
-        {
-            Debug.Log("Closing websocket 1");
-            await socket.Close();
-            Debug.Log("Closing websocket 2");
-        }
         if (!isActive || !IsConnected)
         {
             return;
         }
-        //client.Stop();
+        client.Stop();
     }
 
     public void RetryConnection()

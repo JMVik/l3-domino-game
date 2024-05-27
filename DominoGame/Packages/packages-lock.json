@@ -6,6 +6,13 @@
       "source": "local",
       "dependencies": {}
     },
+    "com.mikeschweitzer.websocket": {
+      "version": "https://github.com/mikerochip/unity-websocket.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "1eef7da992462c212716960b088e74621180c176"
+    },
     "com.unity.2d.animation": {
       "version": "9.1.0",
       "depth": 1,

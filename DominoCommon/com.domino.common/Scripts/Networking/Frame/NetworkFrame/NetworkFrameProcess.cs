@@ -6,11 +6,113 @@ using System.Text.RegularExpressions;
 
 namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame
 {
+    using System.IO;
+
     using MessageFrame;
 
     public static class NetworkFrameProcess
     {
-        public static byte[] Encode(NetworkFrame networkFrame)
+        public static byte[] Encode(NetworkFrame networkFrame, bool? isWebSocket = null)
+        {
+            byte[] encodedBytes = EncodeBytes(networkFrame);
+            if (isWebSocket is null || !isWebSocket.Value)
+            {
+                return encodedBytes;
+            }
+
+            return CreateWebSocketFrame(encodedBytes);
+        }
+
+        public static NetworkFrame Decode(byte[] data, bool? isWebSocket = null)
+        {
+            if (isWebSocket is null)
+            {
+                string firstBytes = Encoding.UTF8.GetString(data, 0, 6);
+                if (firstBytes.StartsWith("GET"))
+                {
+                    string bytesString = Encoding.UTF8.GetString(data);
+                    string webSocketKey = new Regex("Sec-WebSocket-Key: (.*)").Match(bytesString).Groups[1].Value.Trim();
+                    return new NetworkFrame(webSocketKey);
+                }
+            }
+            else if (!isWebSocket.Value)
+            {
+                return DecodeBytes(data);
+            }
+
+            try
+            {
+                // Source code @ https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_server
+                _ = (data[0] & 0b10000000) != 0;
+                bool mask = (data[1] & 0b10000000) != 0; // must be true, "All messages from the client to the server have this bit set"
+                _ = data[0] & 0b00001111; // expecting 1 - text message
+                int offset = 2;
+                ulong msglen = data[1] & (ulong)0b01111111;
+
+                if (msglen == 126)
+                {
+                    // bytes are reversed because websocket will print them in Big-Endian, whereas
+                    // BitConverter will want them arranged in little-endian on windows
+                    msglen = BitConverter.ToUInt16(new[] { data[3], data[2] }, 0);
+                    offset = 4;
+                }
+                else if (msglen == 127)
+                {
+                    // To test the below code, we need to manually buffer larger messages — since the NIC's autobuffering
+                    // may be too latency-friendly for this code to run (that is, we may have only some of the bytes in this
+                    // websocket frame available through client.Available).
+                    msglen = BitConverter.ToUInt64(new[] { data[9], data[8], data[7], data[6], data[5], data[4], data[3], data[2] }, 0);
+                    offset = 10;
+                }
+
+                if (mask)
+                {
+                    byte[] decoded = new byte[msglen];
+                    byte[] masks = { data[offset], data[offset + 1], data[offset + 2], data[offset + 3] };
+                    offset += 4;
+
+                    for (ulong i = 0; i < msglen; i++)
+                    {
+                        decoded[i] = (byte)(data[(ulong)offset + i] ^ masks[i % 4]);
+                    }
+
+                    return DecodeBytes(decoded);
+                }
+
+                return DecodeBytes(data);
+            }
+            catch
+            {
+                return new NetworkFrame(0, 0, Guid.Empty, 0, new List<MessageFrame>());
+            }
+        }
+
+        private static NetworkFrame DecodeBytes(byte[] data)
+        {
+            byte[] bytesNumberOfFrames = data.GetNetworkFrameByte(NetworkFrameFields.NumberOfFrames);
+            short numberOfFrames = BitConverter.ToInt16(bytesNumberOfFrames, 0);
+
+            byte[] bytesUserId = data.GetNetworkFrameByte(NetworkFrameFields.UserId);
+            long userId = BitConverter.ToInt64(bytesUserId, 0);
+
+            byte[] bytesTokenClient = data.GetNetworkFrameByte(NetworkFrameFields.TokenClient);
+            Guid tokenClient = new Guid(bytesTokenClient);
+
+            byte[] bytesNetworkFrameSize = data.GetNetworkFrameByte(NetworkFrameFields.NetworkFrameSize);
+            int networkFrameSize = BitConverter.ToInt32(bytesNetworkFrameSize, 0);
+
+            List<MessageFrame> messageFrames = new List<MessageFrame>();
+            int currentOffset = NetworkFrame.IndexFirstFrame;
+            for (short i = 0; i < numberOfFrames; i++)
+            {
+                MessageFrame frame = MessageFrameProcess.Decode(data.Skip(currentOffset).ToArray());
+                currentOffset += frame.FrameSize;
+                messageFrames.Add(frame);
+            }
+            return new NetworkFrame(numberOfFrames, userId, tokenClient, networkFrameSize, messageFrames);
+        }
+
+        private static byte[] EncodeBytes(NetworkFrame networkFrame)
         {
             byte[] bytesNumberOfFrame = BitConverter.GetBytes(networkFrame.NumberOfFrames);
             byte[] bytesUserId = BitConverter.GetBytes(networkFrame.UserId);
@@ -41,87 +143,35 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame
                 .ToArray();
         }
 
-        public static NetworkFrame Decode(byte[] data, bool? isWebSocket)
+        private static byte[] CreateWebSocketFrame(byte[] payload)
         {
-            if (isWebSocket is null)
+            using (var ms = new MemoryStream())
             {
-                string firstBytes = Encoding.UTF8.GetString(data);
-                if (firstBytes.StartsWith("GET"))
+                byte firstByte = 0b10000001; // FIN bit set and text frame
+                ms.WriteByte(firstByte);
+
+                if (payload.Length <= 125)
                 {
-                    string v = new Regex("Sec-WebSocket-Key: (.*)").Match(firstBytes).Groups[1].Value.Trim();
-                    return new NetworkFrame(v);
+                    ms.WriteByte((byte)payload.Length);
                 }
-            }
-
-            if (!(isWebSocket is null) && isWebSocket.Value)
-            {
-                bool fin = (data[0] & 0b10000000) != 0,
-                    mask = (data[1] & 0b10000000) != 0; // must be true, "All messages from the client to the server have this bit set"
-                int opcode = data[0] & 0b00001111, // expecting 1 - text message
-                    offset = 2;
-                ulong msglen = data[1] & (ulong)0b01111111;
-
-                if (msglen == 126)
+                else if (payload.Length <= ushort.MaxValue)
                 {
-                    // bytes are reversed because websocket will print them in Big-Endian, whereas
-                    // BitConverter will want them arranged in little-endian on windows
-                    msglen = BitConverter.ToUInt16(new byte[] { data[3], data[2] }, 0);
-                    offset = 4;
-                }
-                else if (msglen == 127)
-                {
-                    // To test the below code, we need to manually buffer larger messages — since the NIC's autobuffering
-                    // may be too latency-friendly for this code to run (that is, we may have only some of the bytes in this
-                    // websocket frame available through client.Available).
-                    msglen = BitConverter.ToUInt64(new byte[] { data[9], data[8], data[7], data[6], data[5], data[4], data[3], data[2] }, 0);
-                    offset = 10;
-                }
-
-                if (msglen == 0)
-                {
-                    Console.WriteLine("msglen == 0");
-                }
-                else if (mask)
-                {
-                    byte[] decoded = new byte[msglen];
-                    byte[] masks = new byte[4] { data[offset], data[offset + 1], data[offset + 2], data[offset + 3] };
-                    offset += 4;
-
-                    for (ulong i = 0; i < msglen; ++i)
-                        decoded[i] = (byte)(data[(ulong)offset + i] ^ masks[i % 4]);
-
-                    return DecodeBytes(decoded);
+                    ms.WriteByte(126);
+                    ms.WriteByte((byte)((payload.Length >> 8) & 0xFF));
+                    ms.WriteByte((byte)(payload.Length & 0xFF));
                 }
                 else
-                    Console.WriteLine("mask bit not set");
+                {
+                    ms.WriteByte(127);
+                    for (int i = 7; i >= 0; i--)
+                    {
+                        ms.WriteByte((byte)((payload.Length >> (8 * i)) & 0xFF));
+                    }
+                }
+
+                ms.Write(payload, 0, payload.Length);
+                return ms.ToArray();
             }
-
-            return DecodeBytes(data);
-        }
-
-        private static NetworkFrame DecodeBytes(byte[] data)
-        {
-            byte[] bytesNumberOfFrames = data.GetNetworkFrameByte(NetworkFrameFields.NumberOfFrames);
-            short numberOfFrames = BitConverter.ToInt16(bytesNumberOfFrames, 0);
-
-            byte[] bytesUserId = data.GetNetworkFrameByte(NetworkFrameFields.UserId);
-            long userId = BitConverter.ToInt64(bytesUserId, 0);
-
-            byte[] bytesTokenClient = data.GetNetworkFrameByte(NetworkFrameFields.TokenClient);
-            Guid tokenClient = new Guid(bytesTokenClient);
-
-            byte[] bytesNetworkFrameSize = data.GetNetworkFrameByte(NetworkFrameFields.NetworkFrameSize);
-            int networkFrameSize = BitConverter.ToInt32(bytesNetworkFrameSize, 0);
-
-            List<MessageFrame> messageFrames = new List<MessageFrame>();
-            int currentOffset = NetworkFrame.IndexFirstFrame;
-            for (short i = 0; i < numberOfFrames; i++)
-            {
-                MessageFrame frame = MessageFrameProcess.Decode(data.Skip(currentOffset).ToArray());
-                currentOffset += frame.FrameSize;
-                messageFrames.Add(frame);
-            }
-            return new NetworkFrame(numberOfFrames, userId, tokenClient, networkFrameSize, messageFrames);
         }
     }
 }
