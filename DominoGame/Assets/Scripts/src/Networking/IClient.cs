@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;

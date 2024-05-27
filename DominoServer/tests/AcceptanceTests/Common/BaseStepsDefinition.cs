@@ -47,6 +47,26 @@ public class BaseStepsDefinition
     protected BaseStepsDefinition(ScenarioContext context)
     {
         Context = context;
+
+        PopulateDominoesTable();
+    }
+
+    private void PopulateDominoesTable()
+    {
+        List<DominoEntity> dominoes = [];
+        for (int i = 0; i < 7; i++)
+        {
+            for (int j = i; j < 7; j++)
+            {
+                dominoes.Add(new DominoEntity
+                {
+                    Side1 = (short)i,
+                    Side2 = (short)j
+                });
+            }
+        }
+        DbContext.Dominos.AddRange(dominoes);
+        DbContext.SaveChanges();
     }
 
     protected async Task<long> GetUserIdByLogin(string login)

@@ -14,7 +14,6 @@ using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using Infrastructure.Database.Entities;
-using Infrastructure.Services;
 using Infrastructure.Services.Managers;
 
 using Microsoft.EntityFrameworkCore;
@@ -119,12 +118,12 @@ public class GameStepsDefinition : BaseStepsDefinition
     }
 
     [Given("Un joueur a les dominos (.*), (.*) et (.*), (.*) en mains")]
-    public void GivenUnJoueurALesDominosEtEnMains(int p0, int p1, int p2, int p3)
+    public void GivenUnJoueurALesDominosEtEnMains(int side11, int side21, int side12, int side22)
     {
         Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id)!;
         game.PlayerPlaying.Hand.Clear();
-        game.PlayerPlaying.Hand.Add(new Domino(1, 5));
-        game.PlayerPlaying.Hand.Add(new Domino(1, 0));
+        game.PlayerPlaying.Hand.Add(new Domino(side11, side21));
+        game.PlayerPlaying.Hand.Add(new Domino(side12, side22));
     }
 
     [Given(@"Les deux clients d'id (.*) et (.*) ont un score de classée égale à (.*)")]

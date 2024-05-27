@@ -115,7 +115,7 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         if (result.Game is null) // The game has been deleted
         {
             NetworkFrame networkFrame = new([
-                MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)),
+                MessageFrameBuilder.EndGameFrame(DtoBuilder.GetEndGameDto(false)),
                 MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(result.Chat))
             ]);
             foreach (IClient clientInGame in result.ClientsInGame)
@@ -219,7 +219,7 @@ public class GameFrameHandlers(IMessageDispatcher dispatcher) : BaseFrameHandler
         Game game = await dispatcher.Dispatch(new GameEndingCommand(gameId));
         Chat chat = await dispatcher.Dispatch(new GetChatQuery(game.ChatId));
         NetworkFrame networkFrame = new([
-            MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game)),
+            MessageFrameBuilder.EndGameFrame(DtoBuilder.GetEndGameDto(true, game)),
             MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat))
         ]);
 

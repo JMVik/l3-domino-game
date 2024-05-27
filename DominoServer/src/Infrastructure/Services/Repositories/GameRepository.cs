@@ -1,7 +1,10 @@
 ﻿using Application.Interfaces.Repositories;
+
 using Domain.Game;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Services.Repositories;
@@ -16,7 +19,7 @@ public class GameRepository(ApplicationDbContext dbContext, IMoveRepository move
             EndTime = game.EndTime,
             GameMode = game.Mode,
             Bet = game.TotalBet,
-            WinnerId = game.Classement[0].Id,
+            WinnerId = game.Classement.Count > 0 ? game.Classement[0].Id : null,
             GameDuration = 600,
             TurnDuration = 30 
         };

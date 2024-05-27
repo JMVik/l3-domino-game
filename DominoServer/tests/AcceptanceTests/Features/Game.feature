@@ -141,9 +141,9 @@ Scenario: Le joueur joue après que deux autres joueurs aient été bloqué et l
     And La partie a débuté
     And La pioche a les domino 2, 3 et 4, 4
     And Deux des joueurs n'a plus qu'un domino non plaçable a posé
-    And Un joueur a les dominos 1, 5 et 1, 0 en mains
+    And Un joueur a les dominos 1, 5 et 0, 1 en mains
 	When Le client place le domino 1, 5 sur l'emplacement 30, 29
-    And Le client place le domino 1, 0 sur l'emplacement 30, 27
+    And Le client place le domino 0, 1 sur l'emplacement 30, 27
     Then Un joueur a posé tous ses dominos et le classement est envoyé
     And Les clients sont déconnectés du chat de la game
 

@@ -107,7 +107,7 @@ public class GameServerUpdater(IServiceProvider serviceProvider, ILogger<GameSer
 
             NetworkFrame frame = new([
                 MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat)),
-                MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game))
+                MessageFrameBuilder.EndGameFrame(DtoBuilder.GetEndGameDto(true, game))
             ]);
             foreach (IClient clientInGame in clientsInGame)
             {
