@@ -2,6 +2,8 @@
 {
     public enum ErrorTypes
     {
+        InvalidTokenClient,
+
         // User
         UserAlreadyExist,
         WrongLoggingOrPassword,

@@ -28,7 +28,11 @@ public class TokenManager : ITokenManager
     {
         lock (tokens)
         {
-            return tokens[client];
+            if (tokens.TryGetValue(client, out Guid value))
+            {
+                return value;
+            }
+            return Guid.Empty;
         }
     }
 

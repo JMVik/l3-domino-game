@@ -2,16 +2,18 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.User;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Managers;
 
-public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientManager
+public class ClientManager(IServiceScopeFactory serviceScopeFactory, ITokenManager tokenManager) : IClientManager
 {
     public int MaxClients { get; private set; }
     private readonly List<IClient> clients = [];
@@ -79,6 +81,17 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                 {
                     client.CloseConnection();
                     break;
+                }
+
+                if (networkFrame.TokenClient != tokenManager.GetTokenForClient(client))
+                {
+                    ResponseDto dto = new()
+                    {
+                        OkResult = false,
+                        ErrorType = ErrorTypes.InvalidTokenClient
+                    };
+                    await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(dto, FrameCommandType.Response)));
+                    continue;
                 }
 
                 foreach (MessageFrame messageFrame in networkFrame.Frames)

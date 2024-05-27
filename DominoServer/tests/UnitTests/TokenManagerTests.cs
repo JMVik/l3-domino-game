@@ -40,7 +40,8 @@ public class TokenManagerTests
 
         tm.GenerateTokenForClient(client);
         Check.ThatCode(() => tm.RemoveTokenForClientIfPresent(client)).DoesNotThrow();
-        Check.ThatCode(() => tm.GetTokenForClient(client)).Throws<Exception>();
+        Guid token = tm.GetTokenForClient(client);
+        Check.That(token).IsEqualTo(Guid.Empty);
     }
 
     [Fact]
