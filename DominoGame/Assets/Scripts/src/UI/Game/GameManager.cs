@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[MenuPrincipal.idLanguageUsed];
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[MenuPrincipal.IdLanguageUsed];
 
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
@@ -56,6 +56,8 @@ public class GameManager : MonoBehaviour
             GamePlayerItem gamePlayer = gamePlayers[i];
             gamePlayer.ClickOnProfileCallback += ClickOnGamePlayerProfileCallback;
         }
+
+        gameGrid.SetHand(handManager);
     }
 
     private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)

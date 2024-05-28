@@ -11,11 +11,10 @@ public class HandManager : MonoBehaviour
     private const int MultiplicatorForDominoPosition = 15;
     [SerializeField] private GameObject dominoPrefab;
 
-    public static readonly List<DominoHand> dominoes = new();
-
+    public readonly List<DominoHand> Dominoes = new();
     public event Action<DominoDto> DominoSelectedEvent;
 
-    private List<DominoHand> possibleDominoes = new();
+    private readonly List<DominoHand> possibleDominoes = new();
 
     public void SetUpHand(HandDto hand)
     {
@@ -27,13 +26,13 @@ public class HandManager : MonoBehaviour
 
     public void RemoveDomino(DominoDto dominoDto)
     {
-        foreach (DominoHand domino in dominoes.ToList())
+        foreach (DominoHand domino in Dominoes.ToList())
         {
             if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
             {
                 domino.DominoSelectedEvent -= DominoSelectedCallback;
                 Destroy(domino.gameObject);
-                dominoes.Remove(domino);
+                Dominoes.Remove(domino);
                 possibleDominoes.Clear();
                 return;
             }
@@ -46,13 +45,13 @@ public class HandManager : MonoBehaviour
         DominoHand item = go.GetComponent<DominoHand>();
         item.DominoSelectedEvent += DominoSelectedCallback;
         item.SetUp(domino);
-        dominoes.Add(item);
+        Dominoes.Add(item);
         possibleDominoes.Clear();
     }
 
     public void PutDominoInEvidence(DominoDto playableDomino)
     {
-        foreach (DominoHand domino in dominoes)
+        foreach (DominoHand domino in Dominoes)
         {
             if (DominoEqual(domino, playableDomino))
             {
@@ -64,7 +63,7 @@ public class HandManager : MonoBehaviour
 
     public void PutSelectedDominoInEvidence(DominoDto playableDomino)
     {
-        foreach (DominoHand domino in dominoes)
+        foreach (DominoHand domino in Dominoes)
         {
             if (possibleDominoes.Contains(domino))
             {
@@ -88,7 +87,7 @@ public class HandManager : MonoBehaviour
 
     public void ClearDominoOutlines()
     {
-        foreach (DominoHand domino in dominoes)
+        foreach (DominoHand domino in Dominoes)
         {
             domino.GetComponentInChildren<Outline>().enabled = false;
         }

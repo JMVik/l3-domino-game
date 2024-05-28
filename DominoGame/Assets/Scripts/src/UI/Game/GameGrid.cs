@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.XR;
 
 public class GameGrid : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class GameGrid : MonoBehaviour
     private float dominoWidth, dominoHeight;
     private float halfWidth, halfHeight, halfWidthAndHeight;
     private PossibleMovesDto possibleMoves;
+    private HandManager hand;
 
     private readonly Vector3 initialGridPosition = new(0, 0, 0);
     private readonly Vector3 initialGridScale = new(1, 1, 1);
@@ -49,42 +51,6 @@ public class GameGrid : MonoBehaviour
         halfHeight = dominoHeight / 2;
         halfWidth = dominoWidth / 2;
         halfWidthAndHeight = halfWidth + halfHeight;
-    }
-
-    private void Start()
-    {
-        /*PlayerPlayDto dto1 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":3,\"s2\":4},\"r\":36,\"c\":31,\"o\":1,\"p\":2}}");
-        PlaceDomino(dto1.Moves);
-
-        PlayerPlayDto dto2 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":4,\"s2\":5},\"r\":36,\"c\":33,\"o\":2,\"p\":2}}");
-        PlaceDomino(dto2.Moves);
-
-        PlayerPlayDto dto3 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":1,\"s2\":5},\"r\":34,\"c\":33,\"o\":0,\"p\":2}}");
-        PlaceDomino(dto3.Moves);
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 30, Col = 30, Orientation = Orientation.PerpendicularVerticalFromLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 4 }, Row = 30, Col = 33, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 5 }, Row = 30, Col = 27, Orientation = Orientation.VerticalDown });
-        CachePossiblesMoves(new PossibleMovesDto
-        {
-            Moves = new List<MoveDto>
-            {
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalLeft,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalRight,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.VerticalDown,
-                }
-            }
-        });
-        ShowPossiblesMovesForDomino(new DominoDto { Side1 = 0, Side2 = 5 });*/
     }
 
     private void OnDestroy()
@@ -189,7 +155,7 @@ public class GameGrid : MonoBehaviour
 
     public void MoveDomino(MoveDto move)
     {
-        gridPlacer.MoveDomino(move, gridIndex, gridValue, dominoes);
+        gridPlacer.MoveDomino(move, gridIndex, gridValue, dominoes, hand);
     }
 
     public void PlaceDomino(MoveDto move)
@@ -318,5 +284,10 @@ public class GameGrid : MonoBehaviour
         }
 
         return new Vector3(x, y);
+    }
+
+    public void SetHand(HandManager handManager)
+    {
+        hand = handManager;
     }
 }

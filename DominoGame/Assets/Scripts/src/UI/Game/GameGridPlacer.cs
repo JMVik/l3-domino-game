@@ -1,17 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
+
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class GameGridPlacer : MonoBehaviour
 {
-    public static GameGrid gameGrid;
-
-    public static bool firstDominoPlaced;
+    private GameGrid gameGrid;
+    private bool firstDominoPlaced;
 
     public void PlaceDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
     {
@@ -29,44 +28,44 @@ public class GameGridPlacer : MonoBehaviour
         dominoes.Add(newDomino);
     }
 
-    public void MoveDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes)
+    public void MoveDomino(MoveDto move, GameGridDto gridIndex, GameGridDto gridValue, List<DominoBoard> dominoes, HandManager hand)
     {
         DominoDto dominoDto = move.Domino;
-        foreach (DominoHand domino in HandManager.dominoes.ToList())
+        foreach (DominoHand domino in hand.Dominoes.ToList())
         {
             if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
             {
-                GameObject go = domino.gameObject;
-                RectTransform dominoHandTrans = go.GetComponent<RectTransform>();
-                dominoHandTrans.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
-                HandManager.dominoes.Remove(domino);
-
-                Vector3 targetPosition = new(0, 0, 0); // The target position to move the Domino to;
-                NearestDomino nearestDomino = null;
-                if (firstDominoPlaced)
-                {
-                    nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
-                    targetPosition += gameGrid.GetPositionOfNewDomino(move, nearestDomino);
-                }
-                else
-                {
-                    firstDominoPlaced = true;
-                }
-
-                DominoBoard newDomino = CreateDominoAndPlaceIt(move, dominoHandTrans.localPosition, nearestDomino, gridValue, targetPosition);
-                Destroy(go);
-
-                UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
-                newDomino.Domino = move.Domino;
-                Vector3 endEulerAngles = SetOrientation(move, newDomino, nearestDomino, gridValue);
-                dominoes.Add(newDomino);
-
-                float duration = 0.5f; // For how much time the Domino moves
-
-                StartCoroutine(MoveAndRotateOverTime(newDomino.GetComponent<RectTransform>(), targetPosition, endEulerAngles, duration));
-
-                return;
+                continue;
             }
+            GameObject go = domino.gameObject;
+            RectTransform dominoHandTrans = go.GetComponent<RectTransform>();
+            dominoHandTrans.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
+            hand.Dominoes.Remove(domino);
+
+            Vector3 targetPosition = new(0, 0, 0); // The target position to move the Domino to;
+            NearestDomino nearestDomino = null;
+            if (firstDominoPlaced)
+            {
+                nearestDomino = NearestDomino.GetNearestDomino(move, gridIndex, dominoes);
+                targetPosition += gameGrid.GetPositionOfNewDomino(move, nearestDomino);
+            }
+            else
+            {
+                firstDominoPlaced = true;
+            }
+
+            DominoBoard newDomino = CreateDominoAndPlaceIt(move, dominoHandTrans.localPosition, nearestDomino, gridValue, targetPosition);
+            Destroy(go);
+
+            UpdateGrids(move, dominoes.Count, gridIndex, gridValue);
+            newDomino.Domino = move.Domino;
+            Vector3 endEulerAngles = SetOrientation(move, newDomino, nearestDomino, gridValue);
+            dominoes.Add(newDomino);
+
+            float duration = 0.5f; // For how much time the Domino moves
+
+            StartCoroutine(MoveAndRotateOverTime(newDomino.GetComponent<RectTransform>(), targetPosition, endEulerAngles, duration));
+            break;
         }
     }
 
@@ -74,6 +73,7 @@ public class GameGridPlacer : MonoBehaviour
     {
         return CreateDominoAndPlaceIt(move, position, nearestDomino, gridValue, position);
     }
+
     private DominoBoard CreateDominoAndPlaceIt(MoveDto move, Vector3 position, NearestDomino nearestDomino, GameGridDto gridValue, Vector3 destinationPosition)
     {
         DominoBoard newDomino = Instantiate(gameGrid.DominoPrefab, gameGrid.GridContainer.transform);
@@ -225,27 +225,27 @@ public class GameGridPlacer : MonoBehaviour
         }
     }
 
-    private IEnumerator MoveAndRotateOverTime(Transform Domino, Vector3 endPosition, Vector3 endEulerAngles, float duration)
+    private static IEnumerator MoveAndRotateOverTime(Transform domino, Vector3 endPosition, Vector3 endEulerAngles, float duration)
     {
-        Vector3 startPosition = Domino.localPosition;
-        Quaternion startRotation = Domino.rotation;
+        Vector3 startPosition = domino.localPosition;
+        Quaternion startRotation = domino.rotation;
         Quaternion endRotation = Quaternion.Euler(endEulerAngles);
-        Vector3 startScale = Domino.localScale;
+        Vector3 startScale = domino.localScale;
         Vector3 endScale = new(1, 1, 1);
         float elapsedTime = 0;
 
         while (elapsedTime < duration)
         {
-            Domino.localPosition = Vector3.Lerp(startPosition, endPosition, elapsedTime / duration);
-            Domino.rotation = Quaternion.Slerp(startRotation, endRotation, elapsedTime / duration);
-            Domino.localScale = Vector3.Lerp(startScale, endScale, elapsedTime / duration);
+            domino.localPosition = Vector3.Lerp(startPosition, endPosition, elapsedTime / duration);
+            domino.rotation = Quaternion.Slerp(startRotation, endRotation, elapsedTime / duration);
+            domino.localScale = Vector3.Lerp(startScale, endScale, elapsedTime / duration);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
 
-        Domino.localPosition = endPosition;
-        Domino.rotation = endRotation;
-        Domino.localScale = endScale; // failsafe
+        domino.localPosition = endPosition;
+        domino.rotation = endRotation;
+        domino.localScale = endScale; // failsafe
     }
 
     public void SetGameGrid(GameGrid newGameGrid)

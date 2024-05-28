@@ -27,11 +27,11 @@ public class MenuPrincipal : MonoBehaviour
 
     private IClient client;
 
-    public static int idLanguageUsed = 1;
+    public static int IdLanguageUsed = 1;
 
     private void Start()
     {
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[idLanguageUsed];
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[IdLanguageUsed];
 
         Networking.Instance.ConnectionEvent += NetworkingConnectionCallback;
 

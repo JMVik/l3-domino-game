@@ -15,11 +15,11 @@ public class Parameters : MonoBehaviour
 
     public int ResolutionLastAplliedValue = 0;
     public int FenetreLastAplliedValue = 0;
-    public int LangueLastAplliedValue = MenuPrincipal.idLanguageUsed;
+    public int LangueLastAplliedValue = MenuPrincipal.IdLanguageUsed;
 
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
-    private int LanguePreviousAppliedValue = MenuPrincipal.idLanguageUsed;
+    private int LanguePreviousAppliedValue = MenuPrincipal.IdLanguageUsed;
 
     private Resolution[] SupportedResolutions;
     private const int MaxSliderValue = 100;
@@ -80,7 +80,7 @@ public class Parameters : MonoBehaviour
         }
 
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[Langue.value];
-        MenuPrincipal.idLanguageUsed = Langue.value;
+        MenuPrincipal.IdLanguageUsed = Langue.value;
 
         if ((ResolutionPreviousAppliedValue != ResolutionLastAplliedValue) && (ResolutionLastAplliedValue != Resolution.value))
         {

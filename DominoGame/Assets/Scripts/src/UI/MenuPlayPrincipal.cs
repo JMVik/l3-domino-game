@@ -19,7 +19,7 @@ public class MenuPlayPrincipal : MonoBehaviour
     
     private void Start()
     {
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[MenuPrincipal.idLanguageUsed];
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[MenuPrincipal.IdLanguageUsed];
 
         client = Networking.Instance.GetClient();
 
