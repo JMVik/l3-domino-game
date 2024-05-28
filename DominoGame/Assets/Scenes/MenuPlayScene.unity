@@ -18511,8 +18511,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 1484635689}
   audioPlayer: {fileID: 2051228872}
-  hoverFxPitch: 1
-  clickFxPitch: 1
+  hoverFxPitch: 0.5
+  clickFxPitch: 0.5
 --- !u!114 &1484635691
 MonoBehaviour:
   m_ObjectHideFlags: 0
