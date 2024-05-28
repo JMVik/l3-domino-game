@@ -104,6 +104,10 @@ public class Client : IClient
                 ResponseObjectDto<FriendRequestsDto> responseFriendRequests = frame.GetObjectFromMessage<ResponseObjectDto<FriendRequestsDto>>();
                 if (responseFriendRequests.OkResult) FriendRequests = responseFriendRequests.Object.FriendRequests;
                 break;
+            case FrameCommandType.Disconnection:
+                User = null;
+                userToken = Guid.Empty;
+                break;
         }
     }
 
