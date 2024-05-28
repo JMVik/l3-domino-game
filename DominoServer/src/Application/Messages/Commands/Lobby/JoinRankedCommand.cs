@@ -25,7 +25,7 @@ public class JoinRankedCommandHandler(ILobbyManager lobbyManager) : ICommandHand
 
         if (lobby is null)
         {
-            lobby = lobbyManager.CreateLobby(request.JoiningPlayer, maxNumberOfPlayer: 4, lobbyPublic: false, name: "Classée", ranked: true);
+            lobby = lobbyManager.CreateLobby(request.JoiningPlayer, maxNumberOfPlayer: 4, lobbyPublic: false, name: "Classee", ranked: true);
         }
         else
         {
