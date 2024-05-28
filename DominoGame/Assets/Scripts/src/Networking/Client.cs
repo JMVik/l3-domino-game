@@ -23,6 +23,7 @@ public class Client : IClient
 
     public UserDto User { get; private set; }
     public List<FriendDto> Friends { get; private set; } = new();
+    public List<FriendRequestDto> FriendRequests { get; private set; } = new();
 
     private Guid userToken;
 
@@ -56,12 +57,12 @@ public class Client : IClient
         {
             sslStream = new SslStream(tcpClient.GetStream(), false, ValidateServerCertificate, null);
             sslStream.AuthenticateAsClient(targetHost);
+            Debug.Log("Client authenticated!");
         }
         else
         {
             stream = tcpClient.GetStream();
         }
-        
         sendingLoopTask = Task.Factory.StartNew(async () => await StartSendingLoopAsync(), TaskCreationOptions.LongRunning);
         receivingLoopTask = Task.Factory.StartNew(async () => await StartReceivingLoopAsync(), TaskCreationOptions.LongRunning);
     }
@@ -90,14 +91,23 @@ public class Client : IClient
 
     private void CacheResults(MessageFrame frame)
     {
-        if (frame.SubCommandType == FrameCommandType.Connection)
+        switch (frame.SubCommandType)
         {
-            SetUser(frame);
-        }
-
-        if (frame.SubCommandType == FrameCommandType.GetAllFriends)
-        {
-            Friends = frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>().Object.Friends;
+            case FrameCommandType.Connection:
+                SetUser(frame);
+                break;
+            case FrameCommandType.GetAllFriends:
+                ResponseObjectDto<FriendsDto> responseFriends = frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>();
+                if (responseFriends.OkResult) Friends = responseFriends.Object.Friends;
+                break;
+            case FrameCommandType.GetAllFriendRequests:
+                ResponseObjectDto<FriendRequestsDto> responseFriendRequests = frame.GetObjectFromMessage<ResponseObjectDto<FriendRequestsDto>>();
+                if (responseFriendRequests.OkResult) FriendRequests = responseFriendRequests.Object.FriendRequests;
+                break;
+            case FrameCommandType.Disconnection:
+                User = null;
+                userToken = Guid.Empty;
+                break;
         }
     }
 
@@ -115,7 +125,7 @@ public class Client : IClient
                 }
 
                 List<string> commandTypes = frame.Frames.Select(f => f.CommandType.ToString()).ToList();
-                Debug.Log($"Need to seend [{string.Join(", " , commandTypes)}]");
+                Debug.Log($"Need to send [{string.Join(", " , commandTypes)}]");
 
                 await SendAsync(frame);
             }

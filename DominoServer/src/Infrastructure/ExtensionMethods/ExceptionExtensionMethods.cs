@@ -4,6 +4,7 @@ using Application.Exceptions.Connection;
 using Application.Exceptions.Friends;
 using Application.Exceptions.Lobby;
 using Application.Exceptions.Player;
+using Application.Exceptions.User;
 
 using DominoCommon.com.domino.common.Scripts.Networking;
 
@@ -17,6 +18,7 @@ public static class ExceptionExtensionMethods
         { typeof(UserNotExistingException), ErrorTypes.UserNotFound },
         { typeof(PlayerAlreadyCreatedALobbyException), ErrorTypes.CreationLobbyFailed },
         { typeof(MaxNumberOfPlayerReachedException), ErrorTypes.LobbyFull },
+        { typeof(CannotJoinRankedLobbyByCodeException), ErrorTypes.CantAccessRankedLobbyByCode },
         { typeof(PlayerAlreadyInALobbyException), ErrorTypes.AlreadyInALobby },
         { typeof(PlayerNotInALobbyException), ErrorTypes.PlayerNotInALobby },
         { typeof(LobbyNotExistingException), ErrorTypes.LobbyNotFound },
@@ -32,8 +34,13 @@ public static class ExceptionExtensionMethods
         { typeof(NotInFriendListException), ErrorTypes.NotInFriendsList },
         { typeof(ClientNotInChatException), ErrorTypes.UserNotInChat },
         { typeof(LoginTooLongException), ErrorTypes.LoginTooLong },
-        { typeof(InvalidRegexPasswordException), ErrorTypes.InvalidRegexPassword },
-        { typeof(InvalidRegexEmailException), ErrorTypes.InvalidRegexEmail },
+        { typeof(InvalidPasswordFormatException), ErrorTypes.InvalidPasswordFormat },
+        { typeof(InvalidEmailFormatException), ErrorTypes.InvalidEmailFormat },
+        { typeof(InvalidDateFormatException), ErrorTypes.InvalidDateFormat },
+        { typeof(InvalidCountryException), ErrorTypes.InvalidCountry },
+        { typeof(EmailAlreadySentException), ErrorTypes.CodeAlreadySent },
+        { typeof(InvalidCodeException), ErrorTypes.InvalidCode },
+        { typeof(EmailCouldNotBeSentException), ErrorTypes.EmailSendError }
     };
 
     public static ErrorTypes ToErrorType(this Exception exception)

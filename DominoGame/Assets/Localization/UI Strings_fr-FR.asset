@@ -234,7 +234,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3014486662307840
-    m_Localized: Bloquer
+    m_Localized: bloquer
     m_Metadata:
       m_Items: []
   - m_Id: 3015076289175552
@@ -345,8 +345,8 @@ MonoBehaviour:
   - m_Id: 4449678119657472
     m_Localized: "Afin de vous inscrire, vous devez indiquer :\n - un pseudo que
       les autres joueurs pourront voir\n - une adresse E-mail\n - un mot de passe
-      (pr\xE9ciser les requis du mdp) \xE0 \xE9crire deux fois\n - Votre date de
-      naissance"
+      (au moins 8 caract\xE8res, dont au moins un chiffre) \xE0 \xE9crire deux fois\n
+      - Votre date de naissance"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792
@@ -369,7 +369,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4465901163241472
-    m_Localized: pseudo ou email
+    m_Localized: pseudo
     m_Metadata:
       m_Items: []
   - m_Id: 4466053043183616
@@ -502,6 +502,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9852670146764800
     m_Localized: demande d'amis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10128168303190016
+    m_Localized: code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10450728756699136
+    m_Localized: rejoindre un salon avec un code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: connexion au serveur en cours...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: une erreur est survenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: ressayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11663698396438528
+    m_Localized: reinitialiser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11664377504587776
+    m_Localized: reinitialiser le mot de passe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: parties jouees
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: non
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: oui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: suivant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "bonjour et bienvenue sur \ntile titans\npret a le devenir ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: quitter le tutoriel ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: je suis pret
     m_Metadata:
       m_Items: []
   references:

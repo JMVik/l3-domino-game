@@ -4,13 +4,13 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
 {
     public class StatisticDto
     {
-        [JsonProperty(PropertyName = "gp")]
+        [JsonProperty(PropertyName = "p")]
         public int NumberOfGamePlayed { get; set; }
 
-        [JsonProperty(PropertyName = "gw")] // TODO
+        [JsonProperty(PropertyName = "w")]
         public int NumberOfGameWon { get; set; }
 
-        [JsonProperty(PropertyName = "gl")] // TODO
+        [JsonProperty(PropertyName = "l")]
         public int NumberOfGameLost { get; set; }
     }
 }

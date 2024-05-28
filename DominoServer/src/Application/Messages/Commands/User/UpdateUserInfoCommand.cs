@@ -7,19 +7,38 @@ using MediatR;
 namespace Application.Messages.Commands.User;
 
 using Domain;
+using Application.Exceptions.Connection;
+using Application.Exceptions.User;
+using DominoCommon.com.domino.common.Scripts;
 
-public class UpdateUserInfoCommand : ICommand<User>
+public class UpdateUserInfoCommand : ICommand<Unit>
 {
-    public required string Pseudo { get; set; }
-    public required DateTime Birthdate { get; set; }
-    public required string Nationality { get; set; }
+    public required string Login { get; set; }
+    public required string Birthdate { get; set; }
+    public required string? Nationality { get; set; }
     public required IClient Client { get; set; }
 }
 
-public class UpdateUserInfoCommandHandler(IUserRepository userRepository) : ICommandHandler<UpdateUserInfoCommand, User>
+public class UpdateUserInfoCommandHandler(IUserRepository userRepository) : ICommandHandler<UpdateUserInfoCommand, Unit>
 {
-    public async Task<User> Handle(UpdateUserInfoCommand request, CancellationToken cancellationToken)
+    public async Task<Unit> Handle(UpdateUserInfoCommand request, CancellationToken cancellationToken)
     {
-        return await userRepository.UpdateProfile(request.Client.User!, request.Pseudo, request.Birthdate, request.Nationality);
+        if (!DateOnly.TryParseExact(request.Birthdate, Constants.ShortFormatDate, out DateOnly birthdate))
+        {
+            throw new InvalidDateFormatException("The birthdate has an invalid format");
+        }
+
+        User updatedUser = request.Client.User!;
+        if (!updatedUser.Login.Equals(request.Login) && await userRepository.ExistsByLogin(request.Login))
+        {
+            throw new UserAlreadyExistException("User with this login already exists");
+        }
+
+        updatedUser.Login = request.Login;
+        updatedUser.Birthdate = birthdate;
+        updatedUser.Nationality = request.Nationality;
+
+        await userRepository.UpdateProfile(updatedUser);
+        return Unit.Value;
     }
 }

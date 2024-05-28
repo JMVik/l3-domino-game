@@ -1,11 +1,10 @@
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
-using DominoCommon.com.domino.common.Scripts.Networking;
-using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.XR;
 
 public class GameGrid : MonoBehaviour
 {
@@ -17,10 +16,10 @@ public class GameGrid : MonoBehaviour
     public float GridMovementSpeed = 200;
     public float MaxGridScale = 2f;
     public float MinGridScale = 0.3f;
-    private bool IsDragging = false;
+    private bool isDragging;
     private Vector3 oldMousePosition;
 
-    [Header("Grid max placement")] 
+    [Header("Grid max placement")]
     public float MaxGridX = 160f;
     public float MaxGridY = 190f;
 
@@ -33,6 +32,7 @@ public class GameGrid : MonoBehaviour
     private float dominoWidth, dominoHeight;
     private float halfWidth, halfHeight, halfWidthAndHeight;
     private PossibleMovesDto possibleMoves;
+    private HandManager hand;
 
     private readonly Vector3 initialGridPosition = new(0, 0, 0);
     private readonly Vector3 initialGridScale = new(1, 1, 1);
@@ -53,42 +53,6 @@ public class GameGrid : MonoBehaviour
         halfWidthAndHeight = halfWidth + halfHeight;
     }
 
-    private void Start()
-    {
-        /*PlayerPlayDto dto1 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":3,\"s2\":4},\"r\":36,\"c\":31,\"o\":1,\"p\":2}}");
-        PlaceDomino(dto1.Moves);
-
-        PlayerPlayDto dto2 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":4,\"s2\":5},\"r\":36,\"c\":33,\"o\":2,\"p\":2}}");
-        PlaceDomino(dto2.Moves);
-
-        PlayerPlayDto dto3 = JsonConvert.DeserializeObject<PlayerPlayDto>("{\"a\":0,\"i\":2,\"m\":{\"d\":{\"s1\":1,\"s2\":5},\"r\":34,\"c\":33,\"o\":0,\"p\":2}}");
-        PlaceDomino(dto3.Moves);
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 6, Side2 = 6 }, Row = 30, Col = 30, Orientation = Orientation.PerpendicularVerticalFromLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 6 }, Row = 30, Col = 31, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 6 }, Row = 30, Col = 29, Orientation = Orientation.HorizontalLeft });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 0, Side2 = 4 }, Row = 30, Col = 33, Orientation = Orientation.HorizontalRight });
-        PlaceDomino(new MoveDto { Domino = new DominoDto { Side1 = 4, Side2 = 5 }, Row = 30, Col = 27, Orientation = Orientation.VerticalDown });
-        CachePossiblesMoves(new PossibleMovesDto
-        {
-            Moves = new List<MoveDto>
-            {
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalLeft,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.HorizontalRight,
-                },
-                new()
-                {
-                    Domino = new DominoDto { Side1 = 0, Side2 = 5 }, Row = 32, Col = 27, Orientation = Orientation.VerticalDown,
-                }
-            }
-        });
-        ShowPossiblesMovesForDomino(new DominoDto { Side1 = 0, Side2 = 5 });*/
-    }
-
     private void OnDestroy()
     {
         gridPossiblesMoves.PossibleMoveSelected -= PossibleMoveSelected;
@@ -105,17 +69,6 @@ public class GameGrid : MonoBehaviour
         CheckForMovingGridArrows();
         CheckForScroll();
         CheckForMovingGridClick();
-
-        /*if (Input.GetKey(KeyCode.T))
-        {
-            PlaceDomino(new()
-            {
-                Domino = new DominoDto { Side1 = 0, Side2 = 5 },
-                Row = 32,
-                Col = 27,
-                Orientation = Orientation.HorizontalLeft,
-            });
-        }*/
     }
 
     private void CheckForMovingGridArrows()
@@ -151,11 +104,11 @@ public class GameGrid : MonoBehaviour
         if (scroll != 0)
         {
             Vector3 oldPosition = GridContainer.transform.localPosition;
-            Vector3 MouseCenterBased = Input.mousePosition - new Vector3(Screen.width / 2, Screen.height / 2, 0);
-            Vector3 move = MouseCenterBased - oldPosition;
+            Vector3 mouseCenterBased = Input.mousePosition - new Vector3(Screen.width / 2f, Screen.height / 2f, 0);
+            Vector3 move = mouseCenterBased - oldPosition;
             GridContainer.transform.localPosition += move;
             float scrollFactor = Math.Min( 
-                Math.Max( (1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale), 
+                Math.Max((1f + scroll * 0.1f) * GridContainer.transform.localScale.x, MinGridScale),
                 MaxGridScale
             ) / GridContainer.transform.localScale.x;
             GridContainer.transform.localScale *= scrollFactor;
@@ -173,9 +126,9 @@ public class GameGrid : MonoBehaviour
     {
         if (Input.GetMouseButton(1))
         {
-            if (!IsDragging)
+            if (!isDragging)
             {
-                IsDragging = true;
+                isDragging = true;
                 oldMousePosition = Input.mousePosition;
                 return;
             }
@@ -189,15 +142,20 @@ public class GameGrid : MonoBehaviour
             );
             oldMousePosition = Input.mousePosition;
         }
-        else if (IsDragging)
+        else if (isDragging)
         {
-            IsDragging = false;
+            isDragging = false;
         }
     }
 
     private void PossibleMoveSelected(MoveDto move)
     {
         PossibleMoveSelectedEvent?.Invoke(move);
+    }
+
+    public void MoveDomino(MoveDto move)
+    {
+        gridPlacer.MoveDomino(move, gridIndex, gridValue, dominoes, hand);
     }
 
     public void PlaceDomino(MoveDto move)
@@ -235,8 +193,8 @@ public class GameGrid : MonoBehaviour
 
     public Vector3 GetPositionOfNewDomino(MoveDto move, NearestDomino nearestDomino)
     {
-        float x = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.x;
-        float y = nearestDomino.Domino.GetComponent<RectTransform>().localPosition.y;
+        float x = nearestDomino.Domino.destinationPosition.x;
+        float y = nearestDomino.Domino.destinationPosition.y;
 
         switch (move.Orientation)
         {
@@ -326,5 +284,10 @@ public class GameGrid : MonoBehaviour
         }
 
         return new Vector3(x, y);
+    }
+
+    public void SetHand(HandManager handManager)
+    {
+        hand = handManager;
     }
 }

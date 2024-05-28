@@ -10,10 +10,16 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         [JsonProperty(PropertyName = "s")]
         public int Score { get; set; }
 
+        [JsonProperty(PropertyName = "d")]
+        public string DateSignup { get; set; }
+
         /// <summary>
         /// Can be null
         /// </summary>
         [JsonProperty(PropertyName = "n")]
-        public string Nationality { get; set; } 
+        public string Nationality { get; set; }
+
+        [JsonProperty(PropertyName = "st")]
+        public StatisticDto Statistic { get; set; }
     }
 }

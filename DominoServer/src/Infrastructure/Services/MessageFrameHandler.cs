@@ -29,7 +29,6 @@ public class MessageFrameHandler(ILogger<MessageFrameHandler> logger) : IMessage
 
     public async Task HandleAsync(MessageFrame frame, IClient client)
     {
-        //TODO: Vérifier le guid ici ?
         if (!handlers.TryGetValue(frame.CommandType, out Func<MessageFrame, IClient, Task>? handler))
         {
             throw new CommandTypeNotHandledException($"The command type {frame.CommandType} doesn't have an handler");

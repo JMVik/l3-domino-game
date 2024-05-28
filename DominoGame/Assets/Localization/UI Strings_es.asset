@@ -24,11 +24,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1607847632896
-    m_Localized: "Est\xE1s en el menu principal.\nTienes las opciones de:\n\n- Unirte
+    m_Localized: "Estas en el menu principal.\nTienes las opciones de:\n\n- Unirte
       directamente a una partida \"Clasificada\", donde el objetivo es de alcanzar
       la mayor cantidad de puntos posible.\n- Acceder a una lista de salas, as\xED
-      c\xF3mo crear una o acceder apretando el bot\xF3n \"Salas\"\n- Consultar tu
-      perfil\n- Acceder a tus par\xE1metros \n- Desconectarte de tu cuenta\n"
+      como crear una o acceder apretando el boton \"Salas\"\n- Consultar tu perfil\n-
+      Acceder a tus parametros \n- Desconectarte de tu cuenta\n"
     m_Metadata:
       m_Items: []
   - m_Id: 2885646540800
@@ -346,8 +346,8 @@ MonoBehaviour:
   - m_Id: 4449678119657472
     m_Localized: "Para registrarse, debe introducir :\n - un nombre de usuario que
       otros jugadores puedan ver\n - una direcci\xF3n de correo electr\xF3nico\n
-      - una contrase\xF1a (especifique los requisitos de la contrase\xF1a), que deber\xE1
-      escribir dos veces\n - su fecha de nacimiento"
+      - una contrase\xF1a (al menos 8 caracteres, incluido al menos un n\xFAmero),
+      que deber\xE1 escribir dos veces\n - su fecha de nacimiento"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792
@@ -372,7 +372,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4465901163241472
-    m_Localized: usuario o email
+    m_Localized: usuario
     m_Metadata:
       m_Items: []
   - m_Id: 4466053043183616
@@ -505,6 +505,67 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9852670146764800
     m_Localized: solicitudes de amistad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10128168303190016
+    m_Localized: codigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10450728756699136
+    m_Localized: unirse a un lobby con codigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: "conexi\xF3n al servidor en curso..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: se ha producido un error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: intentar de nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11663698396438528
+    m_Localized: restablecer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11664377504587776
+    m_Localized: restablecer contrasena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: partidas jugados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: siguiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "Hola y bienvenidos a \ntile titans\n\xBFpreparado para convertirte
+      en uno?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: "\xBFdejar el tutorial?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: estoy listo
     m_Metadata:
       m_Items: []
   references:

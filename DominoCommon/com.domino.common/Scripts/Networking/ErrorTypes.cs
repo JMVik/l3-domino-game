@@ -2,6 +2,8 @@
 {
     public enum ErrorTypes
     {
+        InvalidTokenClient,
+
         // User
         UserAlreadyExist,
         WrongLoggingOrPassword,
@@ -9,9 +11,14 @@
         UserAlreadyLoggedOut,
         UserNotLoggedIn,
         UserNotFound,
-        InvalidRegexPassword,
+        InvalidPasswordFormat,
         LoginTooLong,
-        InvalidRegexEmail,
+        InvalidEmailFormat,
+        InvalidDateFormat,
+        InvalidCountry,
+        CodeAlreadySent,
+        InvalidCode,
+        EmailSendError,
 
         // Lobby
         CreationLobbyFailed,
@@ -19,6 +26,7 @@
         AlreadyInALobby,
         PlayerNotInALobby,
         LobbyNotFound,
+        CantAccessRankedLobbyByCode,
 
         // Chat
         UserAlreadyConnectedToChat,
@@ -33,6 +41,6 @@
         AlreadyFriend,
         NotInFriendsList,
 
-        Unknown,
+        Unknown
     }
 }

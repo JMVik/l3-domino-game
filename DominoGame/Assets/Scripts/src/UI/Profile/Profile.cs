@@ -7,7 +7,7 @@ public class Profile : MonoBehaviour
 {
     [SerializeField] private List<Button> buttons;
     [SerializeField] private List<GameObject> panels;
-    
+
     private void Start()
     {
         for (int i = 0; i < buttons.Count; i++)

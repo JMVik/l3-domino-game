@@ -10,20 +10,23 @@ public class Parameters : MonoBehaviour
     public TMP_Dropdown Resolution;
     public TMP_Dropdown Window;
     public TMP_Dropdown Langue;
-    public GameObject SliderSons;
-    public GameObject SliderMusiques;
+    public Slider SliderSons;
+    public Slider SliderMusiques;
 
     public int ResolutionLastAplliedValue = 0;
     public int FenetreLastAplliedValue = 0;
-    public int LangueLastAplliedValue = 0;
+    public int LangueLastAplliedValue = MenuPrincipal.IdLanguageUsed;
 
     private int ResolutionPreviousAppliedValue = 0;
     private int FenetrePreviousAppliedValue = 0;
-    private int LanguePreviousAppliedValue = 0;
+    private int LanguePreviousAppliedValue = MenuPrincipal.IdLanguageUsed;
 
     private Resolution[] SupportedResolutions;
     private const int MaxSliderValue = 100;
     private readonly float ScrollSpeed = 50.0f;
+
+    private AudioSource musicSource;
+    private AudioSource soundEffectsSource;
 
     public void Start()
     {
@@ -45,7 +48,21 @@ public class Parameters : MonoBehaviour
 
         Resolution.RefreshShownValue();
 
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[0];
+        // Find audio sources
+        musicSource = GameObject.FindGameObjectWithTag("MusicSource").GetComponent<AudioSource>();
+        soundEffectsSource = GameObject.FindGameObjectWithTag("EffectSource").GetComponent<AudioSource>();
+
+        // Load saved volume settings
+        SliderSons.value = PlayerPrefs.GetFloat("SoundEffectsVolume", MaxSliderValue);
+        SliderMusiques.value = PlayerPrefs.GetFloat("MusicVolume", MaxSliderValue);
+
+        // Set initial volume
+        UpdateMusicVolume(SliderMusiques.value);
+        UpdateSoundEffectsVolume(SliderSons.value);
+
+        // Add listeners for sliders
+        SliderSons.onValueChanged.AddListener(UpdateSoundEffectsVolume);
+        SliderMusiques.onValueChanged.AddListener(UpdateMusicVolume);
     }
 
     public void AppliquerParametres()
@@ -60,19 +77,10 @@ public class Parameters : MonoBehaviour
             case 2:
                 Screen.fullScreen = false;
                 break;
-        }   
-        switch (Langue.value)
-        {
-            case 0:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[0];
-                break;
-            case 1:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[1];
-                break;
-            case 2:
-                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[2];
-                break;
         }
+
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[Langue.value];
+        MenuPrincipal.IdLanguageUsed = Langue.value;
 
         if ((ResolutionPreviousAppliedValue != ResolutionLastAplliedValue) && (ResolutionLastAplliedValue != Resolution.value))
         {
@@ -90,15 +98,23 @@ public class Parameters : MonoBehaviour
         ResolutionLastAplliedValue = Resolution.value;
         FenetreLastAplliedValue = Window.value;
         LangueLastAplliedValue = Langue.value;
+
+        // Save volume settings
+        PlayerPrefs.SetFloat("SoundEffectsVolume", SliderSons.value);
+        PlayerPrefs.SetFloat("MusicVolume", SliderMusiques.value);
+        PlayerPrefs.Save();
     }
 
     public void DefaultParametres()
     {
         Resolution.value = 0;
         Window.value = 0;
-        Langue.value = 0;
-        SliderSons.GetComponent<Slider>().value = MaxSliderValue;
-        SliderMusiques.GetComponent<Slider>().value = 100;
+        Langue.value = 1;
+        SliderSons.value = MaxSliderValue;
+        SliderMusiques.value = MaxSliderValue;
+
+        UpdateSoundEffectsVolume(SliderSons.value);
+        UpdateMusicVolume(SliderMusiques.value);
     }
 
     public void UndoParametres()
@@ -106,8 +122,32 @@ public class Parameters : MonoBehaviour
         Resolution.value = ResolutionPreviousAppliedValue;
         Window.value = FenetrePreviousAppliedValue;
         Langue.value = LanguePreviousAppliedValue;
+
+        // Reload saved volume settings
+        SliderSons.value = PlayerPrefs.GetFloat("SoundEffectsVolume", MaxSliderValue);
+        SliderMusiques.value = PlayerPrefs.GetFloat("MusicVolume", MaxSliderValue);
+
+        UpdateSoundEffectsVolume(SliderSons.value);
+        UpdateMusicVolume(SliderMusiques.value);
     }
 
+    private void UpdateSoundEffectsVolume(float value)
+    {
+        if (soundEffectsSource != null)
+        {
+            soundEffectsSource.volume = value;
+            Debug.Log("Sound Effects Volume Updated: " + soundEffectsSource.volume);
+        }
+    }
+
+    private void UpdateMusicVolume(float value)
+    {
+        if (musicSource != null)
+        {
+            musicSource.volume = value;
+            Debug.Log("Music Volume Updated: " + musicSource.volume);
+        }
+    }
 
     // Comparateur custom pour comparer les resolutions basé sur la largeur et la hauteur uniquement pour pouvoir retirer les doublons
     private class ResolutionComparer : IEqualityComparer<Resolution>

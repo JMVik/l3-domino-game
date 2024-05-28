@@ -1,6 +1,8 @@
 ﻿using Domain;
 using Domain.Game;
 
+using DominoCommon.com.domino.common.Scripts;
+using DominoCommon.com.domino.common.Scripts.Enums;
 using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
@@ -53,6 +55,32 @@ public static class DtoBuilder
         };
     }
 
+    public static ResponseObjectDto<InfoProfileDto> GetInfoProfileDto(User user)
+    {
+        return new ResponseObjectDto<InfoProfileDto>
+        {
+            Object = new InfoProfileDto
+            {
+                User = new UserDto
+                {
+                    Id = user.Id,
+                    Login = user.Login,
+                    Email = user.Email,
+                    Score = user.Score,
+                    BirthDate = user.Birthdate.ToString(Constants.ShortFormatDate),
+                    DateSignup = user.DateSignup.ToString(Constants.LongFormatDate),
+                    Nationality = user.Nationality
+                },
+                Statistic = new StatisticDto
+                {
+                    NumberOfGamePlayed = user.Statistics!.NumberOfGamePlayed,
+                    NumberOfGameWon = user.Statistics.NumberOfGameWon,
+                    NumberOfGameLost = user.Statistics.NumberOfGameLost
+                }
+            }
+        };
+    }
+
     public static ResponseObjectDto<LobbiesInfoDto> GetLobbiesInfoDto(List<Lobby> lobbies)
     {
         return new ResponseObjectDto<LobbiesInfoDto>
@@ -92,8 +120,10 @@ public static class DtoBuilder
                     Email = userAndGuid.Item1.Email,
                     Id = userAndGuid.Item1.Id,
                     Login = userAndGuid.Item1.Login,
-                    DateSignup = userAndGuid.Item1.DateSignup.ToString("d"),
-                    Nationality = userAndGuid.Item1.Nationality
+                    DateSignup = userAndGuid.Item1.DateSignup.ToString(Constants.LongFormatDate),
+                    Score = userAndGuid.Item1.Score,
+                    Nationality = userAndGuid.Item1.Nationality,
+                    BirthDate = userAndGuid.Item1.Birthdate.ToString(Constants.ShortFormatDate)
                 },
                 Token = userAndGuid.Item2.ToString()
             }
@@ -260,6 +290,79 @@ public static class DtoBuilder
         {
             Id = chat.Id,
             Name = chat.Name
+        };
+    }
+
+    public static ResponseObjectDto<OtherUserInfoDto> GetOtherUserInfoDto(User user)
+    {
+        return new ResponseObjectDto<OtherUserInfoDto>
+        {
+            Object = new OtherUserInfoDto
+            {
+                Login = user.Login,
+                Score = user.Score,
+                Nationality = user.Nationality,
+                DateSignup = user.DateSignup.ToString(Constants.LongFormatDate),
+                Statistic = new StatisticDto
+                {
+                    NumberOfGamePlayed = user.Statistics!.NumberOfGamePlayed,
+                    NumberOfGameWon = user.Statistics.NumberOfGameWon,
+                    NumberOfGameLost = user.Statistics.NumberOfGameLost
+                }
+            }
+        };
+    }
+
+    public static ResponseObjectDto<AllHistoryGamesDto> GetAllHistoryGamesDto(List<HistoryGame> historyGames)
+    {
+        return new ResponseObjectDto<AllHistoryGamesDto>
+        {
+            Object = new AllHistoryGamesDto
+            {
+                HistoryGames = historyGames.Select(h => new ShortHistoryGameDto
+                {
+                    Id = h.Id,
+                    EndTime = h.EndTime.ToString(Constants.LongFormatDate),
+                    Ranked = h.Mode == GameMode.Ranked
+                }).ToList()
+            }
+        };
+    }
+
+    public static ResponseObjectDto<HistoryGameDto> GetHistoryGameDto(HistoryGame historyGame)
+    {
+        return new ResponseObjectDto<HistoryGameDto>
+        {
+            Object = new HistoryGameDto
+            {
+                Id = historyGame.Id,
+                StartTime = historyGame.StartTime.ToString(Constants.LongFormatDate),
+                EndTime = historyGame.EndTime.ToString(Constants.LongFormatDate),
+                Ranked = historyGame.Mode == GameMode.Ranked,
+                TotalBet = historyGame.TotalBet,
+                WinnerId = historyGame.WinnerId,
+                GeneralTimer = historyGame.GeneralTimer,
+                PlayerTurnTimer = historyGame.PlayerTurnTimer,
+                Moves = historyGame.Moves.Select(m => new MoveDto
+                {
+                    Domino = new DominoDto
+                    {
+                        Side1 = m.Domino.Side1,
+                        Side2 = m.Domino.Side2,
+                    },
+                    Row = m.Row,
+                    Col = m.Col,
+                    Orientation = m.Orientation,
+                    PlayerId = m.PlayerId
+                }).ToList(),
+                Players = historyGame.Players.Select(p => new HistoryGamePlayerDto
+                {
+                    Id = p.Id,
+                    Name = p.Login,
+                    Elo = p.Score,
+                    Gain = p.Gain
+                }).ToList()
+            }
         };
     }
 }

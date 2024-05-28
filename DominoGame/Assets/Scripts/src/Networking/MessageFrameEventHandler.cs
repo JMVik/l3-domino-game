@@ -5,6 +5,7 @@ using DominoCommon.com.domino.common.Scripts.Networking.Dto.Chat;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
@@ -22,6 +23,7 @@ public class MessageFrameEventHandler
     public event Action<ResponseDto> ConnectionResponseEvent;
     public event Action<ResponseDto> DisconnectionResponseEvent;
     public event Action<ResponseObjectDto<LobbiesInfoDto>> GetAllLobbiesResponseEvent;
+    public event Action<ResponseObjectDto<LobbiesInfoDto>> GetLobbiesWithNameResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> CreateLobbyResponseEvent;
     public event Action<ResponseObjectDto<LobbyDto>> JoinLobbyResponseEvent;
     public event Action<ResponseDto> JoinLobbyWithCodeResponseEvent;
@@ -29,6 +31,13 @@ public class MessageFrameEventHandler
     public event Action<ResponseDto> LeaveGameResponseEvent;
     public event Action<ResponseObjectDto<FriendsDto>> GetAllFriendsResponseEvent;
     public event Action<ResponseObjectDto<FriendRequestsDto>> GetAllFriendRequestsResponseEvent;
+    public event Action<ResponseObjectDto<InfoProfileDto>> GetInfoProfileResponseEvent;
+    public event Action<ResponseDto> AskResetPasswordResponseEvent;
+    public event Action<ResponseDto> ResetPasswordResponseEvent;
+    public event Action<ResponseObjectDto<OtherUserInfoDto>> GetOtherUserInfoResponseEvent;
+    public event Action<ResponseDto> SendFriendRequestResponseEvent;
+    public event Action<ResponseObjectDto<AllHistoryGamesDto>> GetAllHistoryGamesResponseEvent;
+    public event Action<ResponseDto> UpdatePasswordResponseEvent;
 
     public event Action<PlayerDto> PlayerJoinedLobbyEvent;
     public event Action<PlayerDto> PlayerLeftLobbyEvent;
@@ -66,6 +75,9 @@ public class MessageFrameEventHandler
             case FrameCommandType.GetAllLobbies:
                 GetAllLobbiesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesInfoDto>>());
                 break;
+            case FrameCommandType.GetLobbiesWithName:
+                GetLobbiesWithNameResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbiesInfoDto>>());
+                break;
             case FrameCommandType.CreationLobby:
                 CreateLobbyResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<LobbyDto>>());
                 break;
@@ -86,6 +98,27 @@ public class MessageFrameEventHandler
                 break;
             case FrameCommandType.GetAllFriends:
                 GetAllFriendsResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<FriendsDto>>());
+                break;
+            case FrameCommandType.GetInfoProfile:
+                GetInfoProfileResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<InfoProfileDto>>());
+                break;
+            case FrameCommandType.AskResetPassword:
+                AskResetPasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.ResetPassword:
+                ResetPasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.GetOtherUserInfo:
+                GetOtherUserInfoResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<OtherUserInfoDto>>());
+                break;
+            case FrameCommandType.SendFriendRequest:
+                SendFriendRequestResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
+                break;
+            case FrameCommandType.GetAllHistoryGames:
+                GetAllHistoryGamesResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseObjectDto<AllHistoryGamesDto>>());
+                break;
+            case FrameCommandType.UpdatePassword:
+                UpdatePasswordResponseEvent?.Invoke(frame.GetObjectFromMessage<ResponseDto>());
                 break;
         }
 

@@ -28,7 +28,7 @@ public class ClientDisconnectionManager(IMessageDispatcher dispatcher)
         LeaveGameResult result = disconnectionResult.LeaveGameResult!;
         if (result.Game is null) // The game has been deleted
         {
-            NetworkFrame networkFrame = new(MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(false)));
+            NetworkFrame networkFrame = new(MessageFrameBuilder.EndGameFrame(DtoBuilder.GetEndGameDto(false)));
             foreach (IClient clientInGame in result.ClientsInGame)
             {
                 await clientInGame.SendAsync(networkFrame);

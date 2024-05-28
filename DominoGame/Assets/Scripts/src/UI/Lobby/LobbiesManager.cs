@@ -15,6 +15,7 @@ public class LobbiesManager : MonoBehaviour
 {
     [SerializeField] private GameObject lobbyPrefab;
     [SerializeField] private GameObject lobbyContainer;
+    [SerializeField] private TMP_Text searchLobbyName;
     [SerializeField] private TMP_Text lobbyCountText;
     [SerializeField] private PopupManager popupLobbyPanel;
     [SerializeField] private CreateLobbyForm createLobbyForm;
@@ -42,6 +43,7 @@ public class LobbiesManager : MonoBehaviour
     private void Start()
     {
         client.EventHandlers.GetAllLobbiesResponseEvent += GetAllLobbiesCallback;
+        client.EventHandlers.GetLobbiesWithNameResponseEvent += GetLobbiesWithNameCallback;
         client.EventHandlers.CreateLobbyResponseEvent += CreateLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent += JoinLobbyCallback;
         client.EventHandlers.JoinLobbyWithCodeResponseEvent += JoinLobbyWithCodeCallback;
@@ -52,6 +54,7 @@ public class LobbiesManager : MonoBehaviour
     private void OnDestroy()
     {
         client.EventHandlers.GetAllLobbiesResponseEvent -= GetAllLobbiesCallback;
+        client.EventHandlers.GetLobbiesWithNameResponseEvent -= GetLobbiesWithNameCallback;
         client.EventHandlers.CreateLobbyResponseEvent -= CreateLobbyCallback;
         client.EventHandlers.JoinLobbyResponseEvent -= JoinLobbyCallback;
         client.EventHandlers.JoinLobbyWithCodeResponseEvent -= JoinLobbyWithCodeCallback;
@@ -59,17 +62,48 @@ public class LobbiesManager : MonoBehaviour
         joinLobbyWithCodeForm.JoinButtonClicked -= JoinLobbyWithCodeButtonCallback;
     }
 
+    public void GetLobbiesWithName()
+    {
+        Debug.Log(searchLobbyName.text);
+        client.AddToSendQueue(MessageFrameBuilder.GetLobbiesWithNameFrame(new LobbyNameDto
+        {
+            Name = searchLobbyName.text
+        }));
+    }
+
     private void GetAllLobbiesCallback(ResponseObjectDto<LobbiesInfoDto> dto)
     {
         if (dto.OkResult)
         {
-            lobbyCountText.text = $"{dto.Object.Lobbies.Count} salon(s) actif(s)";
+            string message = Translation.GetTranslation(Translation.StringType.ActiveLobbies);
+            //lobbyCountText.text = $"{dto.Object.Lobbies.Count} salon(s) actif(s)";
+            lobbyCountText.text = $"{dto.Object.Lobbies.Count} {message}";
             CreateLobbiesUi(dto);
             DeleteNonExistingLobbies(dto);
         }
         else
         {
-            popupLobbyPanel.ShowMessage("error while getting all lobbies", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.GettingLobbiesError);
+            //popupLobbyPanel.ShowMessage("error while getting all lobbies", Color.red);
+            popupLobbyPanel.ShowMessage(message, Color.red);
+        }
+    }
+
+    private void GetLobbiesWithNameCallback(ResponseObjectDto<LobbiesInfoDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            string message = Translation.GetTranslation(Translation.StringType.ActiveLobbies);
+            //lobbyCountText.text = $"{dto.Object.Lobbies.Count} salon(s) actif(s)";
+            lobbyCountText.text = $"{dto.Object.Lobbies.Count} {message}";
+            CreateLobbiesUi(dto);
+            DeleteNonExistingLobbies(dto);
+        }
+        else
+        {
+            string message = Translation.GetTranslation(Translation.StringType.GettingLobbiesError);
+            //popupLobbyPanel.ShowMessage("error while getting all lobbies", Color.red);
+            popupLobbyPanel.ShowMessage(message, Color.red);
         }
     }
 
@@ -83,7 +117,10 @@ public class LobbiesManager : MonoBehaviour
         }
         else
         {
-            popupLobbyPanel.ShowMessage($"error while creating lobby : {dto.ErrorType}", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.CreatingLobbyErrorMessage);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            //popupLobbyPanel.ShowMessage($"error while creating lobby : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 
@@ -91,7 +128,12 @@ public class LobbiesManager : MonoBehaviour
     {
         if (!dto.OkResult)
         {
-            popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
+            // Translation
+            string message = Translation.GetTranslation(Translation.StringType.ErrorJoiningLobbyCode);
+            //string message = "error while joining lobby with code";
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            //popupLobbyPanel.ShowMessage($"error while joining lobby with code : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 
@@ -161,7 +203,10 @@ public class LobbiesManager : MonoBehaviour
         }
         else
         {
-            popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
+            string message = Translation.GetTranslation(Translation.StringType.FailedToJoinLobby);
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            //popupLobbyPanel.ShowMessage($"failed to joined lobby : {dto.ErrorType}", Color.red);
+            popupLobbyPanel.ShowMessage($"{message} : {error}", Color.red);
         }
     }
 
@@ -175,7 +220,7 @@ public class LobbiesManager : MonoBehaviour
 
     private IEnumerator UpdateLobbies()
     {
-        while (true)
+        while (string.IsNullOrWhiteSpace(searchLobbyName.text))
         {
             yield return new WaitForSeconds(5f);
             client.AddToSendQueue(MessageFrameBuilder.GetAllLobbyFrame());

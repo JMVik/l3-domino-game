@@ -33,10 +33,13 @@ public static class DependencyInjection
         services.AddScoped<ProfileFrameHandlers>();
         services.AddScoped<LoggingFrameHandlers>();
 
+        services.AddScoped<IMailSender, MailSender>();
+
         services.AddScoped<ServerUpdater>();
         services.AddScoped<LobbyServerUpdater>();
         services.AddScoped<GameServerUpdater>();
         services.AddScoped<ClientDisconnectionManager>();
+        services.AddScoped<ResetPasswordManager>();
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IFriendRequestRepository, FriendRequestRepository>();
@@ -44,6 +47,10 @@ public static class DependencyInjection
         services.AddScoped<IGameRepository, GameRepository>();
         services.AddScoped<IMoveRepository, MoveRepository>();
         services.AddScoped<IDominoRepository, DominoRepository>();
+        services.AddScoped<INationalityRepository, NationalityRepository>();
+
+        services.AddScoped<IEmailSenderRepository, EmailSenderRepository>();
+        services.AddScoped<IResetPasswordCodeRepository, ResetPasswordCodeRepository>();
 
         services.AddSingleton<ILobbyManager, LobbyManager>();
         services.AddSingleton<ITimerManager, TimerManager>();

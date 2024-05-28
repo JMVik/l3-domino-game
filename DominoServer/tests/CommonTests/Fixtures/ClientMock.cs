@@ -22,6 +22,7 @@ public class ClientMock : IClient, IDisposable
     public int Id { get; set; } = idCounter++;
     public bool IsLoggedIn { get; set; } = false;
     public User? User { get; set; } = null;
+    public string? Password { get; set; }
     private readonly Timer timer = new(new TimeSpan(0, 0, 2));
     private static int idCounter;
 
@@ -71,6 +72,19 @@ public class ClientMock : IClient, IDisposable
     public MessageFrame GetMessageFrameByCommandType(FrameCommandType commandType)
     {
         foreach (NetworkFrame networkFrame in FramesSended)
+        {
+            MessageFrame? frame = networkFrame.Frames.FirstOrDefault(mf => mf.CommandType == commandType);
+            if (frame != null) return frame;
+        }
+
+        throw new MessageFrameNotFoundException($"Message frame of type {commandType} not found");
+    }
+
+    public MessageFrame GetLastMessageFrameByCommandType(FrameCommandType commandType)
+    {
+        List<NetworkFrame> reversedFrameSended = FramesSended.ToList();
+        reversedFrameSended.Reverse();
+        foreach (NetworkFrame networkFrame in reversedFrameSended)
         {
             MessageFrame? frame = networkFrame.Frames.FirstOrDefault(mf => mf.CommandType == commandType);
             if (frame != null) return frame;

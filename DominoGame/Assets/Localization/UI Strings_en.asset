@@ -172,7 +172,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2542460336070656
-    m_Localized: stock
+    m_Localized: draw
     m_Metadata:
       m_Items: []
   - m_Id: 3005139907502080
@@ -357,8 +357,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4449678119657472
     m_Localized: "To register, you need to enter :\n - a username that other players
-      can see\n - an e-mail address\n - a password (specify the password requirements),
-      to be written twice\n - Your date of birth"
+      can see\n - an e-mail address\n - a password (at least 8 characters, including
+      at least one number), to be written twice\n - Your date of birth"
     m_Metadata:
       m_Items: []
   - m_Id: 4450847093153792
@@ -382,7 +382,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4465901163241472
-    m_Localized: username or email
+    m_Localized: username
     m_Metadata:
       m_Items: []
   - m_Id: 4466053043183616
@@ -515,6 +515,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9852670146764800
     m_Localized: friend request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10128168303190016
+    m_Localized: code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10450728756699136
+    m_Localized: join a lobby with a code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247423119679488
+    m_Localized: server connection in progress...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247654565568512
+    m_Localized: an error has occurred
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11247870828077056
+    m_Localized: retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11663698396438528
+    m_Localized: reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11664377504587776
+    m_Localized: reset password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3007225013460992
+    m_Localized: games played
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12052112270680064
+    m_Localized: no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3014835397713920
+    m_Localized: yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12059987491676160
+    m_Localized: play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3020706915803136
+    m_Localized: next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3279708295782400
+    m_Localized: "hello and welcome to \ntile titans\nready to become one?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12062329234513920
+    m_Localized: quit the tutorial?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280160534028288
+    m_Localized: i am ready
     m_Metadata:
       m_Items: []
   references:

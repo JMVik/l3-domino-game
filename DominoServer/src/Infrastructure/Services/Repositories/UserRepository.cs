@@ -1,26 +1,29 @@
-﻿using Application.Exceptions.Connection;
+﻿using System.Text.RegularExpressions;
+
+using Application.Exceptions.Connection;
+using Application.Exceptions.User;
 using Application.Interfaces.Repositories;
 
 using Domain;
+using Domain.Game;
 
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
-using System.Text.RegularExpressions;
 
 namespace Infrastructure.Services.Repositories;
 
-public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
+public class UserRepository(ApplicationDbContext dbContext, INationalityRepository nationalityRepository) : IUserRepository
 {
-    private const string passwordPattern = @"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"; // at least one letter, one number, and 8 characters
-    private const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+    private const string PasswordPattern = @"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"; // at least one letter, one number, and 8 characters
+    private const string EmailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
 
-    public async Task<User> Create(User user, string password, DateTime birthdate)
+    public async Task<User> Create(User user, string password, DateOnly birthdate)
     {
-        if (!Regex.IsMatch(user.Email, emailPattern))
+        if (!Regex.IsMatch(user.Email, EmailPattern))
         {
-            throw new InvalidRegexEmailException("Email format is invalid.");
+            throw new InvalidEmailFormatException("Email format is invalid.");
         }
 
         if (user.Login.Length < 2 || user.Login.Length > 20)
@@ -28,9 +31,9 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
             throw new LoginTooLongException("Login is too long. It must be between 2 and 20 characters");
         }
 
-        if (!Regex.IsMatch(password, passwordPattern))
+        if (!Regex.IsMatch(password, PasswordPattern))
         {
-            throw new InvalidRegexPasswordException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+            throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
         }
 
         UserEntity entity = new()
@@ -69,24 +72,34 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
 
     public async Task<User> GetById(long id)
     {
-        User user = (await dbContext.Users.FirstAsync(u => u.Id == id)).ToDomainEntity();
-        user.NumberOfGamePlayed = await GetNumberOfGamePlayedByUser(user.Id);
-        user.NumberOfGameWon = await GetNumberOfGameWonByUser(user.Id);
-        user.NumberOfGameLost = await GetNumberOfGameLostByUser(user.Id);
-        return user;
+        return (await dbContext.Users.FirstAsync(u => u.Id == id)).ToDomainEntity();
     }
 
-    public async Task<User> UpdateProfile(User user, string pseudo, DateTime birthdate, string nationality)
+    public async Task<UserStats> GetUserStats(long id)
     {
+        UserStats userStats = new(await GetNumberOfGamePlayedByUser(id), await GetNumberOfGameWonByUser(id), await GetNumberOfGameLostByUser(id));
+        return userStats;
+    }
+
+    public async Task<User> UpdateProfile(User user)
+    {
+        if (user.Login.Length < 2 || user.Login.Length > 20)
+        {
+            throw new LoginTooLongException("Login is too long. It must be between 2 and 20 characters");
+        }
+
         UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
 
-        user.Login = pseudo;
-        user.Birthdate = birthdate;
-        //user.Nationality = nationality;
-
-        entity.Login = pseudo;
-        entity.Birthdate = birthdate;
-        //entity.Nationality = nationality; // TODO: sauvegarder la nationalité
+        entity.Login = user.Login;
+        entity.Birthdate = user.Birthdate;
+        if (user.Nationality is not null)
+        {
+            entity.NationalityId = await nationalityRepository.GetByName(user.Nationality);
+            if (entity.NationalityId is null)
+            {
+                throw new InvalidCountryException($"The {user.Nationality} doesn't exist.");
+            }
+        }
         await dbContext.SaveChangesAsync();
         return entity.ToDomainEntity();
     }
@@ -100,9 +113,9 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
             throw new WrongPasswordException("The password for the user is not correct");
         }
 
-        if (!Regex.IsMatch(newPassword, passwordPattern))
+        if (!Regex.IsMatch(newPassword, PasswordPattern))
         {
-            throw new InvalidRegexPasswordException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+            throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
         }
 
         entity.Password = PasswordHasher.Hash(newPassword);
@@ -117,9 +130,22 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     public async Task UpdateScore(User user, int newScore)
     {
         UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == user.Id);
-        user.Score = newScore;
         entity.Score = newScore;
         await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<List<HistoryGame>> GetAllHistoryGames(long id)
+    {
+        return (await dbContext.Users
+            .Include(u => u.Games)
+            .FirstAsync(u => u.Id == id))
+            .Games.Select(g => g.ToHistoryDomainEntity())
+            .ToList();
+    }
+
+    public async Task<HistoryGame> GetHistoryGame(long id)
+    {
+        return (await dbContext.Games.FirstAsync(g => g.Id == id)).ToHistoryDomainEntity();
     }
 
     public async Task<int> GetNumberOfGamePlayedByUser(long id)
@@ -135,5 +161,22 @@ public class UserRepository(ApplicationDbContext dbContext) : IUserRepository
     public async Task<int> GetNumberOfGameLostByUser(long id)
     {
         return await dbContext.UserGames.CountAsync(ug => ug.UserId == id && ug.Game.WinnerId != id);
+    }
+
+    public async Task ChangePassword(long id, string newPassword)
+    {
+        if (!Regex.IsMatch(newPassword, PasswordPattern))
+        {
+            throw new InvalidPasswordFormatException("Password is invalid. It must be at least 8 characters long and contain at least one letter and one number.");
+        }
+
+        UserEntity entity = await dbContext.Users.FirstAsync(u => u.Id == id);
+        entity.Password = PasswordHasher.Hash(newPassword);
+        await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<User?> GetByEmail(string email)
+    {
+        return (await dbContext.Users.FirstOrDefaultAsync(u => u.Email.Equals(email)))?.ToDomainEntity();
     }
 }

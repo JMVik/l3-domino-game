@@ -3,16 +3,23 @@ using Application.Interfaces;
 using Application.Messages.Commands.Game;
 using Application.Messages.Queries.Chat;
 using Application.Messages.Queries.Game;
+
 using Domain;
 using Domain.Game;
+
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+
 using Timer = Domain.Timer;
 
 namespace Infrastructure.Services.ServerUpdate;
 
-public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServerUpdater> logger)
+public class GameServerUpdater(IServiceProvider serviceProvider, ILogger<GameServerUpdater> logger)
 {
     private TimeSpan timeElapsedBeforeGame;
     private TimeSpan timeElapsedGeneralGame;
@@ -35,6 +42,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
         {
             return;
         }
+
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
 
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateBeforeGameTimerCommand((int)timeElapsedBeforeGame.TotalSeconds));
 
@@ -81,6 +91,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
             return;
         }
 
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdateGeneralGameTimerCommand((int)timeElapsedGeneralGame.TotalSeconds));
 
         timeElapsedGeneralGame -= new TimeSpan(0, 0, (int)timeElapsedGeneralGame.TotalSeconds);
@@ -94,7 +107,7 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
 
             NetworkFrame frame = new([
                 MessageFrameBuilder.LeaveChatFrame(DtoBuilder.GetChatDto(chat)),
-                MessageFrameBuilder.CheckEndGameFrame(DtoBuilder.GetEndGameDto(true, game))
+                MessageFrameBuilder.EndGameFrame(DtoBuilder.GetEndGameDto(true, game))
             ]);
             foreach (IClient clientInGame in clientsInGame)
             {
@@ -112,6 +125,9 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
             return;
         }
 
+        IServiceScope scope = serviceProvider.CreateScope();
+        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+
         List<int> gamesWithTimerExpired = await dispatcher.Dispatch(new UpdatePlayerTurnGameTimerCommand((int)timeElapsedTurnPerPlayer.TotalSeconds));
 
         timeElapsedTurnPerPlayer -= new TimeSpan(0, 0, (int)timeElapsedTurnPerPlayer.TotalSeconds);
@@ -120,7 +136,34 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
         {
             logger.LogInformation("Game {gameId} has player timer expired", gameId);
             List<IClient> clientsInGame = await dispatcher.Dispatch(new GetAllClientsForGameQuery(gameId));
-            Game game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
+
+            Game game = await dispatcher.Dispatch(new GetGameForPlayerQuery(clientsInGame[0]));
+
+            long previousPlayerId = game.PlayerPlaying.Id;
+
+            Domino? domino = await dispatcher.Dispatch(new GetDominoFromStackQuery(gameId));
+            PlayerPlayDto drawDto = new();
+            PlayerPlayDto drawForPlayerDto = new();
+            if (domino is not null)
+            {
+                drawDto = new PlayerPlayDto
+                {
+                    PlayActionType = PlayActionType.Draw,
+                    IdUserPlayed = game.PlayerPlaying.Id,
+                };
+                drawForPlayerDto = DtoBuilder.CopyPlayerPlayDto(drawDto);
+                drawForPlayerDto.Moves = new MoveDto
+                {
+                    Domino = new DominoDto
+                    {
+                        Side1 = domino.Side1,
+                        Side2 = domino.Side2
+                    },
+                    PlayerId = game.PlayerPlaying.Id,
+                };
+            }
+
+            game = await dispatcher.Dispatch(new GameChangeTurnTimerCommand(gameId, timerExpired: true));
 
             Timer timerPerTurn = await dispatcher.Dispatch(new GetPlayerTurnTimerQuery(gameId));
 
@@ -128,10 +171,22 @@ public class GameServerUpdater(IMessageDispatcher dispatcher, ILogger<GameServer
 
             foreach (IClient clientInGame in clientsInGame)
             {
-                await clientInGame.SendAsync(new NetworkFrame([
-                        MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
-                        MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
-                ]));
+                if (clientInGame.User!.Id == previousPlayerId)
+                {
+                    await clientInGame.SendAsync(new NetworkFrame([
+                            MessageFrameBuilder.PlayerPlaysFrame(drawForPlayerDto),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
+                            MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
+                    ]));
+                }
+                else
+                {
+                    await clientInGame.SendAsync(new NetworkFrame([
+                            MessageFrameBuilder.PlayerPlaysFrame(drawDto),
+                            MessageFrameBuilder.ChangePlayerTurnFrame(DtoBuilder.GetPlayerTurnDto(game.PlayerPlaying.Id, DtoBuilder.GetTimerDto(timerPerTurn))),
+                            MessageFrameBuilder.NumberOfDominoPerPlayerFrame(DtoBuilder.GetNumberOfDominoPerPlayerDto(numberOfDomino))
+                    ]));
+                }
                 if (clientInGame.User!.Id == game.PlayerPlaying.Id)
                 {
                     await clientInGame.SendAsync(new NetworkFrame(MessageFrameBuilder.PossibleMovesFrame(DtoBuilder.GetPlayerPossibleMovesDto(game))));

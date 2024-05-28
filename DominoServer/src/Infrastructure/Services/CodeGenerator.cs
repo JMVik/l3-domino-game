@@ -6,6 +6,7 @@ public class CodeGenerator(IRandomGenerator randomGenerator) : ICodeGenerator
 {
     private const string Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int LengthLobbyCode = 6;
+    private const int LengthResetPasswordCode = 8;
     private readonly List<string> lobbyCodes = [];
 
     public string GenerateCodeForLobby()
@@ -28,6 +29,11 @@ public class CodeGenerator(IRandomGenerator randomGenerator) : ICodeGenerator
         {
             lobbyCodes.Remove(code);
         }
+    }
+
+    public string GenerateCodeForResetPassword()
+    {
+        return GenerateCode(LengthResetPasswordCode);
     }
 
     private string GenerateCode(int length)

@@ -17,10 +17,12 @@ public class ClientMock : IClient
         Email = "UserTest@test.com",
         Login = "UserTest",
         DateSignup = "21/10/2023",
-        Nationality = "France"
+        Nationality = "France",
+        BirthDate = "21/02/2002"
     };
 
     public List<FriendDto> Friends { get; } = new();
+    public List<FriendRequestDto> FriendRequests { get; private set; } = new();
 
     public void Start()
     {
@@ -52,6 +54,9 @@ public class ClientMock : IClient
                     case FrameCommandType.Disconnection:
                         EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.Disconnection));
                         //EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Error(ErrorTypes.UserAlreadyLoggedOut), FrameCommandType.Disconnection));
+                        break;
+                    case FrameCommandType.ReadyInGame:
+                        EventHandlers.MessageFrameReceive(MessageFrameBuilder.ResponseFrame(ResponseDto.Ok(), FrameCommandType.ReadyInGame));
                         break;
                 }
             });

@@ -22,7 +22,7 @@ public class UserEntity
 
     public int Score { get; set; }
 
-    public DateTime Birthdate { get; set; }
+    public DateOnly Birthdate { get; set; }
 
     public long? NationalityId { get; set; }
 
@@ -54,6 +54,7 @@ public class UserEntity
     public virtual ICollection<FriendshipEntity> FriendshipUsers { get; set; } = [];
     public virtual ICollection<FriendRequestEntity> FriendRequestsAsked { get; set; } = [];
     public virtual ICollection<FriendRequestEntity> FriendRequestsApplicant { get; set; } = [];
+    public virtual ICollection<GameEntity> GamesWon { get; set; } = [];
 
     public User ToDomainEntity()
     {
@@ -63,7 +64,7 @@ public class UserEntity
             Score = Score,
             DateSignup = DateSignup,
             Birthdate = Birthdate,
-            Nationality = NationalityId == null ? null : Nationality!.Name,
+            Nationality = NationalityId is null ? null : Nationality!.Name,
         };
     }
 }

@@ -6,6 +6,7 @@ public static class Countries
     {
         return new List<string>
         {
+            string.Empty,
             "Afghanistan",
             "Albania",
             "Algeria",

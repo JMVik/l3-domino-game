@@ -17,9 +17,12 @@ public class GameChangeTurnTimerCommandHandler(IGameManager gameManager) : IComm
     public Task<Game> Handle(GameChangeTurnTimerCommand request, CancellationToken cancellationToken)
     {
         Game game = gameManager.GetById(request.GameId) ?? throw new GameNotFoundException($"Game with id {request.GameId} not found");
-        game.StartTimer.HasStarted = false;
+        game.PlayerTurnTimer.HasStarted = false;
         game.PlayerTurnTimer.Duration = IGameManager.GameTimerPerPlayer;
-        if (request.TimerExpired) game.NextTurn();
+        if (request.TimerExpired)
+        {
+            game.NextTurn();
+        }
         return Task.FromResult(game);
     }
 }

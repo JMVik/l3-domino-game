@@ -2,16 +2,18 @@
 using Application.Interfaces;
 using Application.Interfaces.Managers;
 using Application.Messages.Commands.User;
-
+using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.NetworkFrame;
+using DominoCommon.com.domino.common.Scripts.Networking;
+using DominoCommon.com.domino.common.Scripts.Networking.Frame;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services.Managers;
 
-public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientManager
+public class ClientManager(IServiceScopeFactory serviceScopeFactory, ITokenManager tokenManager) : IClientManager
 {
     public int MaxClients { get; private set; }
     private readonly List<IClient> clients = [];
@@ -56,12 +58,10 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
 
     private async Task HandleClientAsync(IClient client)
     {
-        using IServiceScope scope = serviceScopeFactory.CreateScope();
-        ILogger<ClientManager> logger = scope.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
-        IMessageFrameHandler messageFrameHandler = scope.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
-        IMessageDispatcher dispatcher = scope.ServiceProvider.GetRequiredService<IMessageDispatcher>();
-        ClientDisconnectionManager clientDisconnectionManager = scope.ServiceProvider.GetRequiredService<ClientDisconnectionManager>();
-        scope.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
+        using IServiceScope scopeClient = serviceScopeFactory.CreateScope();
+        ILogger<ClientManager> logger = scopeClient.ServiceProvider.GetRequiredService<ILogger<ClientManager>>();
+        IMessageDispatcher dispatcher = scopeClient.ServiceProvider.GetRequiredService<IMessageDispatcher>();
+        ClientDisconnectionManager clientDisconnectionManager = scopeClient.ServiceProvider.GetRequiredService<ClientDisconnectionManager>();
 
         logger.LogInformation("Thread created for new client {id}", client.Id);
 
@@ -69,6 +69,10 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
         {
             try
             {
+                using IServiceScope scopeLocal = serviceScopeFactory.CreateScope();
+                IMessageFrameHandler messageFrameHandlerLocal = scopeLocal.ServiceProvider.GetRequiredService<IMessageFrameHandler>();
+                scopeLocal.ServiceProvider.GetRequiredService<MessageFrameHandlers>().RegisterHandlers();
+
                 NetworkFrame networkFrame = await client.ReceiveAsync();
 
                 // It is possible that when the client forcibly disconnects, it sends few bytes which are not valid for a frame.
@@ -79,17 +83,32 @@ public class ClientManager(IServiceScopeFactory serviceScopeFactory) : IClientMa
                     break;
                 }
 
+                if (networkFrame.TokenClient != tokenManager.GetTokenForClient(client))
+                {
+                    ResponseDto dto = new()
+                    {
+                        OkResult = false,
+                        ErrorType = ErrorTypes.InvalidTokenClient
+                    };
+                    await client.SendAsync(new NetworkFrame(MessageFrameBuilder.ResponseFrame(dto, FrameCommandType.Response)));
+                    continue;
+                }
+
                 foreach (MessageFrame messageFrame in networkFrame.Frames)
                 {
-                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id, messageFrame.CommandType);
-                    await messageFrameHandler.HandleAsync(messageFrame, client);
+                    logger.LogInformation("Message from client {id} of type {cmd}", client.Id,
+                        messageFrame.CommandType);
+                    await messageFrameHandlerLocal.HandleAsync(messageFrame, client);
                 }
-            } 
+            }
+            catch (IOException ex)
+            {
+                logger.LogError("IOException occurs for client {id} : {ex}", client.Id, ex);
+                break;
+            }
             catch (Exception ex)
             {
-                // IOException => Connection forcibly closed by the remote
-                logger.LogError("Exception occurs for client {id} : {ex}", client.Id, ex);
-                break;
+                logger.LogError("Uncatched exception occurs for client {id} : {ex}", client.Id, ex);
             }
         }
 

@@ -51,7 +51,7 @@ public class RegistrationStepsDefinition : BaseStepsDefinition
             Email = email,
             Login = login,
             Password = password,
-            Birthdate = DateTime.MinValue
+            Birthdate = "21/04/2002"
         };
         await SendRequest(MessageFrameBuilder.RegistrationFrame(dto), GetClientWithId(clientId));
     }

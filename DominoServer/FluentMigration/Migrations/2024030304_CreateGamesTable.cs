@@ -1,3 +1,4 @@
+using System.Data;
 using FluentMigrator;
 
 [Migration(2024030304)]
@@ -11,7 +12,7 @@ public class CreateGamesTable : Migration
             .WithColumn("end_time").AsDateTime().NotNullable()
             .WithColumn("mode").AsString().NotNullable()
             .WithColumn("bet").AsInt16().Nullable()
-            .WithColumn("winner_id").AsInt64().NotNullable()
+            .WithColumn("winner_id").AsInt64().Nullable().ForeignKey("Users", "id").OnDeleteOrUpdate(Rule.SetNull)
             .WithColumn("game_duration").AsInt16().NotNullable()
             .WithColumn("turn_duration").AsInt16().NotNullable();
     }

@@ -55,7 +55,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame LobbyTimerExpiredFrame()
             => new MessageFrame(FrameCommandType.LobbyTimerExpired, string.Empty);
 
-        public static MessageFrame InfoProfileFrame()
+        public static MessageFrame GetInfoProfileFrame()
             => new MessageFrame(FrameCommandType.GetInfoProfile, string.Empty);
 
         public static MessageFrame GetOtherUserInfoFrame(GetOtherUserInfoDto dto)
@@ -66,6 +66,12 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame UpdatePasswordFrame(PasswordChangeDto dto)
             => new MessageFrame(FrameCommandType.UpdatePassword, dto.ToJson());
+
+        public static MessageFrame GetAllHistoryGames()
+            => new MessageFrame(FrameCommandType.GetAllHistoryGames, string.Empty);
+
+        public static MessageFrame GetHistoryGame(GetHistoryGameDto dto)
+            => new MessageFrame(FrameCommandType.GetHistoryGame, dto.ToJson());
 
         public static MessageFrame ReadyInGameFrame()
             => new MessageFrame(FrameCommandType.ReadyInGame, string.Empty);
@@ -103,7 +109,7 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
         public static MessageFrame NumberOfDominoPerPlayerFrame(NumberOfDominoPerPlayerDto dto)
             => new MessageFrame(FrameCommandType.NumberOfDominoPerPlayer, dto.ToJson());
 
-        public static MessageFrame CheckEndGameFrame(EndGameDto dto)
+        public static MessageFrame EndGameFrame(EndGameDto dto)
             => new MessageFrame(FrameCommandType.EndGame, dto.ToJson());
 
         public static MessageFrame FriendRequestFrame(FriendRequestDto dto)
@@ -141,5 +147,11 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame
 
         public static MessageFrame LeaveChatFrame(ChatDto dto)
             => new MessageFrame(FrameCommandType.LeaveChat, dto.ToJson());
+
+        public static MessageFrame AskResetPasswordFrame(AskResetPasswordDto dto)
+            => new MessageFrame(FrameCommandType.AskResetPassword, dto.ToJson());
+
+        public static MessageFrame ResetPasswordFrame(ResetPasswordDto dto)
+            => new MessageFrame(FrameCommandType.ResetPassword, dto.ToJson());
     }
 }

@@ -5,9 +5,11 @@ using DominoCommon.com.domino.common.Scripts.Networking;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -18,17 +20,21 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameGrid gameGrid;
     [SerializeField] private PlayerRankings playerRankings;
     [SerializeField] private GameTimer gameTimer;
+    [SerializeField] private OtherProfile otherProfile;
 
     private IClient client;
 
     private LobbyDto lobby;
     private long userIdPlaying = -1;
-    
+
     private void Start()
     {
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[MenuPrincipal.IdLanguageUsed];
+
         playerRankings.gameObject.SetActive(false);
         client = Networking.Instance.GetClient();
         SetUpGameFromLobby(InLobby.Lobby);
+
         client.AddToSendQueue(MessageFrameBuilder.ReadyInGameFrame());
         client.EventHandlers.GameStartingTimerEvent += GameStartingTimerCallback;
         client.EventHandlers.DominoDistrubitionEvent += DominoDistrubitionCallback;
@@ -41,8 +47,26 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.EndGameEvent += EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         client.EventHandlers.LeaveGameResponseEvent += LeaveGameCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent += GetOtherUserInfoCallback;
         gameGrid.PossibleMoveSelectedEvent += PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent += DominoSelectedCallback;
+
+        for (int i = 1; i < gamePlayers.Count; i++)
+        {
+            GamePlayerItem gamePlayer = gamePlayers[i];
+            gamePlayer.ClickOnProfileCallback += ClickOnGamePlayerProfileCallback;
+        }
+
+        gameGrid.SetHand(handManager);
+    }
+
+    private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            otherProfile.SetUp(dto.Object);
+            otherProfile.gameObject.SetActive(true);
+        }
     }
 
     private void OnDestroy()
@@ -58,6 +82,7 @@ public class GameManager : MonoBehaviour
         client.EventHandlers.EndGameEvent -= EndGameCallback;
         client.EventHandlers.PlayerLeftGameEvent += PlayerLeftGameCallback;
         client.EventHandlers.PlayerLeftGameEvent -= PlayerLeftGameCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent -= GetOtherUserInfoCallback;
         gameGrid.PossibleMoveSelectedEvent -= PossibleMoveSelectedCallback;
         handManager.DominoSelectedEvent -= DominoSelectedCallback;
     }
@@ -89,6 +114,14 @@ public class GameManager : MonoBehaviour
         SetUpGameFromLobby(lobby);
     }
 
+    private void ClickOnGamePlayerProfileCallback(PlayerDto dto)
+    {
+        client.AddToSendQueue(MessageFrameBuilder.GetOtherUserInfoFrame(new GetOtherUserInfoDto()
+        {
+            Login = dto.Name
+        }));
+    }
+
     private void GameStartingTimerCallback(TimerDto dto)
     {
         gameStartTimer.gameObject.SetActive(true);
@@ -104,15 +137,14 @@ public class GameManager : MonoBehaviour
     {
         if (dto.PlayActionType == PlayActionType.PlaceDomino)
         {
-            //TODO: animation pour le placement des domino
-            Vector3 newPostition = gameGrid.GetPositionOfNewDomino(dto.Moves, NearestDomino.GetNearestDomino(dto.Moves, gameGrid.gridIndex, gameGrid.dominoes));
-            Debug.Log(newPostition);
-
-            gameGrid.PlaceDomino(dto.Moves);
             if (dto.IdUserPlayed == client.User!.Id)
             {
-                handManager.RemoveDomino(dto.Moves.Domino);
+                gameGrid.MoveDomino(dto.Moves);
                 gameGrid.ClearPossiblesMoves();
+            }
+            else
+            {
+                gameGrid.PlaceDomino(dto.Moves);
             }
             gameGrid.CachePossiblesMoves(null);
         }
@@ -139,6 +171,9 @@ public class GameManager : MonoBehaviour
             gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StopTurn();
             userIdPlaying = dto.IdUserPlaying;
             gamePlayers.First(gp => gp.Player.Id == userIdPlaying).StartTurn(dto.Timer.Duration);
+            gameGrid.CachePossiblesMoves(null);
+            gameGrid.ClearPossiblesMoves();
+            handManager.ClearDominoOutlines();
         }
     }
 
@@ -155,6 +190,14 @@ public class GameManager : MonoBehaviour
     private void PossiblesMovesCallback(PossibleMovesDto dto)
     {
         gameGrid.CachePossiblesMoves(dto);
+        HashSet<DominoDto> dominoAlreadyPutInEvidence = new();
+        foreach (MoveDto move in dto.Moves)
+        {
+            if (dominoAlreadyPutInEvidence.Add(move.Domino))
+            {
+                handManager.PutDominoInEvidence(move.Domino);
+            }
+        }
     }
 
     private void DominoSelectedCallback(DominoDto domino)

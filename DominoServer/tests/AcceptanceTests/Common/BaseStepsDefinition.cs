@@ -42,10 +42,31 @@ public class BaseStepsDefinition
     private Task? ServerTask { get; set; }
     private CancellationTokenSource CancellationTokenSource { get; } = new();
     private static int gameIdCounter;
+    private static int userIdCounter;
 
     protected BaseStepsDefinition(ScenarioContext context)
     {
         Context = context;
+
+        PopulateDominoesTable();
+    }
+
+    private void PopulateDominoesTable()
+    {
+        List<DominoEntity> dominoes = [];
+        for (int i = 0; i < 7; i++)
+        {
+            for (int j = i; j < 7; j++)
+            {
+                dominoes.Add(new DominoEntity
+                {
+                    Side1 = (short)i,
+                    Side2 = (short)j
+                });
+            }
+        }
+        DbContext.Dominos.AddRange(dominoes);
+        DbContext.SaveChanges();
     }
 
     protected async Task<long> GetUserIdByLogin(string login)
@@ -80,11 +101,23 @@ public class BaseStepsDefinition
         DbContext.SaveChanges();
     }
 
+    [Given(@"Il existe un utilisateur avec l'adresse mail ""([^""]*)""")]
+    public void GivenIlExisteUnUtilisateurAvecLadresseMail(string email)
+    {
+        DbContext.Users.Add(new UserEntity
+        {
+            Login = email.Split("@")[0] + $"{userIdCounter++}",
+            Email = email,
+            Password = email
+        });
+        DbContext.SaveChanges();
+    }
+
     [Given("Un client d'id (.*) connecté au serveur et logged in")]
     public async Task GivenUnClientDidConnecteAuServeurEtLoggedIn(int clientId)
     {
         ClientMock client = CreateClientMockLoggedIn(clientId);
-        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword8", DateTime.MinValue);
+        User user = await GetService<IUserRepository>().Create(new User(client.User!.Email, client.User!.Login), "GoodPassword8", DateOnly.MinValue);
         client.User!.Id = user.Id;
         Clients.Add(client);
         GetService<IClientManager>().HandleNewClient(client);

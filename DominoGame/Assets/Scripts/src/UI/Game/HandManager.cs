@@ -3,16 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Game;
-
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HandManager : MonoBehaviour
 {
+    private const int MultiplicatorForDominoPosition = 15;
     [SerializeField] private GameObject dominoPrefab;
 
-    private readonly List<DominoHand> dominoes = new();
-
+    public readonly List<DominoHand> Dominoes = new();
     public event Action<DominoDto> DominoSelectedEvent;
+
+    private readonly List<DominoHand> possibleDominoes = new();
 
     public void SetUpHand(HandDto hand)
     {
@@ -24,13 +26,14 @@ public class HandManager : MonoBehaviour
 
     public void RemoveDomino(DominoDto dominoDto)
     {
-        foreach (DominoHand domino in dominoes.ToList())
+        foreach (DominoHand domino in Dominoes.ToList())
         {
             if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
             {
                 domino.DominoSelectedEvent -= DominoSelectedCallback;
                 Destroy(domino.gameObject);
-                dominoes.Remove(domino);
+                Dominoes.Remove(domino);
+                possibleDominoes.Clear();
                 return;
             }
         }
@@ -42,11 +45,62 @@ public class HandManager : MonoBehaviour
         DominoHand item = go.GetComponent<DominoHand>();
         item.DominoSelectedEvent += DominoSelectedCallback;
         item.SetUp(domino);
-        dominoes.Add(item);
+        Dominoes.Add(item);
+        possibleDominoes.Clear();
+    }
+
+    public void PutDominoInEvidence(DominoDto playableDomino)
+    {
+        foreach (DominoHand domino in Dominoes)
+        {
+            if (DominoEqual(domino, playableDomino))
+            {
+                domino.transform.localPosition += Vector3.up * MultiplicatorForDominoPosition;
+                possibleDominoes.Add(domino);
+            }
+        }
+    }
+
+    public void PutSelectedDominoInEvidence(DominoDto playableDomino)
+    {
+        foreach (DominoHand domino in Dominoes)
+        {
+            if (possibleDominoes.Contains(domino))
+            {
+                if (DominoEqual(domino, playableDomino))
+                {
+                    domino.GetComponentInChildren<Outline>().enabled = true;
+                }
+                else
+                {
+                    domino.GetComponentInChildren<Outline>().enabled = false;
+                }
+            }
+        }
+    }
+
+    public bool DominoEqual(DominoHand dominoInHand, DominoDto dominoDto)
+    {
+        return (dominoInHand.Domino.Side1 == dominoDto.Side1 && dominoInHand.Domino.Side2 == dominoDto.Side2)
+            || (dominoInHand.Domino.Side1 == dominoDto.Side2 && dominoInHand.Domino.Side2 == dominoDto.Side1);
+    }
+
+    public void ClearDominoOutlines()
+    {
+        foreach (DominoHand domino in Dominoes)
+        {
+            domino.GetComponentInChildren<Outline>().enabled = false;
+        }
     }
 
     private void DominoSelectedCallback(DominoDto domino)
     {
         DominoSelectedEvent?.Invoke(domino);
+        PutSelectedDominoInEvidence(domino);
     }
+
+    /*public void UnselectCallbackDomino(DominoHand domino)
+    {
+        domino.DominoSelectedEvent -= DominoSelectedCallback;
+    }*/
 }

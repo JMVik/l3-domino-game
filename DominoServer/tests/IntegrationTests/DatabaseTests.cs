@@ -1,14 +1,16 @@
-﻿using System.Xml.Linq;
-
-using Domain;
+﻿using Domain;
 using Domain.Game;
+
 using DominoCommon.com.domino.common.Scripts.Enums;
+
 using Infrastructure.Database;
 using Infrastructure.Database.Entities;
 using Infrastructure.Services.Repositories;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 using NFluent;
 
 namespace IntegrationTests;
@@ -36,7 +38,7 @@ public class DatabaseTests : IDisposable
     {
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin)))
         {
-            UserEntity userEntity = User(UserLogin, "Password8", "email@gmail.com", DateTime.MinValue);
+            UserEntity userEntity = User(UserLogin, "Password8", "email@gmail.com", DateOnly.MinValue);
             await dbContext.Users.AddAsync(userEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -44,7 +46,7 @@ public class DatabaseTests : IDisposable
         UserEntity? user = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin));
         Check.That(user).IsNotNull();
         Check.That(user!.DateSignup).IsNotEqualTo(DateTime.MinValue);
-        Check.That(user.Birthdate).IsEqualTo(DateTime.MinValue);
+        Check.That(user.Birthdate).IsEqualTo(DateOnly.MinValue);
     }
 
     [Fact]
@@ -64,7 +66,7 @@ public class DatabaseTests : IDisposable
 
         if (!await dbContext.Users.AnyAsync(u => u.Login.Equals(UserLogin3)))
         {
-            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateTime.MinValue, nationalityId);
+            UserEntity uEntity = User(UserLogin3, "password8", "email3@gmail.com", DateOnly.MinValue, nationalityId);
             await dbContext.Users.AddAsync(uEntity);
             await dbContext.SaveChangesAsync();
         }
@@ -72,7 +74,7 @@ public class DatabaseTests : IDisposable
         UserEntity? userEntity = await dbContext.Users.FirstOrDefaultAsync(u => u.Login.Equals(UserLogin3));
         Check.That(userEntity).IsNotNull();
         Check.That(userEntity!.DateSignup).IsNotEqualTo(DateTime.MinValue);
-        Check.That(userEntity.Birthdate).IsEqualTo(DateTime.MinValue);
+        Check.That(userEntity.Birthdate).IsEqualTo(DateOnly.MinValue);
         User user = userEntity.ToDomainEntity();
         Check.That(user.Nationality).IsEqualTo("GuillaumeLand");
     }
@@ -87,10 +89,16 @@ public class DatabaseTests : IDisposable
             await dbContext.SaveChangesAsync();
         }
 
-        List<LobbyPlayer> lobbyPlayers = dbContext.Users.Where(u => u.Login.Equals(UserLogin1) || u.Login.Equals(UserLogin2)).Select(u => new LobbyPlayer(u.ToDomainEntity())).ToList();
-        List<GamePlayer> gamePlayers = lobbyPlayers.Select(lobbyPlayer => new GamePlayer(lobbyPlayer)).ToList();
+        List<LobbyPlayer> lobbyPlayers = dbContext.Users
+            .Where(u => u.Login.Equals(UserLogin1) || u.Login.Equals(UserLogin2))
+            .Select(u => new LobbyPlayer(u.ToDomainEntity()))
+            .ToList();
 
-        GameRepository gameRepository = new(dbContext, new MoveRepository(dbContext, new DominoRepository(dbContext)));
+        List<GamePlayer> gamePlayers = lobbyPlayers
+            .Select(lobbyPlayer => new GamePlayer(lobbyPlayer))
+            .ToList();
+
+        GameRepository gameRepository = new(dbContext, new MoveRepository(dbContext, new DominoRepository(dbContext)), new UserRepository(dbContext, new NationalityRepository(dbContext)));
 
         Game game = new(0, gamePlayers, GameMode.UnRanked, 2002);
 
@@ -105,7 +113,7 @@ public class DatabaseTests : IDisposable
         Check.That(gameEntity!.Moves.Count).IsStrictlyGreaterThan(0);
     }
 
-    private static UserEntity User(string login, string password, string email, DateTime birthdate, long? nationalityId = null) => new()
+    private static UserEntity User(string login, string password, string email, DateOnly birthdate, long? nationalityId = null) => new()
     {
         Login = login,
         Password = password,
@@ -117,8 +125,8 @@ public class DatabaseTests : IDisposable
     private static List<UserEntity> Users()
     {
         return [
-            User(UserLogin1, "Password8", "email1@gmail.com", DateTime.MinValue),
-            User(UserLogin2, "Password8", "email2@gmail.com", DateTime.MinValue)
+            User(UserLogin1, "Password8", "email1@gmail.com", DateOnly.MinValue),
+            User(UserLogin2, "Password8", "email2@gmail.com", DateOnly.MinValue)
         ];
     }
 

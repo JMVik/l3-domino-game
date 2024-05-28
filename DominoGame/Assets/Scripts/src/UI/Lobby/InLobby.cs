@@ -5,6 +5,7 @@ using System.Linq;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Friends;
 using DominoCommon.com.domino.common.Scripts.Networking.Dto.Lobby;
+using DominoCommon.com.domino.common.Scripts.Networking.Dto.User;
 using DominoCommon.com.domino.common.Scripts.Networking.Frame.MessageFrame;
 
 using TMPro;
@@ -29,6 +30,7 @@ public class InLobby : MonoBehaviour
     [SerializeField] private GameObject lobbyPlayerPrefab;
     [SerializeField] private Button readyButton;
     [SerializeField] private PopupManager popupManager;
+    [SerializeField] private OtherProfile otherProfile;
 
     public static LobbyDto Lobby { get; private set; }
 
@@ -51,6 +53,8 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent += LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent += LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent += LobbyTimerExpiredCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent += GetOtherUserInfoCallback;
+        client.EventHandlers.SendFriendRequestResponseEvent += SendFriendResponseCallback;
     }
 
     private void OnDestroy()
@@ -61,6 +65,17 @@ public class InLobby : MonoBehaviour
         client.EventHandlers.LobbyPlayerReadyStateChangedEvent -= LobbyPlayerReadyStateChangedCallback;
         client.EventHandlers.LobbyTimerUpdatedEvent -= LobbyTimerUpdatedCallback;
         client.EventHandlers.LobbyTimerExpiredEvent -= LobbyTimerExpiredCallback;
+        client.EventHandlers.GetOtherUserInfoResponseEvent -= GetOtherUserInfoCallback;
+        client.EventHandlers.SendFriendRequestResponseEvent -= SendFriendResponseCallback;
+    }
+
+    private void GetOtherUserInfoCallback(ResponseObjectDto<OtherUserInfoDto> dto)
+    {
+        if (dto.OkResult)
+        {
+            otherProfile.SetUp(dto.Object);
+            otherProfile.gameObject.SetActive(true);
+        }
     }
 
     private void PlayerJoinedLobbyCallback(PlayerDto dto)
@@ -76,6 +91,7 @@ public class InLobby : MonoBehaviour
             if (lobbyPlayerListItem.PlayerDto.Id != dto.Id) continue;
             playersListItem.Remove(lobbyPlayerListItem);
             lobbyPlayerListItem.AddFriendEvent -= AddFriendCallback;
+            lobbyPlayerListItem.ShowProfileEvent -= ShowProfileCallback;
             Lobby.Players.Remove(Lobby.Players.First(p => p.Id == dto.Id));
             Destroy(lobbyPlayerListItem.gameObject);
         }
@@ -83,21 +99,21 @@ public class InLobby : MonoBehaviour
 
     private void LobbyCreatorChangedCallback(PlayerDto dto)
     {
-        lobbyCreatorText.text = $"Créateur du salon : {dto.Name}";
+        lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {dto.Name}";
     }
 
     private void LobbyTimerUpdatedCallback(TimerDto dto)
     {
         StopCoroutine(nameof(LobbyTimerCoroutine));
-        if (dto.HasStarted && timer != dto.Duration)
+        if (dto.HasStarted)
         {
-            timer = dto.Duration - 1; // We start at Duration - 1 because the server may be a little bit early
-            lobbyStateText.text = $"Début dans {dto.Duration} secondes";
+            timer = dto.Duration;
+            lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {dto.Duration} {Translation.GetTranslation(Translation.StringType.Seconds)}";
             StartCoroutine(nameof(LobbyTimerCoroutine));
         }
         else
         {
-            lobbyStateText.text = "En attente";
+            lobbyStateText.text = Translation.GetTranslation(Translation.StringType.Waiting);
         }
     }
 
@@ -107,7 +123,7 @@ public class InLobby : MonoBehaviour
         {
             if (lobbyPlayerListItem.PlayerDto.Id != dto.PlayerId) continue;
             lobbyPlayerListItem.PlayerReadyChanged(dto.IsReady);
-            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} joueur(s) prêt(s)";
+            numberOfPlayerReadyText.text = $"{playersListItem.Count(p => p.IsReady)} {Translation.GetTranslation(Translation.StringType.PlayersReady)}";
         }
     }
 
@@ -116,12 +132,27 @@ public class InLobby : MonoBehaviour
         SceneManager.LoadScene(2);
     }
 
+    private void SendFriendResponseCallback(ResponseDto dto)
+    {
+        if (dto.OkResult)
+        {
+            string message = Translation.GetTranslation(Translation.StringType.FriendRequest);
+            popupManager.ShowMessage($"{message}", Color.green);
+        }
+        else
+        {
+            string error = Translation.GetTranslationError(dto.ErrorType!.Value);
+            string message = Translation.GetTranslation(Translation.StringType.FriendRequestError);
+            popupManager.ShowMessage($"{message} : {error}", Color.green);
+        }
+    }
+
     private void SetTextInfo(LobbyDto lobby)
     {
         lobbyNameText.text = lobby.Name;
-        lobbyVisibilityText.text = lobby.IsPublic ? "Salon public" : "Salon privé";
-        lobbyMaxNumberOfPlayerText.text = $"Maximum de joueur : {lobby.MaxNumberOfPlayer}";
-        lobbyCreatorText.text = $"Créateur du salon : {lobby.Creator.Name}";
+        lobbyVisibilityText.text = lobby.IsPublic ? $"{Translation.GetTranslation(Translation.StringType.PublicLobby)}" : $"{Translation.GetTranslation(Translation.StringType.PrivateLobby)}";
+        lobbyMaxNumberOfPlayerText.text = $"{Translation.GetTranslation(Translation.StringType.MaxPlayers)} : {lobby.MaxNumberOfPlayer}";
+        lobbyCreatorText.text = $"{Translation.GetTranslation(Translation.StringType.LobbyCreator)} : {lobby.Creator.Name}";
         lobbyCodeText.text = lobby.Code;
     }
 
@@ -133,6 +164,7 @@ public class InLobby : MonoBehaviour
             Destroy(listItem.gameObject);
             playersListItem.Remove(listItem);
             listItem.AddFriendEvent -= AddFriendCallback;
+            listItem.ShowProfileEvent -= ShowProfileCallback;
         }
 
         foreach (PlayerDto player in lobby.Players)
@@ -147,7 +179,8 @@ public class InLobby : MonoBehaviour
         lobbyPlayer.SetUpPlayer(new PlayerDto
         {
             Id = client.User.Id,
-            Name = client.User.Login
+            Name = client.User.Login,
+            Elo = client.User.Score
         });
     }
 
@@ -156,6 +189,7 @@ public class InLobby : MonoBehaviour
         GameObject lobbyPlayerPanel = Instantiate(lobbyPlayerPrefab, lobbyPlayersContainer.transform);
         LobbyPlayerListItem newItem = lobbyPlayerPanel.GetComponent<LobbyPlayerListItem>();
         newItem.AddFriendEvent += AddFriendCallback;
+        newItem.ShowProfileEvent += ShowProfileCallback;
         newItem.SetUpPlayer(player);
         if (client.Friends.Any(f => f.Login.Equals(player.Name)))
         {
@@ -167,6 +201,14 @@ public class InLobby : MonoBehaviour
     private void AddFriendCallback(PlayerDto dto)
     {
         client.AddToSendQueue(MessageFrameBuilder.FriendRequestFrame(new FriendRequestDto
+        {
+            Login = dto.Name
+        }));
+    }
+
+    private void ShowProfileCallback(PlayerDto dto)
+    {
+        client.AddToSendQueue(MessageFrameBuilder.GetOtherUserInfoFrame(new GetOtherUserInfoDto()
         {
             Login = dto.Name
         }));
@@ -195,7 +237,8 @@ public class InLobby : MonoBehaviour
         StartCoroutine(nameof(ReadyButtonCoroutine));
         isReady = !isReady;
         client.AddToSendQueue(MessageFrameBuilder.ReadyLobbyFrame());
-        readyButtonText.text = isReady ? "pas pret" : "pret";
+        //readyButtonText.text = isReady ? "pas pret" : "pret";
+        readyButtonText.text = isReady ? $"{Translation.GetTranslation(Translation.StringType.NotReady)}" : $"{Translation.GetTranslation(Translation.StringType.Ready)}";
     }
 
     private IEnumerator ReadyButtonCoroutine()
@@ -210,7 +253,7 @@ public class InLobby : MonoBehaviour
         {
             yield return new WaitForSeconds(1);
             timer--;
-            lobbyStateText.text = $"Début dans {timer} secondes";
+            lobbyStateText.text = $"{Translation.GetTranslation(Translation.StringType.BeginsIn)} {timer} {Translation.GetTranslation(Translation.StringType.Seconds)}";
         }
     }
 }

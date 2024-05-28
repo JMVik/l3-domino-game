@@ -14,7 +14,13 @@ namespace DominoCommon.com.domino.common.Scripts.Networking.Dto.User
         public string Email { get; set; }
 
         [JsonProperty(PropertyName = "s")]
+        public int Score { get; set; }
+
+        [JsonProperty(PropertyName = "d")]
         public string DateSignup { get; set; }
+
+        [JsonProperty(PropertyName = "b")] 
+        public string BirthDate { get; set; }
 
         /// <summary>
         /// Can be null

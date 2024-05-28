@@ -23,10 +23,11 @@ namespace AcceptanceTests.StepDefinitions;
 public class ServerUpdateStepsDefinition : BaseStepsDefinition
 {
     private long currentPlayerId;
+    private long previousPlayerId;
 
     protected ServerUpdateStepsDefinition(ScenarioContext context) : base(context)
     {
-        GetService<ITcpServer, TcpServerMock>().ThreadSleepActive = false;
+        GetService<ITcpServer, TcpServerMock>().ThreadSleepActive = true;
         GetService<ISeedGenerator, SeedGeneratorMock>().Seed = 2002;
         RegisterHandlers();
     }
@@ -42,12 +43,14 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [Given("Le timer de cours de partie a débuté")]
-    public void GivenLeTimerDeCoursDePartieADebute()
+    public async Task GivenLeTimerDeCoursDePartieADebute()
     {
         GetService<IGameManager>().StartTimerGeneralGame(Game!.Id);
+        await Task.Delay(3000);
     }
 
     [When("Le timer d'avant partie arrive à terme")]
@@ -55,6 +58,7 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, ITimerManager.LobbyTimerAtLeastOneReady);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [When("Le timer du début de partie est arrivé à expiration")]
@@ -70,13 +74,17 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     {
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerGeneral);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [When("Le timer de tour d'un joueur est arrivé à expiration")]
     public async Task WhenLeTimerDeTourDunJoueurEstArriveAExpiration()
     {
+        await Task.Delay(2000);
+        previousPlayerId = Game!.PlayerPlaying.Id;
         GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = new TimeSpan(0, 0, 0, IGameManager.GameTimerPerPlayer);
         await WaitOneCycle();
+        GetService<IChronometer, ChronometerMock>().GetTimedElapsedReturns = default;
     }
 
     [Then("Les clients reçoivent l'information du début de partie")]
@@ -150,7 +158,6 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Le client qui commence à jouer reçoit la liste des mouvements possibles")]
     public void ThenLeClientQuiCommenceAJouerRecoitLaListeDesMouvementsPossibles()
     {
-        Game game = GetService<IGameManager, GameManager>().GetById(Game!.Id) ?? throw new GameNotFoundForPlayerException("Player isn't in a game");
         foreach (ClientMock client in Clients)
         {
             if (client.User!.Id == currentPlayerId)
@@ -205,20 +212,38 @@ public class ServerUpdateStepsDefinition : BaseStepsDefinition
     [Then("Le joueur suivant joue")]
     public async Task ThenLeJoueurSuivantJoue()
     {
-        await Task.Delay(3000);
+        await Task.Delay(10000);
+        Game = GetService<IGameManager>().GetById(Game!.Id);
         foreach (ClientMock client in Clients)
         {
-            MessageFrame frame = client.GetMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
+            MessageFrame frame = client.GetLastMessageFrameByCommandType(FrameCommandType.ChangePlayerTurn);
             PlayerTurnDto dto = frame.GetObjectFromMessage<PlayerTurnDto>();
-            Check.That(dto.IdUserPlaying).IsNotEqualTo(Game!.LastGameMove.PlayerId);
+            Check.That(dto.IdUserPlaying).IsNotEqualTo(previousPlayerId);
             Check.That(dto.Timer.HasStarted).IsTrue();
             Check.That(dto.Timer.Duration).IsLessOrEqualThan(IGameManager.GameTimerPerPlayer);
             
             if (client.User!.Id == Game!.PlayerPlaying.Id)
             {
-                MessageFrame movesFrame = client.GetMessageFrameByCommandType(FrameCommandType.PossibleMoves);
+                MessageFrame movesFrame = client.GetLastMessageFrameByCommandType(FrameCommandType.PossibleMoves);
                 PossibleMovesDto movesDto = movesFrame.GetObjectFromMessage<PossibleMovesDto>();
                 Check.That(movesDto.Moves).IsNotNull();
+
+                MessageFrame drawFrame = client.GetLastMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto drawDto = drawFrame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(drawDto.Moves).IsNull();
+            }
+            else if (client.User!.Id == previousPlayerId)
+            {
+                MessageFrame drawFrame = client.GetLastMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto drawDto = drawFrame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(client.User!.Id).IsEqualTo(drawDto.IdUserPlayed);
+                Check.That(drawDto.Moves).IsNotNull();
+            }
+            else
+            {
+                MessageFrame drawFrame = client.GetLastMessageFrameByCommandType(FrameCommandType.PlayerPlays);
+                PlayerPlayDto drawDto = drawFrame.GetObjectFromMessage<PlayerPlayDto>();
+                Check.That(drawDto.Moves).IsNull();
             }
         }
     }

@@ -4703,11 +4703,13 @@ MonoBehaviour:
   Resolution: {fileID: 8850991382406367437}
   Window: {fileID: 6830858892622997101}
   Langue: {fileID: 6176227862584723309}
-  SliderSons: {fileID: 8585497657690469068}
-  SliderMusiques: {fileID: 3962023268213292936}
+  SliderSons: {fileID: 885009059714432154}
+  SliderMusiques: {fileID: 2175845042838522104}
   ResolutionLastAplliedValue: 0
   FenetreLastAplliedValue: 0
   LangueLastAplliedValue: 0
+  musicSource: {fileID: 0}
+  soundEffectsSource: {fileID: 0}
 --- !u!1 &4676357925764264178
 GameObject:
   m_ObjectHideFlags: 0

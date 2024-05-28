@@ -40,11 +40,10 @@ Scenario: La timer de cours de partie finit et la partie finit
 
 Scenario: La timer de tour d'un joueur expire et nous changeons de joueur
 	Given Le serveur est en écoute sur le port 12000
-	And Deux clients d'id 1 et 2 sont connectés et logged in
-    And Il existe une game avec le client 1 et 2 pour 2 joueurs
-    And Les clients 1 et 2 sont prêt dans la game
+	And Trois clients d'id 1, 2 et 3 sont connectés et logged in
+    And Il existe une game avec trois clients 1, 2 et 3 pour 3 joueurs
+    And Trois clients 1, 2 et 3 sont prêt dans la game
 	And Le timer de la game a débuté
 	And Le timer d'avant partie a expiré
-	And Le timer de cours de partie a débuté
     When Le timer de tour d'un joueur est arrivé à expiration
     Then Le joueur suivant joue

@@ -6,42 +6,45 @@ namespace Infrastructure.Database;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-    public virtual DbSet<AvatarEntity> Avatars { get; set; }
+    public DbSet<AvatarEntity> Avatars { get; set; }
 
-    public virtual DbSet<BanEntity> Bans { get; set; }
+    public DbSet<BanEntity> Bans { get; set; }
 
-    public virtual DbSet<ChatEntity> Chats { get; set; }
+    public DbSet<ChatEntity> Chats { get; set; }
 
-    public virtual DbSet<DominoEntity> Dominos { get; set; }
+    public DbSet<DominoEntity> Dominos { get; set; }
 
-    public virtual DbSet<FriendRequestEntity> FriendRequests { get; set; }
+    public DbSet<FriendRequestEntity> FriendRequests { get; set; }
 
-    public virtual DbSet<FriendshipEntity> Friendships { get; set; }
+    public DbSet<FriendshipEntity> Friendships { get; set; }
 
-    public virtual DbSet<GameEntity> Games { get; set; }
+    public DbSet<GameEntity> Games { get; set; }
 
-    public virtual DbSet<GameTournamentEntity> GameTournaments { get; set; }
+    public DbSet<GameTournamentEntity> GameTournaments { get; set; }
 
-    public virtual DbSet<MoveEntity> Moves { get; set; }
+    public DbSet<MoveEntity> Moves { get; set; }
 
-    public virtual DbSet<NationalityEntity> Nationalities { get; set; }
+    public DbSet<NationalityEntity> Nationalities { get; set; }
 
-    public virtual DbSet<RankEntity> Ranks { get; set; }
+    public DbSet<RankEntity> Ranks { get; set; }
     
-    public virtual DbSet<ReportEntity> Reports { get; set; }
+    public DbSet<ReportEntity> Reports { get; set; }
 
-    public virtual DbSet<RoleEntity> Roles { get; set; }
+    public DbSet<RoleEntity> Roles { get; set; }
 
-    public virtual DbSet<TournamentEntity> Tournaments { get; set; }
+    public DbSet<TournamentEntity> Tournaments { get; set; }
 
-    public virtual DbSet<UserEntity> Users { get; set; }
+    public DbSet<UserEntity> Users { get; set; }
 
-    public virtual DbSet<UserGameEntity> UserGames { get; set; }
+    public DbSet<UserGameEntity> UserGames { get; set; }
     
-    public virtual DbSet<UserRoleEntity> UserRoles { get; set; }
+    public DbSet<UserRoleEntity> UserRoles { get; set; }
 
-    public virtual DbSet<UserTournamentEntity> UserTournaments { get; set; }
+    public DbSet<UserTournamentEntity> UserTournaments { get; set; }
 
+    public DbSet<EmailSendedEntity> EmailSended { get; set; }
+
+    public DbSet<ResetPasswordCodeEntity> ResetPasswordCode { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -105,6 +108,20 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Side1).HasColumnName("side_one");
             entity.Property(e => e.Side2).HasColumnName("side_two");
+        });
+
+        modelBuilder.Entity<EmailSendedEntity>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.ToTable("EmailSended");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.DateSended).HasColumnName("date_sended");
+            entity.Property(e => e.ToEmailAddress).HasColumnName("to_email_address");
+            entity.Property(e => e.EmailType)
+                .HasColumnName("email_type")
+                .HasConversion<string>();
         });
 
         modelBuilder.Entity<FriendRequestEntity>(entity =>
@@ -173,6 +190,14 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasMany(e => e.Moves)
                 .WithOne(e => e.Game)
                 .HasForeignKey(e => e.GameId);
+
+            entity.HasMany(g => g.Users)
+                .WithMany(u => u.Games)
+                .UsingEntity<UserGameEntity>();
+
+            entity.HasOne(g => g.Winner)
+                .WithMany(u => u.GamesWon)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<GameTournamentEntity>(entity =>
@@ -269,6 +294,18 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             */
         });
 
+        modelBuilder.Entity<ResetPasswordCodeEntity>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.ToTable("ResetPasswordCode");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Code).HasColumnName("code");
+            entity.Property(e => e.EmailAddress).HasColumnName("email_address");
+            entity.Property(e => e.DateGenerated).HasColumnName("date_generated");
+        });
+
         modelBuilder.Entity<RoleEntity>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -320,9 +357,15 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany(p => p.Users)
                 .HasForeignKey(d => d.NationalityId);
 
+            entity.Navigation(e => e.Nationality).AutoInclude();
+
             entity.HasOne(d => d.Rank)
                 .WithMany(p => p.Users)
                 .HasForeignKey(d => d.RankId);
+
+            entity.HasMany(u => u.Games)
+                .WithMany(g => g.Users)
+                .UsingEntity<UserGameEntity>();
         });
 
         modelBuilder.Entity<UserGameEntity>(entity =>
@@ -338,12 +381,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasOne(d => d.Game)
                 .WithMany(d => d.UserGames)
                 .HasForeignKey(d => d.GameId)
-                .OnDelete(DeleteBehavior.ClientSetNull);
+                .OnDelete(DeleteBehavior.ClientCascade);
 
             entity.HasOne(d => d.User)
                 .WithMany(p => p.UserGames)
                 .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull);
+                .OnDelete(DeleteBehavior.ClientCascade);
         });
 
         modelBuilder.Entity<UserRoleEntity>(entity =>
