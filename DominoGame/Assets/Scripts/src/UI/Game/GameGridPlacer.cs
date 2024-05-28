@@ -33,10 +33,11 @@ public class GameGridPlacer : MonoBehaviour
         DominoDto dominoDto = move.Domino;
         foreach (DominoHand domino in hand.Dominoes.ToList())
         {
-            if (domino.Domino.Side1 == dominoDto.Side1 && domino.Domino.Side2 == dominoDto.Side2)
+            if (domino.Domino.Side1 != dominoDto.Side1 || domino.Domino.Side2 != dominoDto.Side2)
             {
                 continue;
             }
+
             GameObject go = domino.gameObject;
             RectTransform dominoHandTrans = go.GetComponent<RectTransform>();
             dominoHandTrans.SetParent(GameObject.Find("Grid").GetComponent<RectTransform>());
